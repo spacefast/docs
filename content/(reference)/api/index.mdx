@@ -82,8 +82,6 @@ request() {
 request "$api/v1/me" | jq -r '.data.teams[] | [.id, .name] | @tsv'
 ```
 
-`/v1/me` returns the first page of teams; if `data.teamsPagination.hasMore` is `true`, page the rest from `GET /v1/teams`.
-
   </Step>
   <Step title="Create a private Space">
 
