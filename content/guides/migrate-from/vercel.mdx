@@ -13,6 +13,7 @@ Spacefast reads `vercel.json`, converts its routing rules and crons, and runs su
 
     ```bash
     sf spaces create --slug my-app
+    sf share set --space my-app --level private
     ```
   </Step>
   <Step title="Bring the environment variables">
@@ -37,7 +38,7 @@ Spacefast reads `vercel.json`, converts its routing rules and crons, and runs su
     Anything Spacefast cannot convert, such as Vercel functions, is flagged at publish. Move it to a supported equivalent, or pass `--allow-unsupported-platform-features` to publish without it.
   </Step>
   <Step title="Check visitor access">
-    New team Spaces start private unless your team changed its default. For a public site, [set access to Public](/share#make-a-space-public). Open the Live URL in a signed-out browser and check the homepage and a deep link. For a private site, test with a viewer link instead.
+    For a public site, [set access to Public](/share#make-a-space-public), then open the homepage and a deep link while signed out. For a private site, first confirm neither address shows the page while signed out. Then open a [viewer link](/share#create-a-share-link) that covers both paths and confirm they load.
   </Step>
   <Step title="Point your domain">
     Add the domain to the Space and add the DNS records it asks for. Delete the address records that point at Vercel, because a leftover record blocks verification. Spacefast issues the certificate once DNS points at it. See [Custom domains](/domains).

@@ -5,11 +5,11 @@ description: Build full-stack SpacePress apps, collections, SQL tables, server a
 
 Every Space starts with your files and grows into a full-stack app in one project. Start with HTML, a frontend framework, or `sf init` (which scaffolds a SpacePress app by default), then turn on database, Workers, email, storage, crons, and connectors as you need them.
 
-## SpacePress is built into every Space
+## Build with SpacePress
 
 <Badge variant="warning">Labs</Badge>
 
-SpacePress is Spacefast's full-stack TypeScript layer. Write your schema, queries, actions, jobs, and TSX pages in TypeScript under `sp/`. On publish, Spacefast compiles them to native WordPress and PHP with no Node.js server to manage.
+SpacePress is Spacefast's full-stack TypeScript layer. Your team needs SpacePress enabled to publish a SpacePress app. Write your schema, queries, actions, jobs, and TSX pages in TypeScript under `sp/`. On publish, Spacefast compiles them to native WordPress and PHP with no Node.js server to manage.
 
 Configure your Space in `spacefast.config.ts` with `defineConfig` from `spacefast/config`. You can declare app settings inline under `app` in `spacefast.config.ts` or in a standalone `spacepress.config.ts` beside it, but not both in the same project. `sf.jsonc` remains permanently supported as the JSON fallback; see [Configuration](/config-file).
 

@@ -82,6 +82,8 @@ request() {
 request "$api/v1/me" | jq -r '.data.teams[] | [.id, .name] | @tsv'
 ```
 
+`/v1/me` returns the first page of teams; if `data.teamsPagination.hasMore` is `true`, page the rest from `GET /v1/teams`.
+
   </Step>
   <Step title="Create a private Space">
 
@@ -90,7 +92,8 @@ Run this block and paste the ID of your chosen team when prompted. Spacefast ass
 ```bash
 printf 'Team ID: '
 read -r team_id
-space_body=$(jq -nc --arg team "$team_id" '{teamId: $team, access: "private"}')
+space_body=$(jq -nc --arg team "$team_id" \
+  '{teamId: $team, access: "private", capabilities: ["optional_access"]}')
 space_id=$(request "$api/v1/spaces" -H 'Content-Type: application/json' \
   -d "$space_body" | jq -er '.data.space.id')
 ```
@@ -98,14 +101,22 @@ space_id=$(request "$api/v1/spaces" -H 'Content-Type: application/json' \
   </Step>
   <Step title="Upload index.html">
 
-Send the Space ID in the JSON `payload` part and the file in its own part. Generate an idempotency key once. Reuse that key if you retry the same upload.
+Send the Space ID in the JSON `payload` part and the file in its own part. Generate an idempotency key once, before the upload:
 
 ```bash
 publish_key=$(uuidgen)
 payload=$(jq -nc --arg space "$space_id" '{spaceId: $space}')
-receipt=$(request "$api/v1/publish?async=1" -H "Idempotency-Key: $publish_key" \
-  --form-string "payload=$payload" -F 'index.html=@index.html')
-printf '%s\n' "$receipt" | jq '.data | {version: .version.id, next}'
+```
+
+Then run the upload. Re-run only this block on retry so the same `Idempotency-Key` is reused:
+
+```bash
+if receipt=$(request "$api/v1/publish?async=1" -H "Idempotency-Key: $publish_key" \
+  --form-string "payload=$payload" -F 'index.html=@index.html'); then
+  printf '%s\n' "$receipt" | jq '.data | {version: .version.id, next}'
+else
+  printf '%s\n' "$receipt"
+fi
 ```
 
   </Step>
@@ -122,10 +133,10 @@ For `queued` or `running`, wait `retryAfter` seconds and repeat the request. For
 
 ```bash
 version_id=$(printf '%s\n' "$receipt" | jq -er '.data.version.id')
-request "$api/v1/spaces/$space_id/versions/$version_id" | jq -er '.data.immutableUrl'
+request "$api/v1/spaces/$space_id/versions/$version_id" | jq '.data | {immutableUrlStatus, immutableUrl}'
 ```
 
-Open the printed URL while signed in to your team. To give someone else access, [create a viewer link](/share).
+If `immutableUrlStatus` is `pending`, wait and repeat the version request. Once it is `ready`, open `immutableUrl` while signed in to your team. To give someone else access to this version, [create a viewer link](/share#create-a-share-link) targeting `version:<id>`.
 
   </Step>
 </Steps>

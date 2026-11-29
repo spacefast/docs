@@ -1,4 +1,4 @@
-import { copyFile, cp, lstat, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { copyFile, cp, lstat, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { commandPages } from "./cli-command-pages.mjs";
@@ -273,26 +273,36 @@ await copyFile(
 // One page per top-level command, beside the full reference.
 const commandsTarget = path.join(root, "content/(reference)/cli/commands");
 const commandsMarker = path.join(commandsTarget, markerName);
-if (await exists(commandsTarget)) {
-  if ((await readFile(commandsMarker, "utf8").catch(() => null)) !== "spacefast-public-docs\n") {
+const replaceCommands = await exists(commandsTarget);
+if (replaceCommands) {
+  if (!(await lstat(commandsTarget)).isDirectory() ||
+      (await readFile(commandsMarker, "utf8").catch(() => null)) !== "spacefast-public-docs\n") {
     throw new Error("refusing to replace unowned generated overlay: content/(reference)/cli/commands");
   }
-  await rm(commandsTarget, { recursive: true });
 }
-await mkdir(commandsTarget);
 const commands = commandPages(await readFile(path.join(root, "generated/cli/index.md"), "utf8"));
-for (const { topic, content } of commands) {
-  await writeFile(path.join(commandsTarget, `${topic}.md`), content);
+// Keep incomplete output outside the content tree. Only install a marked directory.
+const staging = await mkdtemp(path.join(root, ".spacefast-cli-"));
+try {
+  const next = path.join(staging, "commands");
+  await mkdir(next);
+  for (const { topic, content } of commands) {
+    await writeFile(path.join(next, `${topic}.md`), content);
+  }
+  await writeFile(
+    path.join(next, "meta.ts"),
+    `import { defineMeta } from "blume";\n\nexport default defineMeta(${JSON.stringify({
+      title: "Commands",
+      collapsed: true,
+      pages: commands.map(({ topic }) => topic),
+    })});\n`,
+  );
+  await writeFile(path.join(next, markerName), "spacefast-public-docs\n");
+  if (replaceCommands) await rename(commandsTarget, path.join(staging, "previous"));
+  await rename(next, commandsTarget);
+} finally {
+  await rm(staging, { recursive: true, force: true });
 }
-await writeFile(
-  path.join(commandsTarget, "meta.ts"),
-  `import { defineMeta } from "blume";\n\nexport default defineMeta(${JSON.stringify({
-    title: "Commands",
-    collapsed: true,
-    pages: commands.map(({ topic }) => topic),
-  })});\n`,
-);
-await writeFile(commandsMarker, "spacefast-public-docs\n");
 const redirectsTarget = path.join(root, "public/_redirects");
 if (await exists(redirectsTarget)) {
   const current = await readFile(redirectsTarget, "utf8");
