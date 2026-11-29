@@ -3,19 +3,19 @@ title: Activity and audit logs
 description: Inspect Space and team activity, filter setting changes, and export team audit logs as CSV
 ---
 
-Every Space and team mutation writes an append-only activity event naming who acted, what changed, when it happened, and the outcome. Read the feed in the dashboard, through [`sf activity`](/cli/reference#sf-activity), or over the API, and export team logs as CSV for audits.
+Every Space and team mutation writes an append-only activity event naming who acted, what changed, when it happened, and the outcome. Read the feed in the dashboard, through [`sf activity`](/cli/reference/activity#sf-activity), or over the API, and export team logs as CSV for audits.
 
 ## Where to read activity
 
-- **Space activity**: open a Space in the dashboard and go to **Activity**, or run `sf activity` in a linked directory.
-- **Team activity**: open **Team settings → Activity**. On Enterprise plans, the team audit log also appears as its own **Audit log** page.
+- **Space activity**: open a Space in the dashboard and go to [**Activity**](https://my.spacefast.com/?to=/:team/:space/settings/activity), or run `sf activity` in a linked directory.
+- **Team activity**: open [**Team settings → Activity**](https://my.spacefast.com/?to=/:team/settings/activity). On Enterprise plans, the team audit log also appears as its own [**Audit log**](https://my.spacefast.com/?to=/:team/audit-log) page.
 - **Account-wide feed**: run `sf activity --all` to read every event visible to your account.
 
 On teams that are or have been on Enterprise plans, reading team and Space activity requires `activity:read`, which team owners and admins hold. Partner keys and `client_credentials` OAuth tokens do not hold it.
 
 ## Read activity from the CLI
 
-Inspect recent Space activity, filter by event code or changed team setting, or bound the time range with [`sf activity`](/cli/reference#sf-activity):
+Inspect recent Space activity, filter by event code or changed team setting, or bound the time range with [`sf activity`](/cli/reference/activity#sf-activity):
 
 ```bash
 sf activity
@@ -71,7 +71,7 @@ Spacefast hides events older than your plan's window and excludes them from expo
 
 Export team logs as an RFC 4180 CSV file covering the team and its subteams, newest first, with no page limit.
 
-Request an export from the team Activity page or by calling [`createTeamActivityExport`](/api/reference/activity/createteamactivityexport) (`POST /v1/teams/{teamId}/activity/exports`). The endpoint accepts the feed's filters (`spaceId`, `actorType`, `actorId`, `code`, `setting`, `since`, `until`) plus `result`.
+Request an export from the team [**Activity**](https://my.spacefast.com/?to=/:team/settings/activity) page or by calling [`createTeamActivityExport`](/api/reference/activity/createteamactivityexport) (`POST /v1/teams/{teamId}/activity/exports`). The endpoint accepts the feed's filters (`spaceId`, `actorType`, `actorId`, `code`, `setting`, `since`, `until`) plus `result`.
 
 Export rules and delivery:
 

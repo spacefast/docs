@@ -14,7 +14,7 @@ Only team owners and admins can complete a domain purchase. An agent or API key 
 <Tabs>
 <Tab title="Dashboard">
 
-1. Open your team and select **Domains**.
+1. Open your team's [**Domains**](https://my.spacefast.com/?to=/:team/domains) page.
 2. Select **Buy domain**.
 3. Enter a domain name or describe your project to generate suggestions across extensions such as `.com`, `.org`, `.app`, and `.dev`.
 4. Select up to 10 apex domains and continue to **Review and buy**.
@@ -40,7 +40,7 @@ Without `--expect-total`, `purchase` holds the names for 24 hours, prints the to
 sf domains registration purchase example.com --expect-total 10.34
 ```
 
-To pay from an agent wallet instead of the team's saved card, pass `--payment-token spt_...` together with `--expect-total`. To confirm a held purchase later from the CLI, run [`sf purchases confirm`](/cli/reference#sf-purchases-confirm-id) (requires purchasing power on the paying team, or `domains:write` when paying with `--payment-token`):
+To pay from an agent wallet instead of the team's saved card, pass `--payment-token spt_...` together with `--expect-total`. To confirm a held purchase later from the CLI, run [`sf purchases confirm`](/cli/reference/purchases#sf-purchases-confirm-id) (requires purchasing power on the paying team, or `domains:write` when paying with `--payment-token`):
 
 ```bash
 sf purchases confirm pur_xxxxxxxx --expect-total 10.34
@@ -173,7 +173,7 @@ If you buy a domain or enable auto-renew fewer than 37 days before expiry, the c
 
 To toggle auto-renew (team owners and admins only):
 
-- **Dashboard**: Open team **Domains → `<domain>`** and toggle **Auto-renew** on the **Registration** card.
+- **Dashboard**: Open the domain from team [**Domains**](https://my.spacefast.com/?to=/:team/domains) and toggle **Auto-renew** on the **Registration** card.
 - **CLI**: Run `sf domains registration example.com --no-auto-renew` (or `--auto-renew`).
 - **API**: Call `PATCH /v1/domains/{domainId}/registration` with `{"autoRenew": false}`.
 
@@ -183,7 +183,7 @@ Turning auto-renew off cancels any upcoming automatic charge that has not run ye
 
 Renewing adds one year to the existing expiry date, so renewing early loses no time.
 
-- **Dashboard**: Open the domain and select **Renew for 1 year** on the **Registration** card (shown starting 30 days before expiry).
+- **Dashboard**: Open the domain from team [**Domains**](https://my.spacefast.com/?to=/:team/domains) and select **Renew for 1 year** on the **Registration** card (shown starting 30 days before expiry).
 - **CLI**: Run `sf domains registration renew example.com` (available anytime; add `--expect-total` to charge immediately instead of printing a checkout link).
 - **API**: Call [`createDomainRegistrationAction`](/api/reference/domains/createdomainregistrationaction) with `{"action": "renew"}`.
 
@@ -198,7 +198,7 @@ After the expiry date, status changes to **Expired** and Spacefast stops automat
 
 Once the window ends without renewal, Spacefast checks with the registrar. If the registry released the name, Spacefast marks the registration deleted, Spacefast DNS stops serving it, and the domain stays in your team list as an unregistered domain. Released domains can be registered immediately by anyone.
 
-Check upcoming expiration dates in team **Domains** (sort by **Expires soonest**) or with `sf domains registration example.com`.
+Check upcoming expiration dates in team [**Domains**](https://my.spacefast.com/?to=/:team/domains) (sort by **Expires soonest**) or with `sf domains registration example.com`.
 
 ## Errors
 
@@ -225,4 +225,4 @@ Check upcoming expiration dates in team **Domains** (sort by **Expires soonest**
 - [Custom domains](/domains): attach your registered domain to a Space
 - [DNS](/domains/dns): add email records or change nameservers
 - [Domain transfers](/domains/transfers): transfer registrations into or out of Spacefast
-- [`sf domains registration` CLI reference](/cli/reference#sf-domains-registration-domain): full command reference
+- [`sf domains registration` CLI reference](/cli/reference/domains#sf-domains-registration-domain): full command reference

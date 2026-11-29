@@ -13,6 +13,7 @@ Your `_redirects` and `_headers` files publish with your pages as optional migra
 
     ```bash
     sf spaces create --slug my-space
+    sf share set --space my-space --level private
     ```
   </Step>
   <Step title="Bring the environment variables">
@@ -36,8 +37,13 @@ Your `_redirects` and `_headers` files publish with your pages as optional migra
   <Step title="Rewrite your functions">
     Move each Pages function to the [Functions file router](/functions#the-functions-file-router). See the next section.
   </Step>
+  <Step title="Check visitor access">
+    For a public site, [set access to Public](/share#make-a-space-public), then open the homepage and a deep link while signed out. For a private site, first confirm neither address shows the page while signed out. Then open a [viewer link](/share#create-a-share-link) that covers both paths and confirm they load.
+  </Step>
   <Step title="Point your domain">
     Add the domain to the Space and add the DNS records it asks for. Delete the old address records, because a leftover record blocks verification. If a proxy sits in front of the hostname, check that it does not block the HTTP validation request. Spacefast issues the certificate once DNS points at it. See [Custom domains](/domains) and [TLS certificates](/infrastructure/tls-certificates).
+
+    Once the certificate is active, repeat both checks on your custom domain.
   </Step>
 </Steps>
 
@@ -81,7 +87,3 @@ Requests and responses are the standard `Request` and `Response`, so code inside
 - **`cloudflare-cdn-cache-control`** and the other CDN-specific cache headers are rejected with `header_cdn_cache_unsupported`. Spacefast manages shared caching; `Cache-Control` still applies to browsers. See [Caching](/caching).
 - **`_routes.json`** and the `.wrangler` folder are dropped at publish. See [what gets uploaded](/publish#what-gets-uploaded).
 - **Features Spacefast cannot convert** are flagged at publish. Move them to a supported equivalent, or pass `--allow-unsupported-platform-features` to publish without them.
-
-## Choose who can open it
-
-A team's new Spaces start private unless the team changed its default. Make the Space public, or share it with a link, in [Spacefast Share](/share).

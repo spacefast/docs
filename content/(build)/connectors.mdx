@@ -1,7 +1,11 @@
 ---
 title: Connectors
 description: Connect an external service once and call its tools from Space pages, Workers, local AI agents, and scripts while credentials stay sealed in Spacefast
+sidebar:
+  badge: Public Beta
 ---
+
+<Badge variant="success">Public Beta</Badge>
 
 Connectors let your team connect an external service once (an OpenAPI spec, a GraphQL endpoint, or a remote MCP server) and call its tools from Space pages, [Workers](/functions), local AI agents, and scripts. Credentials stay sealed in Spacefast and never enter prompts, source code, or browsers.
 
@@ -34,13 +38,21 @@ Four building blocks cover everything Connectors do:
 
 ## Connect a service
 
-In the dashboard, open **Connectors** in the team sidebar. A header switch moves between **Connectors**, **Runs**, and **Policies**.
+In the dashboard, open [**Connectors**](https://my.spacefast.com/?to=/:team/connectors) in the team sidebar. A header switch moves between **Connectors**, **Runs**, and **Policies**.
 
 ### Add a connector
 
 Click **Browse Connectors** to search curated presets, the public registry, and your team's own connectors, or filter by **All**, **API**, **GraphQL**, or **MCP**. The catalog has one row per source type, so a service with an API and an MCP server appears as two rows. Click **Add** on a row (or **Set Up** if the provider needs a custom endpoint).
 
-To add a service from any URL, paste it into the search box on **Browse**, click **Detect**, choose a candidate, check **Name**, **Namespace**, and **Description**, and click **Register**. Detection inspects the URL, so the registered endpoint can differ from what you pasted.
+To add a service from any URL:
+
+1. Paste the URL into the search box on **Browse**.
+2. Click **Detect**.
+3. Choose a candidate.
+4. Check **Name**, **Namespace**, and **Description**.
+5. Click **Register**.
+
+Detection inspects the URL, so the registered endpoint can differ from what you pasted.
 
 - **Namespace** is the connector slug: lowercase letters, digits, and dashes, starting with a letter or digit.
 - **Description** helps agents choose between connectors.
@@ -59,7 +71,12 @@ sf connectors create https://api.example.com/openapi.json
 
 ### Connect an account
 
-Open the connector and click **Connect Account**. Pick **Team** or **Personal**, choose a **Method** if more than one exists, add an optional **Label** so agents can tell accounts apart, and click **Connect**.
+1. Open the connector.
+2. Click **Connect Account**.
+3. Pick **Team** or **Personal**.
+4. Choose a **Method** if more than one exists.
+5. Add an optional **Label** so agents can tell accounts apart.
+6. Click **Connect**.
 
 - **Team** shares the account with the team and agents acting for it.
 - **Personal** keeps it yours, only within this team.
@@ -107,7 +124,7 @@ How rules combine:
 - **Unmatched tools use the source's default.** A tool can also ask for approval itself.
 - **Pattern and owner are fixed.** Delete the rule and add a new one to change either. Deleting a block hands its tools back to the next matching rule.
 
-Manage rules under **Policies** in the connectors header (an API key can add **Team** rules only), or check what an address resolves to without calling it:
+Manage rules under [**Policies**](https://my.spacefast.com/?to=/:team/connectors/policies) in the connectors header (an API key can add **Team** rules only), or check what an address resolves to without calling it:
 
 ```bash
 sf connectors policies add cxn_abc123/charges.create --action require_approval
@@ -120,8 +137,8 @@ Use a wildcard like `'*'` when you intend a team-wide default rather than testin
 
 A parked run returns an `approvalUrl` and appears in two dashboard views:
 
-- **Approvals**, under **Connector calls awaiting approval**.
-- **Runs**, filtered to **Waiting on you**. Click **Review** to inspect the matched rule, arguments, and deadline before approving, or click **Deny** on the row.
+- [**Approvals**](https://my.spacefast.com/approvals), under **Connector calls awaiting approval**.
+- [**Runs**](https://my.spacefast.com/?to=/:team/connectors/runs), filtered to **Waiting on you**. Click **Review** to inspect the matched rule, arguments, and deadline before approving, or click **Deny** on the row.
 
 **Approve** runs the call once. **Deny** fails it with `connector_approval_declined`. A parked run expires after 15 minutes.
 
@@ -361,7 +378,7 @@ Overrides apply immediately to the live version and persist across future publis
 The `/__spacefast/connectors/...` route answers only the Space's own pages. From an AI agent, script, CI job, or terminal, calls run directly against your credential and team policy, with no Space role, no pinned arguments, and no shared reads.
 
 - **AI agents (On-Device MCP):** `sf mcp` and the desktop extension expose one gateway tool, `search_connector_tools`, under your team's policy and approval rules. Hosted MCP and `sf mcp proxy` intentionally omit connector tools and grant no connector scopes. See [MCP server](/agents/mcp-server).
-- **Dashboard Tools view:** Click **See tools** on a connector row (or open **Connector tools** from the command palette) to browse reachable tools, resolved policy effects, input schemas, and declared safety (**Read-only**, **Writes**, or **Destructive**). Run any tool directly from a form or JSON payload.
+- **Dashboard Tools view:** Click **See tools** on a connector row (or open [**Connector tools**](https://my.spacefast.com/?to=/:team/connectors/tools) from the command palette) to browse reachable tools, resolved policy effects, input schemas, and declared safety (**Read-only**, **Writes**, or **Destructive**). Run any tool directly from a form or JSON payload.
 - **CLI and API:** Inspect tools and run one tool or a multi-tool sandbox program with `sf connectors run` or [`createConnectorRun`](/api/reference/connectors/createconnectorrun):
 
 ```bash
@@ -385,13 +402,13 @@ sf connectors run --tool cxn_abc123/issues.list --args '{"limit":5}'
 By default, a credential with connector scopes reaches every team connection it is allowed to use. Narrow it to specific connections when a script, CI job, or AI client should touch only one account:
 
 - **API keys:** Pass `--connection <connectionId>` (repeatable) on `sf api-keys create` or `sf api-keys update`, or pass `connectorAccess: { connectionIds: ["cxn_abc123"] }` over the API. Remove the limit with `--all-connections` or `connectorAccess: null`. See [API keys](/api-keys#limit-connector-access).
-- **OAuth apps and CLI logins:** Open **Choose Connections** on the consent screen, or edit the allowlist later on **Connected apps** without re-authorizing.
+- **OAuth apps and CLI logins:** Open **Choose Connections** on the consent screen, or edit the allowlist later on [**Connected apps**](https://my.spacefast.com/account/connected-apps) without re-authorizing.
 
 Direct lookups of a connection outside a credential's allowlist answer `404` as if it doesn't exist. Tool runs still return a run record (HTTP `200` or `201`): addressing a disallowed connection by ID (`<connectionId>/<tool>`) fails in `error` with `connection_forbidden`, while the short `<connector>/<tool>` form fails with `connection_not_found`; see [Errors](/api/connectors#errors).
 
 ## Manage connections and clean up
 
-Open a connector's **Accounts** tab for connection actions:
+On [**Connectors**](https://my.spacefast.com/?to=/:team/connectors), open a connector's **Accounts** tab for connection actions:
 
 | Action | What it does | CLI |
 | --- | --- | --- |
@@ -420,6 +437,6 @@ Deleting a connector disconnects every account on it, then deletes the connector
 
 ## Reference
 
-- [`sf connectors`](/cli/reference#sf-connectors) — every CLI command, flag, and exit code
+- [`sf connectors`](/cli/reference/connectors#sf-connectors) — every CLI command, flag, and exit code
 - [Connectors API](/api/connectors) — `/v1/connectors` endpoints, scopes, and errors
 - [MCP server](/agents/mcp-server) — On-Device MCP setup for local AI agents

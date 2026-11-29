@@ -7,7 +7,7 @@ Keep your source in Git and publish from a Spacefast remote (`push.fast`) or a c
 
 There are two ways to connect. The Spacefast remote needs no external Git provider and no app install. A GitHub connection keeps your repository where it is and reacts to its webhooks.
 
-The [`sf git`](/cli/reference#sf-git) and `sf source` command families use different names for the same two connection types.
+The [`sf git`](/cli/reference/git#sf-git) and `sf source` command families use different names for the same two connection types.
 
 ## Source and deployment files
 
@@ -17,7 +17,7 @@ Keep the editable project in Git. Connect its repository or push it to the Space
 
 ## Push to a Spacefast remote (`push.fast`)
 
-Spacefast provides a Git endpoint (`push.fast`, which routes to `git.spacefast.com`). [`sf git origin`](/cli/reference#sf-git-origin) mints a signed remote and installs it.
+Spacefast provides a Git endpoint (`push.fast`, which routes to `git.spacefast.com`). [`sf git origin`](/cli/reference/git#sf-git-origin) mints a signed remote and installs it.
 
 <Steps>
   <Step title="Install the remote">
@@ -34,7 +34,7 @@ Spacefast provides a Git endpoint (`push.fast`, which routes to `git.spacefast.c
     ```bash
     sf builds list
     ```
-    Or open **Builds** for the Space.
+    Or open [**Builds**](https://my.spacefast.com/?to=/:team/:space/builds) for the Space.
   </Step>
 </Steps>
 
@@ -50,7 +50,7 @@ Treat that URL as a secret. It expires, and the `sf git origin` receipt reports 
 
 ## Connect a GitHub repository
 
-Run [`sf git connect`](/cli/reference#sf-git-connect) to attach an external repository:
+Run [`sf git connect`](/cli/reference/git#sf-git-connect) to attach an external repository:
 
 ```bash
 sf git connect --space docs --provider github --repository owner/repo --production-branch main --sync
@@ -74,7 +74,14 @@ GitHub connections resolve their installation and repository IDs from your GitHu
 
 `--apply-best`, `--sync`, and `--build-now` need `--connection-type=connected` and exit `2` otherwise. So does connecting with neither `--repository` nor a Git `origin` to read it from.
 
-In the dashboard the same flow lives on the Space's **Builds** page. Click **Connect GitHub**, then **Connect repository**, and pick an **Installation** and a **Repository**. **Add repositories** takes you back to GitHub to widen the installation.
+To connect from the dashboard:
+
+1. Open the Space's [**Builds**](https://my.spacefast.com/?to=/:team/:space/builds) page.
+2. Click **Connect GitHub**.
+3. Click **Connect repository**.
+4. Pick an **Installation** and a **Repository**.
+
+**Add repositories** takes you back to GitHub to widen the installation.
 
 Once connected, the sidebar's **Code** row shows **Source**, the repository tree at the production branch, instead of the version's files.
 
@@ -83,7 +90,7 @@ Once connected, the sidebar's **Code** row shows **Source**, the repository tree
 Spacefast can post one comment on a GitHub pull request and update it with the latest preview status and links.
 
 - In **Team settings**, **GitHub preview comments** sets **Comment on preview pull requests**. The default is on.
-- On a Space's **Builds** page, open repository settings. **Pull request preview comments** can inherit the team default, turn on, or turn off.
+- On a Space's [**Builds**](https://my.spacefast.com/?to=/:team/:space/builds) page, open repository settings. **Pull request preview comments** can inherit the team default, turn on, or turn off.
 
 The section heading is not a second toggle. The comment does not replace GitHub's deployment timeline entries or change a preview's access rules.
 
@@ -91,7 +98,7 @@ Comments require the GitHub App to have **Pull requests: Read and write** permis
 
 ## Source sharing
 
-Check or toggle whether a Space's repository allows independent forks of `main` with [`sf source availability`](/cli/reference#sf-source-availability) or the API:
+Check or toggle whether a Space's repository allows independent forks of `main` with [`sf source availability`](/cli/reference/source#sf-source-availability) or the API:
 
 - `GET /v1/spaces/{spaceId}/source/availability` returns whether the current repository permits independent forks of `main`, its remix URL, and whether the Remix button is shown.
 - `PUT /v1/spaces/{spaceId}/source/availability` accepts `{"enabled":true}` to allow forks or `{"enabled":false}` to stop allowing them, plus an optional `remixButton` boolean.
@@ -109,13 +116,13 @@ The connection carries one production branch. Everything else is a preview.
 
 Both are on by default. Turn one off and pushes to that side still record a delivery but queue no build. The dashboard's **Publish on every push** toggle flips to **Publishing on push paused**, and its hint says webhooks stay visible while no builds are queued.
 
-Update branch settings with [`sf git update`](/cli/reference#sf-git-update):
+Update branch settings with [`sf git update`](/cli/reference/git#sf-git-update):
 
 ```bash
 sf git update --space docs --production-branch main --no-auto-deploy-previews
 ```
 
-Force a target by hand when you need to with [`sf git build`](/cli/reference#sf-git-build):
+Force a target by hand when you need to with [`sf git build`](/cli/reference/git#sf-git-build):
 
 ```bash
 sf git build --space docs --ref main --target production --wait
@@ -162,7 +169,7 @@ See [Logs](/logs).
 
 Every push the platform hears about is recorded as a delivery, whether or not it produced a build. That is where to look when a push seems to have done nothing.
 
-Open **Builds** and expand **Repository events**. A delivery carries a status of `received`, `processing`, `processed`, `ignored`, or `failed`, plus the builds it queued and the versions it retired. `ignored` is the normal answer when auto-deploy is off for that branch.
+Open [**Builds**](https://my.spacefast.com/?to=/:team/:space/builds) and expand **Repository events**. A delivery carries a status of `received`, `processing`, `processed`, `ignored`, or `failed`, plus the builds it queued and the versions it retired. `ignored` is the normal answer when auto-deploy is off for that branch.
 
 The API exposes the same list.
 
@@ -174,7 +181,7 @@ The API exposes the same list.
 
 ## Managing the connection
 
-Inspect, sync, update credentials, or disconnect with [`sf git inspect`](/cli/reference#sf-git-inspect), [`sf git sync`](/cli/reference#sf-git-sync), [`sf git update`](/cli/reference#sf-git-update), [`sf git disconnect`](/cli/reference#sf-git-disconnect), [`sf git github installations`](/cli/reference#sf-git-github-installations), and [`sf git github repos`](/cli/reference#sf-git-github-repos-installation):
+Inspect, sync, update credentials, or disconnect with [`sf git inspect`](/cli/reference/git#sf-git-inspect), [`sf git sync`](/cli/reference/git#sf-git-sync), [`sf git update`](/cli/reference/git#sf-git-update), [`sf git disconnect`](/cli/reference/git#sf-git-disconnect), [`sf git github installations`](/cli/reference/git#sf-git-github-installations), and [`sf git github repos`](/cli/reference/git#sf-git-github-repos-installation):
 
 ```bash
 sf git inspect --space docs
@@ -193,7 +200,7 @@ The exact values each command family uses:
 
 | Command family | Values | Meaning |
 | --- | --- | --- |
-| [`sf git connect`](/cli/reference#sf-git-connect), [`sf git inspect`](/cli/reference#sf-git-inspect), [`sf git sync`](/cli/reference#sf-git-sync), [`sf git build`](/cli/reference#sf-git-build) | `connected`, `hosted` | `connected` is an external Git provider with a webhook. `hosted` is the Spacefast remote |
-| [`sf source list`](/cli/reference#sf-source-list), [`sf source cat`](/cli/reference#sf-source-cat-path), [`sf source diff`](/cli/reference#sf-source-diff), [`sf source branch`](/cli/reference#sf-source-branch), [`sf source merge`](/cli/reference#sf-source-merge-source-target), [`sf source tags list`](/cli/reference#sf-source-tags-list), [`sf source commits list`](/cli/reference#sf-source-commits-list) | `remote`, `push`, `import` | `remote` is the same thing as `connected`, `push` the same as `hosted`, and `import` is a one-off import remote |
+| [`sf git connect`](/cli/reference/git#sf-git-connect), [`sf git inspect`](/cli/reference/git#sf-git-inspect), [`sf git sync`](/cli/reference/git#sf-git-sync), [`sf git build`](/cli/reference/git#sf-git-build) | `connected`, `hosted` | `connected` is an external Git provider with a webhook. `hosted` is the Spacefast remote |
+| [`sf source list`](/cli/reference/source#sf-source-list), [`sf source cat`](/cli/reference/source#sf-source-cat-path), [`sf source diff`](/cli/reference/source#sf-source-diff), [`sf source branch`](/cli/reference/source#sf-source-branch), [`sf source merge`](/cli/reference/source#sf-source-merge-source-target), [`sf source tags list`](/cli/reference/source#sf-source-tags-list), [`sf source commits list`](/cli/reference/source#sf-source-commits-list) | `remote`, `push`, `import` | `remote` is the same thing as `connected`, `push` the same as `hosted`, and `import` is a one-off import remote |
 
-`--connection-type` defaults to `connected` on the `git` commands and to `remote` on most `source` commands. See the full flag lists under [`sf git`](/cli/reference#sf-git) and [`sf source list`](/cli/reference#sf-source-list).
+`--connection-type` defaults to `connected` on the `git` commands and to `remote` on most `source` commands. See the full flag lists under [`sf git`](/cli/reference/git#sf-git) and [`sf source list`](/cli/reference/source#sf-source-list).

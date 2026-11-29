@@ -5,6 +5,7 @@ dist/
 .spacefast/
 node_modules/
 content/(reference)/cli/reference.md
+content/(reference)/cli/commands/
 content/(reference)/errors/
 content/(reference)/changelog/
 content/setup/

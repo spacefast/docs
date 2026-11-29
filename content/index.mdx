@@ -1,11 +1,11 @@
 ---
 title: Spacefast
-description: Build better and ship with Spacefast — skills, database, Workers, auth, domains, and infrastructure in one Space
+description: "Build better and ship with Spacefast: skills, database, Workers, auth, domains, and infrastructure in one Space"
 ---
 
 Spacefast is the build companion and infrastructure for you and your AI. Connect it before you start so your agent ships straight to one Space — database, Workers, auth, and domains included — without wiring five separate services together.
 
-Publish with your AI, drag a folder onto [drop.fast](https://drop.fast) (no install, no account required; see [Drop](/publish#publish)), push to `push.fast`, or run the CLI. Already have a website? Paste its address into the [website importer](https://spacefast.com/migrate/) to copy it into a Space; see [Copy a website](/guides/migrate).
+Publish with your AI, drag a folder onto [drop.fast](https://drop.fast) (no install, no account required; see [Drop](/publish#drop)), push to [`push.fast`](/git), or run the CLI. Already have a website? Paste its address into the [website importer](https://spacefast.com/migrate/) to copy it into a Space; see [Copy a website](/guides/migrate).
 
 <SpacefastStage />
 
@@ -23,13 +23,21 @@ Your AI connects to Spacefast, loads Spacefast skills, and builds and publishes 
 
 ### From your terminal
 
-Scaffold a Space or publish a folder directly with `npx`:
+Set up Spacefast and publish this project with `npx`:
+
+```bash
+npx spacefast setup
+```
+
+`spacefast setup` signs you in and offers to install the `sf` CLI and the plugins or skills for the agents it finds before asking whether to publish this project.
+
+Want to try it without setting up? Publish a folder directly:
 
 ```bash
 npx -y spacefast publish ./dist
 ```
 
-No account or global install is required for your first publish. Spacefast creates a Space, uploads changed files, and prints a live URL plus a claim link. Sign in later to keep it, or install the `sf` CLI globally with `npm install -g spacefast`. See [`sf publish`](/cli/reference#sf-publish-dir) and [`sf init`](/cli/reference#sf-init-name).
+No account is required. Spacefast creates a Space, uploads changed files, and prints a live URL plus a claim link. Sign in later to keep it. See [`sf setup`](/cli/reference/setup#sf-setup), [`sf publish`](/cli/reference/publish#sf-publish-dir), and [`sf init`](/cli/reference/init#sf-init-name).
 
 ### From Git or a browser
 

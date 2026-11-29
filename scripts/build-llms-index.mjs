@@ -31,6 +31,7 @@ const DOCS_ROOT = `${SITE}${deploymentBase}`;
 // "## Other" would defeat any heading-based filter. Route is the stable signal.
 const COLLAPSED_ROOTS = [
   "/errors",
+  "/cli/reference",
   "/api/reference",
   "/platforms/api/reference",
   "/partners/api/reference",

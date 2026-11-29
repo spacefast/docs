@@ -1,7 +1,11 @@
 ---
 title: WordPress and Content API
 description: Open SpacePress Admin, call your Space's WordPress REST API and Abilities, run three-way content sync, use generated typed clients, and run allowlisted WP-CLI commands
+sidebar:
+  badge: Labs
 ---
+
+<Badge variant="warning">Labs</Badge>
 
 Every SpacePress Space runs native WordPress alongside your TypeScript code, with no servers or plugins to maintain by hand. Open SpacePress Admin at `/wp-admin/new/`, call your Space's WordPress REST API and Abilities, reconcile Markdown files with live posts, or run allowlisted WP-CLI commands with `sf app wp`.
 
@@ -104,13 +108,13 @@ sf app wp --mode limited core version
 sf apply
 ```
 
-- **[`sf app env`](/cli/reference#sf-app-env):** Prints scoped Space, SpacePress, and WordPress environment variables with secrets masked by default. Pass `--reveal` to print plaintext values or `--format dotenv` for dotenv output.
-- **[`sf app wp`](/cli/reference#sf-app-wp) and [`runSpaceWpCliCommand`](/api/reference/spaces/runspacewpclicommand) (`POST /v1/spaces/{spaceId}/wp-cli`):** Runs allowlisted WP-CLI commands against your Space's WordPress (or a local WordPress install with `--local` / `--path`), writing every remote run to the Space's [activity log](/activity).
+- **[`sf app env`](/cli/reference/app#sf-app-env):** Prints scoped Space, SpacePress, and WordPress environment variables with secrets masked by default. Pass `--reveal` to print plaintext values or `--format dotenv` for dotenv output.
+- **[`sf app wp`](/cli/reference/app#sf-app-wp) and [`runSpaceWpCliCommand`](/api/reference/spaces/runspacewpclicommand) (`POST /v1/spaces/{spaceId}/wp-cli`):** Runs allowlisted WP-CLI commands against your Space's WordPress (or a local WordPress install with `--local` / `--path`), writing every remote run to the Space's [activity log](/activity).
   - **Allowed:** Safe read/inspect commands, bounded maintenance (`cache`, `rewrite`, `transient`, `cron event`), and `spacepress *`.
   - **Refused (`wp_cli_command_not_allowed`):** Arbitrary execution (`eval`, `shell`), direct database or config edits (`db`, `config`), and plugin, theme, or user writes (`plugin install`).
   - **Recovery mode:** Pass `--mode limited` remotely to skip the site's themes and plugins when a broken theme or plugin blocks a normal run.
   - **Remote output:** Remote runs return `output: null` because the runtime exposes no stdout channel.
-- **[`sf apply`](/cli/reference#sf-apply):** Pushes saved Space and runtime changes onto the live runtime (`POST /v1/spaces/{spaceId}/apply`) and checks live apply state (`GET /v1/spaces/{spaceId}/apply-state` — `pending`, `applying`, `live`, or `failed`). Pass `--no-wait` to return immediately with the operation handle.
+- **[`sf apply`](/cli/reference/apply#sf-apply):** Pushes saved Space and runtime changes onto the live runtime (`POST /v1/spaces/{spaceId}/apply`) and checks live apply state (`GET /v1/spaces/{spaceId}/apply-state` — `pending`, `applying`, `live`, or `failed`). Pass `--no-wait` to return immediately with the operation handle.
 
 ## Themes and `theme.json`
 

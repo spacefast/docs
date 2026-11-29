@@ -7,7 +7,7 @@ Review which Spaces are reachable outside your team, lock down public links and 
 
 ## Security Review (Enterprise)
 
-Enterprise teams include **Security Review** in the dashboard (`/<team>/external-access`), a read-only inventory of external reach across a root team and its live [subteams](/subteams) (or one subteam).
+Enterprise teams include [**Security Review**](https://my.spacefast.com/?to=/:team/external-access) in the dashboard (`/<team>/external-access`), a read-only inventory of external reach across a root team and its live [subteams](/subteams) (or one subteam).
 
 Any member of an Enterprise team can open **Security Review** for the teams and Spaces their credential can read. It shows public reach, share link counts, password counts, configured team connectors, team access defaults, and people with access. It never exposes sharing URLs, password proofs, connector credentials, or private account identities.
 
@@ -26,7 +26,7 @@ Over HTTP, the matching read operations are:
 
 ## Lock down Spaces
 
-From **Security Review**, select one or more Spaces and choose **Lock Down** (or call [`lockDownTeamExternalAccess`](/api/reference/teams/lockdownteamexternalaccess), `POST /v1/teams/{teamId}/external-access/lock-down`).
+From [**Security Review**](https://my.spacefast.com/?to=/:team/external-access), select one or more Spaces and choose **Lock Down** (or call [`lockDownTeamExternalAccess`](/api/reference/teams/lockdownteamexternalaccess), `POST /v1/teams/{teamId}/external-access/lock-down`).
 
 Locking down closes every path into a Space that does not require an account:
 

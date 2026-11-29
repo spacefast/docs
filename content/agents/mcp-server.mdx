@@ -23,7 +23,7 @@ The same server ships in two runtimes. Both expose the eligible API operations b
 
 The hosted endpoint also answers on `/mcp` and `/mcp/`. Only the `mcp.` hostname serves MCP; the path `/mcp` on the API host does not.
 
-There is a third option, [`sf mcp proxy`](/cli/reference#sf-mcp-proxy), which speaks stdio to your editor and HTTPS to the hosted endpoint using your CLI login. It is what [`sf setup agent`](/cli/reference#sf-setup-agent) writes by default. See [Any MCP client](/setup/any-mcp) and [Ways to connect](/connect).
+There is a third option, [`sf mcp proxy`](/cli/reference/mcp#sf-mcp-proxy), which speaks stdio to your editor and HTTPS to the hosted endpoint using your CLI login. It is what [`sf setup agent`](/cli/reference/setup#sf-setup-agent) writes by default. See [Any MCP client](/setup/any-mcp) and [Ways to connect](/connect).
 
 ## Authentication
 
@@ -67,7 +67,7 @@ Hosted requests are rate limited to 600 per minute per credential and 300 per mi
 
 ### Local
 
-The local server takes its credential from the process, never from client config. [`sf mcp`](/cli/reference#sf-mcp) resolves your CLI login and hands it to the in-process server. Standalone runs read `SPACEFAST_TOKEN`. Pass `--read-only` or `--groups` to narrow which tools the server exposes.
+The local server takes its credential from the process, never from client config. [`sf mcp`](/cli/reference/mcp#sf-mcp) resolves your CLI login and hands it to the in-process server. Standalone runs read `SPACEFAST_TOKEN`. Pass `--read-only` or `--groups` to narrow which tools the server exposes.
 
 | Variable | Effect |
 |---|---|

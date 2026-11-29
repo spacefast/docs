@@ -45,8 +45,8 @@ To sign in without a browser, store an API key with `sf login --token <key>`. In
 
 - **Re-authenticating**: `sf login` stores the replacement credential before revoking the old one, so a canceled or expired login never leaves you signed out. Signing in clears your stored default team and resets it from the new identity.
 - **Handoff-link protection**: passing a browser handoff URL as a command argument aborts with `handoff_link_in_argv` (exit 2) so secrets stay out of shell history and process lists.
-- **Signing out**: `sf logout` clears your default team, removes the local CLI credential, and revokes CLI-minted tokens against the API URL they were issued for. It never deletes API keys you created yourself; revoke those with [`sf api-keys revoke`](/cli/reference#sf-api-keys-revoke-key).
-- **Bare `sf`**: running `sf` with no subcommand runs [`sf status`](/cli/reference#sf-status), showing your identity, default team, and linked Space.
+- **Signing out**: `sf logout` clears your default team, removes the local CLI credential, and revokes CLI-minted tokens against the API URL they were issued for. It never deletes API keys you created yourself; revoke those with [`sf api-keys revoke`](/cli/reference/api-keys#sf-api-keys-revoke-key).
+- **Bare `sf`**: running `sf` with no subcommand runs [`sf status`](/cli/reference/status#sf-status), showing your identity, default team, and linked Space.
 
 ## Global flags
 
@@ -125,7 +125,7 @@ Run `sf help exit-codes` to print this table offline:
 | `60` | `outcome` | A change may or may not have been applied. Inspect state before repeating |
 | `130` | `cancelled` | Interrupted with Ctrl-C, or a confirmation prompt was declined |
 
-[`sf doctor`](/cli/reference#sf-doctor) is the one exception: it exits `1` when any check fails without classifying the failure.
+[`sf doctor`](/cli/reference/doctor#sf-doctor) is the one exception: it exits `1` when any check fails without classifying the failure.
 
 ## Interactive, CI, and agent modes
 
@@ -211,21 +211,21 @@ Singular topic names work as aliases for plural ones (for example, `sf space lis
 
 | Command | What it does |
 | --- | --- |
-| [`sf publish`](/cli/reference#sf-publish-dir) | Publish a file, folder, project, or archive to a Space |
-| [`sf init`](/cli/reference#sf-init-name) | Scaffold a project and write `spacefast.config.ts` |
-| [`sf add`](/cli/reference#sf-add-recipe-directory) | Add a capability or starter recipe to an existing project |
-| [`sf check`](/cli/reference#sf-check-dir) | Validate config, routing rules, Worker routes, and secret scanning offline |
-| [`sf versions list`](/cli/reference#sf-versions-list) | List versions (`*` marks live, `>` marks deploying) |
-| [`sf versions inspect`](/cli/reference#sf-versions-inspect-version) | Inspect one version's status, files, and diagnostics |
-| [`sf versions delete`](/cli/reference#sf-versions-delete-version) | Delete a version not held by a channel or branch hostname |
-| [`sf promote`](/cli/reference#sf-promote-version) | Point `live` at a ready version (non-destructive; no confirmation prompt) |
-| [`sf rollback`](/cli/reference#sf-rollback-version) | Move `live` back to an older retained ready version |
-| [`sf redeploy`](/cli/reference#sf-redeploy-build) | Re-run a previous build |
-| [`sf channels list`](/cli/reference#sf-channels-list) | List channels and their active versions |
-| [`sf channels set`](/cli/reference#sf-channels-set-name) | Switch a channel's promotion policy between `auto` and `manual` |
-| [`sf channels history`](/cli/reference#sf-channels-history-name) | Show promotion history for a channel |
-| [`sf apply`](/cli/reference#sf-apply) | Re-finalize the live version to apply saved Space settings |
-| [`sf migrate`](/cli/reference#sf-migrate-url) | Import and publish an external website from a public URL |
+| [`sf publish`](/cli/reference/publish#sf-publish-dir) | Publish a file, folder, project, or archive to a Space |
+| [`sf init`](/cli/reference/init#sf-init-name) | Scaffold a project and write `spacefast.config.ts` |
+| [`sf add`](/cli/reference/add#sf-add-recipe-directory) | Add a capability or starter recipe to an existing project |
+| [`sf check`](/cli/reference/check#sf-check-dir) | Validate config, routing rules, Worker routes, and secret scanning offline |
+| [`sf versions list`](/cli/reference/versions#sf-versions-list) | List versions (`*` marks live, `>` marks deploying) |
+| [`sf versions inspect`](/cli/reference/versions#sf-versions-inspect-version) | Inspect one version's status, files, and diagnostics |
+| [`sf versions delete`](/cli/reference/versions#sf-versions-delete-version) | Delete a version not held by a channel or branch hostname |
+| [`sf promote`](/cli/reference/promote#sf-promote-version) | Point `live` at a ready version (non-destructive; no confirmation prompt) |
+| [`sf rollback`](/cli/reference/rollback#sf-rollback-version) | Move `live` back to an older retained ready version |
+| [`sf redeploy`](/cli/reference/redeploy#sf-redeploy-build) | Re-run a previous build |
+| [`sf channels list`](/cli/reference/channels#sf-channels-list) | List channels and their active versions |
+| [`sf channels set`](/cli/reference/channels#sf-channels-set-name) | Switch a channel's promotion policy between `auto` and `manual` |
+| [`sf channels history`](/cli/reference/channels#sf-channels-history-name) | Show promotion history for a channel |
+| [`sf apply`](/cli/reference/apply#sf-apply) | Re-finalize the live version to apply saved Space settings |
+| [`sf migrate`](/cli/reference/migrate#sf-migrate-url) | Import and publish an external website from a public URL |
 
 `sf publish` never uploads `.env*`, `.git/`, `node_modules/`, or private key files (`*.pem`, `*.key`, `*.p12`, `*.pfx`). On an anonymous publish, `claim.key` stays `[REDACTED]` in `--json` and non-interactive output unless you pass `--show-secret`. `sf rollback` refreshes current rewrites by default; pass `--no-refresh-rewrites` to restore the exact earlier version.
 
@@ -233,45 +233,45 @@ Singular topic names work as aliases for plural ones (for example, `sf space lis
 
 | Command | What it does |
 | --- | --- |
-| [`sf spaces list`](/cli/reference#sf-spaces-list) | List Spaces you can reach |
-| [`sf spaces create`](/cli/reference#sf-spaces-create) | Create a new Space |
-| [`sf spaces inspect`](/cli/reference#sf-spaces-inspect) | Show a Space's configuration, runtime, and live version |
-| [`sf spaces check`](/cli/reference#sf-spaces-check-name) | Check slug availability (advisory; max 55 characters) |
-| [`sf spaces update`](/cli/reference#sf-spaces-update) | Update a Space's slug or settings |
-| [`sf spaces claim`](/cli/reference#sf-spaces-claim) | Claim an anonymous Space into your account |
-| [`sf spaces download`](/cli/reference#sf-spaces-download) | Download a version's files locally |
-| [`sf spaces duplicate`](/cli/reference#sf-spaces-duplicate) | Copy a Space into a new Space |
-| [`sf spaces key rotate`](/cli/reference#sf-spaces-key-rotate) | Rotate an unclaimed Space's `sfc_` key and claim link |
-| [`sf spaces archive`](/cli/reference#sf-spaces-archive) | Archive a Space |
-| [`sf spaces restore`](/cli/reference#sf-spaces-restore) | Restore a deleted or archived Space |
-| [`sf spaces delete`](/cli/reference#sf-spaces-delete) | Delete a Space |
-| [`sf spaces transfer`](/cli/reference#sf-spaces-transfer-team) | Start transferring a Space to another team |
-| [`sf transfers list`](/cli/reference#sf-transfers-list) | List incoming and outgoing Space transfers (owners and admins) |
-| [`sf transfers accept`](/cli/reference#sf-transfers-accept-transfer) | Accept a pending transfer into the target team |
-| [`sf link`](/cli/reference#sf-link) | Bind the current directory to a Space via `.spacefast/space.json` |
-| [`sf unlink`](/cli/reference#sf-unlink) | Remove the local Space link without touching the server |
-| [`sf open`](/cli/reference#sf-open-target) | Open a Space in your browser with a temporary author handoff |
+| [`sf spaces list`](/cli/reference/spaces#sf-spaces-list) | List Spaces you can reach |
+| [`sf spaces create`](/cli/reference/spaces#sf-spaces-create) | Create a new Space |
+| [`sf spaces inspect`](/cli/reference/spaces#sf-spaces-inspect) | Show a Space's configuration, runtime, and live version |
+| [`sf spaces check`](/cli/reference/spaces#sf-spaces-check-name) | Check slug availability (advisory; max 55 characters) |
+| [`sf spaces update`](/cli/reference/spaces#sf-spaces-update) | Update a Space's slug or settings |
+| [`sf spaces claim`](/cli/reference/spaces#sf-spaces-claim) | Claim an anonymous Space into your account |
+| [`sf spaces download`](/cli/reference/spaces#sf-spaces-download) | Download a version's files locally |
+| [`sf spaces duplicate`](/cli/reference/spaces#sf-spaces-duplicate) | Copy a Space into a new Space |
+| [`sf spaces key rotate`](/cli/reference/spaces#sf-spaces-key-rotate) | Rotate an unclaimed Space's `sfc_` key and claim link |
+| [`sf spaces archive`](/cli/reference/spaces#sf-spaces-archive) | Archive a Space |
+| [`sf spaces restore`](/cli/reference/spaces#sf-spaces-restore) | Restore a deleted or archived Space |
+| [`sf spaces delete`](/cli/reference/spaces#sf-spaces-delete) | Delete a Space |
+| [`sf spaces transfer`](/cli/reference/spaces#sf-spaces-transfer-team) | Start transferring a Space to another team |
+| [`sf transfers list`](/cli/reference/transfers#sf-transfers-list) | List incoming and outgoing Space transfers (owners and admins) |
+| [`sf transfers accept`](/cli/reference/transfers#sf-transfers-accept-transfer) | Accept a pending transfer into the target team |
+| [`sf link`](/cli/reference/link#sf-link) | Bind the current directory to a Space via `.spacefast/space.json` |
+| [`sf unlink`](/cli/reference/unlink#sf-unlink) | Remove the local Space link without touching the server |
+| [`sf open`](/cli/reference/open#sf-open-target) | Open a Space in your browser with a temporary author handoff |
 
 ### Domains
 
 | Command | What it does |
 | --- | --- |
-| [`sf domains list`](/cli/reference#sf-domains-list) | List domains attached to a Space |
-| [`sf domains add`](/cli/reference#sf-domains-add-hostname) | Create, attach, and verify a custom domain |
-| [`sf domains check`](/cli/reference#sf-domains-check-domain) | Re-check DNS and TLS verification |
-| [`sf domains diagnostics`](/cli/reference#sf-domains-diagnostics-domain) | Inspect DNS, TXT proof, and certificate status |
-| [`sf domains update`](/cli/reference#sf-domains-update-domain) | Change a domain's role or primary setting |
-| [`sf domains remove`](/cli/reference#sf-domains-remove-domain) | Unassign a domain from a Space without deleting it from the team |
-| [`sf domains delete`](/cli/reference#sf-domains-delete-domain) | Delete an unassigned domain from the team inventory |
-| [`sf domains search`](/cli/reference#sf-domains-search-query) | Research available domain names and prices (never purchases) |
-| [`sf domains contacts`](/cli/reference#sf-domains-contacts) | Save and list personal registrant contacts |
-| [`sf domains registration`](/cli/reference#sf-domains-registration-domain) | Inspect, purchase, renew, or transfer domain registrations |
-| [`sf domains dns`](/cli/reference#sf-domains-dns) | Manage DNS records on Spacefast DNS |
-| [`sf domains nameservers`](/cli/reference#sf-domains-nameservers-domain) | Inspect or update nameservers |
-| [`sf domains connect`](/cli/reference#sf-domains-connect) | Manage Domain Connect authorizations and templates |
-| [`sf routing inspect`](/cli/reference#sf-routing-inspect) | Validate local redirects, rewrites, and headers |
-| [`sf routing compute`](/cli/reference#sf-routing-compute) | Preview compiled routing rules for a Space |
-| [`sf rules`](/cli/reference#sf-rules) | List, add, remove, pause, resume, test, and validate traffic rules |
+| [`sf domains list`](/cli/reference/domains#sf-domains-list) | List domains attached to a Space |
+| [`sf domains add`](/cli/reference/domains#sf-domains-add-hostname) | Create, attach, and verify a custom domain |
+| [`sf domains check`](/cli/reference/domains#sf-domains-check-domain) | Re-check DNS and TLS verification |
+| [`sf domains diagnostics`](/cli/reference/domains#sf-domains-diagnostics-domain) | Inspect DNS, TXT proof, and certificate status |
+| [`sf domains update`](/cli/reference/domains#sf-domains-update-domain) | Change a domain's role or primary setting |
+| [`sf domains remove`](/cli/reference/domains#sf-domains-remove-domain) | Unassign a domain from a Space without deleting it from the team |
+| [`sf domains delete`](/cli/reference/domains#sf-domains-delete-domain) | Delete an unassigned domain from the team inventory |
+| [`sf domains search`](/cli/reference/domains#sf-domains-search-query) | Research available domain names and prices (never purchases) |
+| [`sf domains contacts`](/cli/reference/domains#sf-domains-contacts) | Save and list personal registrant contacts |
+| [`sf domains registration`](/cli/reference/domains#sf-domains-registration-domain) | Inspect, purchase, renew, or transfer domain registrations |
+| [`sf domains dns`](/cli/reference/domains#sf-domains-dns) | Manage DNS records on Spacefast DNS |
+| [`sf domains nameservers`](/cli/reference/domains#sf-domains-nameservers-domain) | Inspect or update nameservers |
+| [`sf domains connect`](/cli/reference/domains#sf-domains-connect) | Manage Domain Connect authorizations and templates |
+| [`sf routing inspect`](/cli/reference/routing#sf-routing-inspect) | Validate local redirects, rewrites, and headers |
+| [`sf routing compute`](/cli/reference/routing#sf-routing-compute) | Preview compiled routing rules for a Space |
+| [`sf rules`](/cli/reference/rules#sf-rules) | List, add, remove, pause, resume, test, and validate traffic rules |
 
 `sf domains contacts add` and `sf domains registration purchase` require a personal sign-in; team API keys cannot save registrant contacts or buy domains. `sf domains remove` unassigns the domain from the Space while keeping it in your team's domain inventory. Edit rules declared in `spacefast.config.ts` in the file and publish; `sf rules remove` removes only rules stored in Space settings.
 
@@ -279,27 +279,27 @@ Singular topic names work as aliases for plural ones (for example, `sf space lis
 
 | Command | What it does |
 | --- | --- |
-| [`sf build`](/cli/reference#sf-build-dir) | Build locally and pack `.spacefast/build-output.tgz` (`--json` streams by default) |
-| [`sf dev`](/cli/reference#sf-dev) | Run local development for the project in the current directory |
-| [`sf builds list`](/cli/reference#sf-builds-list) | List remote builds for a Space |
-| [`sf builds inspect`](/cli/reference#sf-builds-inspect-build) | Inspect one remote build |
-| [`sf builds logs`](/cli/reference#sf-builds-logs-build) | Read remote build logs |
-| [`sf builds cancel`](/cli/reference#sf-builds-cancel-build) | Cancel an in-progress build |
-| [`sf builds retry`](/cli/reference#sf-builds-retry-build) | Re-run a terminal build with the same immutable input |
-| [`sf builds detect`](/cli/reference#sf-builds-detect-dir) | Inspect detected framework and build candidates |
-| [`sf git`](/cli/reference#sf-git) | Connect, update, sync, and build Git repositories |
-| [`sf source list`](/cli/reference#sf-source-list) | Browse, search, diff, branch, merge, commit, and tag managed source |
-| [`sf source availability`](/cli/reference#sf-source-availability) | Control public main-branch remixing for a Space's source |
-| [`sf functions`](/cli/reference#sf-functions) | Inspect Workers routes and runtime configuration |
-| [`sf runtime status`](/cli/reference#sf-runtime-status) | Show live version runtime metadata (Worker or capsule) |
-| [`sf crons list`](/cli/reference#sf-crons-list) | List scheduled jobs declared by the live version |
-| [`sf crons run`](/cli/reference#sf-crons-run-target) | Trigger a declared cron path on demand |
-| [`sf app`](/cli/reference#sf-app) | Inspect app environment and run remote WP-CLI (`sf app wp`) |
-| [`sf logs`](/cli/reference#sf-logs-target-kind) | Read `access`, `edge`, and `runtime` logs (`--follow` polls) |
-| [`sf analytics`](/cli/reference#sf-analytics) | Read live edge traffic stats (`48h`, `7d`, or `30d`) |
-| [`sf tags`](/cli/reference#sf-tags) | Manage Spacefast Tag Manager revisions, releases, and debug sessions |
-| [`sf pages`](/cli/reference#sf-pages) | Pull and validate Spacefast-authored `_layout.html` and `_pages/*.html` |
-| [`sf design generate`](/cli/reference#sf-design-generate) | Extract `theme.json` and `_layout.html` from a `DESIGN.md` file |
+| [`sf build`](/cli/reference/build#sf-build-dir) | Build locally and pack `.spacefast/build-output.tgz` (`--json` streams by default) |
+| [`sf dev`](/cli/reference/dev#sf-dev) | Run local development for the project in the current directory |
+| [`sf builds list`](/cli/reference/builds#sf-builds-list) | List remote builds for a Space |
+| [`sf builds inspect`](/cli/reference/builds#sf-builds-inspect-build) | Inspect one remote build |
+| [`sf builds logs`](/cli/reference/builds#sf-builds-logs-build) | Read remote build logs |
+| [`sf builds cancel`](/cli/reference/builds#sf-builds-cancel-build) | Cancel an in-progress build |
+| [`sf builds retry`](/cli/reference/builds#sf-builds-retry-build) | Re-run a terminal build with the same immutable input |
+| [`sf builds detect`](/cli/reference/builds#sf-builds-detect-dir) | Inspect detected framework and build candidates |
+| [`sf git`](/cli/reference/git#sf-git) | Connect, update, sync, and build Git repositories |
+| [`sf source list`](/cli/reference/source#sf-source-list) | Browse, search, diff, branch, merge, commit, and tag managed source |
+| [`sf source availability`](/cli/reference/source#sf-source-availability) | Control public main-branch remixing for a Space's source |
+| [`sf functions`](/cli/reference/functions#sf-functions) | Inspect Workers routes and runtime configuration |
+| [`sf runtime status`](/cli/reference/runtime#sf-runtime-status) | Show live version runtime metadata (Worker or capsule) |
+| [`sf crons list`](/cli/reference/crons#sf-crons-list) | List scheduled jobs declared by the live version |
+| [`sf crons run`](/cli/reference/crons#sf-crons-run-target) | Trigger a declared cron path on demand |
+| [`sf app`](/cli/reference/app#sf-app) | Inspect app environment and run remote WP-CLI (`sf app wp`) |
+| [`sf logs`](/cli/reference/logs#sf-logs-target-kind) | Read `access`, `edge`, and `runtime` logs (`--follow` polls) |
+| [`sf analytics`](/cli/reference/analytics#sf-analytics) | Read live edge traffic stats (`48h`, `7d`, or `30d`) |
+| [`sf tags`](/cli/reference/tags#sf-tags) | Manage Spacefast Tag Manager revisions, releases, and debug sessions |
+| [`sf pages`](/cli/reference/pages#sf-pages) | Pull and validate Spacefast-authored `_layout.html` and `_pages/*.html` |
+| [`sf design generate`](/cli/reference/design#sf-design-generate) | Extract `theme.json` and `_layout.html` from a `DESIGN.md` file |
 
 `sf crons run` cannot send the platform's `x-spacefast-cron` header, so handlers that require authentication on manual runs need a separate header or shared secret. `sf logs --follow` polls rather than opening a persistent socket and remembers up to 5,000 seen keys. Remote `sf app wp` reports exit status and duration without returning command stdout.
 
@@ -307,18 +307,19 @@ Singular topic names work as aliases for plural ones (for example, `sf space lis
 
 | Command | What it does |
 | --- | --- |
-| [`sf db`](/cli/reference#sf-db-target) | Inspect a Space's database tables, columns, and migration state |
-| [`sf db rows`](/cli/reference#sf-db-rows) | List, add, update, and delete rows in declared tables |
-| [`sf db dump`](/cli/reference#sf-db-dump-target) | Dump table rows |
-| [`sf db export`](/cli/reference#sf-db-export-target) | Export declared tables to a versioned JSON backup |
-| [`sf db migrate`](/cli/reference#sf-db-migrate-source) | Apply schema migrations |
-| [`sf db console`](/cli/reference#sf-db-console-target) | Open a single-use browser SQL console (write access required) |
-| [`sf storage`](/cli/reference#sf-storage-target) | List runtime storage objects |
-| [`sf storage put`](/cli/reference#sf-storage-put-file) | Upload a file to runtime object storage |
-| [`sf storage download`](/cli/reference#sf-storage-download-object) | Download a stored object |
-| [`sf storage delete`](/cli/reference#sf-storage-delete-object) | Delete a stored object as the Space owner |
-| [`sf env`](/cli/reference#sf-env) | List, set, import, pull, and remove Space environment variables |
-| [`sf connectors`](/cli/reference#sf-connectors) | Register tool sources, connect accounts, set policies, bind roles, and run tools |
+| [`sf db tables`](/cli/reference/db#sf-db-tables) | List tables on a provisioned Space |
+| [`sf db`](/cli/reference/db#sf-db-target) | Inspect the declared schema and migration state of a legacy Zero Space |
+| [`sf db rows`](/cli/reference/db#sf-db-rows) | Read rows and edit them in writable tables |
+| [`sf db dump`](/cli/reference/db#sf-db-dump-target) | Dump table rows |
+| [`sf db export`](/cli/reference/db#sf-db-export-target) | Export declared tables to a versioned JSON backup |
+| [`sf db migrate`](/cli/reference/db#sf-db-migrate-source) | Apply schema migrations |
+| [`sf db console`](/cli/reference/db#sf-db-console-target) | Open a single-use browser SQL console (write access required) |
+| [`sf storage`](/cli/reference/storage#sf-storage-target) | List runtime storage objects |
+| [`sf storage put`](/cli/reference/storage#sf-storage-put-file) | Upload a file to runtime object storage |
+| [`sf storage download`](/cli/reference/storage#sf-storage-download-object) | Download a stored object |
+| [`sf storage delete`](/cli/reference/storage#sf-storage-delete-object) | Delete a stored object as the Space owner |
+| [`sf env`](/cli/reference/env#sf-env) | List, set, import, pull, and remove Space environment variables |
+| [`sf connectors`](/cli/reference/connectors#sf-connectors) | Register tool sources, connect accounts, set policies, bind roles, and run tools |
 
 New variables created with `sf env set` default to write-only secrets; pass `--value-from-stdin` to keep secrets out of shell history, or `--no-secret` for readable values. `sf env pull` skips write-only secrets and writes mode `0600`. `sf env` names starting with `SPACEFAST_` are reserved.
 
@@ -326,20 +327,20 @@ New variables created with `sf env set` default to write-only secrets; pass `--v
 
 | Command | What it does |
 | --- | --- |
-| [`sf share`](/cli/reference#sf-share) | Manage Grants on a Space |
-| [`sf share list`](/cli/reference#sf-share-list) | List every active Grant across audiences |
-| [`sf share check`](/cli/reference#sf-share-check) | Explain which Grants match one route, audience, and target |
-| [`sf share grant`](/cli/reference#sf-share-grant) | Add a `public`, `team`, or `parent_team` Grant |
-| [`sf share revoke`](/cli/reference#sf-share-revoke-grant) | Revoke a managed Grant by ID |
-| [`sf share link`](/cli/reference#sf-share-link) | Create, list, copy, update, and revoke share links |
-| [`sf share password`](/cli/reference#sf-share-password) | Create, list, rotate, and revoke password Grants (Argon2id) |
-| [`sf share people`](/cli/reference#sf-share-people) | Invite, list, update, resend, and remove named People |
-| [`sf share token`](/cli/reference#sf-share-token) | Create, list, rotate, and revoke `sfm_` machine credentials |
-| [`sf share request`](/cli/reference#sf-share-request) | List, approve, and deny visitor access requests |
-| [`sf share identity`](/cli/reference#sf-share-identity) | Manage team OIDC or signer connections and external subject Grants |
-| [`sf access sessions revoke`](/cli/reference#sf-access-sessions-revoke) | Revoke every active visitor session on a Space |
-| [`sf comments`](/cli/reference#sf-comments) | List, inspect, create, reply, react, resolve, export, and configure Comments |
-| [`sf oauth-apps`](/cli/reference#sf-oauth-apps) | Register and manage Sign in with Spacefast OAuth apps |
+| [`sf share`](/cli/reference/share#sf-share) | Manage Grants on a Space |
+| [`sf share list`](/cli/reference/share#sf-share-list) | List every active Grant across audiences |
+| [`sf share check`](/cli/reference/share#sf-share-check) | Explain which Grants match one route, audience, and target |
+| [`sf share grant`](/cli/reference/share#sf-share-grant) | Add a `public`, `team`, or `parent_team` Grant |
+| [`sf share revoke`](/cli/reference/share#sf-share-revoke-grant) | Revoke a managed Grant by ID |
+| [`sf share link`](/cli/reference/share#sf-share-link) | Create, list, copy, update, and revoke share links |
+| [`sf share password`](/cli/reference/share#sf-share-password) | Create, list, rotate, and revoke password Grants (Argon2id) |
+| [`sf share people`](/cli/reference/share#sf-share-people) | Invite, list, update, resend, and remove named People |
+| [`sf share token`](/cli/reference/share#sf-share-token) | Create, list, rotate, and revoke `sfm_` machine credentials |
+| [`sf share request`](/cli/reference/share#sf-share-request) | List, approve, and deny visitor access requests |
+| [`sf share identity`](/cli/reference/share#sf-share-identity) | Manage team OIDC or signer connections and external subject Grants |
+| [`sf access sessions revoke`](/cli/reference/access#sf-access-sessions-revoke) | Revoke every active visitor session on a Space |
+| [`sf comments`](/cli/reference/comments#sf-comments) | List, inspect, create, reply, react, resolve, export, and configure Comments |
+| [`sf oauth-apps`](/cli/reference/oauth-apps#sf-oauth-apps) | Register and manage Sign in with Spacefast OAuth apps |
 
 Grants are additive, so a Space with no Grants is private. Edit Grants declared in `spacefast.config.ts` in the file and publish instead of running `sf share revoke`. The API rejects unsupported IP/CIDR `--network` rules on writes.
 
@@ -347,19 +348,19 @@ Grants are additive, so a Space with no Grants is private. Edit Grants declared 
 
 | Command | What it does |
 | --- | --- |
-| [`sf teams`](/cli/reference#sf-teams) | List, create, join, and manage teams |
-| [`sf teams switch`](/cli/reference#sf-teams-switch-team) | Set the default team for future CLI commands |
-| [`sf teams defaults`](/cli/reference#sf-teams-defaults-access) | Read or set default access for new Spaces |
-| [`sf teams members`](/cli/reference#sf-teams-members) | List team members and send invitations |
-| [`sf teams invitations`](/cli/reference#sf-teams-invitations) | List pending team invitations |
-| [`sf teams subteams`](/cli/reference#sf-teams-subteams) | Manage subteams and subteam membership |
-| [`sf teams domains`](/cli/reference#sf-teams-domains) | Manage auto-enroll email domains |
-| [`sf api-keys`](/cli/reference#sf-api-keys) | Create, list, update, and revoke team API keys |
-| [`sf deploy-tokens`](/cli/reference#sf-deploy-tokens) | Create, list, update, rotate, and revoke deploy tokens |
-| [`sf usage`](/cli/reference#sf-usage) | Inspect team and Space metered usage |
-| [`sf budget`](/cli/reference#sf-budget) | List, set, and clear monthly usage budgets |
-| [`sf billing card`](/cli/reference#sf-billing-card) | Inspect the team's saved payment card |
-| [`sf purchases inspect`](/cli/reference#sf-purchases-inspect-id) | Inspect, confirm, or cancel a team purchase |
+| [`sf teams`](/cli/reference/teams#sf-teams) | List, create, join, and manage teams |
+| [`sf teams switch`](/cli/reference/teams#sf-teams-switch-team) | Set the default team for future CLI commands |
+| [`sf teams defaults`](/cli/reference/teams#sf-teams-defaults-access) | Read or set default access for new Spaces |
+| [`sf teams members`](/cli/reference/teams#sf-teams-members) | List team members and send invitations |
+| [`sf teams invitations`](/cli/reference/teams#sf-teams-invitations) | List pending team invitations |
+| [`sf teams subteams`](/cli/reference/teams#sf-teams-subteams) | Manage subteams and subteam membership |
+| [`sf teams domains`](/cli/reference/teams#sf-teams-domains) | Manage auto-enroll email domains |
+| [`sf api-keys`](/cli/reference/api-keys#sf-api-keys) | Create, list, update, and revoke team API keys |
+| [`sf deploy-tokens`](/cli/reference/deploy-tokens#sf-deploy-tokens) | Create, list, update, rotate, and revoke deploy tokens |
+| [`sf usage`](/cli/reference/usage#sf-usage) | Inspect team and Space metered usage |
+| [`sf budget`](/cli/reference/budget#sf-budget) | List, set, and clear monthly usage budgets |
+| [`sf billing card`](/cli/reference/billing#sf-billing-card) | Inspect the team's saved payment card |
+| [`sf purchases inspect`](/cli/reference/purchases#sf-purchases-inspect-id) | Inspect, confirm, or cancel a team purchase |
 
 `sf teams accept`, `sf teams members remove`, `sf teams invitations resend`, and `sf teams invitations cancel` require a dashboard browser session and return `403 authorization_level_not_allowed` with CLI credentials. `sf api-keys create` prints the one-time secret in human output and masks it under `--json`, so run without `--json` when copying a new key.
 
@@ -367,15 +368,15 @@ Grants are additive, so a Space with no Grants is private. Edit Grants declared 
 
 | Command | What it does |
 | --- | --- |
-| [`sf setup`](/cli/reference#sf-setup) | Interactive onboarding for CLI login, agent tooling, and first publish |
-| [`sf setup agent`](/cli/reference#sf-setup-agent) | Detect supported coding agents and configure Spacefast skills and MCP |
-| [`sf mcp`](/cli/reference#sf-mcp) | Run the local On-Device MCP server over stdio |
-| [`sf mcp install`](/cli/reference#sf-mcp-install) | Write MCP config for detected or selected coding agents |
-| [`sf mcp proxy`](/cli/reference#sf-mcp-proxy) | Proxy hosted Spacefast MCP over stdio using your CLI login |
-| [`sf skills`](/cli/reference#sf-skills) | Install, check, or remove the bundled `spacefast` agent skill |
-| [`sf agents init`](/cli/reference#sf-agents-init-directory) | Insert or refresh the managed Spacefast block in `AGENTS.md` |
-| [`sf plugins`](/cli/reference#sf-plugins) | Install the Spacefast plugin for coding agents that support plugins |
-| [`sf continue`](/cli/reference#sf-continue) | Exchange a saved `sfc_` Space key for a durable API key after claim approval |
+| [`sf setup`](/cli/reference/setup#sf-setup) | Interactive onboarding for CLI login, agent tooling, and first publish |
+| [`sf setup agent`](/cli/reference/setup#sf-setup-agent) | Detect supported coding agents and configure Spacefast skills and MCP |
+| [`sf mcp`](/cli/reference/mcp#sf-mcp) | Run the local On-Device MCP server over stdio |
+| [`sf mcp install`](/cli/reference/mcp#sf-mcp-install) | Write MCP config for detected or selected coding agents |
+| [`sf mcp proxy`](/cli/reference/mcp#sf-mcp-proxy) | Proxy hosted Spacefast MCP over stdio using your CLI login |
+| [`sf skills`](/cli/reference/skills#sf-skills) | Install, check, or remove the bundled `spacefast` agent skill |
+| [`sf agents init`](/cli/reference/agents#sf-agents-init-directory) | Insert or refresh the managed Spacefast block in `AGENTS.md` |
+| [`sf plugins`](/cli/reference/plugins#sf-plugins) | Install the Spacefast plugin for coding agents that support plugins |
+| [`sf continue`](/cli/reference/continue#sf-continue) | Exchange a saved `sfc_` Space key for a durable API key after claim approval |
 
 `sf mcp proxy` caps individual responses at 32 MiB and times out requests after 55 seconds. `sf mcp` restricts publish paths to the workspace root and refuses absolute paths, escaping paths, and symlinks.
 
@@ -383,25 +384,25 @@ Grants are additive, so a Space with no Grants is private. Edit Grants declared 
 
 | Command | What it does |
 | --- | --- |
-| [`sf login`](/cli/reference#sf-login) | Sign in through the browser or store an API key |
-| [`sf logout`](/cli/reference#sf-logout) | Remove local login and revoke CLI-minted credentials |
-| [`sf whoami`](/cli/reference#sf-whoami) | Print the authenticated account and teams |
-| [`sf auth`](/cli/reference#sf-auth) | Set or clear the local dev guest identity (`sf auth as`, `sf auth reset`) |
-| [`sf status`](/cli/reference#sf-status) | Show active auth, default team, and linked Space |
-| [`sf switch`](/cli/reference#sf-switch-team) | Switch default team |
-| [`sf profiles`](/cli/reference#sf-profiles) | Manage named API base URL and credential profiles |
-| [`sf inspect`](/cli/reference#sf-inspect-target) | Inspect any Space by slug, ID, or URL |
-| [`sf fetch`](/cli/reference#sf-fetch-path) | Fetch a private Space path using the browser cookie exchange flow |
-| [`sf resolve`](/cli/reference#sf-resolve-ref) | Resolve a Space, domain, or URL reference |
-| [`sf operations`](/cli/reference#sf-operations-operation) | List or inspect asynchronous operations (no `--follow`; re-run to poll) |
-| [`sf activity`](/cli/reference#sf-activity) | Read the audit trail for a team or Space |
-| [`sf api`](/cli/reference#sf-api-method-path) | Send authenticated requests to `/v1/` endpoints with optional `--paginate` |
-| [`sf search`](/cli/reference#sf-search) | Find the CLI command for a task offline |
-| [`sf docs`](/cli/reference#sf-docs-query) | Search bundled Spacefast documentation offline |
-| [`sf map`](/cli/reference#sf-map) | Output every CLI command, argument, and option as text or JSON |
-| [`sf doctor`](/cli/reference#sf-doctor) | Check local state, project config, auth, API reachability, and Space health |
-| [`sf feedback`](/cli/reference#sf-feedback) | Send, list, or inspect feedback reports |
-| [`sf autocomplete`](/cli/reference#sf-autocomplete-shell) | Configure shell tab completion |
+| [`sf login`](/cli/reference/login#sf-login) | Sign in through the browser or store an API key |
+| [`sf logout`](/cli/reference/logout#sf-logout) | Remove local login and revoke CLI-minted credentials |
+| [`sf whoami`](/cli/reference/whoami#sf-whoami) | Print the authenticated account and teams |
+| [`sf auth`](/cli/reference/auth#sf-auth) | Set or clear the local dev guest identity (`sf auth as`, `sf auth reset`) |
+| [`sf status`](/cli/reference/status#sf-status) | Show active auth, default team, and linked Space |
+| [`sf switch`](/cli/reference/switch#sf-switch-team) | Switch default team |
+| [`sf profiles`](/cli/reference/profiles#sf-profiles) | Manage named API base URL and credential profiles |
+| [`sf inspect`](/cli/reference/inspect#sf-inspect-target) | Inspect any Space by slug, ID, or URL |
+| [`sf fetch`](/cli/reference/fetch#sf-fetch-path) | Fetch a private Space path using the browser cookie exchange flow |
+| [`sf resolve`](/cli/reference/resolve#sf-resolve-ref) | Resolve a Space, domain, or URL reference |
+| [`sf operations`](/cli/reference/operations#sf-operations-operation) | List or inspect asynchronous operations (no `--follow`; re-run to poll) |
+| [`sf activity`](/cli/reference/activity#sf-activity) | Read the audit trail for a team or Space |
+| [`sf api`](/cli/reference/api#sf-api-method-path) | Send authenticated requests to `/v1/` endpoints with optional `--paginate` |
+| [`sf search`](/cli/reference/search#sf-search) | Find the CLI command for a task offline |
+| [`sf docs`](/cli/reference/docs#sf-docs-query) | Search bundled Spacefast documentation offline |
+| [`sf map`](/cli/reference/map#sf-map) | Output every CLI command, argument, and option as text or JSON |
+| [`sf doctor`](/cli/reference/doctor#sf-doctor) | Check local state, project config, auth, API reachability, and Space health |
+| [`sf feedback`](/cli/reference/feedback#sf-feedback) | Send, list, or inspect feedback reports |
+| [`sf autocomplete`](/cli/reference/autocomplete#sf-autocomplete-shell) | Configure shell tab completion |
 
 `sf api` calls `/v1/` paths only, prints the raw API body verbatim (or `{"data":null}` on `204`, `205`, and `304`), and prints selected response headers to stderr with `--include`. `--paginate` works only on `GET` operations declared as cursor-paginated lists in the bundled OpenAPI spec.
 

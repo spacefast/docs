@@ -11,7 +11,7 @@ Keys belong to a team, and only that team's owners and admins can mint them.
 
 <Steps>
   <Step title="Open the team's Agents page">
-    In the dashboard, go to your team and open **Agents**. Keys live in the **API keys** section. Older addresses like `/<team>/api-keys` redirect here.
+    Open your team's [**Agents**](https://my.spacefast.com/?to=/:team/api-keys) page. Keys live in the **API keys** section. Older addresses like `/<team>/api-keys` redirect here.
   </Step>
   <Step title="Fill in the form">
     **Name** is what you will recognize it by later, for example `CLI on my laptop`. **Policy preset** bounds what the key can do. **Expires** is optional and blank means no expiry.
@@ -86,7 +86,7 @@ sf api-keys update key_0123456789abcdef --connection cxn_abc123 --connection cxn
 sf api-keys update key_0123456789abcdef --all-connections
 ```
 
-Over the API, pass `connectorAccess: { connectionIds: ["cxn_abc123"] }` on `POST /v1/api-keys` or `PATCH /v1/api-keys/{apiKeyId}`, or `connectorAccess: null` to remove the limit. For OAuth apps and CLI logins, choose specific connections under **Choose Connections** on the consent screen, or edit them later on **Connected apps**. See [Connectors](/connectors).
+Over the API, pass `connectorAccess: { connectionIds: ["cxn_abc123"] }` on `POST /v1/api-keys` or `PATCH /v1/api-keys/{apiKeyId}`, or `connectorAccess: null` to remove the limit. For OAuth apps and CLI logins, choose specific connections under **Choose Connections** on the consent screen, or edit them later on [**Connected apps**](https://my.spacefast.com/account/connected-apps). See [Connectors](/connectors).
 
 ## What an agent grant cannot do
 
@@ -101,13 +101,13 @@ A credential that tries gets a `403` with `authorization_level_not_allowed`. Do 
 
 ## Rotate a key
 
-A secret is immutable, so rotation means a new key. In the dashboard, **Replace key…** mints a fresh key with the same policy. It then offers to revoke the old one once your integrations have moved over.
+A secret is immutable, so rotation means a new key. On the team's [**Agents**](https://my.spacefast.com/?to=/:team/api-keys) page, **Replace key…** mints a fresh key with the same policy. It then offers to revoke the old one once your integrations have moved over.
 
 Revoking is immediate. Anything using that key fails on its next request. The row stays in the list marked revoked, so the audit trail survives.
 
 ## Deploy tokens
 
-For a CI pipeline or script that only needs one Space, mint a Space-scoped **deploy token** (`sfm_`) instead of a team-wide `sfa_` API key. Deploy tokens are Share entries (`audience: "token"`) managed through [`sf deploy-tokens`](/cli/reference#sf-deploy-tokens) and `/v1/spaces/{spaceId}/share/entries`:
+For a CI pipeline or script that only needs one Space, mint a Space-scoped **deploy token** (`sfm_`) instead of a team-wide `sfa_` API key. Deploy tokens are Share entries (`audience: "token"`) managed through [`sf deploy-tokens`](/cli/reference/deploy-tokens#sf-deploy-tokens) and `/v1/spaces/{spaceId}/share/entries`:
 
 ```bash
 # Preview-only deploy token (default)
@@ -120,7 +120,7 @@ sf deploy-tokens create --name ci-release --live --expires 90d --show-secret
 sf deploy-tokens create --name docs-feed --view-only --path '/docs/**' --show-secret
 ```
 
-Pass the returned `sfm_` token in `SPACEFAST_TOKEN` or `Authorization: Bearer sfm_...`. Manage tokens without recreating them using [`sf deploy-tokens list`](/cli/reference#sf-deploy-tokens-list), [`sf deploy-tokens update`](/cli/reference#sf-deploy-tokens-update-id), [`sf deploy-tokens rotate`](/cli/reference#sf-deploy-tokens-rotate-id), and [`sf deploy-tokens revoke`](/cli/reference#sf-deploy-tokens-revoke-id). See [Publish from CI](/ci) for GitHub Actions and GitLab CI examples.
+Pass the returned `sfm_` token in `SPACEFAST_TOKEN` or `Authorization: Bearer sfm_...`. Manage tokens without recreating them using [`sf deploy-tokens list`](/cli/reference/deploy-tokens#sf-deploy-tokens-list), [`sf deploy-tokens update`](/cli/reference/deploy-tokens#sf-deploy-tokens-update-id), [`sf deploy-tokens rotate`](/cli/reference/deploy-tokens#sf-deploy-tokens-rotate-id), and [`sf deploy-tokens revoke`](/cli/reference/deploy-tokens#sf-deploy-tokens-revoke-id). See [Publish from CI](/ci) for GitHub Actions and GitLab CI examples.
 
 ## Every credential, by prefix
 
@@ -128,8 +128,8 @@ Spacefast puts a prefix on each credential so you always know what you are holdi
 
 | Prefix | What it is | Where you get it |
 |---|---|---|
-| `sfa_` | API key. The credential for the CLI, CI, and server-to-server calls | The team's **Agents** page, `sf api-keys create`, or `sf login` |
-| `sfm_` | Space machine or deploy token. Publishes one Space (preview-only or live) or reads a private Space's pages | [`sf deploy-tokens create`](/cli/reference#sf-deploy-tokens-create) or [`sf share token create`](/cli/reference#sf-share-token-create), shown once, rotatable |
+| `sfa_` | API key. The credential for the CLI, CI, and server-to-server calls | The team's [**Agents**](https://my.spacefast.com/?to=/:team/api-keys) page, `sf api-keys create`, or `sf login` |
+| `sfm_` | Space machine or deploy token. Publishes one Space (preview-only or live) or reads a private Space's pages | [`sf deploy-tokens create`](/cli/reference/deploy-tokens#sf-deploy-tokens-create) or [`sf share token create`](/cli/reference/share#sf-share-token-create), shown once, rotatable |
 | `sfc_` | Space key. Proves you published an anonymous Space, keeps updating it, and claims it later | The publish receipt, and the fragment of the claim URL |
 | `sfl_` | Share link token. Rides in the `?__=` query of a share URL | `sf share link create`, or the dashboard access panel |
 | `sfp_` | Git push credential, embedded in the push remote URL | The dashboard, inside the `git remote add` line it gives you |

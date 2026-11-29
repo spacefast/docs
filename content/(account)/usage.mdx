@@ -7,11 +7,11 @@ Check your current usage here. Allowances, unit prices, and what each meter coun
 
 ## Read current usage
 
-Open your team's **Settings → Usage** to see usage against each plan limit. Features outside your plan show **Not included in this plan**.
+Open your team's [**Settings → Usage**](https://my.spacefast.com/?to=/:team/settings/usage) to see usage against each plan limit. Features outside your plan show **Not included in this plan**.
 
-**Settings → Billing** carries a shorter set of meters next to the plan card: Storage, Team members, Custom domains, and Publishes today. Each one highlights when you reach 80% of the limit.
+[**Settings → Billing**](https://my.spacefast.com/?to=/:team/settings/billing) carries a shorter set of meters next to the plan card: Storage, Team members, Custom domains, and Publishes today. Each one highlights when you reach 80% of the limit.
 
-Two endpoints return the numbers those pages draw. [`GET /v1/teams/{teamId}/usage`](/api/reference/teams/getusage) gives team counters plus a per-Space storage breakdown. [`GET /v1/spaces/{spaceId}/usage`](/api/reference/spaces/getspaceusage) gives one Space's measured period. From a terminal, run [`sf usage`](/cli/reference#sf-usage).
+Two endpoints return the numbers those pages draw. [`GET /v1/teams/{teamId}/usage`](/api/reference/teams/getusage) gives team counters plus a per-Space storage breakdown. [`GET /v1/spaces/{spaceId}/usage`](/api/reference/spaces/getspaceusage) gives one Space's measured period. From a terminal, run [`sf usage`](/cli/reference/usage#sf-usage).
 
 ## What gets metered
 
@@ -44,7 +44,7 @@ These measurements are usage counters, not invoice line items.
 
 ## Usage budgets
 
-Cap monthly spending for a team, subteam, or Space in team **Settings**, from the CLI with [`sf budget`](/cli/reference#sf-budget) ([`sf budget set`](/cli/reference#sf-budget-set-amount), [`sf budget list`](/cli/reference#sf-budget-list), [`sf budget clear`](/cli/reference#sf-budget-clear-budget)), or through the API:
+Cap monthly spending for a team, subteam, or Space in team **Settings**, from the CLI with [`sf budget`](/cli/reference/budget#sf-budget) ([`sf budget set`](/cli/reference/budget#sf-budget-set-amount), [`sf budget list`](/cli/reference/budget#sf-budget-list), [`sf budget clear`](/cli/reference/budget#sf-budget-clear-budget)), or through the API:
 
 - [`GET /v1/teams/{teamId}/usage/budgets`](/api/reference/teams/listusagebudgets) lists active budgets.
 - [`PUT /v1/teams/{teamId}/usage/budgets`](/api/reference/teams/setusagebudget) creates or updates a budget.

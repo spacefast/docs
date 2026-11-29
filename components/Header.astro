@@ -18,3 +18,17 @@ const route = tab && tab.path !== "/" ? tab.path : props.route;
 ---
 
 <Header {...props} route={route} />
+
+<script>
+  // Blume renders the drawer outside this header with its own prefix-based tab match.
+  function syncDrawerTab() {
+    const current = document.querySelector<HTMLAnchorElement>('[data-blume-header] > nav a[aria-current="page"]');
+    if (!current) return;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('#blume-nav-drawer nav[aria-label="Sections"] a')) {
+      if (link.href === current.href) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  syncDrawerTab();
+  document.addEventListener("astro:page-load", syncDrawerTab);
+</script>

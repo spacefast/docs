@@ -42,7 +42,7 @@ Use the first option that works where you run. If it fails, drop to the next.
 1. **Spacefast MCP with Apps.** In a host that shows MCP Apps, call `show_domains` with `{ "query": "<the brief or a domain>" }`. The Domains App shows names, prices, and the purchase form. The MCP server at `https://mcp.spacefast.com` needs the person to sign in; see [MCP server](/agents/mcp-server).
 2. **Spacefast MCP without Apps.** Call the operation tools and write the results into your reply. They take the same fields as the HTTP requests below, with a request body under `body`: [`searchDomains`](/api/reference/domains/searchdomains) with `{ "body": { "message": "..." } }`, [`checkDomainAvailabilityBatch`](/api/reference/domains/checkdomainavailabilitybatch) with `{ "body": { "mode": "live", "names": ["..."] } }`, and [`getDomainAvailability`](/api/reference/domains/getdomainavailability) with `{ "name": "example.com" }`.
 3. **HTTP requests.** Call the REST API below and parse the JSON.
-4. **A terminal with network access.** Use `curl`, or [`sf domains search`](/cli/reference#sf-domains-search-query) from the CLI.
+4. **A terminal with network access.** Use `curl`, or [`sf domains search`](/cli/reference/domains#sf-domains-search-query) from the CLI.
 5. **Web fetch only.** Write the names yourself, then fetch `GET https://api.spacefast.com/v1/domains/research/availability?name=example.com` once for each. It's a plain `GET` with a JSON answer, no account needed. Search and refine need `POST`, so they're out of reach here. If your tool refuses to open a URL you built, say so instead of offering the URL as a link.
 6. **No network.** Say that you can't check live availability. Offer your ideas as unverified, and give the person `https://my.spacefast.com/domains/search?q=` followed by their brief, URL-encoded. Searching there needs no account.
 
@@ -240,5 +240,5 @@ Add your own reasoning around the facts: why a name fits, how it reads aloud, wh
 
 - [Domain registration](/domains/registration): the same flow for people, plus the purchase details.
 - [OpenAPI reference](/api/reference): every request and response schema, also at `https://api.spacefast.com/openapi.json`.
-- [`sf domains`](/cli/reference#sf-domains): search and buy from a terminal.
+- [`sf domains`](/cli/reference/domains#sf-domains): search and buy from a terminal.
 - [Connect a domain to a Space](/domains) once it's registered.

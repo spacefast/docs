@@ -72,7 +72,7 @@ integration_release
 
 ## Poll one operation
 
-Poll an operation with [`GET /v1/operations/{operationId}`](/api/reference/activity/getoperation) or from the CLI with [`sf operations`](/cli/reference#sf-operations-operation):
+Poll an operation with [`GET /v1/operations/{operationId}`](/api/reference/activity/getoperation) or from the CLI with [`sf operations`](/cli/reference/operations#sf-operations-operation):
 
 ```bash
 curl -sS https://api.spacefast.com/v1/operations/op_2f6a9d4c1e7b0a3f8d5c2e6b9a4f1d7c \
@@ -111,7 +111,7 @@ Start at a few hundred milliseconds and back off toward a second. The publish he
 
 ## List operations
 
-Query recent operations with [`GET /v1/operations`](/api/reference/activity/listoperations) or [`sf operations`](/cli/reference#sf-operations-operation):
+Query recent operations with [`GET /v1/operations`](/api/reference/activity/listoperations) or [`sf operations`](/cli/reference/operations#sf-operations-operation):
 
 ```bash
 curl -sS "https://api.spacefast.com/v1/operations?spaceId=spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c&limit=20" \

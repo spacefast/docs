@@ -14,7 +14,9 @@ A connection admits nobody by itself. Until a Space has an external grant for it
 
 ## Connect an identity provider
 
-Open team settings, go to **Access**, and in the **SSO providers** card choose **Add identity provider**. Pick the **Connection type** first; the rest of the form follows from it.
+1. Open team settings and go to [**Access**](https://my.spacefast.com/?to=/:team/settings/access).
+2. In the **SSO providers** card, choose **Add identity provider**.
+3. Pick the **Connection type** first. The rest of the form follows from it.
 
 | Field | OpenID Connect | White-label signer |
 | --- | --- | --- |
@@ -26,7 +28,7 @@ Open team settings, go to **Access**, and in the **SSO providers** card choose *
 
 Only team owners and admins can add, update, or revoke a connection. A team can hold one active connection per issuer.
 
-Create and list connections from the CLI with [`sf share identity create`](/cli/reference#sf-share-identity-create) and [`sf share identity list`](/cli/reference#sf-share-identity-list):
+Create and list connections from the CLI with [`sf share identity create`](/cli/reference/share#sf-share-identity-create) and [`sf share identity list`](/cli/reference/share#sf-share-identity-list):
 
 ```bash
 sf share identity create --type oidc --name "Company sign-in" \
@@ -50,11 +52,17 @@ Spacefast does not check the provider when you save the connection. A wrong issu
 
 ## Grant an identity access
 
-Open the Space, go to **Share**, expand **Advanced**, and find **SSO and identity**. Pick the **Connection**, enter the **Subject**, give the grant a **Name**, then choose paths, a role, and an optional expiry. **Add identity grant** saves it.
+1. Open the Space and go to [**Share**](https://my.spacefast.com/?to=/:team/:space/share).
+2. Expand **Advanced** and find **SSO and identity**.
+3. Pick the **Connection**.
+4. Enter the **Subject**.
+5. Give the grant a **Name**.
+6. Choose paths, a role, and an optional expiry.
+7. Select **Add identity grant** to save it.
 
 The subject is the `sub` claim your provider puts in its ID token, matched exactly. It is not an email address unless your provider uses email as `sub`, and there is no wildcard or domain matching. One grant admits one subject. Name the grant after the person or role it stands for, because the stored subject is opaque in every listing.
 
-From the CLI, `--connection` takes the connection ID shown by `sf share identity list` (see [`sf share identity grant`](/cli/reference#sf-share-identity-grant)):
+From the CLI, `--connection` takes the connection ID shown by `sf share identity list` (see [`sf share identity grant`](/cli/reference/share#sf-share-identity-grant)):
 
 ```bash
 sf share identity grant --space my-space \
@@ -66,7 +74,7 @@ sf share identity grant --space my-space \
 
 An external grant can hold any role, from `viewer` to `manager`, and any target: `live`, `all-versions`, `version:<id>`, or `branch:<name>`. Use `--except` on the CLI to exclude paths from the grant. The dashboard form always writes `live` and takes no exclusions; use the CLI or the API for those. A `commenter` role on `live` needs the Space's [Comments](/comments) set to **Everywhere**; otherwise target a version.
 
-The grant appears in [`sf share list`](/cli/reference#sf-share-list). To change its paths or role, revoke it and create a new one. Revoking takes effect on the next request.
+The grant appears in [`sf share list`](/cli/reference/share#sf-share-list). To change its paths or role, revoke it and create a new one. Revoking takes effect on the next request.
 
 ## What a visitor sees
 
@@ -74,7 +82,7 @@ On the Space's access page, each connection the Space has a grant for shows as a
 
 After sign-in, Spacefast checks the grant against the path the visitor asked for. An identity with no matching grant is refused with "This identity does not have access to that page." Fix that by adding a grant for its subject, or by widening the paths of the one it has.
 
-An admitted visitor holds the same session as any other: it expires after 7 days idle or 30 days absolute, and [`sf access sessions revoke`](/cli/reference#sf-access-sessions-revoke) ends it. Each sign-in counts as one use against a grant's `--max-uses`.
+An admitted visitor holds the same session as any other: it expires after 7 days idle or 30 days absolute, and [`sf access sessions revoke`](/cli/reference/access#sf-access-sessions-revoke) ends it. Each sign-in counts as one use against a grant's `--max-uses`.
 
 ## Rotate secrets and keys
 
@@ -82,7 +90,7 @@ An admitted visitor holds the same session as any other: it expires after 7 days
 
 For a signer, the replacement key set is complete: list every key that should stay valid. To rotate without downtime, add the new key alongside the old one, switch your portal to the new key, then update again with only the new key.
 
-Rotate secrets or keys with [`sf share identity update`](/cli/reference#sf-share-identity-update-connection):
+Rotate secrets or keys with [`sf share identity update`](/cli/reference/share#sf-share-identity-update-connection):
 
 ```bash
 sf share identity update acn_xxxxxxxx --client-secret "$NEW_SECRET"
@@ -93,7 +101,7 @@ sf share identity update acn_xxxxxxxx --key k2:AAAA...43chars --key k3:BBBB...43
 
 **Revoke** on a connection ends it, every external grant on the team's Spaces that names its issuer, and every session those grants admitted. The SSO button disappears from each Space's access page.
 
-Revoke a connection from the CLI with [`sf share identity revoke`](/cli/reference#sf-share-identity-revoke-connection):
+Revoke a connection from the CLI with [`sf share identity revoke`](/cli/reference/share#sf-share-identity-revoke-connection):
 
 ```bash
 sf share identity revoke acn_xxxxxxxx

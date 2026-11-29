@@ -51,7 +51,7 @@ sf migrate URL [--team <value>] [--name <value>] [--idempotency-key <value>]
 | `--wait-timeout=<seconds>` | `900` | Seconds to wait for the capture and the publish. Minimum 1 |
 | `--show-secret` | off | Print the **Open** and **Claim** links in JSON or non-interactive output |
 
-The global flags (`--api-url`, `--profile`, `--token`, `-y`, `--json`) also apply. See [`sf migrate`](/cli/reference#sf-migrate-url) and [the CLI overview](/cli).
+The global flags (`--api-url`, `--profile`, `--token`, `-y`, `--json`) also apply. See [`sf migrate`](/cli/reference/migrate#sf-migrate-url) and [the CLI overview](/cli).
 
 ## Choose what the URL can be
 
@@ -118,7 +118,7 @@ sf migrate https://example.com --idempotency-key 5f0c6a1e-8a51-4c3b-9d1e-2a7f4b6
 
 Use the same URL, `--team`, `--name`, and credential as the first run. The CLI keeps each attempt under `~/.spacefast/migrations/`, and a repeat with matching inputs resumes it without a new capture. When a run fails after the request starts, the error prints the repeat command.
 
-To return at once and check later, pass `--no-wait`. The receipt has the build ID. Follow it with [`sf builds logs`](/cli/reference#sf-builds-logs-build), or repeat the run with the key.
+To return at once and check later, pass `--no-wait`. The receipt has the build ID. Follow it with [`sf builds logs`](/cli/reference/builds#sf-builds-logs-build), or repeat the run with the key.
 
 ## Finish the move
 

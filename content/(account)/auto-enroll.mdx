@@ -9,7 +9,7 @@ Only owners and admins can add or remove domains. An OAuth token needs the `team
 
 ## Add a domain
 
-1. Open the team and go to **Members**.
+1. Open the team's [**Members**](https://my.spacefast.com/?to=/:team/members) page.
 2. Press **Join Link**. The **Let Teammates Join** dialog opens.
 3. Type the domain, for example `example.com`, in **Company email domain**.
 4. Press **Add Domain**.
@@ -40,11 +40,11 @@ Spacefast stores the canonical form: lowercase ASCII, with international names c
 
 ## What a person sees
 
-A signed-in person with a verified address at the domain sees your team under **Open invites** on the **Teams** page. The row reads **You have an @example.com email**. Their team's Spaces page also shows a **Teams you can join** notice with **View Teams**.
+A signed-in person with a verified address at the domain sees your team under **Open invites** on the [**Teams**](https://my.spacefast.com/teams) page. The row reads **You have an @example.com email**. Their team's Spaces page also shows a **Teams you can join** notice with **View Teams**.
 
 Every verified address on the account counts, including secondary addresses. The account does not need to use that address to sign in.
 
-Pressing **Join** makes them a member with the `member` role. Owners and admins can change the role later on **Members**. Joining needs a signed-in browser session. An API key or an agent cannot join for a person. The API operation is [`joinTeam`](/api/reference/teams/jointeam).
+Pressing **Join** makes them a member with the `member` role. Owners and admins can change the role later on [**Members**](https://my.spacefast.com/?to=/:team/members). Joining needs a signed-in browser session. An API key or an agent cannot join for a person. The API operation is [`joinTeam`](/api/reference/teams/jointeam).
 
 ## Seats and billing
 
@@ -54,7 +54,7 @@ Personal and Go allow one member, the owner. On those plans, **Join** fails with
 
 ## Remove a domain
 
-In **Join Link**, press **Remove** next to the domain. Confirm with **Remove Domain**.
+In **Join Link** on [**Members**](https://my.spacefast.com/?to=/:team/members), press **Remove** next to the domain. Confirm with **Remove Domain**.
 
 Over HTTP, send [`deleteTeamAutoEnrollEntry`](/api/reference/teams/deleteteamautoenrollentry) with the entry `id`. It answers `204`.
 

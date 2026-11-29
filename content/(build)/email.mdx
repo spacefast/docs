@@ -14,7 +14,7 @@ Email always sends from your Space's exact primary custom domain. The default se
     Attach a custom domain to the Space and set it as primary. See [Custom domains](/domains).
   </Step>
   <Step title="Add the DKIM records">
-    Open the Space's **Domains** page and look at the **Email** card.
+    Open the Space's [**Domains**](https://my.spacefast.com/?to=/:team/:space/domains) page and look at the **Email** card.
 
     - **Spacefast DNS:** Once your Spacefast DNS zone is active and ownership is verified, Spacefast adds the two DKIM records automatically. See [DNS](/domains/dns).
     - **External DNS:** Add the two `CNAME` records shown in the **Email** card (or returned by `GET /v1/spaces/{spaceId}/email`) at your DNS provider. Leave your existing `SPF`, `MX`, and `DMARC` records unchanged.

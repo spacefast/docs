@@ -28,7 +28,7 @@ Spacefast reads `<issuer>/.well-known/openid-configuration` over HTTPS. The `iss
 
 ## Add a connection in the dashboard
 
-1. Open the team and go to **Team settings → Access**.
+1. Open [**Team settings → Access**](https://my.spacefast.com/?to=/:team/settings/access).
 2. In **SSO Providers**, press **Add Identity Provider**. The **Add SSO Provider** dialog opens.
 3. Pick a **Connection type**: **OpenID Connect** or **White-label signer**.
 4. Enter a **Name** and the **Issuer**.
@@ -61,7 +61,7 @@ A signer body uses `authorizeUrl` and `publicKeys` instead of the client fields:
 }
 ```
 
-The `201` response holds the connection. Its `id` starts with `acn_`, and grants use that ID. A team can have one active connection per issuer. A second one fails with `409 identity_connection_issuer_exists`. From a terminal, run `sf share identity create`. See [`sf share identity create`](/cli/reference#sf-share-identity-create).
+The `201` response holds the connection. Its `id` starts with `acn_`, and grants use that ID. A team can have one active connection per issuer. A second one fails with `409 identity_connection_issuer_exists`. From a terminal, run `sf share identity create`. See [`sf share identity create`](/cli/reference/share#sf-share-identity-create).
 
 | Field | Applies to | Rules |
 | --- | --- | --- |
@@ -78,7 +78,14 @@ The `201` response holds the connection. Its `id` starts with `acn_`, and grants
 
 The connection proves identity. A grant on the Space decides what that identity can open.
 
-To add a grant in the dashboard, open the Space and go to **Share**. Open **Advanced**, then find **SSO and Identity**. Pick the **Connection**, then fill in **Subject**, **Name**, **Paths**, and an optional **Expires**. Choose **What this identity can do** and press **Add Identity Grant**. If the team has no connection, the card shows **No SSO Provider**.
+To add a grant in the dashboard:
+
+1. Open the Space's [**Share**](https://my.spacefast.com/?to=/:team/:space/share) page.
+2. Open **Advanced**, then find **SSO and Identity**. If the team has no connection, the card shows **No SSO Provider**.
+3. Pick the **Connection**.
+4. Fill in **Subject**, **Name**, **Paths**, and an optional **Expires**.
+5. Choose **What this identity can do**.
+6. Press **Add Identity Grant**.
 
 From a terminal, run `sf share identity grant`:
 
@@ -117,7 +124,7 @@ The proof-exchange protocol is not part of the public API reference. Contact [su
 
 ## Update a connection
 
-In **SSO Providers**, press **Update** on the connection's row.
+In **SSO Providers** on [**Team settings → Access**](https://my.spacefast.com/?to=/:team/settings/access), press **Update** on the connection's row.
 
 | Type | Fields | Button |
 | --- | --- | --- |
@@ -145,7 +152,7 @@ A team can have one active connection per issuer. Revoking a connection also rev
 
 ## Revoke a connection
 
-Press **Revoke** on the row, then **Revoke Connection** in the dialog. Over HTTP, send [`revokeTeamIdentityConnection`](/api/reference/teams/revoketeamidentityconnection). It answers `204`. From a terminal, run `sf share identity revoke`.
+In **SSO Providers** on [**Team settings → Access**](https://my.spacefast.com/?to=/:team/settings/access), press **Revoke** on the connection's row, then **Revoke Connection** in the dialog. Over HTTP, send [`revokeTeamIdentityConnection`](/api/reference/teams/revoketeamidentityconnection). It answers `204`. From a terminal, run `sf share identity revoke`.
 
 Revoking removes the grants too. Spacefast revokes every grant on the team's Spaces that trusts the connection's issuer, then the connection itself. If team members sign in to Spacefast through the connection, revoking it also turns member sign-in off.
 

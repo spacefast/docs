@@ -12,6 +12,7 @@ const GENERATED_ROUTES = [
 ];
 const GENERATED_DIRECTORIES = new Set([
   "content/(reference)/changelog",
+  "content/(reference)/cli/commands",
   "content/(reference)/errors",
   "content/connect",
   "content/setup",

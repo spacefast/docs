@@ -7,13 +7,22 @@ Start a new Space from a starter template, wire a full-stack app in one Space, c
 
 ## Build your first full-stack Space
 
-Go from an empty folder to a live Space with a database-backed form, outbound email, and a share link in five steps:
+Use a signed-in [CLI](/cli), a team with SpacePress enabled, and a custom domain you control for the form’s email notifications.
 
-1. Scaffold the project with [`sf init`](/cli/reference#sf-init-name) and add a form starter with [`sf add form`](/cli/reference#sf-add-recipe-directory) ([Starters and templates](/guides/starters)).
-2. Review the generated `contactMessages` table and `sendContactMessage` mutation in `sp/contact.ts` (and the form in `sp/app/contact/page.tsx`; see [Actions and forms](/actions)), then inspect stored rows with [`sf db`](/database).
-3. Attach a custom domain if the form sends [Transactional email](/email).
-4. Validate offline with [`sf check`](/cli/reference#sf-check-dir) and ship with [`sf publish`](/cli/reference#sf-publish-dir) ([Publishing](/publish)).
-5. Keep the Space private by default or create a viewer link in [Share and access](/share).
+1. Create the project and add the [contact form starter](/guides/starters).
+
+   ```bash
+   sf init my-space
+   cd my-space
+   sf add form
+   ```
+
+2. Set the `to` address in `sp/contact.ts` to your inbox. Run `sf check`, then `sf publish` from the project directory.
+3. Attach your domain, make it primary, and [verify its DKIM records](/email#set-up-your-sending-domain). Wait until the sending domain is ready.
+4. Open `/contact` on your Space. Submit a message you can recognize, such as `First form test`. Check your inbox for the notification.
+5. Run `sf db tables` to find the table for `contactMessages`. Use the name it prints in `sf db rows list TABLE` and look for your message. See [Inspect tables and rows](/database#inspect-tables-and-rows).
+
+To let someone else try the form, [create a viewer link](/share).
 
 ## Starters
 

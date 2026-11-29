@@ -13,7 +13,7 @@ Connect your AI tool to your Spacefast account first (see [Agents](/agents)) to 
 sf publish ./dist
 ```
 
-If you are not signed in, [`sf publish`](/cli/reference#sf-publish-dir) publishes anyway (or call [`createPublish`](/api/reference/publishing/createpublish) over HTTP with no credential). The server creates a Space owned only by a secret it returns and prints a live URL you can open immediately.
+If you are not signed in, [`sf publish`](/cli/reference/publish#sf-publish-dir) publishes anyway (or call [`createPublish`](/api/reference/publishing/createpublish) over HTTP with no credential). The server creates a Space owned only by a secret it returns and prints a live URL you can open immediately.
 
 What comes back is a `claim` block with four fields:
 
@@ -38,7 +38,7 @@ The key is in the claim link's URL fragment. Browsers don't send fragments to se
 
 From the browser, [drop.fast](https://drop.fast) does the same thing while signed out, labeled **Anonymous drop · No account needed**. Claiming the resulting Space removes the anonymous publishing deadline, lets you find it again and publish updates, and keeps its existing sharing settings unchanged. A Space published while signed in to your account skips claiming.
 
-Before claiming, you can publish updates, manage scoped viewer links, and promote or roll back to a version ID from an earlier receipt. Listing version history, downloading files, and exporting app data return [`space_unclaimed`](/errors/space_unclaimed) until someone claims the Space. Run [`sf spaces claim`](/cli/reference#sf-spaces-claim) in the publishing directory, sign in, then retry.
+Before claiming, you can publish updates, manage scoped viewer links, and promote or roll back to a version ID from an earlier receipt. Listing version history, downloading files, and exporting app data return [`space_unclaimed`](/errors/space_unclaimed) until someone claims the Space. Run [`sf spaces claim`](/cli/reference/spaces#sf-spaces-claim) in the publishing directory, sign in, then retry.
 
 ## The clock
 
@@ -114,7 +114,7 @@ After the claim finishes, the page says **&lt;space&gt; is yours.** and offers *
 
 The claim page lists those people and links under **Already Shared With** ("They will keep their access."). Claiming changes ownership, not who already has access.
 
-Two things can block a claim (via [`sf spaces claim`](/cli/reference#sf-spaces-claim) or [`claimSpace`](/api/reference/publishing/claimspace)). Claiming moves the Space into the team, so it counts against that team's Space limit like any other create; a team at its limit returns [`quota_exceeded`](/errors/quota_exceeded). Spacefast also re-checks the slug against the receiving team's namespace; a collision returns [`slug_unavailable`](/errors/slug_unavailable) and prompts you to pick a new one.
+Two things can block a claim (via [`sf spaces claim`](/cli/reference/spaces#sf-spaces-claim) or [`claimSpace`](/api/reference/publishing/claimspace)). Claiming moves the Space into the team, so it counts against that team's Space limit like any other create; a team at its limit returns [`quota_exceeded`](/errors/quota_exceeded). Spacefast also re-checks the slug against the receiving team's namespace; a collision returns [`slug_unavailable`](/errors/slug_unavailable) and prompts you to pick a new one.
 
 ## Keeping your agent publishing
 
@@ -128,7 +128,7 @@ For what a credential like this can and cannot do, see [what agents are allowed 
 
 ## Rotating the key
 
-If the key leaked, replace it with [`sf spaces key rotate`](/cli/reference#sf-spaces-key-rotate) or [`rotateSpaceKey`](/api/reference/publishing/rotatespacekey):
+If the key leaked, replace it with [`sf spaces key rotate`](/cli/reference/spaces#sf-spaces-key-rotate) or [`rotateSpaceKey`](/api/reference/publishing/rotatespacekey):
 
 ```bash
 sf spaces key rotate --space spc_9f2c1ab34d5e4f6789ab01cd23ef4567
@@ -138,7 +138,7 @@ You get a fresh `claim` receipt. The old key, its `url`, its claim link, and eve
 
 ## Checking on it
 
-Check live status and the claim deadline with [`sf status`](/cli/reference#sf-status):
+Check live status and the claim deadline with [`sf status`](/cli/reference/status#sf-status):
 
 ```bash
 sf status --include-claim-url

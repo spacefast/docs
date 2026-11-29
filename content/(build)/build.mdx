@@ -5,9 +5,11 @@ description: Build full-stack SpacePress apps, collections, SQL tables, server a
 
 Every Space starts with your files and grows into a full-stack app in one project. Start with HTML, a frontend framework, or `sf init` (which scaffolds a SpacePress app by default), then turn on database, Workers, email, storage, crons, and connectors as you need them.
 
-## SpacePress is built into every Space
+## Build with SpacePress
 
-SpacePress is Spacefast's full-stack TypeScript layer. Write your schema, queries, actions, jobs, and TSX pages in TypeScript under `sp/`. On publish, Spacefast compiles them to native WordPress and PHP with no Node.js server to manage.
+<Badge variant="warning">Labs</Badge>
+
+SpacePress is Spacefast's full-stack TypeScript layer. Your team needs SpacePress enabled to publish a SpacePress app. Write your schema, queries, actions, jobs, and TSX pages in TypeScript under `sp/`. On publish, Spacefast compiles them to native WordPress and PHP with no Node.js server to manage.
 
 Configure your Space in `spacefast.config.ts` with `defineConfig` from `spacefast/config`. You can declare app settings inline under `app` in `spacefast.config.ts` or in a standalone `spacepress.config.ts` beside it, but not both in the same project. `sf.jsonc` remains permanently supported as the JSON fallback; see [Configuration](/config-file).
 
@@ -51,18 +53,19 @@ Every capability publishes and rolls back with your Space's versions. Preview ch
 
 ## Local workflow and scaffolding
 
-Scaffold a SpacePress app, add owned starter recipes, validate offline, and publish:
+Create a SpacePress app with a contact form and check it locally:
 
 ```bash
 sf init my-space
+cd my-space
 sf add form
 sf check
-sf dev
-sf publish
 ```
 
-- [`sf init`](/cli/reference#sf-init-name) scaffolds a SpacePress `app` project by default (`spacefast.config.ts`, a `notes` collection, `sp/actions.ts`, and `sp/app/page.tsx`), or pass `--template static`, `next`, or `astro`. See [Starters and templates](/guides/starters).
-- [`sf add`](/cli/reference#sf-add-recipe-directory) writes plain source files you own and edit directly: `form` (contact table, mutation, and form), `shop` (native WooCommerce store, checkout block, and synced products), `auth` (Sign in with Spacefast and `/account`), or `ai-route` (streaming `functions/api/chat.ts` route).
-- [`sf check`](/cli/reference#sf-check-dir) validates `spacefast.config.ts` (or `sf.jsonc`), SpacePress schemas and handlers, routing rules, Worker routes, and scans publishable files for secrets in one offline pass.
-- [`sf dev`](/cli/reference#sf-dev) starts your framework dev server and runs `functions/` Workers locally. For a full local WordPress + SQLite server with live rebuilds on `sp/` edits, run `npx spacepress dev` or publish to a Spacefast preview channel.
+Follow [Build your first full-stack Space](/guides#build-your-first-full-stack-space) to set the recipient, publish the form, and check a submission.
+
+- [`sf init`](/cli/reference/init#sf-init-name) scaffolds a SpacePress `app` project by default (`spacefast.config.ts`, a `notes` collection, `sp/actions.ts`, and `sp/app/page.tsx`), or pass `--template static`, `next`, or `astro`. See [Starters and templates](/guides/starters).
+- [`sf add`](/cli/reference/add#sf-add-recipe-directory) writes plain source files you own and edit directly: `form` (contact table, mutation, and form), `shop` (native WooCommerce store, checkout block, and synced products), `auth` (Sign in with Spacefast and `/account`), or `ai-route` (streaming `functions/api/chat.ts` route).
+- [`sf check`](/cli/reference/check#sf-check-dir) validates `spacefast.config.ts` (or `sf.jsonc`), SpacePress schemas and handlers, routing rules, Worker routes, and scans publishable files for secrets in one offline pass.
+- [`sf dev`](/cli/reference/dev#sf-dev) starts your framework dev server and runs `functions/` Workers locally. For a full local WordPress + SQLite server with live rebuilds on `sp/` edits, run `npx spacepress dev` or publish to a Spacefast preview channel.
 - Moving an older Zero 0.8 or `zero.config.ts` Space? See [Migrating from Zero 0.8](/zero-migration).

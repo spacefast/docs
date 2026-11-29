@@ -125,7 +125,7 @@ All table and row endpoints require write access (`spaces:write`) and an authent
 
 When you need raw SQL, Spacefast mints a single-use phpMyAdmin sign-in URL and records the access in your Space's [activity log](/activity).
 
-Open **Database** for the Space in the dashboard and select **Open db console**. From the CLI:
+Open [**Database**](https://my.spacefast.com/?to=/:team/:space/database) for the Space in the dashboard and select **Open db console**. From the CLI:
 
 ```bash
 sf db console
@@ -187,4 +187,4 @@ sf db migrate
 | [`getSpaceDatabaseExportPage`](/api/reference/database/getspacedatabaseexportpage) | `GET /v1/spaces/{spaceId}/db/export/{table}` |
 | [`migrateSpaceDatabase`](/api/reference/database/migratespacedatabase) | `POST /v1/spaces/{spaceId}/db/migrate` |
 
-See [`sf db`](/cli/reference#sf-db-target) in the CLI reference for every subcommand and flag.
+See [`sf db`](/cli/reference/db#sf-db-target) in the CLI reference for every subcommand and flag.

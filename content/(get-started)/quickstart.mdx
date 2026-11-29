@@ -7,9 +7,11 @@ You can publish a folder of static files and get a live `space.fast` URL in one 
 
 ## Before you start
 
-You need a folder of built static files. Any framework's output directory works (`dist`, `out`, `build`, `public`). If you only have source, [`sf publish`](/cli/reference#sf-publish-dir) can build it for you; see [Frameworks and builds](/guides/frameworks).
+You need a folder of built static files. Any framework's output directory works (`dist`, `out`, `build`, `public`). If you only have source, [`sf publish`](/cli/reference/publish#sf-publish-dir) can build it for you; see [Frameworks and builds](/guides/frameworks).
 
-Don't want to install anything? Open [drop.fast](https://drop.fast) and drag a folder, a `.zip`, or a single `index.html` onto the window, or run `npx -y spacefast setup` from any terminal. No account needed to start. See [Drop](/publish#publish) or [Publish from Git](/git) (`push.fast`) for the browser and Git workflows.
+Don't want to install anything? Open [drop.fast](https://drop.fast) and drag a folder, a `.zip`, or a single `index.html` onto the window. No account needed to start. See [Drop](/publish#drop) or [Publish from Git](/git) (`push.fast`) for the browser and Git workflows.
+
+For interactive terminal setup, run [`npx -y spacefast setup`](/cli/reference/setup#sf-setup). The wizard signs you in and offers to install the CLI and agent tools before asking whether to publish.
 
 <Steps>
   <Step title="Install the CLI">
@@ -31,7 +33,7 @@ Don't want to install anything? Open [drop.fast](https://drop.fast) and drag a f
     sf login
     ```
 
-    [`sf login`](/cli/reference#sf-login) prints a code and opens your browser. Approve the request there. The CLI receives an API key that lasts 30 days and expires after 7 days without use. Confirm with [`sf whoami`](/cli/reference#sf-whoami).
+    [`sf login`](/cli/reference/login#sf-login) prints a code and opens your browser. Approve the request there. The CLI receives an API key that lasts 30 days and expires after 7 days without use. Confirm with [`sf whoami`](/cli/reference/whoami#sf-whoami).
 
     You can skip this step and publish anonymously. The claim link printed after the publish lets you attach the Space to your account later. An unclaimed Space serves for {{anonymous-ttlSeconds}} after creation or the latest publish that changes files, capped at {{anonymous-publishAbsoluteCapSeconds}} from creation.
 
@@ -62,16 +64,16 @@ Don't want to install anything? Open [drop.fast](https://drop.fast) and drag a f
   </Step>
   <Step title="Publish again, then roll back">
 
-    If you skipped sign-in, run [`sf spaces claim`](/cli/reference#sf-spaces-claim) in this directory first. It asks you to sign in and attach the Space to a team. [`sf versions list`](/cli/reference#sf-versions-list) and rollback by version number need a claimed Space.
+    If you skipped sign-in, run [`sf spaces claim`](/cli/reference/spaces#sf-spaces-claim) in this directory first. It asks you to sign in and attach the Space to a team. [`sf versions list`](/cli/reference/versions#sf-versions-list) and rollback by version number need a claimed Space.
 
-    Change a file and run [`sf publish`](/cli/reference#sf-publish-dir) (`sf publish ./dist`) again. Only changed files upload. You get `v2`, and `live` now points at it. The version URL for a retained `v1` still serves the old build.
+    Change a file and run [`sf publish`](/cli/reference/publish#sf-publish-dir) (`sf publish ./dist`) again. Only changed files upload. You get `v2`, and `live` now points at it. The version URL for a retained `v1` still serves the old build.
 
     ```bash
     sf versions list
     sf rollback v1
     ```
 
-    [`sf rollback`](/cli/reference#sf-rollback-version) puts `v1`'s files live without running a build. By default it applies your current rewrites, so the result is a new version. To put `v2` back, run [`sf promote`](/cli/reference#sf-promote-version) (`sf promote v2`).
+    [`sf rollback`](/cli/reference/rollback#sf-rollback-version) puts `v1`'s files live without running a build. By default it applies your current rewrites, so the result is a new version. To put `v2` back, run [`sf promote`](/cli/reference/promote#sf-promote-version) (`sf promote v2`).
 
   </Step>
   <Step title="Add your domain">
@@ -80,7 +82,7 @@ Don't want to install anything? Open [drop.fast](https://drop.fast) and drag a f
     sf domains add example.com --role primary
     ```
 
-    [`sf domains add`](/cli/reference#sf-domains-add-hostname) prints the DNS records to create at your DNS provider: a TXT record that proves you control the name, and A records that route traffic. Adding an apex also adds `www` and redirects it to the apex. Check progress with [`sf domains check`](/cli/reference#sf-domains-check-domain):
+    [`sf domains add`](/cli/reference/domains#sf-domains-add-hostname) prints the DNS records to create at your DNS provider: a TXT record that proves you control the name, and A records that route traffic. Adding an apex also adds `www` and redirects it to the apex. Check progress with [`sf domains check`](/cli/reference/domains#sf-domains-check-domain):
 
     ```bash
     sf domains check example.com
@@ -88,7 +90,7 @@ Don't want to install anything? Open [drop.fast](https://drop.fast) and drag a f
 
     Once the domain is `active`, the Live URL switches to `https://example.com`. The `space.fast` hostname keeps working. Details, states, and troubleshooting are in [Custom domains](/domains).
 
-    No domain yet? [`sf domains search`](/cli/reference#sf-domains-search-query) (`sf domains search "your idea"`) finds one, and [Register a domain](/domains/registration) walks you through buying it.
+    No domain yet? [`sf domains search`](/cli/reference/domains#sf-domains-search-query) (`sf domains search "your idea"`) finds one, and [Register a domain](/domains/registration) walks you through buying it.
 
   </Step>
 </Steps>
