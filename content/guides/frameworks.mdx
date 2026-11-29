@@ -5,7 +5,7 @@ description: Publish your framework's output directly, or hand Spacefast the sou
 
 Publish built output directly when you have it; Spacefast can build from source when you don't.
 
-## Two paths
+## Remote builds vs. prebuilt uploads
 
 **Publish the output.** You run the build, Spacefast takes the directory. This is the fast path and the recommended default. Your machine or your CI already has the toolchain warm, and failures show up where you can debug them. The publish itself is a file upload.
 
@@ -32,26 +32,25 @@ Detection uses this table for both paths. For a prebuilt static site, pass the o
 | --- | --- | --- | --- |
 | `vinext` | `vinext` dependency, unless the build script runs `next build`. If `next` is also installed, the build script must run `vinext build`, `vinext deploy`, or `vinext export` | `vinext build` | `dist/client` |
 | [Next.js, server-rendered](/guides/recipes/next) | `next` or `nextra` dependency on a supported release | `next build` | Run `sf publish` from the project root |
-| [Next.js, static export](/guides/recipes/next#the-output-directory) | Next.js configured with `output: "export"` | `next build` | `out` by default. Run `sf publish ./out --prebuilt` |
+| [Next.js, static export](/guides/recipes/next#output-directory) | Next.js configured with `output: "export"` | `next build` | `out` by default. Run `sf publish ./out --prebuilt` |
 | TanStack Start | `@tanstack/react-start` dependency | package script | `dist/client` |
-| Nuxt | `nuxt` dependency | `nuxt generate` | `.output/public` |
+| [Nuxt](/guides/recipes/nuxt) | `nuxt` dependency | `nuxt generate` | `.output/public` |
 | [Astro](/guides/recipes/astro) | `astro` dependency or `astro.config.*` | `astro build` | `dist` |
 | VitePress | `vitepress` dependency | `vitepress build docs` | `docs/.vitepress/dist` |
-| SvelteKit | `@sveltejs/kit` dependency | package script | `build` |
+| [SvelteKit](/guides/recipes/sveltekit) | `@sveltejs/kit` dependency | package script | `build` |
 | SolidStart | `@solidjs/start` dependency | `vinxi build` | `.output/public` |
 | Qwik | `@builder.io/qwik-city` dependency | package script | `dist` |
 | Gatsby | `gatsby` dependency | package script | `public` |
 | Remix | `@remix-run/dev` dependency | package script | `build/client` |
-| Docusaurus | `@docusaurus/core` dependency | package script | `build` |
+| [Docusaurus](/guides/recipes/docusaurus) | `@docusaurus/core` dependency | package script | `build` |
 | RedwoodJS | `@redwoodjs/core` dependency or `redwood.toml` | `redwood build web` | `web/dist` |
 | Angular | `@angular/cli` dependency or `angular.json` | `ng build` | `dist` |
 | Ember | `ember-cli` dependency or `ember-cli-build.js` | `ember build` | `dist` |
 | Gridsome | `gridsome` dependency or `gridsome.config.js` | `gridsome build` | `dist` |
-| Eleventy | `@11ty/eleventy` dependency or `.eleventy.js`, `eleventy.config.*` | `eleventy` | `_site` |
 | Hexo | `hexo` dependency | `hexo generate` | `public` |
 | [Vite](/guides/recipes/vite) | `vite` dependency or `vite.config.*` | `vite build` | `dist` |
 | Zola | `config.toml` plus a `templates` directory | `zola build` | `public` |
-| Hugo | `hugo.toml` or `config.toml` | `hugo` | `public` |
+| [Hugo](/guides/recipes/hugo) | `hugo.toml` or `config.toml` | `hugo` | `public` |
 | Jekyll | `_config.yml`, `_config.yaml`, or `_config.toml` | `bundle exec jekyll build --config <detected config>` | `_site`, or `destination` from the config |
 | MkDocs | `mkdocs.yml` or `mkdocs.yaml` | `mkdocs build` | `site` |
 | Sphinx | `conf.py` | `sphinx-build -M html . _build` | `_build/html` |

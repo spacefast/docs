@@ -1,33 +1,31 @@
 ---
 title: IP ranges
-description: Use the DNS addresses Spacefast returns and account for changing outbound addresses.
+description: Understand Spacefast inbound Anycast addresses, shared outbound origin pools, and Workers outbound networking.
 ---
 
-Copy the DNS records Spacefast gives you for your hostname. Inbound addresses route visitors to the edge; they do not identify the server running your Space.
+Spacefast uses separate IP addresses for inbound visitor traffic and outbound connections from origin servers. When a domain uses [Spacefast DNS](/domains/dns), Spacefast configures inbound routing records automatically; on external DNS, copy the exact records Spacefast returns for your hostname. Inbound addresses route visitors to the edge and never identify the physical server running your Space.
 
-## Inbound traffic
+## Inbound addresses
 
-Spacefast uses an Anycast network. The same published address can send visitors to different edge locations, usually near the requester, before a request reaches the origin.
+Spacefast routes inbound traffic through an Anycast network, connecting visitors to a nearby edge location even when your Space's origin sits in another region. The DNS addresses returned for your domain are edge load-balancer addresses, not individual origin server addresses.
 
-Connect a domain through the [custom domain flow](/domains). The CLI and dashboard return the required address and verification records. Use those exact values, including the hostname on each record.
-
-The default inbound load-balancer range is `192.0.79.128/26`, but the addresses for your hostname can differ. Do not select an address from that range yourself or copy one from another Space. Spacefast obtains the addresses for your setup.
+Connect a custom domain through the [custom domain flow](/domains). The CLI and dashboard return the exact required address and verification records:
 
 ```bash
 sf domains add example.com --space my-site
 sf domains diagnostics example.com --space my-site
 ```
 
-## Outbound connections
+The default inbound load-balancer CIDR range is `192.0.79.128/26`, but the approved addresses for your hostname can differ. Never pick an address from that range manually or copy one from another Space. Always use the addresses Spacefast supplies for your setup.
 
-A request your Space's origin makes to an external service uses an origin pool's outbound address. That address can change after [automated failover](/infrastructure/automated-failover), relocation, or replacement of the underlying site.
+## Outbound origin connections
 
-Functions workers are different: they send from Cloudflare's shared network, so an allowlist built on the origin pool does not cover them. See [Functions outbound HTTP](/functions#outbound-http).
+When your Space's origin makes an outbound connection to an external API or database, it uses the outbound address of its current origin server. That address is not permanent. It can change during [automated failover](/infrastructure/automated-failover), automatic server migration, or when a cloned or recreated Space lands on another server.
 
-Outbound addresses can be shared with other sites. An IP allowlist covering a complete infra range does not authenticate your application, and a single observed address is not a stable integration contract. Use the external service's authentication mechanism. If it also requires an IP allowlist, contact Spacefast support to discuss the requirement before depending on a fixed address.
+[Workers](/functions#outbound-http) run separately and make outbound requests from Cloudflare's shared network, so an allowlist built around origin server addresses never covers Workers.
 
-## Keep DNS and location separate
+Outbound origin ranges are shared with other sites on the same infra. Adding an entire infra range to an allowlist does not authenticate your Space, and pinning a single observed IP breaks as soon as failover or relocation occurs. Authenticate outbound requests with API keys, signed tokens, or mutual TLS instead. If an external provider strictly requires an IP allowlist, contact Spacefast support before relying on any fixed address.
 
-A public DNS lookup tells you where to send inbound traffic. It does not reveal a permanent origin location or the address an outbound connection will use. Changing DNS is not how you select an origin region.
+## Keep DNS and origin location separate
 
-<WpCloudDocs title="IP ranges" href="https://wp.cloud/docs/infrastructure/ip-ranges/" />
+A public DNS lookup shows where inbound traffic enters the edge network. It does not reveal a permanent origin location or the outbound IP address your Space uses, and changing DNS does not move an origin region.

@@ -68,7 +68,7 @@ export default defineConfig({
 
 The full rules for build detection are on [Frameworks and builds](/guides/frameworks).
 
-## What doesn't
+## What does not carry over
 
 - **Netlify Functions and edge functions.** Move request handling to a [Functions](/functions) route or a supported framework's server. Edge functions are flagged at publish.
 - **`netlify-cdn-cache-control`** is rejected with `header_cdn_cache_unsupported`. Spacefast manages shared caching; `Cache-Control` still applies to browsers. See [Caching](/caching).

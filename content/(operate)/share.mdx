@@ -260,9 +260,15 @@ Register an OAuth app on your team with [`sf oauth-apps create`](/cli/reference/
 sf oauth-apps create \
   --name "Guestbook" \
   --redirect-uri https://my-space.space.fast/auth/callback
+sf oauth-apps list
+sf oauth-apps inspect <client-id>
+sf oauth-apps update <client-id> --name "Guestbook Prod"
+sf oauth-apps delete <client-id>
 ```
 
-Apps are public by default and use PKCE from the browser. Pass `--confidential` only for a server-side app; its client secret prints once, and you can rotate it with [`sf oauth-apps secret rotate`](/cli/reference/oauth-apps#sf-oauth-apps-secret-rotate-app). Run [`sf oauth-apps inspect`](/cli/reference/oauth-apps#sf-oauth-apps-inspect-app) to read the app's OpenID Connect endpoints and redirect URIs.
+Apps are public by default and run an OpenID Connect authorization code flow with PKCE (`openid`, `profile`, and `email` scopes). Pass `--confidential` only for a server-side app; its client secret prints once, and you can rotate it with [`sf oauth-apps secret rotate`](/cli/reference/oauth-apps#sf-oauth-apps-secret-rotate-app). Run [`sf oauth-apps inspect`](/cli/reference/oauth-apps#sf-oauth-apps-inspect-app) to read the app's OpenID Connect endpoints (`https://api.spacefast.com/v1/auth/oauth2/authorize`, `https://api.spacefast.com/v1/auth/oauth2/token`) and redirect URIs.
+
+Building a [SpacePress](/build) app? You do not need to register a separate OAuth app: link visitors directly to `/__spacefast/sign-in?return=/path/` (or scaffold it with `sf add auth`). See [App users and sign-in](/users).
 
 ## What a visitor sees
 
@@ -306,3 +312,9 @@ The same card holds two team-wide switches:
 - **Hide from search engines**: every Space in the team serves `noindex` on its live hostnames, overriding the Space's own setting. It stays on while **Private spaces only** is on.
 
 Only team owners and admins can change these switches, and only from the dashboard. For team-wide visibility audits and bulk lock-down on Enterprise plans, see [Security and trust](/security).
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="share-update" />
+
+<InterfaceExamples id="sso-oauth-app" />

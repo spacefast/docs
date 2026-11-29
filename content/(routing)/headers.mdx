@@ -64,7 +64,7 @@ If both `_headers` and project configuration define the same header for a path, 
 - **Raw pathname matching**: Header matchers cannot include a port and match the raw pathname, so they are sensitive to trailing slashes.
 - **Requested URL**: Header rules match the URL the visitor requested, not the target path an internal rewrite served.
 - **Pattern grammar**: `*` matches a splat and `:name` matches one segment; regular expressions are not supported.
-- **Edge placement**: By default, your Space applies header rules at origin. Setting `config.placement.edge` to `true` moves eligible header rules to the edge on the next publish (see [Traffic Rules](/redirects#place-redirects-and-headers-at-the-edge)).
+- **Edge placement**: By default, your Space applies header rules at origin. Setting `config.placement.edge` to `true` moves eligible header rules to the edge on the next publish (see [Traffic Rules and firewall](/traffic-rules#place-redirects-and-headers-at-the-edge)).
 
 ## Reserved and restricted headers
 
@@ -80,11 +80,29 @@ Header names must match `^[A-Za-z0-9-]+$`. Publish rejects platform-owned and tr
 
 Spacefast rejects `Basic-Auth` first, redacts it from diagnostics, and strips it from compiled rules so credentials never reach logs. For access control, use [Spacefast Share](/share).
 
-## Caching and security headers
+## Security, CORS, and caching headers
 
-You can set `Cache-Control`, which emits a `header_cache_control_platform_managed` warning at publish. Your `Cache-Control` value applies to browser responses, while shared edge caching stays platform-managed. To skip the edge cache for specific paths, add a `cache.bypass` rule instead. See [Caching](/caching).
+You can set `Cache-Control`, which emits a `header_cache_control_platform_managed` warning at publish. Your `Cache-Control` value applies to browser responses, while shared edge caching stays platform-managed. To skip the edge cache for specific paths, add a `cache.bypass` rule in [Traffic Rules](/traffic-rules) instead. See [Caching](/caching).
 
-For recommended `Content-Security-Policy`, `X-Frame-Options`, `Referrer-Policy`, and other security header setups, see [HTTP and security headers](/infrastructure/http-security-headers).
+| Header | Purpose | Can your Space set it? |
+| --- | --- | --- |
+| `Content-Security-Policy` | Restricts which origins can load scripts, frames, fonts, and other resources | Yes, test carefully |
+| `Access-Control-Allow-Origin` | Names the origin whose browser code may read a cross-origin response | Yes |
+| `Access-Control-Allow-Headers` | Lists request headers permitted by a CORS preflight response | Yes |
+| `Access-Control-Allow-Methods` | Lists HTTP methods permitted by a CORS preflight response | Yes |
+| `Access-Control-Allow-Credentials` | Tells browsers whether frontend code may read a credentialed cross-origin response | Yes |
+| `Access-Control-Expose-Headers` | Lists response headers readable by cross-origin frontend code | Yes |
+| `X-Frame-Options` | Restricts framing to prevent unwanted embeds | Yes, on Space routes |
+| `X-Content-Type-Options` | Set `nosniff` to prevent browsers from guessing a different MIME type | Yes |
+| `Referrer-Policy` | Controls how much referrer information accompanies outgoing requests | Yes |
+| `X-Robots-Tag` | Controls search-engine indexing at the HTTP header level | Yes |
+| `X-XSS-Protection` | Legacy browser filter; rely on a tested `Content-Security-Policy` instead | Yes, rarely needed |
+| `Strict-Transport-Security` | Forces HTTPS in browsers. Platform-managed; authored rules cannot replace it | Platform-managed |
+| `Cache-Control` | Controls browser caching while shared caching follows [Caching](/caching) | Yes, with caching rules |
+
+- **HSTS:** Spacefast sends the base `Strict-Transport-Security` header automatically. Never enable `includeSubDomains` or `preload` elsewhere until every current and future subdomain serves HTTPS, because browsers cache HSTS policies long after configuration changes.
+- **CORS:** Test from the real requesting browser origin and verify `OPTIONS` preflight responses (a passing `curl` check does not prove browser JavaScript can read the response). Avoid reflecting arbitrary origins when `Access-Control-Allow-Credentials: true` is active.
+- **Content Security Policy:** Start with `Content-Security-Policy-Report-Only`, check console violations across forms, embeds, analytics, login, and payment flows, and retest whenever third-party scripts change.
 
 ## Inspect headers locally and live
 
@@ -94,12 +112,12 @@ Check which custom header rules match a URL in your local build output before pr
 sf routing inspect --routing ./dist --url https://example.com/downloads/file.zip
 ```
 
-Replace `./dist` with your publish root and repeat `--url` for multiple paths. `sf routing inspect` shows compiled custom header rules, not runtime defaults or managed edge cache headers.
+Replace `./dist` with your publish root and repeat `--url` to check multiple paths. `sf routing inspect` shows compiled custom header rules, not runtime defaults or managed edge cache headers.
 
-To check live runtime headers after publishing, run `curl -I`:
+To check live runtime headers after publishing, run `curl -sS -D - -o /dev/null` while logged out so session cookies do not alter caching, clear caches after edits, and repeat the request to verify both origin and Edge Cache responses:
 
 ```bash
-curl -sI https://my-space.space.fast/downloads/file.zip
+curl -sS -D - -o /dev/null https://my-space.space.fast/downloads/file.zip
 ```
 
 Private previews always return `Cache-Control: private, no-store`, so test live edge caching on a public live URL. See [Testing before promotion](/caching#testing-before-promotion).
@@ -113,9 +131,13 @@ Private previews always return `Cache-Control: private, no-store`, so test live 
 | `_headers` file size | 2 MiB | Read cap |
 | `sf.jsonc` file size | 256 KiB | Error |
 
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="routing-summary" />
+
 ## Next steps
 
-- [HTTP and security headers](/infrastructure/http-security-headers): security policy examples and browser checks
 - [Caching](/caching): default edge and browser cache policies
-- [Redirects and rewrites](/redirects): path redirects, proxies, and Traffic Rules
+- [Redirects and rewrites](/redirects): path redirects, proxies, and SPA fallback
+- [Traffic Rules and firewall](/traffic-rules): edge firewall, cache bypass, and edge placement
 - [`sf routing inspect` CLI reference](/cli/reference/routing#sf-routing-inspect): full inspection options

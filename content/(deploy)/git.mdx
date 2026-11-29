@@ -134,7 +134,7 @@ sf git build --space docs --ref main --target production --wait
 
 The platform builds your repository and publishes the output. It detects the framework and fills in the commands, so an unconfigured repository usually works.
 
-Detected presets include Astro, Next, Nuxt, SvelteKit, Remix, TanStack Start, Vite, Solid Start, Qwik, Angular, Ember, Gatsby, Docusaurus, Eleventy, VitePress, Nextra, Hugo, Jekyll, Zola, MkDocs, and Sphinx. See [Frameworks and builds](/guides/frameworks).
+Detected presets include Astro, Next, Nuxt, SvelteKit, Remix, TanStack Start, Vite, Solid Start, Qwik, Angular, Ember, Gatsby, Docusaurus, VitePress, Nextra, Hugo, Jekyll, Zola, MkDocs, and Sphinx. See [Frameworks and builds](/guides/frameworks).
 
 Repository builds read `spacefast.config.ts` in the isolated build environment. Override build settings there or on the connection. `sf.jsonc` remains supported; TypeScript takes precedence when both files exist. See [Project configuration](/config-file) for imports, migration, and file precedence.
 
@@ -194,7 +194,22 @@ sf git github repos <installation> --space docs
 
 `sf git update` takes `--clear-credential` to remove a stored token, and passing it together with `--credential` is a validation error. `sf git disconnect` confirms first. Disconnecting stops pushes from building the Space. What is already published stays live and your domains do not move. The repository itself is untouched.
 
-## Two connection-type vocabularies
+## Source workspaces and GitHub export
+
+When an agent or tool needs to edit a Space's hosted Git repository without cloning it locally, use **Source Workspaces** over the API (no external Git repository required):
+
+| Operation | Route | What it does |
+| --- | --- | --- |
+| [`createSpaceSourceWorkspace`](/api/reference/git/createspacesourceworkspace) | `POST /v1/spaces/{spaceId}/source/workspaces` | Open a durable server-side workspace (pass a unique `operationId` to make retries safe) |
+| [`listSpaceSourceWorkspaces`](/api/reference/git/listspacesourceworkspaces) / [`getSpaceSourceWorkspaceStatus`](/api/reference/git/getspacesourceworkspacestatus) | `GET /v1/spaces/{spaceId}/source/workspaces` (`/{workspaceId}`) | List open workspaces or inspect changed, staged, and conflicted paths |
+| [`editSpaceSourceWorkspaceFiles`](/api/reference/git/editspacesourceworkspacefiles) / [`restoreSpaceSourceWorkspaceFiles`](/api/reference/git/restorespacesourceworkspacefiles) | `POST .../workspaces/{workspaceId}/files` (`/restore`) | Write, delete, or restore files inside the workspace |
+| [`stageSpaceSourceWorkspaceChanges`](/api/reference/git/stagespacesourceworkspacechanges) / [`unstageSpaceSourceWorkspaceChanges`](/api/reference/git/unstagespacesourceworkspacechanges) | `POST .../workspaces/{workspaceId}/stage` (`/unstage`) | Stage or unstage paths for the next commit |
+| [`getSpaceSourceWorkspaceDiff`](/api/reference/git/getspacesourceworkspacediff) / [`getSpaceSourceWorkspaceConflicts`](/api/reference/git/getspacesourceworkspaceconflicts) / [`resolveSpaceSourceWorkspaceConflicts`](/api/reference/git/resolvespacesourceworkspaceconflicts) | `GET .../diff`, `GET .../conflicts`, `POST .../resolve-conflicts` | Inspect diffs and resolve merge conflicts before committing |
+| [`commitSpaceSourceWorkspaceChanges`](/api/reference/git/commitspacesourceworkspacechanges) / [`syncSpaceSourceWorkspace`](/api/reference/git/syncspacesourceworkspace) / [`prepareSpaceSourceWorkspaceUndo`](/api/reference/git/preparespacesourceworkspaceundo) / [`closeSpaceSourceWorkspace`](/api/reference/git/closespacesourceworkspace) | `POST .../commit`, `/sync`, `/undo`, `/close` | Commit changes, sync with upstream, prepare an undo, or close the workspace |
+
+To move a Space that started on Spacefast's hosted Git remote into GitHub later, call [`createSpaceGithubExport`](/api/reference/git/createspacegithubexport) (`POST /v1/spaces/{spaceId}/source/github-export`). It copies the hosted Git history into an empty GitHub repository and connects that repository as the Space's source while retaining the original hosted history.
+
+## Connection types for git vs. source commands
 
 The exact values each command family uses:
 
@@ -204,3 +219,6 @@ The exact values each command family uses:
 | [`sf source list`](/cli/reference/source#sf-source-list), [`sf source cat`](/cli/reference/source#sf-source-cat-path), [`sf source diff`](/cli/reference/source#sf-source-diff), [`sf source branch`](/cli/reference/source#sf-source-branch), [`sf source merge`](/cli/reference/source#sf-source-merge-source-target), [`sf source tags list`](/cli/reference/source#sf-source-tags-list), [`sf source commits list`](/cli/reference/source#sf-source-commits-list) | `remote`, `push`, `import` | `remote` is the same thing as `connected`, `push` the same as `hosted`, and `import` is a one-off import remote |
 
 `--connection-type` defaults to `connected` on the `git` commands and to `remote` on most `source` commands. See the full flag lists under [`sf git`](/cli/reference/git#sf-git) and [`sf source list`](/cli/reference/source#sf-source-list).
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="git-connect" />

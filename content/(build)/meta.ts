@@ -8,6 +8,7 @@ export default defineMeta({
     "collections",
     "actions",
     "database",
+    "users",
     "wordpress",
     "functions",
     "email",
@@ -15,6 +16,5 @@ export default defineMeta({
     "crons",
     "environment-variables",
     "connectors",
-    "zero-migration",
   ],
 });

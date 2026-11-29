@@ -5,11 +5,11 @@ description: Build an Astro Space and publish dist, with optional config and dev
 
 Astro is detected by its `astro` dependency, or by an `astro.config` file in `.mjs`, `.js`, `.ts`, `.cjs`, `.mts`, or `.cts`.
 
-## What to build
+## Build command
 
 The default `astro build`. Spacefast uses that command when your `package.json` has no `build` script of its own.
 
-## The output directory
+## Output directory
 
 `dist`.
 
@@ -19,14 +19,52 @@ The default `astro build`. Spacefast uses that command when your `package.json` 
 sf publish
 ```
 
-That detects Astro, installs dependencies, runs the build, and uploads `dist`. If you would rather build yourself:
+That detects Astro, installs dependencies, runs `astro build`, and uploads `dist`. To build locally and upload the output directly:
 
 ```bash
 npm run build
 sf publish ./dist --prebuilt
 ```
 
-## What the receipt shows
+## Move an existing Astro site to Spacefast
+
+Follow these mechanical steps to move an Astro project off Vercel, Netlify, or Cloudflare:
+
+1. **Remove the old platform adapter** (`@astrojs/vercel`, `@astrojs/netlify`, or `@astrojs/cloudflare`) from `package.json` and `astro.config.*`:
+
+```bash
+npm uninstall @astrojs/vercel @astrojs/netlify @astrojs/cloudflare
+```
+
+2. **Choose static or server-rendered output:**
+   - **Static site (default):** remove `output: "server"` and `adapter` from `astro.config.mjs`. `astro build` emits static HTML into `dist`.
+   - **Server-rendered (SSR) routes:** install `@spacefast/astro` and set the Spacefast adapter (requires Astro 6 or newer; `sharp` runs at build time only):
+
+```bash
+npm install @spacefast/astro
+```
+
+```js astro.config.mjs
+import { defineConfig } from "astro/config";
+import spacefastAstroAdapter from "@spacefast/astro/adapter";
+
+export default defineConfig({
+  output: "server",
+  adapter: spacefastAstroAdapter(),
+});
+```
+
+3. **Move redirects, headers, and env vars:** keep redirects and headers in `spacefast.config.ts` (Spacefast also imports existing `vercel.json`, `netlify.toml`, `_redirects`, and `_headers`). Set required build variables with `sf env set KEY value`.
+4. **Build and publish:**
+
+```bash
+npm run build
+sf publish ./dist --prebuilt
+```
+
+Or run `sf publish` to let Spacefast build remotely. If you added `spacefast.config.ts` or routing files, run `sf check` first to validate them. New Spaces start private: open the returned access link, or change access with [Spacefast Share](/share).
+
+## Publish receipt
 
 ```text
 Published: https://quiet-harbor.space.fast
@@ -62,7 +100,7 @@ export default defineConfig({
 });
 ```
 
-## The gotcha
+## Routing validation (`failOnRoutingError`)
 
 The integration's `failOnRoutingError` defaults to `true`. A malformed line in `_redirects` or `_headers` stops `astro build` with an error instead of shipping a Space whose routing silently fails. This means adding the integration can break a build that used to pass. Set `failOnRoutingError: false` to downgrade it to a log line while you fix the file.
 

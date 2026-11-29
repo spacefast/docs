@@ -7,7 +7,7 @@ A folder can be published from the CLI, dashboard, or API, and the receipt it re
 
 Only have a public website URL? [Copy the website](/guides/migrate) to Spacefast instead.
 
-## The mental model
+## How publishing works
 
 One publish is four steps.
 
@@ -58,7 +58,7 @@ curl -X POST https://api.spacefast.com/v1/publish \
 
 **Drop** takes a folder, a `.zip`, or a single `index.html`. Drag it onto [drop.fast](https://drop.fast), or select **Choose a folder** or **Choose files**.
 
-- **Signed out:** Use **Anonymous drop**. Save the [claim link](/agents/anonymous-and-claim#claim-it) to keep the Space.
+- **Signed out:** Use **Anonymous drop**. Save the [claim link](/agents/anonymous-and-claim#claim-an-anonymous-space) to keep the Space.
 - **Signed in:** Pick a **Team** and a **Destination**. For an **Existing space**, choose **Add & update** or **Replace all**.
 
 Progress runs **Prepare → Upload → Build → Go live**.
@@ -67,7 +67,7 @@ Progress runs **Prepare → Upload → Build → Go live**.
 
 Publishing walks the directory and builds a manifest. Three things can happen to a path.
 
-### Dropped without complaint
+### Ignored files
 
 Some paths are dropped and counted instead of failing the publish. Exact names at any depth:
 
@@ -116,7 +116,7 @@ The file count is a platform ceiling, and every claimed plan gets the same 100,0
 
 Every plan publishes every file type. A PDF, a video, or a zip lands in the version like an HTML page does; only the size and count table above applies.
 
-## Only changed bytes travel
+## Incremental uploads
 
 Every declared file carries a `sha256`. The server compares your declaration against the version you are replacing, keeps the bytes it already has, and asks for the rest. The upload instructions come with a `summary` counting exactly that:
 
@@ -133,7 +133,7 @@ Deleting a file means leaving it out of the declaration. There is no delete list
 
 `sf publish` defaults to `snapshot`. `POST /v1/publish` defaults to `additive`. Set it with `--publish-mode` or the `publishMode` field, and in the dashboard Drop it is the **Add & update** and **Replace all** choice.
 
-## Nothing changed
+## No-op publishes
 
 If your declaration reproduces the live version byte for byte, no version is created. The response comes back with a null version ID and one info diagnostic:
 
@@ -145,7 +145,7 @@ That diagnostic is the only signal. There is no separate boolean.
 
 A file declared without a `sha256` can't be shown to be unchanged, so a manifest missing any hash always creates a new version.
 
-## Waiting, or not
+## Synchronous vs. asynchronous publishes
 
 A publish holds one HTTP request open while the work runs, up to a 240-second ceiling. Past that the receipt degrades to `next.action` of `poll` and the work carries on in the background. You did not lose the publish.
 
@@ -216,6 +216,11 @@ An archive that needs a build returns a receipt with a `build` object and `next.
 | `space_selection_conflict` | You passed both a Space and a creation-only flag such as `--access` | Drop the creation flag |
 
 Every code, and whether to retry it, is on [Error codes](/api/errors).
+
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="publish" />
 
 ## Next steps
 

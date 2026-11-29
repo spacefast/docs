@@ -1,11 +1,9 @@
 ---
 title: Team Memories
 description: Save lasting team and Space facts that connected agents read before they work
-sidebar:
-  badge: Labs
 ---
 
-<Badge variant="warning">Labs</Badge>
+<StatusBadge status="labs" note="Team Memories is available in Labs. Join the waitlist in Team settings → Labs to enable it for your team." />
 
 Team Memories stores durable facts, decisions, conventions, and preferences so every connected agent on your team reads them before creating or editing a Space. Memories is a [Labs](/labs) feature you join from team settings.
 
@@ -62,3 +60,7 @@ All paths below start with `/v1/teams/{teamId}`. See the [OpenAPI specification]
 | `DELETE /memories/{memoryId}` | [`deleteTeamMemory`](/api/reference/teams/deleteteammemory) | Permanently delete a memory (owners and admins with `teams:write`; refused for agent grants) |
 
 Memory reads require `spaces:read`. Creating, updating, and archiving memories require `spaces:write`. Agents archive stale memories (`archived: true`) instead of deleting them; permanent deletion requires `teams:write` and returns `authorization_level_not_allowed` for agent grants.
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="team-memories-create" />

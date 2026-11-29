@@ -99,6 +99,8 @@ Personal alerts (such as comment replies, mentions, and access requests) appear 
 - [`getNotificationUnreadCount`](/api/reference/account/getnotificationunreadcount) (`GET /v1/notifications/unread-count`): read the unread badge count.
 - [`markNotificationsRead`](/api/reference/account/marknotificationsread) (`POST /v1/notifications/read`): mark selected notifications, or all notifications, as read.
 
+To push Spacefast events (publishes, builds, domains, access changes) directly to your own HTTP endpoint in real time, configure [Webhooks](/api/webhooks).
+
 ## API operations
 
 | Operation | Route |
@@ -109,3 +111,7 @@ Personal alerts (such as comment replies, mentions, and access requests) appear 
 | [`createTeamActivityExport`](/api/reference/activity/createteamactivityexport) | `POST /v1/teams/{teamId}/activity/exports` |
 | [`getTeamActivityExport`](/api/reference/activity/getteamactivityexport) | `GET /v1/teams/{teamId}/activity/exports/{exportId}` |
 | [`downloadTeamActivityExport`](/api/reference/activity/downloadteamactivityexport) | `GET /v1/teams/{teamId}/activity/exports/{exportId}/download` |
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="activity-list" />

@@ -86,7 +86,7 @@ A Spacefast cron is a scheduled `GET` against a path on your own Space, like a V
 
 Older releases have known security vulnerabilities, so they are refused before anything builds, with the version to upgrade to (matching OpenNext 1.20.17). The [Next.js recipe](/guides/recipes/next) has the details and the static export fallback.
 
-## What doesn't
+## What does not carry over
 
 - **Vercel functions** are flagged at publish. Move request handling to a [Functions](/functions) route or a supported framework's server.
 - **The `.vercel` folder** is dropped at publish, along with `node_modules` and `.env` files. See [what gets uploaded](/publish#what-gets-uploaded).

@@ -1,30 +1,41 @@
 ---
 title: Origin and edge servers
-description: How requests reach the edge, use the cache, and continue to the origin.
+description: How requests reach the edge, use the cache, and continue to the origin across Spacefast's global network.
 ---
 
-The edge receives requests close to your visitors. The origin stores Space data and handles requests the edge cannot answer from cache.
+Edge servers receive visitor requests close to the requester and serve eligible cached responses. Origin servers hold your Space's current files, settings, and database, and produce uncached responses. A Space's origin location does not determine the DNS address or the edge location a visitor reaches.
 
-## A request through Spacefast
+## How a request flows
 
-1. Your hostname resolves to an Anycast address. Network routing takes the visitor to an edge location.
-2. The edge applies traffic protections and can return an eligible cached response.
-3. A request that needs the origin continues there. Spacefast serves the published files or runs the application behavior the request needs.
+1. Your hostname resolves to an Anycast address. Network routing takes the visitor to a nearby edge location, where a load balancer checks traffic protections and Edge Cache.
+2. When Edge Cache holds an eligible response, the edge returns it immediately without contacting the origin.
+3. Requests that miss or bypass Edge Cache continue to the Space's origin data center. Each origin server is self-sufficient: the application runtime, files, database, and object cache run together on the same server so uncached dynamic requests avoid extra remote hops.
 
-Edge Cache and origin caching are separate layers. A cache hit at the edge avoids an origin request. An origin cache hit can avoid running WordPress again. See [Caching](/caching) for Spacefast's response and invalidation rules.
+Origin Page Cache and Edge Cache are separate layers, but Page Cache lifetime and bypass rules influence which responses can be stored at the edge and for how long. An eligible origin response can be cached for subsequent visitors at both layers. See [Caching](/caching) for Spacefast's response and invalidation rules.
 
-## Origin regions
+## Origin regions and network locations
 
-Spacefast's origin datacenters are in {{plan-datacenters}}, with edge locations across more regions. The public IP address does not identify the physical origin.
+Spacefast's origin data centers sit in {{plan-datacenters}}, paired with edge locations worldwide. An origin data center can also serve as an edge location for Spaces whose origin lives in another region.
 
-Spacefast manages Space placement. An origin preference is a provisioning choice, not a per-request routing rule or a Spacefast setting for moving an existing Space. Spacefast can relocate Spaces for platform health and performance, and [failover](/infrastructure/automated-failover) can temporarily change the active origin.
+| City | Code | Role |
+| --- | --- | --- |
+| Amsterdam | `AMS` | Origin and edge |
+| Ashburn | `DCA` | Origin and edge |
+| Dallas | `DFW` | Origin and edge |
+| Los Angeles | `BUR` | Origin and edge |
+| Atlanta, Chicago, Denver, Miami, New Jersey, New York, San Jose, Seattle, Toronto | `ATL`, `MDW`, `DEN`, `MIA`, `EWR`, `JFK`, `SJC`, `SEA`, `YYZ` | Edge |
+| Frankfurt, London, Madrid, Milan, Paris, Stockholm, Vienna | `HHN`, `LHR`, `MAD`, `MXP`, `CDG`, `ARN`, `VIE` | Edge |
+| Hong Kong, Mumbai, Osaka, Singapore, Sydney, Tokyo | `HKG`, `BOM`, `KIX`, `SIN`, `SYD`, `NRT` | Edge |
+| Johannesburg, Santiago, São Paulo | `JNB`, `SCL`, `GRU` | Edge |
 
-Space replicas can span the United States and the European Union. Do not infer a data-residency guarantee from an origin location, a DNS answer, or the edge that served one request.
+Network capacity and available locations can change over time. The public DNS address does not identify a Space's physical origin server.
+
+Spacefast manages Space placement. An origin preference is chosen at creation time, not changed in place on an existing Space, and is not a per-request routing rule. Spacefast can relocate Spaces between server pools for hardware replacement, capacity balance, or performance, and [automated failover](/infrastructure/automated-failover) can temporarily shift the active origin.
+
+Space replicas can span the United States and the European Union. Do not infer a single-region data-residency guarantee from an origin preference, a DNS answer, or the edge that served one request.
 
 ## Where request logs appear
 
-[Edge request logs](/infrastructure/edge-request-logs) include requests handled at the edge, including cache hits and security challenges that never reach the origin. [Access and runtime logs](/logs) cover origin requests and application output.
+[Edge request logs](/logs#edge-request-logs) record requests handled at the edge, including cache hits, rate limits, and security challenges that never reach the origin. [Access and runtime logs](/logs) record requests that reach the origin along with application output.
 
-Use [Stats](/stats) to inspect traffic trends. A missing origin log entry does not mean the edge never received the request.
-
-<WpCloudDocs title="Origin and edge servers" href="https://wp.cloud/docs/infrastructure/origin-edge-servers/" />
+Use [Stats](/stats) for aggregated traffic trends across both layers. A missing origin log entry does not mean the edge never received the request.

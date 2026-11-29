@@ -1,26 +1,30 @@
 ---
 title: Automated failover
-description: How regional replicas keep Spaces available when an origin fails.
+description: How real-time regional replication and graceful cache failover keep Spaces available when an origin fails.
 ---
 
-Spaces run on infra with primary and secondary origin servers in different geographic data centers. Spacefast continuously replicates Space data between them and can move traffic when the primary server or its data center becomes unavailable.
+Every Space runs on infra with primary and secondary origin servers in different geographic data centers. Real-time replication keeps the two servers synchronized so Spacefast can shift traffic automatically if the primary server or its data center becomes unavailable.
 
-## What happens during failover
+## Real-time replication
 
-Spacefast monitors origin health and performance. When a failure requires a switch, it redirects traffic to the secondary origin. Once the primary is restored, traffic returns to it automatically.
+The primary and secondary origin servers mirror each other, running the same software with synchronized data for every Space on the pool. Spacefast continuously replicates Space data from primary to secondary in real time.
 
-You do not need to republish your Space or change its DNS records. The public address reaches the [edge network](/infrastructure/origin-edge-servers), which routes requests to the active origin.
+Keeping the two copies in separate geographic data centers protects Spaces from localized hardware failures or data-center outages.
 
-The active origin location and outbound IP address can change during a switch. Do not use either as a permanent identifier for your Space. See [IP ranges](/infrastructure/ip-ranges) before connecting an external service that requires an IP allowlist.
+## Monitoring and traffic failover
 
-## Cached responses during an origin error
+Spacefast continuously monitors primary origin health and performance. When a failure or severe degradation requires a switch, traffic moves immediately to the secondary server in the paired data center. Once the primary is restored, traffic returns to it automatically.
 
-Graceful failover is a separate protection. If an origin returns an HTTP 5xx error, the edge may serve an eligible cached response instead. It can keep an already cached page available while the origin has a problem.
+You do not need to republish your Space or change its DNS records. The public address reaches the [edge network](/infrastructure/origin-edge-servers), which routes requests to whichever origin is active.
 
-This does not repair application errors or create cached copies of responses that were never stored. Personalized pages, API calls that bypass the cache, and writes still depend on a working origin. See [Caching](/caching) for what Spacefast caches.
+Because a failover changes the active origin location and outbound IP address, do not treat either value as a permanent identifier for your Space. See [IP ranges](/infrastructure/ip-ranges) before integrating with an external service that requires an IP allowlist.
+
+## Graceful failover for cached pages
+
+Graceful failover is separate from origin and data-center failover. If a code or runtime error causes an origin to return an HTTP `5xx` error, Edge Cache may serve an already cached version of the page instead.
+
+Graceful failover keeps eligible cached pages available during an origin error, but it does not repair the underlying error or generate cached copies for responses that were never eligible and stored. Personalized pages, bypassed API calls, and writes still require a healthy origin. See [Caching](/caching) for what Spacefast caches.
 
 ## Data location
 
-The redundant copy lives in another region. An origin preference is not a guarantee that all Space data stays in one geographic location. Spacefast can store Space data in both the United States and the European Union.
-
-<WpCloudDocs title="Automated failover" href="https://wp.cloud/docs/infrastructure/automated-failover/" />
+Because the redundant copy used for automated failover lives in a different region, an origin preference cannot restrict all Space data to one geography. Spacefast can store Space data in both the United States and the European Union.

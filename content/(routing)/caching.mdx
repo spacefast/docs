@@ -56,7 +56,7 @@ export default defineConfig({
 });
 ```
 
-You can also add cache-bypass rules without publishing via [`sf rules add`](/cli/reference/rules#sf-rules-add) (`--kind cache-bypass`) or the dashboard's [**Traffic Rules**](https://my.spacefast.com/?to=/:team/:space/rules) page. See [Traffic Rules](/redirects#traffic-rules) for the full match grammar and limits.
+You can also add cache-bypass rules without publishing via [`sf rules add`](/cli/reference/rules#sf-rules-add) (`--kind cache-bypass`) or the dashboard's [**Traffic Rules**](https://my.spacefast.com/?to=/:team/:space/rules) page. See [Traffic Rules](/traffic-rules) for the full match grammar and limits.
 
 ### Override `Cache-Control` for browsers
 
@@ -149,3 +149,7 @@ Browsers need no purge: `max-age=0` forces revalidation on navigation, so return
 ## Validators
 
 Every `200` response carries a content-derived `ETag`, so republishing identical bytes produces the same tag. The edge answers conditional requests directly with `304` when nothing changed. Static responses carry no `Last-Modified` header.
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="routing-summary" />

@@ -1,13 +1,13 @@
 {
-  "contentDigest": "aee3415e16f17fd3bd8b9ed9d14359139b925de6ff29bdc5ca75ac9cfe274faf",
+  "contentDigest": "77bddc454b308e6b96917002180a1ceeaae3e4d4fbae5af0d8d6c54d6c5f7865",
   "counts": {
-    "apiOperations": 594,
+    "apiOperations": 615,
     "changelogPackages": 28,
     "changelogVersions": 38,
     "connectPages": 12,
-    "errorCodes": 1015,
-    "partnerOperations": 365,
-    "redirects": 3365,
+    "errorCodes": 1019,
+    "partnerOperations": 372,
+    "redirects": 3456,
     "setupPages": 42
   },
   "files": [
@@ -550,6 +550,16 @@
       "bytes": 1287,
       "path": "errors/api_key_scope_underivable.md",
       "sha256": "19ababb70fd65677cced76e9c97a2d491365feccd4c0de97454a44ce3a2cf24b"
+    },
+    {
+      "bytes": 1291,
+      "path": "errors/approval_policy_blocked.md",
+      "sha256": "13f31a444c1b183193bb952f80645ae73a1b6b71d09a9fe48ea4fe8ee3448b10"
+    },
+    {
+      "bytes": 1104,
+      "path": "errors/approval_policy_changed.md",
+      "sha256": "1031dfe431302ef3696e43819d2306186fd9a875ffc6493221464d5eedcae8a2"
     },
     {
       "bytes": 1113,
@@ -1912,9 +1922,9 @@
       "sha256": "4735b27b1e14555b99295e3adfc0e8a22fa737686ef1b86f570b740619d1865d"
     },
     {
-      "bytes": 142322,
+      "bytes": 142824,
       "path": "errors/index.md",
-      "sha256": "d8e4801c7e5cba6d4522cfdc19895e0910f370ab1274ec90a4c0923fab71d9c0"
+      "sha256": "116f101dab4f291d58e0b73f8a9774a8fcc9b1d10452265adced7fc67dfe84ab"
     },
     {
       "bytes": 1112,
@@ -2025,6 +2035,11 @@
       "bytes": 1554,
       "path": "errors/invalid_idempotency_key.md",
       "sha256": "1b7125af84984a8db02d6ac75b5ae8c194e62628772aa4dcc2833eaf4ab73857"
+    },
+    {
+      "bytes": 1088,
+      "path": "errors/invalid_if_match.md",
+      "sha256": "1c450da1a494d8ec5be94cc2a36ff8bc23470cc576f96cc5a883679f1eeb7267"
     },
     {
       "bytes": 1099,
@@ -2565,6 +2580,11 @@
       "bytes": 1402,
       "path": "errors/prebuilt_metadata_invalid.md",
       "sha256": "15dbbcd1a6f0522ae146256bff9296a020f3a8451fe95b7e69011cae10164a1f"
+    },
+    {
+      "bytes": 1154,
+      "path": "errors/precondition_failed.md",
+      "sha256": "b62b31ebcfe6b03cbf7e8864a9d8e22767ae7ee3bb51a9dab113133396983ac5"
     },
     {
       "bytes": 1513,
@@ -5502,19 +5522,19 @@
       "sha256": "07ff8e2c8e5650a38a3694304d143a69dbbfb56b49fd71a40d7ca5a17aa0da19"
     },
     {
-      "bytes": 6473014,
+      "bytes": 7105572,
       "path": "openapi/api.json",
-      "sha256": "55c48cbe4c1f096397aff3f7a6d624b09eb4004705011100cd9b3ee73bb0d2ab"
+      "sha256": "373c3f09c40695b18d8abf318dc363a179658ea476ac1280f1810b336ea1c8c9"
     },
     {
-      "bytes": 4130769,
+      "bytes": 4410622,
       "path": "openapi/partner.json",
-      "sha256": "b40fb061af91cfb319c1ed7f4de3e96f337c9043081245f529d4059ec7b0cb58"
+      "sha256": "1219aecbe2af3524b7c885f19ddef5e611bad7dd0ee651cd113e39bae66220c4"
     },
     {
-      "bytes": 522036,
+      "bytes": 536429,
       "path": "redirects.json",
-      "sha256": "68247d0456e6ea74235d503af23567e9a912359559e52d3c939d2b0369b17e9c"
+      "sha256": "a1f3f97d69b51ef8deb59a81320b3e3c97863c4a1f80c86241e80ce587969fe6"
     },
     {
       "bytes": 2507,

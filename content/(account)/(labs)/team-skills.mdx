@@ -1,11 +1,9 @@
 ---
 title: Team Skills
 description: Turn on preset practices like SEO, accessibility, and spam protection for every agent on your team
-sidebar:
-  badge: Labs
 ---
 
-<Badge variant="warning">Labs</Badge>
+<StatusBadge status="labs" note="Team Skills is available in Labs. Apply in Team settings → Labs to enable it for your team." />
 
 Team Skills are preset, read-only practice briefs that team owners and admins turn on so every connected agent follows the same engineering and publishing standards. Team Skills is a [Labs](/labs) feature and is distinct from the Spacefast CLI and plugin skills documented in [Agent skills](/agents/skills).
 
@@ -60,3 +58,7 @@ All paths below start with `/v1/teams/{teamId}`. See the [OpenAPI specification]
 | `PATCH /skills/{skillKey}` | [`updateTeamSkill`](/api/reference/teams/updateteamskill) | Send `{"enabled": true}` or `{"enabled": false}` to toggle a skill for the whole team |
 
 Reading skills requires `spaces:read`. Toggling a skill changes standing instructions for every agent on the team, so `PATCH /skills/{skillKey}` requires `teams:write` (team owners and admins) and returns `authorization_level_not_allowed` for agent grants.
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="team-skills-list" />

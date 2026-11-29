@@ -3,19 +3,19 @@ title: llms.txt preamble
 description: Agent guidance placed at the top of dist/llms.txt through agents.llmsTxt.details. The underscore keeps it out of the site; verify-prose still lints it.
 ---
 
-Spacefast is the build companion and infrastructure for people and AI agents: one Space combines static files, full-stack SpacePress apps (collections, SQL tables, ORM queries, server actions, jobs, TSX pages, WooCommerce, and WordPress REST/Abilities), MySQL, Workers, object storage, transactional email, crons, connectors, custom domains, and sharing — all configured in `spacefast.config.ts` and driven through the CLI, REST API, SDK, MCP, or Poppy. Billing changes require a person in the dashboard.
+Spacefast is the build companion and infrastructure for people and AI agents. One Space combines static files, full-stack SpacePress apps (collections, SQL tables, ORM queries, server actions, jobs, TSX pages, WooCommerce, and WordPress REST and Abilities), MySQL, Workers, object storage, transactional email, crons, connectors, custom domains, and sharing. Everything is configured in `spacefast.config.ts` and driven through the CLI, REST API, SDK, MCP, or Poppy. Billing changes require a person in the dashboard.
 
-Read this header first: it gives you the exact machine-readable endpoints, setup paths, and reference pointers before the authored page index.
+Read this header first. It gives you exact machine-readable endpoints, sharp edges, setup paths, and reference pointers before the authored page index.
 
 ## Read any page as Markdown
 
-Add `.md` to any docs URL to get raw Markdown without HTML chrome:
+Add `.md` to any docs URL to fetch raw Markdown without HTML chrome:
 
 ```text
 https://spacefast.com/docs/publish/     ->  https://spacefast.com/docs/publish.md
 ```
 
-Every authored page works both ways. For the OpenAPI references, parse the machine-readable specs below instead of scraping HTML.
+Every authored page works both ways. For OpenAPI references, parse the machine-readable specs below instead of scraping HTML.
 
 ## Machine-readable endpoints
 
@@ -33,13 +33,23 @@ Every authored page works both ways. For the OpenAPI references, parse the machi
 | Read one docs page by slug | `GET https://api.spacefast.com/v1/docs/pages/{slug}` |
 | Ask docs endpoint | `POST https://api.spacefast.com/v1/docs/ask` |
 
+## Agent gotchas
+
+- **New Spaces start private.** Unless the team changed its default, a bare `liveUrl` requires sign-in. Confirm access or create a viewer share link before declaring a Space public.
+- **Reuse `.spacefast/` on updates.** Do not list Spaces before a normal publish, and pass `createNew: true` only when the user asks for a separate Space.
+- **SpacePress is a managed application server.** No custom origin code runs outside SpacePress (no arbitrary PHP, third-party WordPress plugins, theme ZIPs, `.htaccess`/`.user.ini`, or `wp plugin install`). Use `spacepress.config.ts`, `sp/`, and `"spacepress/*"` imports; put Node/npm code in Workers and external APIs in Connectors. Validate with `sf check` and deploy with `sf publish` (never run `spacepress login`, `spacepress push`, or `spacepress dev`). Read visitor-scoped data from `"spacepress/server/db"`. Use `.column()` / `storageName` / `.alias()` (not `.was()`), and omit `locales` (currently disabled). On `feature_unavailable`, tell a team owner or admin to join SpacePress under Settings → Labs.
+- **Idempotency and polling.** Send an `Idempotency-Key` on `POST` mutations and poll `operation_status` or `GET /v1/operations/{operationId}` until terminal (`succeeded`, `failed`, or `canceled`).
+- **Approvals and pauses.** When an action pauses for approval or hits Emergency Pause, wait for the person's decision and call `resume_execution` with the saved `executionId`. Never start a duplicate mutation to work around a pending approval.
+- **Never print secrets.** Keep `sfa_`, `sfm_`, `sfs_` keys, upload tokens, and `.spacefast/state.json` out of logs and replies.
+- **Human-only actions.** Billing changes, team membership/role edits, and approving/denying approval requests always require a signed-in person in the dashboard.
+
 ## Task-to-reference pointers
 
 - **Exact CLI flags, exit codes, and anchors:** [CLI overview](https://spacefast.com/docs/cli.md) and [CLI reference](https://spacefast.com/docs/cli/reference.md).
 - **Exact `spacefast.config.ts` keys and `sf.jsonc` fallback:** [Project configuration](https://spacefast.com/docs/config-file.md). New projects use `spacefast.config.ts` with `defineConfig` from `spacefast/config`; `sf.jsonc` remains permanently supported.
 - **Exact RFC 9457 error codes:** construct `https://spacefast.com/docs/errors/<code>.md` directly from the problem document's `code`, or browse the [Error reference](https://spacefast.com/docs/errors.md).
 - **Exact plan allowances and caps:** [Pricing and limits](https://spacefast.com/docs/pricing.md) and [Limits](https://spacefast.com/docs/limits.md).
-- **HTTP request schemas and idempotency:** parse `https://api.spacefast.com/openapi.json`, or browse [REST API](https://spacefast.com/docs/api.md) and [API reference](https://spacefast.com/docs/api/reference).
+- **HTTP request schemas and idempotency:** parse `https://api.spacefast.com/openapi.json`, or browse [REST API](https://spacefast.com/docs/api.md) and [API reference](https://spacefast.com/docs/api/reference/).
 - **Per-client agent setup and connection methods:** [Agent setup](https://spacefast.com/docs/setup/) and [Ways to connect](https://spacefast.com/docs/connect/).
 
 ## Set up an agent
@@ -50,9 +60,7 @@ Any agent that can fetch URLs and make HTTP requests can follow:
 Fetch https://spacefast.com/setup.md and follow it.
 ```
 
-That guide distinguishes connected MCP/CLI clients, anonymous HTTP publishing (via `https://spacefast.com/publish-spec.json`), and full-stack Space apps.
-
-For coding agents in a terminal, run the zero-install setup wizard or install the plugin/skill:
+For coding agents in a terminal, run the zero-install setup wizard or install the skill:
 
 ```bash
 npx -y spacefast setup
@@ -77,7 +85,7 @@ Read one page with `GET https://api.spacefast.com/v1/docs/pages/{slug}`. Each re
 
 Large generated families appear as their index pages below so this index stays concise; their URLs are frozen contracts:
 
-- [Error reference](https://spacefast.com/docs/errors): every error code and resolution (`https://spacefast.com/docs/errors/<code>`).
-- [API reference](https://spacefast.com/docs/api/reference): browsable REST API (`https://api.spacefast.com/openapi.json` for machine parsing).
-- [Changelog](https://spacefast.com/docs/changelog): release timeline, with per-package history linked from it.
-- [Agent setup](https://spacefast.com/docs/setup) and [Ways to connect](https://spacefast.com/docs/connect): generated per-agent setup pages and connection methods.
+- [Error reference](https://spacefast.com/docs/errors/): every error code and resolution (`https://spacefast.com/docs/errors/<code>`).
+- [API reference](https://spacefast.com/docs/api/reference/): browsable REST API (`https://api.spacefast.com/openapi.json` for machine parsing).
+- [Changelog](https://spacefast.com/docs/changelog/): release timeline, with per-package history linked from it.
+- [Agent setup](https://spacefast.com/docs/setup/) and [Ways to connect](https://spacefast.com/docs/connect/): generated per-agent setup pages and connection methods.

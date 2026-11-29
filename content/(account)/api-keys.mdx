@@ -122,6 +122,14 @@ sf deploy-tokens create --name docs-feed --view-only --path '/docs/**' --show-se
 
 Pass the returned `sfm_` token in `SPACEFAST_TOKEN` or `Authorization: Bearer sfm_...`. Manage tokens without recreating them using [`sf deploy-tokens list`](/cli/reference/deploy-tokens#sf-deploy-tokens-list), [`sf deploy-tokens update`](/cli/reference/deploy-tokens#sf-deploy-tokens-update-id), [`sf deploy-tokens rotate`](/cli/reference/deploy-tokens#sf-deploy-tokens-rotate-id), and [`sf deploy-tokens revoke`](/cli/reference/deploy-tokens#sf-deploy-tokens-revoke-id). See [Publish from CI](/ci) for GitHub Actions and GitLab CI examples.
 
+## Machine OAuth clients (`client_credentials`)
+
+For server-to-server automation that authenticates with OAuth 2.0 `client_credentials` instead of static `sfa_` API keys, register a team OAuth client with `profile: "machine"` via [`createTeamOAuthClient`](/api/reference/teams/createteamoauthclient) (`POST /v1/teams/{teamId}/oauth-clients`).
+
+- List clients with [`listTeamOAuthClients`](/api/reference/teams/listteamoauthclients) (`?profile=machine` or `connect_app`), inspect with [`getTeamOAuthClient`](/api/reference/teams/getteamoauthclient), update with [`updateTeamOAuthClient`](/api/reference/teams/updateteamoauthclient), rotate secrets with [`rotateTeamOAuthClientSecret`](/api/reference/teams/rotateteamoauthclientsecret), and delete with [`deleteTeamOAuthClient`](/api/reference/teams/deleteteamoauthclient).
+- Exchange the client ID and secret at `POST https://api.spacefast.com/v1/auth/oauth2/token` (`grant_type=client_credentials`) for a short-lived OAuth access token.
+- Machine OAuth clients cannot hold Enterprise `activity:read` or perform person-only actions (billing, member removals, or approval decisions). For Sign in with Spacefast user apps (`connect_app`), see [Sign in with Spacefast](/share#offer-sign-in-with-spacefast-in-your-app).
+
 ## Every credential, by prefix
 
 Spacefast puts a prefix on each credential so you always know what you are holding.
@@ -150,3 +158,7 @@ Share links, passwords, and machine credentials are the Space access model. They
 :::warning[Treat every one of these as a password]
 They go in a secret manager or an environment variable, never in a repository, a screenshot, or a chat message. A key pasted anywhere public should be revoked, not rotated later.
 :::
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="api-keys-create" />

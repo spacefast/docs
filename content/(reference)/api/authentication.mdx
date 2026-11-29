@@ -5,7 +5,7 @@ description: Every credential the Spacefast API accepts, where each one is creat
 
 The API takes one header, but a valid token can still get a 403 on some routes.
 
-## The header
+## Authorization header
 
 ```http
 Authorization: Bearer <token>
@@ -124,7 +124,7 @@ For third-party apps, Spacefast is an OAuth 2.0 authorization server.
 | Authorize | `https://api.spacefast.com/v1/auth/oauth2/authorize` |
 | Token | `https://api.spacefast.com/v1/auth/oauth2/token` |
 
-Authorization code is the flow for people, client credentials for machines. The scopes:
+Authorization code is the flow for people, client credentials for machines. Register a team machine client (`profile: "machine"`) with [`createTeamOAuthClient`](/api/reference/teams/createteamoauthclient) (`POST /v1/teams/{teamId}/oauth-clients`) to exchange a client ID and secret at `/v1/auth/oauth2/token` (`grant_type=client_credentials`). The scopes:
 
 | Scope | What it allows |
 | --- | --- |

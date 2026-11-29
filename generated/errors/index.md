@@ -8,7 +8,7 @@ It carries a stable `code` and a `type` URI that links to one of the pages below
 `code` in clients. The meaning of a `code` stays stable, while `detail` text can change.
 Retired codes leave with the API that owns them.
 
-There are 1015 error codes in the registry.
+There are 1019 error codes in the registry.
 
 | Code | Meaning |
 | --- | --- |
@@ -38,6 +38,8 @@ There are 1015 error codes in the registry.
 | [`anonymous_share_link_limit`](/errors/anonymous_share_link_limit) | This unclaimed Space already has as many active Links as an unclaimed Space may keep. |
 | [`anonymous_space_limit_reached`](/errors/anonymous_space_limit_reached) | This client already holds the maximum number of unclaimed spaces. |
 | [`api_key_scope_underivable`](/errors/api_key_scope_underivable) | A concrete access policy cannot be derived from the requested scope and permissions. |
+| [`approval_policy_blocked`](/errors/approval_policy_blocked) | An account, Space, team, or organization approval policy blocks this agent action. |
+| [`approval_policy_changed`](/errors/approval_policy_changed) | The approval settings changed after you read them. |
 | [`archive_too_large`](/errors/archive_too_large) | The uploaded archive exceeds the maximum allowed size. |
 | [`artifact_cookie_scan_failed`](/errors/artifact_cookie_scan_failed) | A script artifact could not be inspected for shared-domain cookie writes. |
 | [`artifact_decompression_limit_exceeded`](/errors/artifact_decompression_limit_exceeded) | A precompressed .gz or .br artifact exceeded the decoded size or expansion-ratio safety limit. |
@@ -332,6 +334,7 @@ There are 1015 error codes in the registry.
 | [`invalid_file_path`](/errors/invalid_file_path) | A file path in the request is not a valid space path. |
 | [`invalid_grant`](/errors/invalid_grant) | The authorization grant is invalid or was already used. |
 | [`invalid_idempotency_key`](/errors/invalid_idempotency_key) | The request requires a valid Idempotency-Key or a secret for anonymous publish retries. |
+| [`invalid_if_match`](/errors/invalid_if_match) | The If-Match header has invalid entity-tag syntax. |
 | [`invalid_publish_archive`](/errors/invalid_publish_archive) | The uploaded archive cannot be read as a valid zip. |
 | [`invalid_publish_path`](/errors/invalid_publish_path) | A file path in the publish payload is not allowed. |
 | [`invalid_publish_payload`](/errors/invalid_publish_payload) | The publish payload is malformed. |
@@ -440,6 +443,7 @@ There are 1015 error codes in the registry.
 | [`policy_authority_revoked`](/errors/policy_authority_revoked) | Spacefast did not publish this access change. The recorded requester is missing, inactive, or not permitted to change this Space's access. |
 | [`policy_exceeds_grantor`](/errors/policy_exceeds_grantor) | The requested key policy grants more than your own credential allows. |
 | [`prebuilt_metadata_invalid`](/errors/prebuilt_metadata_invalid) | The metadata file next to the prebuilt archive exists but cannot be read or parsed, so the build's runtime shape is unknown. |
+| [`precondition_failed`](/errors/precondition_failed) | None of the strong entity-tags in If-Match match the current resource. |
 | [`primary_contact_ineligible`](/errors/primary_contact_ineligible) | The account cannot be this Space's primary contact. It is not a current member of the owning team and has no accepted editor or manager role on the Space. |
 | [`primary_email_not_removable`](/errors/primary_email_not_removable) | The primary email address cannot be removed while it is the primary. |
 | [`principal_closed`](/errors/principal_closed) | The external principal is closed. Its spaces are deleted and cannot be modified. |

@@ -1,11 +1,9 @@
 ---
 title: Design System
 description: Save a team's design rules once, then reuse and check them across projects
-sidebar:
-  badge: Labs
 ---
 
-<Badge variant="warning">Labs</Badge>
+<StatusBadge status="labs" note="Design System is available in Labs. Join the waitlist in Team settings → Labs to enable it for your team." />
 
 Save your team's colors, type, layout, voice, and brand files in one Design System. A connected agent can reuse those standards in a new project, check a build against them, or bring a named Space up to date. You choose which Spaces change. Saving the system alone does not edit or publish a Space.
 
@@ -62,3 +60,7 @@ All paths below start with `/v1/teams/{teamId}`. Use the current [OpenAPI specif
 An upload alone does not add an asset record or change the design revision. Reference the returned attachment ID in a changes request. Both the API and dashboard accept files up to 100 MB.
 
 Use the numeric revision from `GET /design-system` for writes, not the context fingerprint from `GET /agent-context`. A stale write revision returns `409`. Reuse the same `operationId` and identical input after an uncertain response. Saving standards does not change Space files.
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="design-system-read" />

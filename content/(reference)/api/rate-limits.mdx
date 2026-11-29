@@ -5,7 +5,7 @@ description: The per-credential and per-IP request budgets, hourly publish and b
 
 Two layers of limits sit in front of the API: a general per-minute request budget (600 per minute per credential, 300 per minute per IP), and hourly budgets on expensive actions. Use the rate-limit headers when present; they can be absent when accounting is unavailable.
 
-## The general budget
+## Default request budget
 
 A fixed 60-second window applies to every `/v1` request:
 
@@ -55,7 +55,7 @@ A credential-free `POST /v1/publish` pays its own budgets instead.
 
 The first three fail with `anonymous_publish_rate_limited`.
 
-## What a 429 looks like
+## Rate-limit response (`429`)
 
 ```json
 {

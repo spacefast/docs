@@ -98,7 +98,7 @@ printf %s "$OPENAI_API_KEY" | sf env set OPENAI_API_KEY --value-from-stdin
 | `--force` | Overwrite files that already exist instead of keeping them |
 | `--json` | Return a structured receipt with `recipe`, `directory`, `status` (`done`, `no-op`, or `planned`), `files`, `setup`, and `next` |
 
-If every file in a recipe already exists and you omit `--force`, `sf add` reports `no-op` and changes nothing. It checks the whole target tree before writing and refuses symbolic links, missing directories, and Zero projects you have not migrated yet. Migrate Zero projects first with [`sf migrate app --from zero`](/zero-migration).
+If every file in a recipe already exists and you omit `--force`, `sf add` reports `no-op` and changes nothing. It checks the whole target tree before writing and refuses symbolic links, missing directories, and Zero projects you have not migrated yet. Migrate Zero projects first with [`sf migrate app --from zero`](/guides/zero-migration).
 
 See [`sf add`](/cli/reference/add#sf-add-recipe-directory) for the full command specification.
 

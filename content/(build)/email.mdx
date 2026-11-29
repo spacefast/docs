@@ -120,7 +120,7 @@ Workers do not expose a direct `env.EMAIL` binding. To send transactional email 
 - **Call an app action through `env.SPACE`:** Define a `mail.send()` action in your Space's app and invoke it from your Worker with `await env.SPACE.action("notify", payload)` (`env.APP` remains available as an alias).
 - **Call an external email API:** On a claimed Space, a Worker can send directly through any third-party email API using outbound `fetch()`.
 
-Existing [Zero 0.8](/zero-migration) apps continue calling `ctx.email.send()`; in local `sf dev`, calling `ctx.email` without a configured local email service returns [`zero_email_unavailable`](/errors/zero_email_unavailable).
+Existing [Zero 0.8](/guides/zero-migration) apps continue calling `ctx.email.send()`; in local `sf dev`, calling `ctx.email` without a configured local email service returns [`zero_email_unavailable`](/errors/zero_email_unavailable).
 
 ## Limits
 

@@ -1,13 +1,11 @@
 ---
 title: Actions, queries, and jobs
 description: Write typed SpacePress queries, server mutations, zero-JS forms, background jobs, transactional hooks, and custom HTTP routes on your Space
-sidebar:
-  badge: Labs
 ---
 
-<Badge variant="warning">Labs</Badge>
+<StatusBadge status="labs" note="SpacePress is available in Labs. Enable it in Team settings → Labs to publish SpacePress apps." />
 
-SpacePress runs typed server queries, validated mutations, progressive zero-JS forms, transactional hooks, Action Scheduler background jobs, and custom HTTP routes directly on your Space. Export them in TypeScript under `sp/` or declare actions under `app.actions` in `spacefast.config.ts`.
+SpacePress runs typed server queries, validated mutations, progressive zero-JS forms, transactional hooks, background jobs, and custom HTTP routes directly on your Space. Export them in TypeScript under `sp/` or declare actions under `app.actions` in `spacefast.config.ts`.
 
 ## Write typed queries and mutations
 
@@ -141,7 +139,7 @@ export default function Contact() {
 
 ## Background jobs and transactional hooks
 
-Move slow outbound calls, retries, and scheduled work into Action Scheduler background jobs with `job()`, and tie side effects to writes with `.on()`:
+Move slow outbound calls, retries, and scheduled work into background jobs with `job()`, and tie side effects to writes with `.on()`:
 
 ```ts sp/jobs.ts
 import { boolean, job, table, text } from "spacepress";
@@ -215,3 +213,7 @@ curl -X POST https://api.spacefast.com/v1/actions/resume \
 | `expired` | The continuation window elapsed before a decision |
 
 Only the signed-in owner of the requesting grant can approve ([`approveApproval`](/api/reference/agent/approveapproval)) or deny ([`denyApproval`](/api/reference/agent/denyapproval)) an approval request. See [Agent permissions](/agents/permissions) for the full approval lifecycle.
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="apply-changes" />

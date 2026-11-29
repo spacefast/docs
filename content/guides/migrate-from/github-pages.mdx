@@ -44,10 +44,10 @@ Connect the repository and Spacefast builds it on every push to the production b
 | --- | --- |
 | The repository | Stays on GitHub. Spacefast builds from its webhooks |
 | A Jekyll project with a `Gemfile` | Detected from its config file and built with `bundle exec jekyll build` |
-| Hugo, Eleventy, Astro, MkDocs, and other generators | Detected from their dependency or config file. See [Frameworks and builds](/guides/frameworks) |
+| Hugo, Astro, MkDocs, and other generators | Detected from their dependency or config file. See [Frameworks and builds](/guides/frameworks) |
 | Pages served from a folder such as `/docs` | Set **Output directory**, or **Root directory** for a generator, under **Build settings** |
 
-## What you get on top
+## Additional Spacefast capabilities
 
 - **Previews.** Pushes to other branches and pull requests build previews with their own alias, alongside the production branch.
 - **Overrides.** Set `build` options in `spacefast.config.ts` (see [Project configuration](/config-file)), or set **Root directory**, **Install command**, **Build command**, or **Output directory** under **Build settings**.

@@ -8,7 +8,10 @@ import { pagefind } from "blume/search";
 import { loadPricing, pricingVariables } from "./scripts/pricing.mjs";
 
 import { redirects } from "./redirects.ts";
+import { interfaceExamplesMarkdown } from "./scripts/interface-examples.mjs";
 import { planVariables, pricingTableMarkdown } from "./scripts/pricing-next.mjs";
+import { requestLifecycleMarkdown } from "./scripts/request-lifecycle.mjs";
+import { statusBadgeMarkdown } from "./scripts/status-badge.mjs";
 
 const deploymentBase = "/docs";
 // Agent guidance for llms.txt, kept as Markdown so Vale lints it with the pages.
@@ -174,14 +177,17 @@ export default defineConfig({
   },
   agents: {
     llmsTxt: { details: llmsDetails },
-    // The upstream reference footer, written out as Markdown for .md pages, llms-full.txt
-    // and MCP: without this the component ships as raw JSX.
+    // Custom MDX components written out as Markdown for .md pages, llms-full.txt
+    // and MCP: without this the components ship as raw JSX.
     markdownComponents: {
+      InterfaceExamples: ({ props }) =>
+        interfaceExamplesMarkdown(String(props.id), deploymentBase),
       PricingTable: ({ props }) => pricingTableMarkdown(String(props.table), props.row ? String(props.row) : undefined),
+      RequestLifecycle: () => requestLifecycleMarkdown(),
       SpacefastStage: () =>
         `\`\`\`ts\nimport { defineConfig } from "spacefast/config";\n\nexport default defineConfig({\n  name: "quiet-harbor",\n  app: {\n    collections: { posts: { title: "Posts" } },\n    actions: { subscribe: { access: "anyone" } },\n  },\n  crons: [{ path: "/api/digest", schedule: "daily" }],\n});\n\`\`\``,
-      WpCloudDocs: ({ props }) =>
-        `Using the [Partner API](${deploymentBase}/platforms/partner-api)? See [${String(props.title)}](${String(props.href)}) in the upstream infrastructure reference.`,
+      StatusBadge: ({ props }) =>
+        statusBadgeMarkdown(String(props.status), props.note ? String(props.note) : undefined),
     },
     // The Website publishes Spacefast's agent skill at the site root; a second,
     // generated Docs skill would compete with it.

@@ -44,3 +44,16 @@ test("plan variables quote the same cells as the pricing tables", async () => {
   assert.equal(variables["plan-datacenters"], DATACENTERS);
   for (const [name, value] of Object.entries(variables)) assert.match(name, /^[\w-]+$/u, `${name} = ${value}`);
 });
+
+test("every feature row on pricing has a one-line tip and a docs link", async () => {
+  const { pricingTable, pricingTableMarkdown } = await import("./pricing-next.mjs");
+  const features = pricingTable("features").groups.flatMap(([, rows]) => rows);
+  assert.ok(features.length >= 45);
+  for (const item of features) {
+    assert.ok(typeof item.tip === "string" && item.tip.trim().length > 10, `Missing tip for feature row: ${item.label}`);
+    assert.ok(typeof item.href === "string" && item.href.startsWith("/"), `Missing docs href for feature row: ${item.label}`);
+  }
+  const md = pricingTableMarkdown("features");
+  assert.match(md, /\[SpacePress full-stack TypeScript runtime\]\(\/build\)/u);
+  assert.match(md, /\[Spacefast Stats\]\(\/stats#browser-stats-spacefast-stats\)/u);
+});

@@ -1,10 +1,10 @@
 ---
-title: Pricing and limits
-description: Every plan's price, allowances, usage budgets, per-Space Boost, and limits per team and per Space
+title: Pricing and plans
+description: Every plan's price, allowances, usage budgets, per-Space Boost, and feature links per team and per Space
 mode: wide
 ---
 
-Every plan allows commercial use. Hover the <kbd>i</kbd> on any row for what it counts. Tables scroll sideways for every plan.
+Every plan allows commercial use. Hover or tap the <kbd>i</kbd> on any row for a one-line description, or follow the feature name to its documentation page. Tables scroll sideways for every plan.
 
 ## Plans at a glance
 
@@ -41,14 +41,14 @@ The first two are real usage from the last 30 days.
 
 <PricingTable table="examples" />
 
-## At the limit
+## Behavior at plan limits
 
 | When | Pauses | Keeps working |
 | --- | --- | --- |
 | Personal uses its $1 | New [builds](/ci) and [Workers](/functions) | Deployed Spaces: serving, compute, email |
 | You reach a budget you set | New builds and Workers. Nothing above the budget is charged | Deployed Spaces |
 | Usage reaches twice that budget (default serving-pause threshold) | Serving too. Visitors see "This space is paused" | Your content and settings. Raise the budget or wait for the month to reset, and serving returns |
-| A Space hits one of its limits | That request gets a 429 ([rate limiting](/infrastructure/rate-limiting)), or that publish gets an [error](/errors) naming the limit | The rest of the Space |
+| A Space hits one of its limits | That request gets a 429 ([rate limiting](/traffic-rules#edge-rate-limiting-429-vs-capacity-599-and-challenges-403)), or that publish gets an [error](/errors) naming the limit | The rest of the Space |
 
 ## Domains
 
@@ -58,7 +58,7 @@ The first two are real usage from the last 30 days.
 | Registered through WordPress.com, or on Spacefast DNS | Free to connect | No |
 | Any other domain | Free to connect | Yes |
 
-Managed HTTPS is included. See [Custom domains](/domains) and [TLS certificates](/infrastructure/tls-certificates).
+Managed HTTPS is included. See [Custom domains](/domains) and [TLS certificates](/domains/tls-certificates).
 
 ## Billing questions
 
@@ -84,7 +84,7 @@ Owners and admins get email and dashboard alerts at 50%, 80%, and 100% by defaul
 
 Yes. Contact sales.
 
-## Fine print
+## Billing terms
 
 | Term | Meaning |
 | --- | --- |

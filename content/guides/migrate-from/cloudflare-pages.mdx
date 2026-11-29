@@ -41,7 +41,7 @@ Your `_redirects` and `_headers` files publish with your pages as optional migra
     For a public site, [set access to Public](/share#make-a-space-public), then open the homepage and a deep link while signed out. For a private site, first confirm neither address shows the page while signed out. Then open a [viewer link](/share#create-a-share-link) that covers both paths and confirm they load.
   </Step>
   <Step title="Point your domain">
-    Add the domain to the Space and add the DNS records it asks for. Delete the old address records, because a leftover record blocks verification. If a proxy sits in front of the hostname, check that it does not block the HTTP validation request. Spacefast issues the certificate once DNS points at it. See [Custom domains](/domains) and [TLS certificates](/infrastructure/tls-certificates).
+    Add the domain to the Space and add the DNS records it asks for. Delete the old address records, because a leftover record blocks verification. If a proxy sits in front of the hostname, check that it does not block the HTTP validation request. Spacefast issues the certificate once DNS points at it. See [Custom domains](/domains) and [TLS certificates](/domains/tls-certificates).
 
     Once the certificate is active, repeat both checks on your custom domain.
   </Step>
@@ -82,7 +82,7 @@ When you rewrite, check these differences:
 
 Requests and responses are the standard `Request` and `Response`, so code inside a handler that uses only those usually needs little change.
 
-## What doesn't
+## What does not carry over
 
 - **`cloudflare-cdn-cache-control`** and the other CDN-specific cache headers are rejected with `header_cdn_cache_unsupported`. Spacefast manages shared caching; `Cache-Control` still applies to browsers. See [Caching](/caching).
 - **`_routes.json`** and the `.wrangler` folder are dropped at publish. See [what gets uploaded](/publish#what-gets-uploaded).
