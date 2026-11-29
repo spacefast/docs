@@ -42,6 +42,29 @@ test("groups command sections into one page per top-level command", () => {
   assert.match(whoami.content, /description: "Show the \\"current\\" account: yours\."/u);
 });
 
+test("tracks fence length so nested backtick fences do not swallow later commands", () => {
+  const nested = [
+    "## `sf first`",
+    "",
+    "First summary.",
+    "",
+    "````markdown",
+    "```bash",
+    "## `sf fake`",
+    "```",
+    "````",
+    "",
+    "## `sf second`",
+    "",
+    "Second summary.",
+    "",
+  ].join("\n");
+
+  const pages = commandPages(nested);
+  assert.deepEqual(pages.map(({ topic }) => topic), ["first", "second"]);
+  assert.ok(pages[0].content.includes("## `sf fake`"));
+});
+
 test("refuses a reference without command sections", () => {
   assert.throws(() => commandPages("---\ntitle: CLI reference\n---\n\nNothing here.\n"), /no `sf` command sections/u);
 });

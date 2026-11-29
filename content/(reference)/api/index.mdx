@@ -127,7 +127,7 @@ poll_url=$(printf '%s\n' "$receipt" | jq -er '.data.next.url')
 request "$api${poll_url#"$api"}" | jq '.data | {status, retryAfter, diagnostics}'
 ```
 
-For `queued` or `running`, wait `retryAfter` seconds and repeat the request. For `failed` or `canceled`, stop and read `diagnostics`. Once the operation succeeds, or the publish receipt says `done`, fetch the version:
+For `queued` or `running`, wait `retryAfter` seconds (or a second if omitted) and repeat the request. For `failed` or `canceled`, stop and read `diagnostics`. Once the operation succeeds, or the publish receipt says `done`, fetch the version:
 
 ```bash
 version_id=$(printf '%s\n' "$receipt" | jq -er '.data.version.id')

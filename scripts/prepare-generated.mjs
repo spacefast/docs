@@ -298,8 +298,14 @@ try {
     })});\n`,
   );
   await writeFile(path.join(next, markerName), "spacefast-public-docs\n");
-  if (replaceCommands) await rename(commandsTarget, path.join(staging, "previous"));
-  await rename(next, commandsTarget);
+  const previous = path.join(staging, "previous");
+  if (replaceCommands) await rename(commandsTarget, previous);
+  try {
+    await rename(next, commandsTarget);
+  } catch (error) {
+    if (replaceCommands) await rename(previous, commandsTarget).catch(() => {});
+    throw error;
+  }
 } finally {
   await rm(staging, { recursive: true, force: true });
 }

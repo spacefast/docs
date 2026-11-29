@@ -8,10 +8,16 @@ const commandHeading = /^## `sf ([a-z0-9][a-z0-9-]*)[^`\n]*`[ \t]*$/u;
 export function commandPages(reference) {
   const lines = reference.split("\n");
   const sections = [];
-  let fenced = false;
+  let fenceLength = 0;
   for (const line of lines) {
-    if (line.startsWith("```")) fenced = !fenced;
-    const topic = fenced ? undefined : commandHeading.exec(line)?.[1];
+    if (fenceLength === 0) {
+      const open = /^(`{3,})[^`]*$/u.exec(line);
+      if (open) fenceLength = open[1].length;
+    } else {
+      const close = /^(`{3,})[ \t]*$/u.exec(line);
+      if (close && close[1].length >= fenceLength) fenceLength = 0;
+    }
+    const topic = fenceLength > 0 ? undefined : commandHeading.exec(line)?.[1];
     if (topic) sections.push({ topic, lines: [] });
     sections.at(-1)?.lines.push(line);
   }
