@@ -85,7 +85,7 @@ Each cron takes a slot of its own kind, in the order you declare them. A later c
 
 - A crontab takes an advanced slot while one is left.
 - A crontab with no advanced slot left still publishes, with a warning. It runs at its closest simple schedule and counts against the simple allowance. That can run more or less often than the crontab asked, and not at the times it names: `*/5 * * * *` runs `12h` (12 times an hour), and `0 9 * * 1-5` runs `5w` (5 times a week, not necessarily on weekdays at 9:00).
-- Crons past the allowance still publish, and the publish carries a warning. Within each kind of slot, the first ones declared run. The rest show as not scheduled, "over this plan's cron limit", on the dashboard's **Crons** page and in `sf crons list`.
+- Crons past the allowance still publish, and the publish carries a warning. Within each kind of slot, the first ones declared run. The rest show as not scheduled, "over this plan's cron limit", on the dashboard's [**Crons**](https://my.spacefast.com/?to=/:team/:space/crons) page and in `sf crons list`.
 
 For now, advanced crons also run at their closest simple schedule rather than exact crontab times.
 
@@ -119,7 +119,7 @@ Before the first publish, `sf crons list` reports no scheduled jobs. Add a `cron
 
 ## Failures
 
-The dashboard's **Crons** page and `sf crons list` both report recent failures per cron, plus failures that could not be attributed to one. A failure carries the time it occurred, an exit code when there is one, and a reason when the provider gave one. Some rows read only "no detail", which means the provider said only that it failed.
+The dashboard's [**Crons**](https://my.spacefast.com/?to=/:team/:space/crons) page and `sf crons list` both report recent failures per cron, plus failures that could not be attributed to one. A failure carries the time it occurred, an exit code when there is one, and a reason when the provider gave one. Some rows read only "no detail", which means the provider said only that it failed.
 
 Run output is never echoed. A response body can carry secrets and response data, so it is not stored.
 
@@ -141,4 +141,4 @@ Only the newest failures are kept, with no history behind them. A real failure a
 | `runsAs` | The active schedule; `null` when not scheduled |
 | `reason` | `over_plan_limit` past the allowance, `unsupported_schedule` for a schedule that cannot run; `null` when scheduled |
 
-The response's `allowance` carries the Space's `simple` and `advanced` counts and `upgrade`, the step that unlocks more: `upgrade_plan`, `upgrade_or_boost`, `boost`, or `null` when there is none. See [`sf crons`](/cli/reference#sf-crons) in the CLI reference for full flags.
+The response's `allowance` carries the Space's `simple` and `advanced` counts and `upgrade`, the step that unlocks more: `upgrade_plan`, `upgrade_or_boost`, `boost`, or `null` when there is none. See [`sf crons`](/cli/reference/crons#sf-crons) in the CLI reference for full flags.

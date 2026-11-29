@@ -21,7 +21,7 @@ An Enterprise team can split into [subteams](/subteams), each with its own membe
 
 A team can also opt into [Labs](/labs) features such as [Team Memories](/team-memories), [Team Skills](/team-skills), and [Design System](/design-system). Saving standards in a Design System does not change any Space until you apply them to its project.
 
-A team has a name and a slug. The slug is the first segment of its dashboard URLs. You can change it in **Team settings → General**, where a live check tells you whether the new one is free.
+A team has a name and a slug. The slug is the first segment of its dashboard URLs. You can change it in [**Team settings → General**](https://my.spacefast.com/?to=/:team/settings), where a live check tells you whether the new one is free.
 
 | Slug rule | Value |
 |---|---|
@@ -68,7 +68,7 @@ Your team needs [Pro](/pricing) to add another member. Personal and Go include o
 
 <Steps>
   <Step title="Open Members">
-    Go to the team and open **Members**. The page has **Members** and **Pending** tabs.
+    Open the team's [**Members**](https://my.spacefast.com/?to=/:team/members) page. The page has **Members** and **Pending** tabs.
   </Step>
   <Step title="Send the invite">
     Press **Invite member**, type the address, pick **Owner**, **Admin**, or **Member**, and press **Send invite**. They get an email with a join link.
@@ -78,9 +78,9 @@ Your team needs [Pro](/pricing) to add another member. Personal and Go include o
   </Step>
 </Steps>
 
-From a terminal, use [`sf teams`](/cli/reference#sf-teams) and [`sf teams members`](/cli/reference#sf-teams-members) to manage teams and seats. [`sf teams invitations list`](/cli/reference#sf-teams-invitations-list) lists invitations. Send one from the dashboard, with [`sf teams members invite`](/cli/reference#sf-teams-members-invite-emails), via [`POST /v1/team-invitations`](/api/reference/teams/createteaminvitation), or through an agent with Agent access. Resend, cancel, or accept one in the dashboard.
+From a terminal, use [`sf teams`](/cli/reference/teams#sf-teams) and [`sf teams members`](/cli/reference/teams#sf-teams-members) to manage teams and seats. [`sf teams invitations list`](/cli/reference/teams#sf-teams-invitations-list) lists invitations. Send one from the dashboard, with [`sf teams members invite`](/cli/reference/teams#sf-teams-members-invite-emails), via [`POST /v1/team-invitations`](/api/reference/teams/createteaminvitation), or through an agent with Agent access. Resend, cancel, or accept one in the dashboard.
 
-To skip invitations for coworkers, add your company's [allowed email domain](/auto-enroll) and share the team's join link. Print or rotate the join link with [`sf teams join-link`](/cli/reference#sf-teams-join-link) (`--reset` replaces the link and invalidates the old one immediately, without affecting current members). Over HTTP, read or reset it with [`getTeamJoinLink`](/api/reference/teams/getteamjoinlink) and [`resetTeamJoinLink`](/api/reference/teams/resetteamjoinlink); visitors resolve a join link with [`getJoinLink`](/api/reference/teams/getjoinlink). The link itself grants no access — joining still requires a verified allowed email domain or a pending invitation.
+To skip invitations for coworkers, add your company's [allowed email domain](/auto-enroll) and share the team's join link. Print or rotate the join link with [`sf teams join-link`](/cli/reference/teams#sf-teams-join-link) (`--reset` replaces the link and invalidates the old one immediately, without affecting current members). Over HTTP, read or reset it with [`getTeamJoinLink`](/api/reference/teams/getteamjoinlink) and [`resetTeamJoinLink`](/api/reference/teams/resetteamjoinlink); visitors resolve a join link with [`getJoinLink`](/api/reference/teams/getjoinlink). The link itself grants no access — joining still requires a verified allowed email domain or a pending invitation.
 
 Things that catch people out:
 
@@ -91,7 +91,7 @@ Things that catch people out:
 
 ## Change a role or remove someone
 
-On **Members**, each row has role and removal actions for owners and admins. Removing someone takes away their access to the team and every Space in it. Anything they published stays where it is, and you can invite them back later.
+On [**Members**](https://my.spacefast.com/?to=/:team/members), each row has role and removal actions for owners and admins. Removing someone takes away their access to the team and every Space in it. Anything they published stays where it is, and you can invite them back later.
 
 If the team uses [Connectors](/connectors), the removal review lists the departing member's connector dependencies. Their personal connections disconnect automatically along with any Space bindings pointing to them. Team connections they created stay active while their existing Space bindings stay in place; if an owner or admin rebinds a role on a public, link-shared, or password-protected Space, restore its public-serving allowance before expecting calls to succeed.
 
@@ -100,11 +100,17 @@ Two rules always apply:
 - The last owner cannot be removed, and cannot be demoted. Add another owner first.
 - An admin cannot create an owner.
 
-To hand the team over, use **Team settings → Danger zone → Transfer ownership**, pick the new owner, and type the team slug to confirm. You become an admin in the same move.
+To hand the team over:
+
+1. Select **Transfer ownership** in **Team settings → Danger zone**.
+2. Pick the new owner.
+3. Type the team slug to confirm.
+
+You become an admin in the same move.
 
 ## Default access for new Spaces
 
-**Team settings → Access** sets how new Spaces on this team start. It applies to Spaces created after the change, and never touches Spaces that already exist.
+[**Team settings → Access**](https://my.spacefast.com/?to=/:team/settings/access) sets how new Spaces on this team start. It applies to Spaces created after the change, and never touches Spaces that already exist.
 
 | Preset | What a new Space gets |
 |---|---|
@@ -112,7 +118,7 @@ To hand the team over, use **Team settings → Danger zone → Transfer ownershi
 | `public` | Access for the owning team, plus view access for anyone on the web |
 | `parent_team` | Access for the owning team, plus view and comment access for everyone in its parent team. Needs subteams, which are on Enterprise |
 
-The default is `private`. From a terminal, [`sf teams defaults`](/cli/reference#sf-teams-defaults-access) prints the current value and `sf teams defaults public` sets it. Over the API, use [`GET /v1/teams/{teamId}/access/defaults`](/api/reference/access/getteamaccessdefaults) and [`PUT /v1/teams/{teamId}/access/defaults`](/api/reference/access/setteamaccessdefaults). Per-Space access, share links, and passwords are covered in [Spacefast Share](/share).
+The default is `private`. From a terminal, [`sf teams defaults`](/cli/reference/teams#sf-teams-defaults-access) prints the current value and `sf teams defaults public` sets it. Over the API, use [`GET /v1/teams/{teamId}/access/defaults`](/api/reference/access/getteamaccessdefaults) and [`PUT /v1/teams/{teamId}/access/defaults`](/api/reference/access/setteamaccessdefaults). Per-Space access, share links, and passwords are covered in [Spacefast Share](/share).
 
 ## Organize Spaces with labels
 
@@ -122,12 +128,13 @@ Manage team labels with [`listTeamLabels`](/api/reference/teams/listteamlabels),
 
 ## Move a Space to another team
 
-Open the Space, then **Space settings → General → Transfer this space** and press **Transfer space…**. Pick the destination team.
+1. Open the Space's [**Space settings → General**](https://my.spacefast.com/?to=/:team/:space/settings) page.
+2. Under **Transfer this space**, press **Transfer space…**.
+3. Pick the destination team.
+   - If you are an owner or admin of the destination, the button reads **Move space** and it happens immediately. The Space keeps serving at its current address.
+   - Otherwise the button reads **Request transfer**. Owners and admins of the destination team have 7 days to accept. Nothing changes until they do, and you can cancel any time before then.
 
-- If you are an owner or admin of the destination, the button reads **Move space** and it happens immediately. The Space keeps serving at its current address.
-- Otherwise the button reads **Request transfer**. Owners and admins of the destination team have 7 days to accept. Nothing changes until they do, and you can cancel any time before then.
-
-From a terminal (see [`sf spaces transfer`](/cli/reference#sf-spaces-transfer-team), [`sf transfers accept`](/cli/reference#sf-transfers-accept-transfer), and [`sf transfers cancel`](/cli/reference#sf-transfers-cancel-transfer)):
+From a terminal (see [`sf spaces transfer`](/cli/reference/spaces#sf-spaces-transfer-team), [`sf transfers accept`](/cli/reference/transfers#sf-transfers-accept-transfer), and [`sf transfers cancel`](/cli/reference/transfers#sf-transfers-cancel-transfer)):
 
 ```bash
 sf spaces transfer <team>

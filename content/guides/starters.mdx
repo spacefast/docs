@@ -53,7 +53,7 @@ sf init my-space --dry-run --json
 
 `sf init` prints its plan to stderr before writing. Adding an app starter to a non-empty directory asks for confirmation unless you pass `--yes`. `--template static` writes one file and never prompts. Both paths refuse symbolic links, refuse to write outside the current directory, and roll back a newly created directory if initialization fails.
 
-See [`sf init`](/cli/reference#sf-init-name) for the full flag reference and [Project configuration](/config-file) for `spacefast.config.ts`.
+See [`sf init`](/cli/reference/init#sf-init-name) for the full flag reference and [Project configuration](/config-file) for `spacefast.config.ts`.
 
 ## Add starter code with `sf add`
 
@@ -100,7 +100,7 @@ printf %s "$OPENAI_API_KEY" | sf env set OPENAI_API_KEY --value-from-stdin
 
 If every file in a recipe already exists and you omit `--force`, `sf add` reports `no-op` and changes nothing. It checks the whole target tree before writing and refuses symbolic links, missing directories, and Zero projects you have not migrated yet. Migrate Zero projects first with [`sf migrate app --from zero`](/zero-migration).
 
-See [`sf add`](/cli/reference#sf-add-recipe-directory) for the full command specification.
+See [`sf add`](/cli/reference/add#sf-add-recipe-directory) for the full command specification.
 
 ## Next steps
 

@@ -9,8 +9,8 @@ Spacefast measures traffic from two independent sources:
 
 | Source | Where to open it | How it measures | Windows |
 | --- | --- | --- | --- |
-| **Edge traffic stats** | **Settings → Stats**, [`sf analytics`](/cli/reference#sf-analytics), [`getSpaceAnalytics`](/api/reference/activity/getspaceanalytics) | Script-free request accounting at the edge | 48 hours (hourly), 7 days (daily), 30 days (daily) |
-| **Browser stats (Spacefast Stats)** | **Stats** in the Space sidebar, or the on-Space Stats drawer | Browser tracker on published pages | Live (**Now**) and 7, 30, or 90 days (**Trends**) |
+| **Edge traffic stats** | **Settings → Stats**, [`sf analytics`](/cli/reference/analytics#sf-analytics), [`getSpaceAnalytics`](/api/reference/activity/getspaceanalytics) | Script-free request accounting at the edge | 48 hours (hourly), 7 days (daily), 30 days (daily) |
+| **Browser stats (Spacefast Stats)** | [**Stats**](https://my.spacefast.com/?to=/:team/:space/stats) in the Space sidebar, or the on-Space Stats drawer | Browser tracker on published pages | Live (**Now**) and 7, 30, or 90 days (**Trends**) |
 
 Use edge traffic stats to inspect HTTP requests, bandwidth, and busy paths. Use browser stats to watch live visitors and explore engagement, referrers, and scroll depth over time. The two sources count visits differently, so do not expect their totals to match.
 
@@ -55,7 +55,7 @@ Each time you open edge stats, Spacefast reads them from the edge instead of sto
 
 ### Read edge stats from the CLI
 
-Run [`sf analytics`](/cli/reference#sf-analytics) to print edge traffic stats in the terminal:
+Run [`sf analytics`](/cli/reference/analytics#sf-analytics) to print edge traffic stats in the terminal:
 
 ```bash
 sf analytics --space my-space --window 30d
@@ -87,12 +87,14 @@ There is no window-level request total in the payload. Sum `series[].requests` f
 
 ## Browser stats (Now and Trends)
 
-Open the Space and choose **Stats** in the sidebar to see who is on your Space right now (**Now**) and how visits change over 7, 30, or 90 days (**Trends**). You must be signed in as an editor of the Space.
+<Badge variant="warning">Labs</Badge>
+
+Open the Space and choose [**Stats**](https://my.spacefast.com/?to=/:team/:space/stats) in the sidebar to see who is on your Space right now (**Now**) and how visits change over 7, 30, or 90 days (**Trends**). You must be signed in as an editor of the Space.
 
 ### Requirements and controls
 
 - **Team access**: Browser stats aren't available to every team yet. Once your team has access, Spacefast tracks every Space by default unless an editor switches it off.
-- **Per-Space switch**: on the **Stats** page, choose **Turn Off** to stop tracking a Space or **Turn On Stats** to resume it from the next visit. Turning it off keeps existing history.
+- **Per-Space switch**: on the [**Stats**](https://my.spacefast.com/?to=/:team/:space/stats) page, choose **Turn Off** to stop tracking a Space or **Turn On Stats** to resume it from the next visit. Turning it off keeps existing history.
 - **Page Enhancements**: collecting visits on published pages requires **Page Enhancements** enabled in the Space's settings (`superpowers.enabled` in [the configuration file](/config-file#access-public-identity-theme-and-snippets)). Opening the dashboard does not start collection while Page Enhancements is off.
 - **Comments not required for the dashboard**: the dashboard **Now** and **Trends** cards do not require [Comments](/comments). If only one of the live or history services is configured on a deployment, only its card appears.
 
@@ -121,4 +123,4 @@ For a published Space, the **Stats** page links straight to the live Space:
 
 ## Third-party analytics tags
 
-To run external analytics such as Google Analytics, Plausible, or PostHog with consent controls and reviewed releases, use [Tag Manager](/tag-manager). You can also add a Google Analytics measurement ID or Google Tag Manager container ID under **Customization**; see [Customization](/customization).
+To run external analytics such as Google Analytics, Plausible, or PostHog with consent controls and reviewed releases, use [Tag Manager](/tag-manager). You can also add a Google Analytics measurement ID or Google Tag Manager container ID under [**Customization**](https://my.spacefast.com/?to=/:team/:space/customization); see [Customization](/customization).

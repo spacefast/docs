@@ -3,13 +3,13 @@ title: Logs
 description: Read origin access logs, edge request logs, runtime output, and build logs with sf logs, including follow mode, filters, and paging rules
 ---
 
-Use [`sf logs`](/cli/reference#sf-logs-target-kind) for requests, `sf logs runtime` for your code's output, and [`sf builds logs`](/cli/reference#sf-builds-logs-build) for build failures.
+Use [`sf logs`](/cli/reference/logs#sf-logs-target-kind) for requests, `sf logs runtime` for your code's output, and [`sf builds logs`](/cli/reference/builds#sf-builds-logs-build) for build failures.
 
 ## Four streams
 
 | Stream | What it holds | How to read it |
 | --- | --- | --- |
-| Access | Requests that reached the origin | `sf logs`, dashboard **Logs** with source **Access** |
+| Access | Requests that reached the origin | `sf logs`, dashboard [**Logs**](https://my.spacefast.com/?to=/:team/:space/logs) with source **Access** |
 | Edge | Requests handled by the edge, including cache hits and challenges | `sf logs edge`, dashboard **Logs** with source **Edge Logs** |
 | Runtime | Lines your own code, workers, jobs, or connectors wrote | `sf logs runtime`, dashboard **Logs** with source **App** |
 | Build | A build runner's output | `sf builds logs <bld_...>` |
@@ -94,14 +94,14 @@ A request that reaches past your plan's window is not silently truncated. It ans
 
 ## Build logs
 
-Read or follow a build's logs with [`sf builds logs`](/cli/reference#sf-builds-logs-build):
+Read or follow a build's logs with [`sf builds logs`](/cli/reference/builds#sf-builds-logs-build):
 
 ```bash
 sf builds logs bld_123
 sf builds logs bld_123 --follow
 ```
 
-`--limit` is 1 to 100, `--cursor` pages, and `--follow` streams until the build reaches a terminal state. In the dashboard, open **Builds**, pick a run, and the log pane streams while it runs.
+`--limit` is 1 to 100, `--cursor` pages, and `--follow` streams until the build reaches a terminal state. In the dashboard, open [**Builds**](https://my.spacefast.com/?to=/:team/:space/builds), pick a run, and the log pane streams while it runs.
 
 ## API
 

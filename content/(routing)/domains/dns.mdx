@@ -24,9 +24,10 @@ Over the API, call [`replaceSpaceCustomDomainDnsRecords`](/api/reference/domains
 <Tabs>
 <Tab title="Dashboard">
 
-1. Open your team's **Domains** page and select the domain.
+1. Open your team's [**Domains**](https://my.spacefast.com/?to=/:team/domains) page and select the domain.
 2. In the **DNS** section, select **Add record**, or select an existing record to edit or delete it.
-3. Changes stay as drafts until you select **Review changes**, check the diff, and select **Apply changes**. Every change in a batch applies together, or none do.
+3. Select **Review changes** and check the diff. Changes stay as drafts until you apply them.
+4. Select **Apply changes**. Every change in a batch applies together, or none do.
 
 To configure common mail or verification services in one step, select **Add a service** and choose a preset.
 
@@ -67,7 +68,13 @@ TTL accepts values from `60` seconds to `86400` seconds (1 day) and defaults to 
 
 ### Import and export zones
 
-To import records from another DNS provider, export a BIND zone file there, open **Import zone** in the dashboard, and paste the file. Imported records become drafts for review. Turn on **Remove records not in the file** to replace the zone instead of merging. Spacefast skips and lists unsupported record types.
+To import records from another DNS provider:
+
+1. Export a BIND zone file at that provider.
+2. Open **Import zone** in the dashboard.
+3. Paste the file. Imported records become drafts for review.
+
+Turn on **Remove records not in the file** to replace the zone instead of merging. Spacefast skips and lists unsupported record types.
 
 Select **Export zone** to download or copy a `.zone` file, or **Copy for AI agent** to copy a chat-ready summary. From the terminal, print the zone in BIND format:
 
@@ -177,5 +184,5 @@ Nameserver changes can take up to 48 hours to reach every network. Individual re
 
 - [Custom domains](/domains): attach a domain to a Space and issue HTTPS certificates
 - [Domain registration](/domains/registration): buy domains on Spacefast DNS at cost
-- [`sf domains dns` CLI reference](/cli/reference#sf-domains-dns): full DNS command reference
-- [`sf domains connect` CLI reference](/cli/reference#sf-domains-connect): full Domain Connect command reference
+- [`sf domains dns` CLI reference](/cli/reference/domains#sf-domains-dns): full DNS command reference
+- [`sf domains connect` CLI reference](/cli/reference/domains#sf-domains-connect): full Domain Connect command reference

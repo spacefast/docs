@@ -1,6 +1,7 @@
 import { copyFile, cp, lstat, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import { commandPages } from "./cli-command-pages.mjs";
 import { buildRoutingRules, verifyRoutingBudget } from "./redirect-rules.mjs";
 import { redirects as authoredRedirects } from "../redirects.ts";
 
@@ -53,6 +54,43 @@ async function presentHistory(directory) {
       if (empty.length) markdown += `\n## Publications without separate change notes\n\nThese versions record package publications. Read the [Spacefast release timeline](/changelog) for changes across packages.\n\n${empty.join(", ")}.\n`;
     }
     await writeFile(file, markdown);
+  }
+}
+
+// A setup page's action links ("Install from the plugin marketplace") arrive as
+// a line holding one external link. Bold them like the page's one-click link,
+// which theme.css draws as the primary button.
+// The vendors that publish a button image for their install link, served from
+// their own hosts as their docs show. Cursor has one per theme; theme.css shows
+// the one that suits the page.
+const officialButtons = [
+  {
+    prefix: "https://cursor.com/install-mcp?",
+    images: ["https://cursor.com/deeplink/mcp-install-dark.svg", "https://cursor.com/deeplink/mcp-install-light.svg"],
+  },
+  { prefix: "https://kiro.dev/launch/mcp/add?", images: ["https://kiro.dev/images/add-to-kiro.svg"] },
+];
+
+async function presentSetupActions(directory) {
+  const entries = await readdir(directory, { recursive: true, withFileTypes: true });
+  for (const entry of entries.filter((entry) => entry.isFile() && entry.name.endsWith(".md"))) {
+    const file = path.join(entry.parentPath, entry.name);
+    const source = await readFile(file, "utf8");
+    let fenced = false;
+    const presented = source
+      .split("\n")
+      .map((line) => {
+        if (line.startsWith("```")) fenced = !fenced;
+        if (fenced) return line;
+        return line
+          .replace(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/u, "**[$1]($2)**")
+          .replace(/^\*\*\[([^\]!]+)\]\((https?:\/\/[^)\s]+)\)\*\*/u, (action, label, href) => {
+            const images = officialButtons.find(({ prefix }) => href.startsWith(prefix))?.images;
+            return images ? `**[${images.map((src) => `![${label}](${src})`).join("")}](${href})**` : action;
+          });
+      })
+      .join("\n");
+    if (presented !== source) await writeFile(file, presented);
   }
 }
 
@@ -212,6 +250,7 @@ for (const tree of trees) {
       }
     }
     await presentClaudeAppSetup(target);
+    await presentSetupActions(target);
   }
   if (tree.source === "generated/connect") {
     await writeFile(
@@ -231,6 +270,29 @@ await copyFile(
   path.join(root, "generated/cli/index.md"),
   path.join(root, "content/(reference)/cli/reference.md"),
 );
+// One page per top-level command, beside the full reference.
+const commandsTarget = path.join(root, "content/(reference)/cli/commands");
+const commandsMarker = path.join(commandsTarget, markerName);
+if (await exists(commandsTarget)) {
+  if ((await readFile(commandsMarker, "utf8").catch(() => null)) !== "spacefast-public-docs\n") {
+    throw new Error("refusing to replace unowned generated overlay: content/(reference)/cli/commands");
+  }
+  await rm(commandsTarget, { recursive: true });
+}
+await mkdir(commandsTarget);
+const commands = commandPages(await readFile(path.join(root, "generated/cli/index.md"), "utf8"));
+for (const { topic, content } of commands) {
+  await writeFile(path.join(commandsTarget, `${topic}.md`), content);
+}
+await writeFile(
+  path.join(commandsTarget, "meta.ts"),
+  `import { defineMeta } from "blume";\n\nexport default defineMeta(${JSON.stringify({
+    title: "Commands",
+    collapsed: true,
+    pages: commands.map(({ topic }) => topic),
+  })});\n`,
+);
+await writeFile(commandsMarker, "spacefast-public-docs\n");
 const redirectsTarget = path.join(root, "public/_redirects");
 if (await exists(redirectsTarget)) {
   const current = await readFile(redirectsTarget, "utf8");

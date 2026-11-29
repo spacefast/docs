@@ -27,7 +27,7 @@ A domain belongs to a **team**, not to a Space. You add it once to the team's in
     </Tab>
     <Tab title="Dashboard">
 
-    Open the Space, go to **Domains**, and select **Add domain**. The wizard walks **Enter**, **Setup**, and **Verify**. For a root domain, **Enter** asks you to choose a **Primary address**, either the apex or `www`.
+    Open the Space's **Domains** page and select [**Add domain**](https://my.spacefast.com/?to=/:team/:space/domains/add). The wizard walks **Enter**, **Setup**, and **Verify**. For a root domain, **Enter** asks you to choose a **Primary address**, either the apex or `www`.
 
     </Tab>
     </Tabs>
@@ -60,7 +60,7 @@ A domain belongs to a **team**, not to a Space. You add it once to the team's in
     </Tab>
     <Tab title="Dashboard">
 
-    Edit the row on the Space's **Domains** page and choose **Serve this space** with **Primary domain, the live URL**.
+    Edit the row on the Space's [**Domains**](https://my.spacefast.com/?to=/:team/:space/domains) page and choose **Serve this space** with **Primary domain, the live URL**.
 
     </Tab>
     </Tabs>
@@ -162,7 +162,7 @@ A domain assigned to a Space either serves the Space or redirects the entire hos
 sf domains add www.example.com --space my-space --role redirect --redirect-to example.com
 ```
 
-`--redirect-status` accepts `301`, `302`, `307`, or `308` and defaults to `308`. In the dashboard, edit the domain row and select **Redirect to another domain**.
+`--redirect-status` accepts `301`, `302`, `307`, or `308` and defaults to `308`. In the dashboard, edit the domain row on the Space's [**Domains**](https://my.spacefast.com/?to=/:team/:space/domains) page and select **Redirect to another domain**.
 
 A redirecting domain cannot be primary. Setting a redirect on the current primary releases the primary slot; promoting a redirecting domain to primary without clearing its redirect fails with [`domain_primary_redirect_conflict`](/errors/domain_primary_redirect_conflict).
 
@@ -198,7 +198,7 @@ In CLI releases before `sf domains delete` was separated (including `0.8.0` and 
 
 ## Team domain inventory and limits
 
-Every domain your team owns appears under **Team → Domains**, assigned to a Space or unassigned. Over the API, [`listDomains`](/api/reference/domains/listdomains) (`GET /v1/domains`) lists the team inventory and [`listSpaceDomains`](/api/reference/domains/listspacedomains) (`GET /v1/spaces/{spaceId}/domains`) lists domains attached to one Space. `sf domains list` lists a Space's attached domains.
+Every domain your team owns appears under [**Team → Domains**](https://my.spacefast.com/?to=/:team/domains), assigned to a Space or unassigned. Over the API, [`listDomains`](/api/reference/domains/listdomains) (`GET /v1/domains`) lists the team inventory and [`listSpaceDomains`](/api/reference/domains/listspacedomains) (`GET /v1/spaces/{spaceId}/domains`) lists domains attached to one Space. `sf domains list` lists a Space's attached domains.
 
 Two teams can add the same hostname to inventory, but only one Space serves it. Publishing a claim's TXT record moves serving to the claiming Space.
 
@@ -265,5 +265,5 @@ www.example.com  purpose=www   dns=not_configured txt=missing   ssl=missing
 - [DNS](/domains/dns): Spacefast DNS zones, email records, nameservers, and Domain Connect
 - [Domain registration](/domains/registration): buy domains at cost and manage renewals
 - [Domain transfers](/domains/transfers): transfer registrations into or out of Spacefast
-- [`sf domains` CLI reference](/cli/reference#sf-domains): full command flags and examples
+- [`sf domains` CLI reference](/cli/reference/domains#sf-domains): full command flags and examples
 - [Traffic stats](/stats): monitor visits once your domain is live

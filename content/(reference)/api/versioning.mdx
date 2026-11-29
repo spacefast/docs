@@ -39,7 +39,7 @@ Every live response from a deprecated operation includes standard deprecation he
 
 `Deprecation` uses RFC 9745's structured-field Date format (`@` plus Unix seconds) while `Sunset` uses RFC 8594's HTTP-date format.
 
-When you test endpoints with the CLI, pass `--include` to [`sf api`](/cli/reference#sf-api-method-path) to print `deprecation`, `sunset`, and `link` headers to stderr alongside other response metadata:
+When you test endpoints with the CLI, pass `--include` to [`sf api`](/cli/reference/api#sf-api-method-path) to print `deprecation`, `sunset`, and `link` headers to stderr alongside other response metadata:
 
 ```bash
 sf api GET /v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/usage --include

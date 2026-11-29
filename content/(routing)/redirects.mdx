@@ -270,7 +270,14 @@ sf rules list
 sf rules remove block-logins --kind firewall
 ```
 
-In the dashboard, open **Traffic Rules → New Rule**, choose **Firewall** or **Cache**, configure the match pattern and action, and select **Create Rule**. Use **Move up** and **Move down** to reorder rules, or **Remove** to delete overlay rules. To edit a config rule without publishing, select **Override in Dashboard** to copy it into Space settings.
+To add a rule in the dashboard:
+
+1. Open the Space's [**Traffic Rules**](https://my.spacefast.com/?to=/:team/:space/rules) page and select **New Rule**.
+2. Choose **Firewall** or **Cache**.
+3. Configure the match pattern and action.
+4. Select **Create Rule**.
+
+Use **Move up** and **Move down** to reorder rules, or **Remove** to delete overlay rules. To edit a config rule without publishing, select **Override in Dashboard** to copy it into Space settings.
 
 The **Edge Allowance** card and `sf rules list` (`listSpaceTrafficRules`) show each rule's placement (**Edge** or **Origin**) and state (`live`, `pending`, `over_quota`, `invalid`, `failed`, `suspended`, `disabled`, or `unknown`). Duplicate rules or duplicate names are reported under `collapsed`.
 
@@ -288,7 +295,7 @@ sf rules validate
 
 `sf rules validate` checks your config file against the grammar and edge limits, printing field paths such as `firewall[0].match.country` and exiting `2` on errors (same check as [`validateSpaceTrafficRules`](/api/reference/spaces/validatespacetrafficrules)).
 
-In the dashboard, open **Test a request against your rules** under the rule list to test a path with optional **Country**, **IP address**, **User agent**, **Header**, or **Cookie** values. The dashboard tester does not accept method, ASN, referrer, JA3, or JA4 inputs, so rules using those fields may behave differently at the edge.
+On the Space's [**Traffic Rules**](https://my.spacefast.com/?to=/:team/:space/rules) page, open **Test a request against your rules** under the rule list to test a path with optional **Country**, **IP address**, **User agent**, **Header**, or **Cookie** values. The dashboard tester does not accept method, ASN, referrer, JA3, or JA4 inputs, so rules using those fields may behave differently at the edge.
 
 ### Pause and resume all rules
 
@@ -366,4 +373,4 @@ Space settings and config files each keep their own lists. Keyed fields count on
 
 - [Response headers](/headers): set or remove HTTP response headers
 - [Caching](/caching): default cache policies and testing before promotion
-- [`sf routing` CLI reference](/cli/reference#sf-routing-inspect) and [`sf rules` CLI reference](/cli/reference#sf-rules): full flag reference
+- [`sf routing` CLI reference](/cli/reference/routing#sf-routing-inspect) and [`sf rules` CLI reference](/cli/reference/rules#sf-rules): full flag reference

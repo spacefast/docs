@@ -11,7 +11,7 @@ An agent can get access in four ways, each approved in your browser:
 
 | Method | How it starts | What the agent ends up holding |
 |---|---|---|
-| Device login | The agent runs [`sf login`](/cli/reference#sf-login) and shows you a code | An API key, scoped to what you ticked, good for 30 days or 7 days idle |
+| Device login | The agent runs [`sf login`](/cli/reference/login#sf-login) and shows you a code | An API key, scoped to what you ticked, good for 30 days or 7 days idle |
 | API key | You mint one and paste it into the agent's config | A key with the permissions from the preset and your expiry |
 | Hosted MCP | The agent sends you to a consent screen | An OAuth token for the scopes and teams you allowed |
 | Handoff link | You mint a one-use link from the dashboard | An API key bound to one Space or one page |
@@ -49,7 +49,7 @@ An agent that logged in with anything other than **All teams** also cannot creat
 
 ## Approvals
 
-When an agent hits something risky, it stops and asks. The request appears on the **Approvals** page and in the notification bell in the dashboard header.
+When an agent hits something risky, it stops and asks. The request appears on the [**Approvals**](https://my.spacefast.com/approvals) page and in the notification bell in the dashboard header.
 
 `/approvals` is titled **Approvals**, with "Waiting on you, highest impact first." Each pending row says what kind of decision it is:
 
@@ -79,10 +79,10 @@ A handoff is a one-use link that gives a local coding agent access to one Space,
     Open **/start**, pick your agent, and follow the setup. Each agent has its own page at `/start/<agent>`. Spacefast shows the link once at creation and never shows it again.
   </Step>
   <Step title="Hand it to the agent">
-    The agent redeems it with [`sf login`](/cli/reference#sf-login) (`sf login --handoff`) and pastes the link when prompted, or pipes it on stdin. The CLI refuses a handoff link passed as a command argument so it stays out of your shell history and process list.
+    The agent redeems it with [`sf login`](/cli/reference/login#sf-login) (`sf login --handoff`) and pastes the link when prompted, or pipes it on stdin. The CLI refuses a handoff link passed as a command argument so it stays out of your shell history and process list.
   </Step>
   <Step title="Track its status">
-    The team's **Agents** page has a **Handoff links** section. Rows show **Active**, **Redeemed**, **Expired**, or **Revoked**, which Space the link publishes to, when it was created, and how many times it was fetched.
+    The team's [**Agents**](https://my.spacefast.com/?to=/:team/agents) page has a **Handoff links** section. Rows show **Active**, **Redeemed**, **Expired**, or **Revoked**, which Space the link publishes to, when it was created, and how many times it was fetched.
   </Step>
 </Steps>
 
@@ -90,9 +90,9 @@ A handoff link lives 15 minutes and can be redeemed once. A team can have 10 pen
 
 ## Turning access off
 
-**Account settings → Connected apps** lists everything acting as you, labeled **Agent**, **App**, **CLI**, **One-time handoff**, **API key**, or **Machine OAuth client**. Opening one shows which teams it reaches, which permissions it holds, and its recent activity.
+[**Account settings → Connected apps**](https://my.spacefast.com/account/connected-apps) lists everything acting as you, labeled **Agent**, **App**, **CLI**, **One-time handoff**, **API key**, or **Machine OAuth client**. Opening one shows which teams it reaches, which permissions it holds, and its recent activity.
 
 - Revoking one connection kills the whole thing: its API keys, its OAuth tokens, its handoff links, and any temporary elevation.
 - **Stop All Agent Access** is the account-wide emergency stop. It revokes everything acting as you and cancels handoff links that were never redeemed. Team-owned automation is not yours alone, so it survives.
 
-Team owners and admins have the same control from the team's **Agents** page, under **Who can act here**. **Remove from team** takes an agent's reach into that one team away and leaves the rest alone.
+Team owners and admins have the same control from the team's [**Agents**](https://my.spacefast.com/?to=/:team/agents) page, under **Who can act here**. **Remove from team** takes an agent's reach into that one team away and leaves the rest alone.

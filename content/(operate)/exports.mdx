@@ -20,7 +20,7 @@ Spacefast keeps older backups; contact support to restore past the self-service 
 
 ### Export a Space database
 
-Export every declared table to one versioned JSON backup with [`sf db export`](/cli/reference#sf-db-export-target):
+Export every declared table to one versioned JSON backup with [`sf db export`](/cli/reference/db#sf-db-export-target):
 
 ```bash
 sf db export my-space --output ./my-space-backup.json
@@ -33,7 +33,7 @@ Over HTTP, list exportable tables and read the schema fence with [`getSpaceDatab
 
 ## Source archives
 
-Download a `.tar.gz` archive of a Space's source repository without signing a Git remote using [`sf source archive`](/cli/reference#sf-source-archive):
+Download a `.tar.gz` archive of a Space's source repository without signing a Git remote using [`sf source archive`](/cli/reference/source#sf-source-archive):
 
 ```bash
 sf source archive --space my-space --ref main --output ./repo.tar.gz
@@ -64,7 +64,7 @@ See [Publish from Git](/git) for connecting repositories and automated branch de
 
 ## Comment exports
 
-Export every comment thread in a Space, or only one version's threads, as Markdown or JSON with [`sf comments export`](/cli/reference#sf-comments-export):
+Export every comment thread in a Space, or only one version's threads, as Markdown or JSON with [`sf comments export`](/cli/reference/comments#sf-comments-export):
 
 ```bash
 sf comments export --space my-space --status open --format markdown
@@ -81,7 +81,7 @@ To export a team's audit log as CSV (covering the team and its subteams, with fo
 
 Archive a Space you no longer need live but may want back. Archiving stops serving and keeps everything else.
 
-Archive one or more Spaces or restore an archived Space with [`sf spaces archive`](/cli/reference#sf-spaces-archive) and [`sf spaces restore`](/cli/reference#sf-spaces-restore):
+Archive one or more Spaces or restore an archived Space with [`sf spaces archive`](/cli/reference/spaces#sf-spaces-archive) and [`sf spaces restore`](/cli/reference/spaces#sf-spaces-restore):
 
 ```bash
 sf spaces archive --space old-report
@@ -102,7 +102,7 @@ Any member of the team can archive or restore a Space. When someone archives a S
 
 ## Find inactive Spaces
 
-Team owners and admins can list Spaces with no publishes or edits in a given number of days, oldest first, using [`sf spaces list`](/cli/reference#sf-spaces-list):
+Team owners and admins can list Spaces with no publishes or edits in a given number of days, oldest first, using [`sf spaces list`](/cli/reference/spaces#sf-spaces-list):
 
 ```bash
 sf spaces list --team acme --inactive-for 90

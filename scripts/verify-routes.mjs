@@ -151,6 +151,7 @@ const representativePages = [
   ["api/reference/index.html", `${docsRoot}/api/reference`, "Spacefast API"],
   ["cli/index.html", `${docsRoot}/cli`, "Global flags"],
   ["cli/reference/index.html", `${docsRoot}/cli/reference`, "CLI reference"],
+  ["cli/reference/domains/index.html", `${docsRoot}/cli/reference/domains`, "sf domains add"],
   ["errors/index.html", `${docsRoot}/errors`, "Error reference"],
   ["errors/rate_limited/index.html", `${docsRoot}/errors/rate_limited`, "rate_limited"],
   ["zero-migration/index.html", `${docsRoot}/zero-migration`, "Zero 0.8"],
@@ -323,7 +324,7 @@ for (const [file, prev, next] of [
   ["spaces/index.html", "/quickstart", "/request-lifecycle"],
   ["agents/mcp-server/index.html", "/agents", "/agents/poppy"],
   ["setup/vscode/index.html", "/setup/windsurf", "/setup/github-copilot"],
-  ["api/index.html", "/cli/reference", "/api/authentication"],
+  ["api/index.html", "/cli/reference/whoami", "/api/authentication"],
 ]) {
   const pager = (await readBuilt(file)).split("</article>").at(-1);
   const links = [...pager.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gu)];
@@ -413,7 +414,7 @@ for (const route of llmsRoutes) {
 }
 // Each collapsed family contributes its index page and nothing more. This is
 // what stops the "## Other" pile from quietly returning.
-for (const collapsed of ["/errors", "/api/reference", "/changelog", "/setup", "/connect"]) {
+for (const collapsed of ["/errors", "/cli/reference", "/api/reference", "/changelog", "/setup", "/connect"]) {
   const descendants = [...llmsRoutes].filter((route) => route.startsWith(`${collapsed}/`));
   const unexpected = descendants.filter((route) => !requiredIaRoutes.includes(route));
   if (unexpected.length > 0) {

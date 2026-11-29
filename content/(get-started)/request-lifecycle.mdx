@@ -38,7 +38,7 @@ For public `GET` and `HEAD` requests that no cache-bypass or no-store rule exclu
 
 ## Redirects, rewrites, and proxies
 
-On a cache miss, Spacefast evaluates compiled rules in order (`_redirects` first, then `redirects`, then `rewrites` from [`spacefast.config.ts`](/config-file) or `sf.jsonc`), and the first match wins. Redirects and proxies answer without checking the static file table. Rewrites and `404` rules yield to an existing static file unless you set `force`. Test rule evaluation locally before publishing with [`sf routing inspect`](/cli/reference#sf-routing-inspect), and see [Redirects and rewrites](/redirects).
+On a cache miss, Spacefast evaluates compiled rules in order (`_redirects` first, then `redirects`, then `rewrites` from [`spacefast.config.ts`](/config-file) or `sf.jsonc`), and the first match wins. Redirects and proxies answer without checking the static file table. Rewrites and `404` rules yield to an existing static file unless you set `force`. Test rule evaluation locally before publishing with [`sf routing inspect`](/cli/reference/routing#sf-routing-inspect), and see [Redirects and rewrites](/redirects).
 
 ## Access control
 

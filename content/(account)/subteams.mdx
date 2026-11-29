@@ -12,7 +12,7 @@ Subteams need an Enterprise parent team. On every other plan, subteam operations
 ## How subteams work
 
 - **The parent's owners and admins are in every subteam.** They hold the same role there. To change that role, change it on the parent team.
-- **Parent members can join a subteam.** Parent members see it on the parent team's **Subteams** page, and under the parent team on **Teams**, with **Join**. Pressing **Join** makes them a subteam `member`, with no new seat. A person removed from a subteam does not see it there. An owner or admin of the parent team must add them again.
+- **Parent members can join a subteam.** Parent members see it on the parent team's [**Subteams**](https://my.spacefast.com/?to=/:team/subteams) page, and under the parent team on [**Teams**](https://my.spacefast.com/teams), with **Join**. Pressing **Join** makes them a subteam `member`, with no new seat. A person removed from a subteam does not see it there. An owner or admin of the parent team must add them again.
 - **Seats are shared.** Seats count across the parent and all its subteams. A person in several teams of the family uses one seat.
 - **Subteams do not nest.** A subteam cannot have subteams of its own.
 - **Leaving the parent leaves every subteam.** When someone leaves or is removed from the parent team, they also lose every subteam membership.
@@ -21,9 +21,9 @@ Each subteam owns its Spaces. Access to them follows subteam membership and the 
 
 ## Create a subteam
 
-Any member of the parent team can create a subteam and becomes its admin. To keep creation with owners and admins, turn on **Only owners and admins can create subteams** in the parent's **Team settings → Access**.
+Any member of the parent team can create a subteam and becomes its admin. To keep creation with owners and admins, turn on **Only owners and admins can create subteams** in the parent's [**Team settings → Access**](https://my.spacefast.com/?to=/:team/settings/access).
 
-1. Open the parent team and go to **Subteams**.
+1. Open the parent team's [**Subteams**](https://my.spacefast.com/?to=/:team/subteams) page.
 2. Press **New Subteam**.
 3. Enter a **Name**, then press **Create Subteam**.
 
@@ -44,7 +44,7 @@ The `201` response holds the subteam: `id`, `teamId` (the parent), `name`, `slug
 
 [`listSubTeams`](/api/reference/teams/listsubteams) returns the parent's subteams, sorted by name. Every member of the parent team can list them. From a terminal, run `sf teams subteams list`.
 
-The **Subteams** page shows the subteams you are in, each with **Open**. Below them are the subteams you can join, each with **Join**.
+The [**Subteams**](https://my.spacefast.com/?to=/:team/subteams) page shows the subteams you are in, each with **Open**. Below them are the subteams you can join, each with **Join**.
 
 ## Rename a subteam
 

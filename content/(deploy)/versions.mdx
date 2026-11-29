@@ -72,7 +72,12 @@ Both take a version ID, a ref such as `v12`, or a bare number. Both wait for the
 </Tab>
 <Tab title="Dashboard">
 
-Open **Versions**, find the row, and hit **Make live**. Confirm on **Make v12 live?**. The Overview page carries the same action as **Roll back to** next to the previous version.
+1. Open the Space's [**Versions**](https://my.spacefast.com/?to=/:team/:space/versions) page.
+2. Find the row.
+3. Select **Make live**.
+4. Confirm on **Make v12 live?**
+
+The [**Overview**](https://my.spacefast.com/?to=/:team/:space) page carries the same action as **Roll back to** next to the previous version.
 
 Afterward, the list shows the rollback state, for example *Rolled back from v13. Make it live below to roll forward.*
 
@@ -151,9 +156,9 @@ To compare two completed versions directly, call [`compareSpaceDeploymentVersion
 
 | Task | CLI | Dashboard |
 | --- | --- | --- |
-| List versions | [`sf versions list`](/cli/reference#sf-versions-list) | **Versions** |
-| Inspect one | [`sf versions inspect v12`](/cli/reference#sf-versions-inspect-version) | A version row, then the detail page |
-| Make one live | [`sf promote v12`](/cli/reference#sf-promote-version) | **Make live** |
-| Go back | [`sf rollback v12`](/cli/reference#sf-rollback-version) | **Roll back to** on Overview |
-| Delete one | [`sf versions delete v12`](/cli/reference#sf-versions-delete-version) | Version detail page |
-| Change promotion policy | [`sf channels set live --promotion manual`](/cli/reference#sf-channels-set-name) | **Publishing** on **Versions**: **Automatic** or **Manual** |
+| List versions | [`sf versions list`](/cli/reference/versions#sf-versions-list) | [**Versions**](https://my.spacefast.com/?to=/:team/:space/versions) |
+| Inspect one | [`sf versions inspect v12`](/cli/reference/versions#sf-versions-inspect-version) | A version row, then the detail page |
+| Make one live | [`sf promote v12`](/cli/reference/promote#sf-promote-version) | **Make live** |
+| Go back | [`sf rollback v12`](/cli/reference/rollback#sf-rollback-version) | **Roll back to** on [**Overview**](https://my.spacefast.com/?to=/:team/:space) |
+| Delete one | [`sf versions delete v12`](/cli/reference/versions#sf-versions-delete-version) | Version detail page |
+| Change promotion policy | [`sf channels set live --promotion manual`](/cli/reference/channels#sf-channels-set-name) | **Publishing** on **Versions**: **Automatic** or **Manual** |

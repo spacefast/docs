@@ -1,7 +1,11 @@
 ---
 title: Collections and CMS
 description: Define SpacePress collections, SQL tables, globals, typed fields, TSX pages, interactive islands, Markdown sync, and WooCommerce stores in TypeScript
+sidebar:
+  badge: Labs
 ---
+
+<Badge variant="warning">Labs</Badge>
 
 SpacePress gives every Space a typed CMS, custom SQL tables, server-rendered TSX pages, and native WooCommerce stores. Declare your models in TypeScript under `sp/` (with `spacepress.config.ts`) or inline under `app` in `spacefast.config.ts`. Spacefast backs them with your Space's database on publish.
 
@@ -221,5 +225,5 @@ export async function GET(request: Request, { env }: { env: any }) {
 ## Admin editor, REST API, and CLI
 
 - **Admin editor, WordPress REST API, Content sync, Abilities, and WP-CLI:** See [WordPress and Content API](/wordpress) for `POST /v1/spaces/{spaceId}/content/*`, direct WordPress REST tokens, and `sf app wp`.
-- **Validate offline:** Run [`sf check`](/cli/reference#sf-check-dir) to validate `spacefast.config.ts`, SpacePress schemas, routing rules, Worker routes, and secret scanning in one pass (exits `2` on failure).
-- **System and error pages:** [`sf pages`](/cli/reference#sf-pages) manages Spacefast system and error page templates (`_pages/*.html`), not CMS collections. See [Customization and error pages](/customization).
+- **Validate offline:** Run [`sf check`](/cli/reference/check#sf-check-dir) to validate `spacefast.config.ts`, SpacePress schemas, routing rules, Worker routes, and secret scanning in one pass (exits `2` on failure).
+- **System and error pages:** [`sf pages`](/cli/reference/pages#sf-pages) manages Spacefast system and error page templates (`_pages/*.html`), not CMS collections. See [Customization and error pages](/customization).

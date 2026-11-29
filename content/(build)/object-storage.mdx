@@ -84,7 +84,13 @@ sf storage delete 0f3a2c19b74e4d0f8c6e5a2b1d9f4c73
 
 ## Dashboard
 
-Open **Storage** for the Space. Use **Choose Files** and **Upload Files** to upload directly; the per-file limit appears inline. Deleting prompts first because it removes the object for every visitor.
+To upload directly:
+
+1. Open the Space's [**Storage**](https://my.spacefast.com/?to=/:team/:space/storage) page.
+2. Select **Choose Files**.
+3. Select **Upload Files**.
+
+The per-file limit appears inline. Deleting prompts first because it removes the object for every visitor.
 
 ## Limits
 
@@ -112,4 +118,4 @@ A Space whose runtime is not reachable answers `503` with [`runtime_management_u
 | [`readSpaceStorageObject`](/api/reference/spaces/readspacestorageobject) | `GET /v1/spaces/{spaceId}/storage/{objectId}` |
 | [`deleteSpaceStorageObject`](/api/reference/spaces/deletespacestorageobject) | `DELETE /v1/spaces/{spaceId}/storage/{objectId}` |
 
-Listing requires the `versions:read` scope. As the Space owner, you can download or delete any object, including private ones a visitor uploaded. See [`sf storage`](/cli/reference#sf-storage-target) in the CLI reference for every flag.
+Listing requires the `versions:read` scope. As the Space owner, you can download or delete any object, including private ones a visitor uploaded. See [`sf storage`](/cli/reference/storage#sf-storage-target) in the CLI reference for every flag.

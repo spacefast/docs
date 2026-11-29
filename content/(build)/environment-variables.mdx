@@ -9,8 +9,8 @@ You can scope a variable to a single Space or to the whole team, and a Space-lev
 
 | Scope | Where you set it | Who sees it |
 | --- | --- | --- |
-| Space | `sf env`, or the Space's **Variables** page | That Space |
-| Team | The team's **Variables** page | Every Space in the team |
+| Space | `sf env`, or the Space's [**Variables**](https://my.spacefast.com/?to=/:team/:space/variables) page | That Space |
+| Team | The team's [**Variables**](https://my.spacefast.com/?to=/:team/variables) page | Every Space in the team |
 
 A Space value wins over a team value with the same name. In the dashboard, the Space page adds a **Source** column and an **Override** action for a value inherited from the team.
 
@@ -105,7 +105,7 @@ export async function POST(
 }
 ```
 
-For Spaces running an app, run `sf app env` ([`sf app env`](/cli/reference#sf-app-env)) to inspect scoped app environment variables (secrets masked by default; pass `--reveal` for plaintext). Existing [Zero 0.8](/zero-migration) apps read the same values from `ctx.env`, and also accept `.env.lakebed.server` (which acts as the full Space-scope list and deletes omitted Space variables on publish).
+For Spaces running an app, run `sf app env` ([`sf app env`](/cli/reference/app#sf-app-env)) to inspect scoped app environment variables (secrets masked by default; pass `--reveal` for plaintext). Existing [Zero 0.8](/zero-migration) apps read the same values from `ctx.env`, and also accept `.env.lakebed.server` (which acts as the full Space-scope list and deletes omitted Space variables on publish).
 
 An anonymous first publish, before you have an account, syncs nothing and reports `skipped: "anonymous"`.
 
@@ -152,7 +152,7 @@ sf env template
 
 ## Dashboard
 
-Team variables live at **Variables** in the team navigation. Space variables live at **Variables** for the Space. The table columns are **Name**, **Value**, **Secret**, and, on a Space, **Source**.
+Team variables live at [**Variables**](https://my.spacefast.com/?to=/:team/variables) in the team navigation. Space variables live at [**Variables**](https://my.spacefast.com/?to=/:team/:space/variables) for the Space. The table columns are **Name**, **Value**, **Secret**, and, on a Space, **Source**.
 
 ## API
 
@@ -166,4 +166,4 @@ Team variables live at **Variables** in the team navigation. Space variables liv
 | [`setTeamVariable`](/api/reference/variables/setteamvariable) | `PUT /v1/teams/{teamId}/variables/{name}` |
 | [`deleteTeamVariable`](/api/reference/variables/deleteteamvariable) | `DELETE /v1/teams/{teamId}/variables/{name}` |
 
-Each mutation returns a nullable `operation` handle for the debounced re-finalize it coalesced into. See [`sf env`](/cli/reference#sf-env) in the CLI reference for full command options.
+Each mutation returns a nullable `operation` handle for the debounced re-finalize it coalesced into. See [`sf env`](/cli/reference/env#sf-env) in the CLI reference for full command options.

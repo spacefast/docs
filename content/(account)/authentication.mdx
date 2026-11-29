@@ -9,7 +9,7 @@ To create a Spacefast account, you need an email address and the six-digit code 
 
 Type your email address on the sign-in page and press **Continue**. If the address has no account yet, Spacefast mails you a six-digit code. Enter the code to finish signing up.
 
-There is no password signup. Add a password later from **Account settings → Security**.
+There is no password signup. Add a password later from [**Account settings → Security**](https://my.spacefast.com/account/security).
 
 Two other ways in create an account for you:
 
@@ -34,13 +34,13 @@ A secondary address on your account signs you in to that same account, and the c
 
 ## Add a password
 
-Go to **Account settings → Security → Sign-in methods** and press **Set password**. Passwords are eight characters or more, and Spacefast rejects any password that appears in public breach lists.
+Go to [**Account settings → Security → Sign-in methods**](https://my.spacefast.com/account/security) and press **Set password**. Passwords are eight characters or more, and Spacefast rejects any password that appears in public breach lists.
 
 The same section lists **Email code**, **Password**, and one row per social provider with **Connect** or **Disconnect**. You cannot remove your last way in. Try it and you get "That's your only way in. Set a password or connect another method first."
 
 ## Turn on two-factor
 
-Two-factor lives at **Account settings → Security → Two-factor authentication**.
+Two-factor lives at [**Account settings → Security → Two-factor authentication**](https://my.spacefast.com/account/security).
 
 <Steps>
   <Step title="Start enrollment">
@@ -75,20 +75,20 @@ The screen is titled **Confirm it's you** and takes your password, an emailed co
 
 A session lasts 30 days and refreshes every day you use it. You can keep up to five accounts signed in at once in the same browser and switch between them.
 
-**Account settings → Security → Sessions** lists every signed-in device with the browser, operating system, IP address, when it started, and when it expires. The one you are on is marked **This device**.
+[**Account settings → Security → Sessions**](https://my.spacefast.com/account/security) lists every signed-in device with the browser, operating system, IP address, when it started, and when it expires. The one you are on is marked **This device**.
 
 - **Revoke** on a row signs that browser out immediately.
 - **Revoke other sessions** signs out everything except the device you are on.
 
-Sessions are separate from agent access. To cut off an agent or a CLI, use **Account settings → Connected apps**. See [what agents are allowed to do](/agents/permissions).
+Sessions are separate from agent access. To cut off an agent or a CLI, use [**Account settings → Connected apps**](https://my.spacefast.com/account/connected-apps). See [what agents are allowed to do](/agents/permissions).
 
 ## Log the CLI in
 
-[`sf login`](/cli/reference#sf-login) does not store a browser session. It runs a browser approval flow and stores an API key scoped to what you approved.
+[`sf login`](/cli/reference/login#sf-login) does not store a browser session. It runs a browser approval flow and stores an API key scoped to what you approved.
 
 <Steps>
   <Step title="Run the command">
-    Run [`sf login`](/cli/reference#sf-login). Add `--access read` if you want a credential that changes nothing.
+    Run [`sf login`](/cli/reference/login#sf-login). Add `--access read` if you want a credential that changes nothing.
   </Step>
   <Step title="Take the code to the browser">
     The CLI prints an eight-character code and a link, and opens your browser when it can.
@@ -109,7 +109,7 @@ Sessions are separate from agent access. To cut off an agent or a CLI, use **Acc
     Press **Allow**, or **Deny** to refuse it.
   </Step>
   <Step title="Back in the terminal">
-    The CLI picks the approval up within a few seconds and prints who you are and which teams the credential reaches. Run [`sf whoami`](/cli/reference#sf-whoami) any time to see it again.
+    The CLI picks the approval up within a few seconds and prints who you are and which teams the credential reaches. Run [`sf whoami`](/cli/reference/whoami#sf-whoami) any time to see it again.
   </Step>
 </Steps>
 
@@ -126,7 +126,7 @@ About that credential:
 
 Inside each team, the credential can't do more than your current role allows there. If your role changes, the new role applies from the credential's next request.
 
-[`sf logout`](/cli/reference#sf-logout) deletes the local login and revokes the key when the CLI minted it. To kill it from the browser instead, revoke the connection under **Account settings → Connected apps**. Requests made with an expired or revoked credential return `401` [`unauthorized`](/errors/unauthorized).
+[`sf logout`](/cli/reference/logout#sf-logout) deletes the local login and revokes the key when the CLI minted it. To kill it from the browser instead, revoke the connection under [**Account settings → Connected apps**](https://my.spacefast.com/account/connected-apps). Requests made with an expired or revoked credential return `401` [`unauthorized`](/errors/unauthorized).
 
 ## Account settings
 

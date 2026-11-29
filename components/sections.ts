@@ -15,6 +15,7 @@ import type { NavNode, NavTab } from "blume/core/types.ts";
 // Navigation routes are base-less; Blume adds the deployment base when it renders links.
 export const referenceTabPath = "/reference";
 export const agentsTabPath = "/agents";
+const platformsTabPath = "/platforms";
 const referenceGroupLabel = "Reference";
 const agentRoots = ["/setup", "/connect"];
 
@@ -94,6 +95,26 @@ const referenceSidebar = (sidebar: NavNode[]): NavNode[] => {
   });
 };
 
+/** Platforms tab sidebar: fold the Partner API reference into the Partner API group, as the Reference tab does for REST. */
+const platformsSidebar = (nodes: NavNode[]): NavNode[] => {
+  const isApi = (node: NavNode) => node.kind === "group" && node.path === "/platforms/api";
+  const reference = nodes.flatMap((node) =>
+    node.kind === "group" && isApi(node)
+      ? node.children.map((child) =>
+          child.kind === "group" && child.path === "/platforms/api/reference" ? { ...child, label: "API reference" } : child,
+        )
+      : [],
+  );
+  if (reference.length === 0) return nodes;
+  return nodes
+    .filter((node) => !isApi(node))
+    .map((node) =>
+      node.kind === "group" && node.path === "/platforms/partner-api"
+        ? { ...node, children: [...node.children, ...reference] }
+        : node,
+    );
+};
+
 /** The sidebar for a route's tab. */
 export const sectionSidebar = (
   sidebar: NavNode[],
@@ -110,6 +131,7 @@ export const sectionSidebar = (
     );
     return [...agents, ...generated];
   }
+  if (tab?.path === platformsTabPath) return platformsSidebar(sidebarForRoute(sidebar, tabs, route, root));
   if (tab && tab.path !== "/") return sidebarForRoute(sidebar, tabs, route, root);
   return sidebar.filter((node) => !outsideDocs(node, sidebar, tabs));
 };

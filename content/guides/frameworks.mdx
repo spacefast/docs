@@ -26,12 +26,13 @@ With no flags, `sf publish` builds a detected project, and publishes the directo
 
 ## Which directory to publish
 
-Detection uses this table for both paths. The output directory column is what to hand `sf publish` when you build yourself.
+Detection uses this table for both paths. For a prebuilt static site, pass the output directory to `sf publish`. For a server-rendered Next.js app, run `sf publish` from the project root so Spacefast can package the server.
 
 | Framework | Detected by | Default build command | Output directory |
 | --- | --- | --- | --- |
 | `vinext` | `vinext` dependency, unless the build script runs `next build`. If `next` is also installed, the build script must run `vinext build`, `vinext deploy`, or `vinext export` | `vinext build` | `dist/client` |
-| [Next.js](/guides/recipes/next) | `next` or `nextra` dependency | `next build` | `out` |
+| [Next.js, server-rendered](/guides/recipes/next) | `next` or `nextra` dependency on a supported release | `next build` | Run `sf publish` from the project root |
+| [Next.js, static export](/guides/recipes/next#the-output-directory) | Next.js configured with `output: "export"` | `next build` | `out` by default. Run `sf publish ./out --prebuilt` |
 | TanStack Start | `@tanstack/react-start` dependency | package script | `dist/client` |
 | Nuxt | `nuxt` dependency | `nuxt generate` | `.output/public` |
 | [Astro](/guides/recipes/astro) | `astro` dependency or `astro.config.*` | `astro build` | `dist` |
@@ -115,7 +116,13 @@ export default defineConfig({
 
 `--skip-install` and `--skip-build` cut the corresponding step out entirely.
 
-For a connected repository, the same fields live on the Space. Open **Builds**, then **Build settings**, and fill in **Root directory**, **Install command**, **Build command**, and **Output directory**. Each placeholder reads **Auto**, and the note under them says **Leave a field empty and the builder decides from the detected framework.** **Detect build settings** runs detection against your repo and offers ranked candidates with an **Apply** button.
+For a connected repository, the same fields live on the Space:
+
+1. Open [**Builds**](https://my.spacefast.com/?to=/:team/:space/builds).
+2. Open **Build settings**.
+3. Fill in **Root directory**, **Install command**, **Build command**, and **Output directory**.
+
+Each placeholder reads **Auto**, and the note under them says **Leave a field empty and the builder decides from the detected framework.** **Detect build settings** runs detection against your repo and offers ranked candidates with an **Apply** button.
 
 ## Variables during a build
 
@@ -171,7 +178,7 @@ sf builds logs bld_7c3e0a19d84b42f0916d5ac8b7e21f34 --follow
 </Tab>
 <Tab title="Dashboard">
 
-**Builds** lists runs newest first under **Runs**. Open one for the log pane, which says **Streaming while the build runs.** while it is live. The meta strip carries **Source**, **Commit**, **Started**, **Duration**, **Artifact**, and either **Will become** or **Produced**. **Cancel** and **Retry build** are in the header.
+[**Builds**](https://my.spacefast.com/?to=/:team/:space/builds) lists runs newest first under **Runs**. Open one for the log pane, which says **Streaming while the build runs.** while it is live. The meta strip carries **Source**, **Commit**, **Started**, **Duration**, **Artifact**, and either **Will become** or **Produced**. **Cancel** and **Retry build** are in the header.
 
 </Tab>
 <Tab title="API">
@@ -247,4 +254,4 @@ Server-rendered builds also work on Next 15.5.29 and later 15.5 releases without
 
 ## Next steps
 
-Start with the [plain HTML recipe](/guides/recipes/html) for an exported page. If a build fails, use [Troubleshooting](/troubleshooting) and [`sf builds logs`](/cli/reference#sf-builds-logs-build) to inspect the failure.
+Start with the [plain HTML recipe](/guides/recipes/html) for an exported page. If a build fails, use [Troubleshooting](/troubleshooting) and [`sf builds logs`](/cli/reference/builds#sf-builds-logs-build) to inspect the failure.

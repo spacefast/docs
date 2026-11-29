@@ -7,7 +7,7 @@ Transfer a Space to move its ownership from one team to another without downtime
 
 ## Start a transfer
 
-Move a Space to another team with [`sf spaces transfer`](/cli/reference#sf-spaces-transfer-team) or [`createSpaceTransfer`](/api/reference/spaces/createspacetransfer) (`POST /v1/space-transfers`):
+Move a Space to another team with [`sf spaces transfer`](/cli/reference/spaces#sf-spaces-transfer-team) or [`createSpaceTransfer`](/api/reference/spaces/createspacetransfer) (`POST /v1/space-transfers`):
 
 ```bash
 sf spaces transfer target-team --space my-space
@@ -22,7 +22,7 @@ A pending transfer expires after **7 days**. Only one transfer can be pending fo
 
 ## List, inspect, accept, and cancel transfers
 
-Team owners and admins manage pending and past transfers with [`sf transfers`](/cli/reference#sf-transfers-list):
+Team owners and admins manage pending and past transfers with [`sf transfers`](/cli/reference/transfers#sf-transfers-list):
 
 ```bash
 sf transfers list --team target-team

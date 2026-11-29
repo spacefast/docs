@@ -36,8 +36,13 @@ Spacefast reads `netlify.toml` and any optional `_redirects` and `_headers` file
   <Step title="Check what was flagged">
     Anything Spacefast cannot convert is flagged at publish. Move it to a supported equivalent, or pass `--allow-unsupported-platform-features` to publish without it.
   </Step>
+  <Step title="Check visitor access">
+    New team Spaces start private unless your team changed its default. For a public site, [set access to Public](/share#make-a-space-public). Open the Live URL in a signed-out browser and check the homepage and a deep link. For a private site, test with a viewer link instead.
+  </Step>
   <Step title="Point your domain">
     Add the domain to the Space and add the DNS records it asks for. Delete the address records that point at Netlify, because a leftover record blocks verification. Spacefast issues the certificate once DNS points at it. See [Custom domains](/domains).
+
+    Once the certificate is active, repeat both checks on your custom domain.
   </Step>
 </Steps>
 
@@ -67,7 +72,3 @@ The full rules for build detection are on [Frameworks and builds](/guides/framew
 - **Netlify Functions and edge functions.** Move request handling to a [Functions](/functions) route or a supported framework's server. Edge functions are flagged at publish.
 - **`netlify-cdn-cache-control`** is rejected with `header_cdn_cache_unsupported`. Spacefast manages shared caching; `Cache-Control` still applies to browsers. See [Caching](/caching).
 - **The `.netlify` folder** is dropped at publish, along with `node_modules` and `.env` files. See [what gets uploaded](/publish#what-gets-uploaded).
-
-## Choose who can open it
-
-A team's new Spaces start private unless the team changed its default. Make the Space public, or share it with a link, in [Spacefast Share](/share).

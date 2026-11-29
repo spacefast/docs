@@ -17,7 +17,7 @@ The setup guide distinguishes connected MCP/CLI clients, anonymous HTTP publishi
 
 <CardGroup cols={3}>
   <Card title="Claude" href="/setup/claude-app" icon="bot">
-    Add the Spacefast connector once — it syncs across web, mobile, and Claude Desktop.
+    Add the Spacefast connector once. It syncs across web, mobile, and Claude Desktop.
   </Card>
   <Card title="ChatGPT" href="/setup/chatgpt" icon="message-circle">
     Connect the official Spacefast plugin and mention `@Spacefast` in chat.
@@ -62,7 +62,7 @@ Or use the universal installer for `claude-code`, `codex`, `cursor`, `vscode`, `
 npx -y plugins add spacefast/plugins -t cursor -y
 ```
 
-Nothing assumes the `sf` CLI is already installed. In Claude, adding the Spacefast connector and plugin to your account syncs across web, mobile, and Claude Desktop — you don't need a separate desktop bundle. On a Claude Team or Enterprise plan, an owner must enable the connector first, and `sf setup agent` does not edit `claude_desktop_config.json`.
+Nothing assumes the `sf` CLI is already installed. In Claude, adding the Spacefast connector and plugin to your account syncs across web, mobile, and Claude Desktop, so you don't need a separate desktop bundle. On a Claude Team or Enterprise plan, an owner must enable the connector first, and `sf setup agent` does not edit `claude_desktop_config.json`.
 
 ### Terminal setup (`npx spacefast setup`)
 
@@ -72,7 +72,7 @@ Run the zero-install setup wizard to sign in, configure detected agents, and pub
 npx -y spacefast setup
 ```
 
-To configure agent tooling alone with an installed CLI, run [`sf setup agent`](/cli/reference#sf-setup-agent). By default it connects editors over `sf mcp proxy` using your CLI login, which helps when an editor lacks native MCP OAuth. See [`sf setup`](/cli/reference#sf-setup) for every flag.
+To configure agent tooling alone with an installed CLI, run [`sf setup agent`](/cli/reference/setup#sf-setup-agent). By default it connects editors over `sf mcp proxy` using your CLI login, which helps when an editor lacks native MCP OAuth. See [`sf setup`](/cli/reference/setup#sf-setup) for every flag.
 
 ### Direct MCP
 
@@ -115,7 +115,7 @@ Every supported client has its own step-by-step page under [Agent setup](/setup)
     Plugin with skills and a rule, or a one-click deeplink.
   </Card>
   <Card title="Claude Desktop" href="/setup/claude-desktop" icon="monitor">
-    Syncs connectors and plugins from your Claude account — no desktop bundle needed.
+    Syncs connectors and plugins from your Claude account. No desktop bundle needed.
   </Card>
   <Card title="Any MCP client" href="/setup/any-mcp" icon="plug">
     Hosted URL, local stdio command, and generic client config.

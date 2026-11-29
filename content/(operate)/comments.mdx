@@ -9,7 +9,7 @@ Comments put feedback threads on the page they are about. A reviewer pins a thre
 
 - Collecting new comments is included on **Go** and higher plans (see [Pricing and limits](/pricing)); other plans return `403` `collab_plan_required`. Personal teams that already used Comments before the move to Go keep them. On **Personal** without Comments (or when Comments are turned off), existing threads stay readable and exportable in the dashboard, and team owners and admins can still moderate them.
 - Comments run only on claimed Spaces that belong to a team. Other Spaces get `team_required`.
-- **Page Enhancements** must be on. Turn it on in the Space's settings under **General**. With it off, the API answers `comments_disabled`. The switch is `superpowers.enabled` in [the configuration file](/config-file#access-public-identity-theme-and-snippets).
+- **Page Enhancements** must be on. Turn it on in the Space's settings under [**General**](https://my.spacefast.com/?to=/:team/:space/settings). With it off, the API answers `comments_disabled`. The switch is `superpowers.enabled` in [the configuration file](/config-file#access-public-identity-theme-and-snippets).
 - Who can comment comes from the Space's grants. A grant needs the `commenter` role or higher. See [Share and access](/share#roles).
 
 ## Choose where Comments run
@@ -24,11 +24,11 @@ On Go and higher plans, a Space gets **Previews only** at its first publish. A c
 
 To change the setting in the dashboard:
 
-1. Open the Space and go to **Comments**.
+1. Open the Space and go to [**Comments**](https://my.spacefast.com/?to=/:team/:space/comments).
 2. Open the settings control in the page header. It shows the current setting.
 3. Under **Where people can comment**, choose an option.
 
-To change it from the terminal, run `sf comments settings set --surface everywhere`. See [`sf comments settings set`](/cli/reference#sf-comments-settings-set). You can also switch Comments on previews or live with [`sf share set`](/cli/reference#sf-share-set).
+To change it from the terminal, run `sf comments settings set --surface everywhere`. See [`sf comments settings set`](/cli/reference/comments#sf-comments-settings-set). You can also switch Comments on previews or live with [`sf share set`](/cli/reference/share#sf-share-set).
 
 Over HTTP, read Share and comment settings with [`getSpaceShare`](/api/reference/spaces/getspaceshare) (`GET /v1/spaces/{spaceId}/share`). Then send the `comments` fields to change (`previews`, `live`, `spamFilter`, or `notifications`) to [`updateSpaceShare`](/api/reference/spaces/updatespaceshare) (`PATCH /v1/spaces/{spaceId}/share`), passing the `revision` you read as `expectedRevision`. If someone changed the settings after your read, the update returns `409` `space_share_changed` with the current Share state. The dashboard shows **Comment Settings Changed Elsewhere** with **Apply Your Change** and **Use Latest**.
 
@@ -76,13 +76,13 @@ A thread points at one of three anchors.
 
 Writing a comment needs a credential that acts as a person and carries `spaces:write`. Any other credential gets 403 "Comments require a credential that acts as a user."
 
-To edit your own comment or reply, run [`sf comments edit`](/cli/reference#sf-comments-edit-comment). Only the author can edit, and editing sends no new notifications.
+To edit your own comment or reply, run [`sf comments edit`](/cli/reference/comments#sf-comments-edit-comment). Only the author can edit, and editing sends no new notifications.
 
 If a request can be retried, send the same `idempotencyKey` each time. A repeated reply returns `status: "existing"` instead of a second reply.
 
 ## Reply and mention teammates
 
-To reply, write in the thread's reply box on the page or the **Comments** page. From the terminal, run [`sf comments reply`](/cli/reference#sf-comments-reply-comment). Over HTTP, call [`createSpaceCommentReply`](/api/reference/spaces/createspacecommentreply).
+To reply, write in the thread's reply box on the page or the [**Comments**](https://my.spacefast.com/?to=/:team/:space/comments) page. From the terminal, run [`sf comments reply`](/cli/reference/comments#sf-comments-reply-comment). Over HTTP, call [`createSpaceCommentReply`](/api/reference/spaces/createspacecommentreply).
 
 A mention notifies one teammate. You can mention the members of the Space's team who can open the Space. The `listSpaceCommentMentionable` operation returns them.
 
@@ -93,17 +93,17 @@ A mention notifies one teammate. You can mention the members of the Space's team
 
 ## React to a thread
 
-A thread takes six reactions: 👍, ❤️, 🎉, 👀, 🚀, and 🙏. Select one on the page or the **Comments** page. Select it again to take yours back.
+A thread takes six reactions: 👍, ❤️, 🎉, 👀, 🚀, and 🙏. Select one on the page or the [**Comments**](https://my.spacefast.com/?to=/:team/:space/comments) page. Select it again to take yours back.
 
-From the terminal, run [`sf comments react`](/cli/reference#sf-comments-react-comment-emoji) and [`sf comments unreact`](/cli/reference#sf-comments-unreact-comment-emoji). Over HTTP, send `emoji` and `op` (`add` or `remove`) to [`updateSpaceCommentReaction`](/api/reference/spaces/updatespacecommentreaction).
+From the terminal, run [`sf comments react`](/cli/reference/comments#sf-comments-react-comment-emoji) and [`sf comments unreact`](/cli/reference/comments#sf-comments-unreact-comment-emoji). Over HTTP, send `emoji` and `op` (`add` or `remove`) to [`updateSpaceCommentReaction`](/api/reference/spaces/updatespacecommentreaction).
 
 ## Resolve and reopen a thread
 
 A resolved thread leaves the open list and keeps every reply. Reopen it to put it back.
 
 - On the page, you can resolve your own threads. People with the `editor` or `manager` role can resolve any thread. The **Sidebar** menu has **Resolve all**.
-- On the **Comments** page, open the thread and select **Resolve** or **Reopen**.
-- From the terminal, run [`sf comments resolve`](/cli/reference#sf-comments-resolve-comment) or [`sf comments reopen`](/cli/reference#sf-comments-reopen-comment).
+- On the [**Comments**](https://my.spacefast.com/?to=/:team/:space/comments) page, open the thread and select **Resolve** or **Reopen**.
+- From the terminal, run [`sf comments resolve`](/cli/reference/comments#sf-comments-resolve-comment) or [`sf comments reopen`](/cli/reference/comments#sf-comments-reopen-comment).
 - Over HTTP, send `status: "archived"` to resolve or `status: "open"` to reopen with [`updateSpaceComment`](/api/reference/spaces/updatespacecomment).
 
 The API, its exports, and the CLI's JSON name the resolved state `archived`. The dashboard, the page, and the CLI's human output say resolved.
@@ -116,14 +116,14 @@ A thread is unread for you when it is open and someone else posted in it after y
 | --- | --- |
 | **Comments** page | Opening the thread |
 | Page | **Mark all as read** in the **Sidebar** menu |
-| CLI | [`sf comments read`](/cli/reference#sf-comments-read-comment). `sf comments inspect` and `sf comments list` never mark a thread read |
+| CLI | [`sf comments read`](/cli/reference/comments#sf-comments-read-comment). `sf comments inspect` and `sf comments list` never mark a thread read |
 | API | [`markSpaceCommentRead`](/api/reference/spaces/markspacecommentread). Reading a thread with [`getSpaceComment`](/api/reference/spaces/getspacecomment) does not mark it |
 
 The **Comments** item in the Space's sidebar shows a badge with the unread count.
 
 ## Use the Comments page
 
-Open the Space and go to **Comments**. The list is on the left and the open thread is on the right.
+Open the Space and go to [**Comments**](https://my.spacefast.com/?to=/:team/:space/comments). The list is on the left and the open thread is on the right.
 
 | Control | What it does |
 | --- | --- |
@@ -175,7 +175,7 @@ Spacefast sends comment notifications to the dashboard **Notifications** panel a
 - Only a mention from a member of the Space's team notifies.
 - A visitor without an account gets reply emails only after they confirm an address. Each email has a **Stop reply emails** link.
 
-All three settings are on by default. In the settings control on the **Comments** page, under **Advanced**, **Notify on new comments** sets `newThreads` and `newReplies` together. **Notify on status changes** sets `statusChanges`. Over HTTP, send `comments.notifications` to [`updateSpaceShare`](/api/reference/spaces/updatespaceshare). Each key you leave out keeps its value.
+All three settings are on by default. In the settings control on the [**Comments**](https://my.spacefast.com/?to=/:team/:space/comments) page, under **Advanced**, **Notify on new comments** sets `newThreads` and `newReplies` together. **Notify on status changes** sets `statusChanges`. Over HTTP, send `comments.notifications` to [`updateSpaceShare`](/api/reference/spaces/updatespaceshare). Each key you leave out keeps its value.
 
 ## Export comments
 
@@ -185,7 +185,7 @@ Export every thread in a Space (`GET /v1/spaces/{spaceId}/comments/export`) or o
 | --- | --- | --- |
 | **Download Comments** on the **Comments** page | Markdown, `spacefast-comments-<space>.md` | Every thread in the Space |
 | **Download Comments** on a version page | JSON, `spacefast-comments-<version-id>.json` | The version's threads |
-| [`sf comments export`](/cli/reference#sf-comments-export) | Markdown by default, or JSON | All threads, or one version's with `--version` |
+| [`sf comments export`](/cli/reference/comments#sf-comments-export) | Markdown by default, or JSON | All threads, or one version's with `--version` |
 | [`exportSpaceComments`](/api/reference/spaces/exportspacecomments) | `format=markdown` (default) or `format=json` | All threads (`GET /v1/spaces/{spaceId}/comments/export`) |
 | [`exportSpaceVersionComments`](/api/reference/versions/exportspaceversioncomments) | `format=markdown` (default) or `format=json` | One version's threads |
 
@@ -195,7 +195,7 @@ The Markdown export starts with `# Spacefast comments`. Each thread is a `## <id
 
 ## Let another website embed Comments
 
-An external website that you allowlist can run this Space's Comments for its own visitors. There is no dashboard control for the list. Configure it from the CLI with [`sf comments settings set`](/cli/reference#sf-comments-settings-set):
+An external website that you allowlist can run this Space's Comments for its own visitors. There is no dashboard control for the list. Configure it from the CLI with [`sf comments settings set`](/cli/reference/comments#sf-comments-settings-set):
 
 ```bash
 sf comments settings set --embed-allow https://docs.example.com

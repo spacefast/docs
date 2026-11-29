@@ -67,67 +67,66 @@ Every response carries `X-Request-Id`. It matches `requestId` in problem documen
 
 ## Publish with curl
 
+Use a shell with `curl`, `jq`, and `uuidgen`. Start in a directory containing the `index.html` you want to publish. Set `SPACEFAST_API_KEY` to an [API key](/api/authentication) that can create and publish Spaces on your team. Run the steps in the same shell.
+
 <Steps>
-  <Step title="Check the credential">
-Call `GET /v1/me` to confirm your credential and copy the `teamId` you want to publish under:
+  <Step title="Choose your team">
+
+Define a helper for authenticated requests and list the teams your key can access:
 
 ```bash
-curl -sS https://api.spacefast.com/v1/me \
-  -H "Authorization: Bearer $SPACEFAST_API_KEY"
-```
-
-The response returns the authenticated subject and its team memberships.
-  </Step>
-
-  <Step title="Create a Space">
-Create a private Space inside that team:
-
-```bash
-curl -sS -X POST https://api.spacefast.com/v1/spaces \
-  -H "Authorization: Bearer $SPACEFAST_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"teamId":"team_example","slug":"my-space","title":"My Space","access":"private"}'
-```
-
-This answers `201` with `{ data: { space, access, claim? } }`. The Space ID looks like `spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c`.
-  </Step>
-
-  <Step title="Publish files">
-Upload one or more files with an `Idempotency-Key` so retries stay safe:
-
-```bash
-curl -sS -X POST "https://api.spacefast.com/v1/publish?async=1" \
-  -H "Authorization: Bearer $SPACEFAST_API_KEY" \
-  -H "Idempotency-Key: 01J8ZQ7WYX3M4N5P6R7S8T9V0W" \
-  -F "spaceId=spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c" \
-  -F "files=@index.html"
-```
-
-The receipt tells you what to do next:
-
-```json
-{
-  "data": {
-    "space": { "id": "spc_4a7f...", "slug": "my-space", "liveUrl": "https://my-space.space.fast" },
-    "version": { "id": "ver_8c1d...", "status": "finalizing", "number": 7, "immutableUrl": null },
-    "next": { "action": "poll", "url": "/v1/operations/op_2f6a...", "retryAfter": 1 },
-    "operation": { "id": "op_2f6a...", "kind": "version_finalize", "status": "running" }
-  }
+api=https://api.spacefast.com
+request() {
+  curl --fail-with-body -sS -H "Authorization: Bearer $SPACEFAST_API_KEY" "$@"
 }
+request "$api/v1/me" | jq -r '.data.teams[] | [.id, .name] | @tsv'
 ```
 
-Omit `async=1` to wait for finalization to finish inside the request and return `next.action: "done"`.
   </Step>
+  <Step title="Create a private Space">
 
-  <Step title="Poll until it settles">
-Poll the operation URL until `data.status` is terminal:
+Run this block and paste the ID of your chosen team when prompted. Spacefast assigns a slug and returns the new Space ID:
 
 ```bash
-curl -sS https://api.spacefast.com/v1/operations/op_2f6a9d4c1e7b0a3f8d5c2e6b9a4f1d7c \
-  -H "Authorization: Bearer $SPACEFAST_API_KEY"
+printf 'Team ID: '
+read -r team_id
+space_body=$(jq -nc --arg team "$team_id" '{teamId: $team, access: "private"}')
+space_id=$(request "$api/v1/spaces" -H 'Content-Type: application/json' \
+  -d "$space_body" | jq -er '.data.space.id')
 ```
 
-Stop when `data.status` is `succeeded`, `failed`, or `canceled`. Then read `space.liveUrl` and `version.immutableUrl`.
+  </Step>
+  <Step title="Upload index.html">
+
+Send the Space ID in the JSON `payload` part and the file in its own part. Generate an idempotency key once. Reuse that key if you retry the same upload.
+
+```bash
+publish_key=$(uuidgen)
+payload=$(jq -nc --arg space "$space_id" '{spaceId: $space}')
+receipt=$(request "$api/v1/publish?async=1" -H "Idempotency-Key: $publish_key" \
+  --form-string "payload=$payload" -F 'index.html=@index.html')
+printf '%s\n' "$receipt" | jq '.data | {version: .version.id, next}'
+```
+
+  </Step>
+  <Step title="Open the published version">
+
+If `next.action` is `poll`, wait `next.retryAfter` seconds, then request the returned URL. Skip this block when the action is `done`.
+
+```bash
+poll_url=$(printf '%s\n' "$receipt" | jq -er '.data.next.url')
+request "$api${poll_url#"$api"}" | jq '.data | {status, retryAfter, diagnostics}'
+```
+
+For `queued` or `running`, wait `retryAfter` seconds and repeat the request. For `failed` or `canceled`, stop and read `diagnostics`. Once the operation succeeds, or the publish receipt says `done`, fetch the version:
+
+```bash
+version_id=$(printf '%s\n' "$receipt" | jq -er '.data.version.id')
+request "$api/v1/spaces/$space_id/versions/$version_id" | jq -er '.data.immutableUrl'
+```
+
+Open the printed URL while signed in to your team. To give someone else access, [create a viewer link](/share).
+
   </Step>
 </Steps>
 
