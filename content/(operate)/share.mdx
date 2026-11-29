@@ -268,7 +268,7 @@ Apps are public by default and use PKCE from the browser. Pass `--confidential` 
 
 - **On a public Space**: the page loads with no access check.
 - **With a share link**: the token is redeemed before the file is read, so the first request returns the document. The response is never stored in any cache and carries `Referrer-Policy: no-referrer` so the secret does not leak on outbound clicks.
-- **On a protected Space with no proof**: the request answers **403** with the Space's access page and `Cache-Control: private, no-store`. On a claimed Space, the page offers **Continue with Spacefast** and a request-access form. It adds a password box when the Space has a password, and a **Continue with `<provider>`** button for each [SSO connection](/sso) the Space has a grant for.
+- **On a protected Space with no proof**: the request answers **403** with the Space's access page and `Cache-Control: private, no-store`. On a claimed Space, the page offers **Continue with Spacefast** (where team SSO is available when configured) and a request-access form. It adds a password box when the Space has a password.
 - **Submitting a password**: the form posts to the same origin and Spacefast verifies it. On success, it sets the visitor's session cookie and redirects with **303** back to the original path. Passwords are capped at 1024 bytes.
 - **With `--require-verified-email`**: a link or password adds one step where the visitor enters an email and clicks a confirmation link within 15 minutes. The proof lasts 1 hour on that credential. Public grants and machine credentials cannot require it.
 
