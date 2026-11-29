@@ -22,15 +22,15 @@ Publishing updates after setup, from any agent with a shell.
 
 ## Agents that support it
 
-- [Claude Code](/setup/claude-code/)
 - [Cursor](/setup/cursor/)
+- [OpenClaw](/setup/openclaw/)
+- [Claude Code](/setup/claude-code/)
 - [Codex](/setup/codex/)
 - [VS Code](/setup/vscode/)
 - [GitHub Copilot CLI](/setup/github-copilot/)
 - [OpenCode](/setup/opencode/)
 - [Zed](/setup/zed/)
 - [Devin Desktop](/setup/devin-desktop/)
-- [OpenClaw](/setup/openclaw/)
 - [Hermes](/setup/hermes/)
 - [Pi](/setup/pi/)
 - [Amp](/setup/amp/)

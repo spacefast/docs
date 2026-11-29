@@ -1,20 +1,12 @@
 ---
-title: "Connect T3 Chat to Spacefast"
-description: "T3 Chat has no MCP or connectors. Pick an agent below that does, and publish from there."
+title: "T3 Chat is no longer supported"
+description: "T3 Chat is no longer supported. Use ChatGPT to publish with Spacefast."
 seo:
   canonical: "https://spacefast.com/docs/setup/t3-chat/"
 ---
 
-T3 Chat has no MCP or connectors. Pick an agent below that does, and publish from there.
+Spacefast no longer has a setup for T3 Chat. T3 Chat has no supported Spacefast MCP, connector, plugin, or skill integration (distinct from T3 Code).
 
-**Copy setup prompt** (Setup prompt). Give the agent one prompt that lets it choose and complete the best setup lane.
+Use [ChatGPT](/setup/chatgpt/) instead.
 
-```text
-Fetch https://spacefast.com/setup.md
-```
-
-## Plan limits
-
-- **All plans:** T3 Chat has no MCP, connectors, plugins or skills. ([source](https://t3.chat/faq), checked 2026-11-14)
-
-[Agent documentation](/agents/) · [T3 Chat documentation](https://t3.chat/faq)
+[What T3 Chat's maker says](https://t3.chat/faq) · [All agents](/setup/)

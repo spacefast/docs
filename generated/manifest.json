@@ -1,14 +1,14 @@
 {
-  "contentDigest": "77bddc454b308e6b96917002180a1ceeaae3e4d4fbae5af0d8d6c54d6c5f7865",
+  "contentDigest": "2fda60db98a451c626cad75300734ae93b05d3072b2a9cc388a0af6ddcf0d8b9",
   "counts": {
     "apiOperations": 615,
     "changelogPackages": 28,
     "changelogVersions": 38,
-    "connectPages": 12,
-    "errorCodes": 1019,
+    "connectPages": 11,
+    "errorCodes": 1033,
     "partnerOperations": 372,
     "redirects": 3456,
-    "setupPages": 42
+    "setupPages": 48
   },
   "files": [
     {
@@ -347,34 +347,29 @@
       "sha256": "5043e72f5bcdf1c259617a0f3809c0f8b24d7629dd63513f66f088ba8c70a1a1"
     },
     {
-      "bytes": 634666,
+      "bytes": 634838,
       "path": "cli/index.md",
-      "sha256": "286128c563acafb55581fc3f725e87c5281ec7eaa6675f89666e0212ac8e47a9"
+      "sha256": "32d3f975aa8b3e83542ae42a45a7581aa333b4cb7ab6280ac174b82b4c1f0474"
     },
     {
-      "bytes": 1543,
+      "bytes": 1551,
       "path": "connect/cli-setup.md",
-      "sha256": "9bc419fd62cb326b58a2417c788a63d4b16841f846db0fdddfd944cc433413b0"
+      "sha256": "57782a6b0319301232e96a09e0df8fa5ae3671951eb5591fe9a87027ca22a50d"
     },
     {
-      "bytes": 9630,
+      "bytes": 9846,
       "path": "connect/compare.md",
-      "sha256": "0986d4a0bfbfd48e962f1bc98d1ac7dd4debb3d4a99327c03664728186f22f23"
+      "sha256": "0dd219c4e563baba6ee12b7d9f6887b2923850fa116af772b9e21bfc6a1ad2a3"
     },
     {
-      "bytes": 1545,
+      "bytes": 749,
       "path": "connect/desktop-extension.md",
-      "sha256": "45e804f755ccef8903f6e82c8325b7c6d7d0d16709f15c59556c7d7f0e41ba6a"
-    },
-    {
-      "bytes": 3109,
-      "path": "connect/directory-connector.md",
-      "sha256": "b4617d7fae3315505b1c667c6962d9c18348a5f986583e8b4c7cce75cc3924e5"
+      "sha256": "d3c6b3b6c9fae7022e4a282a498e0c19a5e25b68e7cf83d94792908ae547e179"
     },
     {
       "bytes": 1438,
       "path": "connect/git-push.md",
-      "sha256": "56d55edcc738cb544e03f42fae164eba3761422f4e76cf8724a0c7a9296fdc3d"
+      "sha256": "7536eace3d4628ecbf719ea9e9a2ec49d8d6c5d54d5c85f7d6f7f59e027a9c0b"
     },
     {
       "bytes": 761,
@@ -382,24 +377,24 @@
       "sha256": "212d72c0cf850d9858623a07e795fbd143163f5fcfc018511fb64e90e8add562"
     },
     {
-      "bytes": 3006,
+      "bytes": 3093,
       "path": "connect/hosted-mcp.md",
-      "sha256": "612ee2f9dbd92b76d276e4397541937eb47f72a3540136509ee2951edb4761cf"
+      "sha256": "4fce6777ac5475b04ede4327a387e898058d5c1cddb5e2fb1d8b82426a712933"
     },
     {
-      "bytes": 1845,
+      "bytes": 1711,
       "path": "connect/index.md",
-      "sha256": "a9ab65c28dfc0c3e5e1984507bf393aa132611cb06a2f0fdba0f72c58ab852b3"
+      "sha256": "7066a6575f322421c20fccf3161bedcf14eee63c0c73273d264d9fb81df3a2f8"
     },
     {
-      "bytes": 3201,
+      "bytes": 5747,
       "path": "connect/marketplace.md",
-      "sha256": "097098d004bfaa90cb7f9abe074c0a953710ea0a2513f87d46dc199eb1296463"
+      "sha256": "ea59d6f1975d5c26b3b09b35b96692fd1e7a14a6fa55a7ae3034ca9e2ba8e45f"
     },
     {
-      "bytes": 3745,
+      "bytes": 3698,
       "path": "connect/plugin.md",
-      "sha256": "288b3cdb4a80c3a51d3910a0938685ab33655627596e46e8df7cff674a987295"
+      "sha256": "3c5045b9b37bb5be6582f4411117e83100393b8a42d98b839f70298159827678"
     },
     {
       "bytes": 1123,
@@ -407,19 +402,19 @@
       "sha256": "a6131b8f30bb45633c17c66e98a27a40c999038742d7c16072afd0160e62a472"
     },
     {
-      "bytes": 7271,
+      "bytes": 7329,
       "path": "connect/setup-prompt.md",
-      "sha256": "e5134750482544516c630526c8e422133d08c3f4e494963e925ee8f00da36fe9"
+      "sha256": "e5de428f2c218a847f533c1534d4c8440a328eeaebe76ec4a75ff1a4c03afbc7"
     },
     {
-      "bytes": 1569,
+      "bytes": 1640,
       "path": "connect/skill.md",
-      "sha256": "f0e5e969af4a11977b2fca8aa040fc952d7e13dc142b79321c1ff431f0d22998"
+      "sha256": "87cbdf5155668ab270d46d2976e61a9ddb076b3e0c4cccb833780ea95ba57437"
     },
     {
-      "bytes": 1543,
+      "bytes": 1611,
       "path": "connect/stdio-mcp.md",
-      "sha256": "e2d441facef1d0abb9e7428cba36ca950e689d70e993188985fb1bcb25995eca"
+      "sha256": "9e8e2ef442a17a0a56124a6eca37a87b4d6d984cd4d84a59027475b2b483b320"
     },
     {
       "bytes": 1224,
@@ -715,6 +710,11 @@
       "bytes": 1069,
       "path": "errors/cache_purge_path_required.md",
       "sha256": "29ce4e8e2fdd25c853785c4b41fe6e272f23db1e79919a5614cfa52616268e43"
+    },
+    {
+      "bytes": 1231,
+      "path": "errors/campaign_edit_conflict.md",
+      "sha256": "7845b8f445aab571b48a0dd4f6cf7253e9dcf5f64c0913f5fc85b806a076b72a"
     },
     {
       "bytes": 1117,
@@ -1922,9 +1922,9 @@
       "sha256": "4735b27b1e14555b99295e3adfc0e8a22fa737686ef1b86f570b740619d1865d"
     },
     {
-      "bytes": 142824,
+      "bytes": 144791,
       "path": "errors/index.md",
-      "sha256": "116f101dab4f291d58e0b73f8a9774a8fcc9b1d10452265adced7fc67dfe84ab"
+      "sha256": "aaf99cbe105a99d4a65f2672bb72d585cb21ccb4dc50b692da2bbc5df046907f"
     },
     {
       "bytes": 1112,
@@ -3972,6 +3972,31 @@
       "sha256": "838062f3ec3095923e545fb5536f5a5232ebb7f047c8c675dfd9694e4b5b85bc"
     },
     {
+      "bytes": 1192,
+      "path": "errors/subscription_edit_conflict.md",
+      "sha256": "104bc38a76c6d670e2518f56bd8534b6ba11ed160ef83e1f6cad95eb78f52491"
+    },
+    {
+      "bytes": 1198,
+      "path": "errors/subscription_release_conflict.md",
+      "sha256": "38fe731062f9ccf16d97461f77939862d3a800af372c1e383d232e319584b50f"
+    },
+    {
+      "bytes": 1145,
+      "path": "errors/subscription_revision_immutable.md",
+      "sha256": "c9cb27801e4b4ce2c4571ced0a5300db37b337dc7a54f091212c04e30a096fc1"
+    },
+    {
+      "bytes": 1132,
+      "path": "errors/subscription_revision_not_draft.md",
+      "sha256": "4785f7e7b5c21020150fb5376d4db5c169e8af4a341296d27929e8403f96f5cc"
+    },
+    {
+      "bytes": 1166,
+      "path": "errors/subscription_revision_not_submitted.md",
+      "sha256": "c2a7b82d1d5dacfcbb93fd0f2628216436de846ceb2cf68649996e4d8848136d"
+    },
+    {
       "bytes": 1318,
       "path": "errors/subteam_nesting_unsupported.md",
       "sha256": "4f0e8089af00dd03ddbcd83e76129e2b26f93146d58f8234ed7ae010f2a6af7d"
@@ -4017,6 +4042,16 @@
       "sha256": "06768f92b9dde794dce16ada6073268934474a160530d5aae1bdd4d2d360dcb8"
     },
     {
+      "bytes": 1339,
+      "path": "errors/tag_graph_revision_conflict.md",
+      "sha256": "836ca89df74242bb7d25953bdaeaf78c64f399dd24d9fc32a8a340cea46ae20c"
+    },
+    {
+      "bytes": 1295,
+      "path": "errors/tag_release_conflict.md",
+      "sha256": "2ad119b8da2e0ffc9c509928eb875a016c3b89067b14b96b29c6d4c162aec93b"
+    },
+    {
       "bytes": 1660,
       "path": "errors/tag_review_admin_required.md",
       "sha256": "bd18a86ba6937ca1cd3b6516efe53066155c7b2ef0c2d62d4fcc12349675840c"
@@ -4047,9 +4082,39 @@
       "sha256": "e1963f72058813131a9598cc929edb96519e9e0eeb6d60fe8826b88e19337989"
     },
     {
+      "bytes": 1107,
+      "path": "errors/tag_revision_immutable.md",
+      "sha256": "4ac4cbfa202d946bef52c8eca9bbb9f071594e6eb03144102358dd63b96956f8"
+    },
+    {
+      "bytes": 1093,
+      "path": "errors/tag_revision_not_approved.md",
+      "sha256": "d950a1a6ecc77eb52fb9ddf9f856920011e78621dbf02fe18e2e9729fa27ba51"
+    },
+    {
+      "bytes": 1058,
+      "path": "errors/tag_revision_not_draft.md",
+      "sha256": "9d8d455022255774206904f0ad9836159478e88c69f9a15bc6b7bd40a4007645"
+    },
+    {
+      "bytes": 1114,
+      "path": "errors/tag_revision_not_submitted.md",
+      "sha256": "41c4b143108d416c3fd5f8e2d3949598f7ec87c769230454930bccf15222674b"
+    },
+    {
+      "bytes": 1137,
+      "path": "errors/tag_revision_published.md",
+      "sha256": "3ffd46a7c19c326f569ce7fb22f6176c871f310d0c01a8c24d18822fbf6b99b4"
+    },
+    {
       "bytes": 1341,
       "path": "errors/tag_store_moving.md",
       "sha256": "ca355937935d967fdd4feae4f27250f7bef7712ffc0ab559b25dbcce4560b2ba"
+    },
+    {
+      "bytes": 1217,
+      "path": "errors/tag_validation_failed.md",
+      "sha256": "7262c1fd4670fc1d970612d9d1dae0156df522a5607637e76003fddb1eb3028f"
     },
     {
       "bytes": 1191,
@@ -5522,14 +5587,14 @@
       "sha256": "07ff8e2c8e5650a38a3694304d143a69dbbfb56b49fd71a40d7ca5a17aa0da19"
     },
     {
-      "bytes": 7105572,
+      "bytes": 7109157,
       "path": "openapi/api.json",
-      "sha256": "373c3f09c40695b18d8abf318dc363a179658ea476ac1280f1810b336ea1c8c9"
+      "sha256": "cf9de87d41a7f73fdf8cdc32e2a43ea4e692d7aab7613d09fe7c35176197d81d"
     },
     {
-      "bytes": 4410622,
+      "bytes": 4413235,
       "path": "openapi/partner.json",
-      "sha256": "1219aecbe2af3524b7c885f19ddef5e611bad7dd0ee651cd113e39bae66220c4"
+      "sha256": "5dd17249b2aeda5395f9dde8e6d25814f2f7a417d623ee643ff8f82a3fe4d13e"
     },
     {
       "bytes": 536429,
@@ -5537,69 +5602,69 @@
       "sha256": "a1f3f97d69b51ef8deb59a81320b3e3c97863c4a1f80c86241e80ce587969fe6"
     },
     {
-      "bytes": 2507,
+      "bytes": 2718,
       "path": "setup/amp.md",
-      "sha256": "f41d78dbcb72edc47d2275900786b1c487546a530ee5abb88952c845f9460e7f"
+      "sha256": "51be312181d2823cb6d28b15ea564f4e3e0650b7faf05a0258d2619c1cb4e811"
     },
     {
-      "bytes": 2097,
+      "bytes": 2233,
       "path": "setup/antigravity.md",
-      "sha256": "bc3fbdf44bdaf0bf3b460c8c7e55ac9eddcc5f6dcdd69653e738143ea7bd8829"
+      "sha256": "cf6a065aba9995ec1765cebb3a97933334f3b865e1f169c88d25e8fea396847b"
     },
     {
-      "bytes": 1643,
+      "bytes": 1741,
       "path": "setup/any-mcp.md",
-      "sha256": "b8a1b636913f379d6aa6233f2f1bcf384eb7cf6e9a3973f0218ccca842e723d5"
+      "sha256": "60dab842c810bb7e4a2e8dc11fbfdcc39682203944db813efc8cd66a233f008e"
     },
     {
-      "bytes": 1225,
+      "bytes": 1069,
       "path": "setup/chatgpt-space.md",
-      "sha256": "1cce114b94abf6622976059ebbdfb721bc2d2720d72e332eb48f3a09bae48fde"
+      "sha256": "90baaada48f9e648a29f20181edd0eee409ab25932b53e40af49ca18156c0887"
     },
     {
-      "bytes": 1437,
+      "bytes": 1510,
       "path": "setup/chatgpt-work.md",
-      "sha256": "56f4fa9d8f23840ad890714fc1945de0c59a7a9ea4a2e9b6cfe7b766a58665a3"
+      "sha256": "bbc26676176bef744ba2011a24c6ecf4f6b6ba11cc11e1649e0aada47d600d13"
     },
     {
-      "bytes": 1350,
+      "bytes": 1721,
       "path": "setup/chatgpt.md",
-      "sha256": "e6bba23d44e7716d1aab12203958925b30249705702eba47b77d615722f1b505"
+      "sha256": "b3ce1c161ebbdb14886818c4a903680f79d85ee6fda7f38282c0fe44ba6ccc4e"
     },
     {
-      "bytes": 2866,
+      "bytes": 2958,
       "path": "setup/claude-app.md",
-      "sha256": "0de8080885a9c277a0dc7894fb98cb1e8ee53280b9748dcc8782ef735666f407"
+      "sha256": "c2d4267106eb383a987cc1d3f803d4e1211e6af3da7a7332d37f60069b57d542"
     },
     {
-      "bytes": 3271,
+      "bytes": 4308,
       "path": "setup/claude-code.md",
-      "sha256": "319b784a8d351d5cb0e728892ce94e7eb25f553e9fd78c7c21cb32dcaf3c7253"
+      "sha256": "52576d77168ffec65cfb4b100efd225bbca321da93d853dc5afb2f9b81ac8687"
     },
     {
-      "bytes": 2828,
+      "bytes": 2921,
       "path": "setup/claude-cowork.md",
-      "sha256": "4a1eac2e8d4960d41d6ab5c40a6d14011d4915d1ae746b2e47edf2b6051b757f"
+      "sha256": "de9b54759889dfef83e1bf0c3d6ee1c342ca6f1fa8a0b12edb0fdd01a98d602e"
     },
     {
-      "bytes": 3264,
+      "bytes": 2901,
       "path": "setup/claude-desktop.md",
-      "sha256": "4f88f3910c49086b5f70e575f9047fb294f7bf3c6ac13b3582bfff4ed2169630"
+      "sha256": "69fb6695a35be93e3e6e45de22854c02ecab0e06a2b79f1e185cdbf88602ef09"
     },
     {
-      "bytes": 3051,
+      "bytes": 3261,
       "path": "setup/cline.md",
-      "sha256": "37ffebf10d573f25e8b496308af42b0f3586e8ca572a79291f8ad696147dcb9d"
+      "sha256": "c1109b4fce52b651db7dfb22b8aa2ad6b3f6e94f5dce80884f01d65da5cab3ef"
     },
     {
-      "bytes": 3872,
+      "bytes": 4453,
       "path": "setup/codex.md",
-      "sha256": "d2409bc52b25395dcd7bc7915e3f306adc46671ef57a78dba2cf4efa569d25ad"
+      "sha256": "b0126ced116ac669ce41761387c028402229a26cee3576279d99d989552a62e9"
     },
     {
-      "bytes": 1173,
+      "bytes": 1277,
       "path": "setup/conductor.md",
-      "sha256": "7fcde36c73476b1de5b65cb7b6b8cbd93b816e32273f4c6fb78bbe77de3d131b"
+      "sha256": "760c353d3abc6687d93b57220a6401dc45ec8aa6953b02d3eaf6f7e40fecbe92"
     },
     {
       "bytes": 439,
@@ -5607,74 +5672,84 @@
       "sha256": "7f41dd4556062aeaa9c6c12b2c1d4ad8a43af39bea6b05a7da9e35c8c8c26a47"
     },
     {
-      "bytes": 2723,
+      "bytes": 2951,
       "path": "setup/cursor.md",
-      "sha256": "08b3582179549e1bd4ba8e79c17cf98b42b388cefcccd54f54b18c6625d5acd7"
+      "sha256": "41db7371369850b2fa703c5d11234ade2bf64ee363092c9f28070d57fdd09ed0"
     },
     {
-      "bytes": 1446,
+      "bytes": 1524,
       "path": "setup/devin-cloud.md",
-      "sha256": "5f70e8178b72af9a4788ac0091a0005dccda39c2b563fd4c847eb185f09e37ee"
+      "sha256": "7c9164655d9735e9eb552978816439ea8f34d2a92ba07ae044017128ae51e1be"
     },
     {
-      "bytes": 3069,
+      "bytes": 3275,
       "path": "setup/devin-desktop.md",
-      "sha256": "db9b2049d60e8c02029a297a9edde0428097c1fd1fe34dc8901dc322a6b1ab92"
+      "sha256": "69b777130c7b74465ce7c04a23b759dbcff2e8e67f330b612aed276f81050e77"
     },
     {
-      "bytes": 2306,
+      "bytes": 1220,
+      "path": "setup/dots.md",
+      "sha256": "9d63bca2c8dcfa4afe9cf8b916839f196274e67dee82683b9ebc9a0334c77ec4"
+    },
+    {
+      "bytes": 2520,
       "path": "setup/factory-droid.md",
-      "sha256": "7483cc77363d5e29d50c33c8aa161a03f2b3cd0281e3a6c5310811cc69a7931c"
+      "sha256": "84758b5e116029c8027563239e34b1d4c545d83b49dc4cfab7e44e2e4c13f7ba"
     },
     {
-      "bytes": 567,
+      "bytes": 629,
       "path": "setup/gemini-cli.md",
-      "sha256": "ce51825ddbeb28972715238a8245ec255cbb7e7a1ba2dbe700b177b458bccc76"
+      "sha256": "e42fb15321f2c98e42945762203d1efc814301592f4461bb3f0e5938a0966890"
     },
     {
-      "bytes": 1599,
+      "bytes": 1694,
       "path": "setup/github-copilot-app.md",
-      "sha256": "b99980d30dc8c29685f82fa9beff95421b2bede1e6b694725d87da4aeffa4c71"
+      "sha256": "6926cc717780c5e0194e923a2eafffd9814d4b779ff12e2d22dcd182557b311e"
     },
     {
-      "bytes": 2594,
+      "bytes": 2776,
       "path": "setup/github-copilot.md",
-      "sha256": "0f2ba15e1209c727db1072ddf1c39b8604783d3f3a7c0e1949a765b751eb38e9"
+      "sha256": "75a0847d6404a89fce94ef6044215149a39c6e1682f84be3b987b53de33f5c65"
     },
     {
-      "bytes": 2153,
+      "bytes": 2019,
+      "path": "setup/goose.md",
+      "sha256": "2fd0eab28c35e8a53074744b71ea0c575fa76400297b1b2d2be27e1e0cf281d7"
+    },
+    {
+      "bytes": 2243,
       "path": "setup/grok-bot.md",
-      "sha256": "272c157b221bf2fa6ad19b3a83c36ed41d3d282537f21a93e74208814b2ae2f7"
+      "sha256": "9eb8ffbdcd43b131624ba75ba8bcc51fe78839b73214320ee6bf74501d21e8be"
     },
     {
-      "bytes": 1209,
+      "bytes": 1340,
       "path": "setup/grok-build.md",
-      "sha256": "b729585a3ce63d64d353a045eac2ba906c546112a273cd58610f252efb2548ad"
+      "sha256": "cbae24c2826aaf8ed2c48a4dc1d4099cc4658bb7f88869f5c97f9a96ce916ac8"
     },
     {
-      "bytes": 751,
+      "bytes": 826,
       "path": "setup/grok.md",
-      "sha256": "d33e1b1cb3c34fcafd828f94eec45cd55cbbc05b9a9b0ed940ebf7b16a36d190"
+      "sha256": "e14059add1d7f9d6047065dfbcae01d62c415269da5ee9407fbe4aa61038b8ac"
     },
     {
-      "bytes": 2021,
+      "bytes": 2173,
       "path": "setup/hermes.md",
-      "sha256": "1980c45592a844ce9f4c79302e8c137c7c115465f342c367e79c910a9ced107b"
+      "sha256": "cc41dfa35275483d32fe8f301ccc4f7fdea0ef36d8836e86d3462db5c41b25e9"
     },
     {
-      "bytes": 1144,
+      "bytes": 1219,
       "path": "setup/indent.md",
-      "sha256": "0f4fcca8880e21b02b6a4609c3d87f0d4392cda2c9eaef51a6c5e1f2836a538f"
+      "sha256": "566b2320402b0126957f267b3f792507b14d96916ed765a7f5722de06f6ba33f"
     },
     {
-      "bytes": 4833,
+      "bytes": 5422,
       "path": "setup/index.md",
-      "sha256": "5d08f8d8f6b1f5423606f51f32269514c517de6e855970ed096b13ed6f0ea00c"
+      "sha256": "6b5f96a6a1723c663bb6467456258297e006f061e41d98074d7a45e080b01bb9"
     },
     {
-      "bytes": 495,
+      "bytes": 572,
       "path": "setup/instinct.md",
-      "sha256": "e7e22b877ef439d5944a50eaa4c11e7bcb4aa519528a6376ad019c76ac1b0e6e"
+      "sha256": "f3edc6110c367a4251ef90e3285fc15a36572f9488cf7915e5f2c99c4c9607b6"
     },
     {
       "bytes": 433,
@@ -5682,44 +5757,64 @@
       "sha256": "2dca0e338ba4f0fae4effca5e4e68a2fb346c09901ab59c0ad8a0f9a507f5d87"
     },
     {
-      "bytes": 934,
+      "bytes": 2093,
+      "path": "setup/kiro.md",
+      "sha256": "f057ef5f4ddd606f62c432b6cab50c68db5f63d73f3e11f14fefaf79056c1b2a"
+    },
+    {
+      "bytes": 1727,
+      "path": "setup/lm-studio.md",
+      "sha256": "190ef07eba708fb2cfe16e8f7511e12a5df037b24ab2163e7d2fb964399cb766"
+    },
+    {
+      "bytes": 1155,
       "path": "setup/microsoft-copilot.md",
-      "sha256": "02f1d191b95bd4d03fd5dc680192356f759e3707d8058b3ab3bb59359ce0b683"
+      "sha256": "7e6cf2d9f155ddf9b6571fb41dd0b54ede99e13a0f7196a7c6ffad5e9310b48b"
     },
     {
-      "bytes": 521,
+      "bytes": 1351,
+      "path": "setup/mistral.md",
+      "sha256": "c9a56fcd0387c3f5621ab9c27fbc10c725b6934c4da83dfc1e0e0cf010a56d52"
+    },
+    {
+      "bytes": 598,
       "path": "setup/muse.md",
-      "sha256": "59783876df02b75b27439ca981e961603516da875d6195a30992f7ad48a69390"
+      "sha256": "2b1eee7e9c483ed727013b3088cd4f8862fc3a567759c4c8c6379f42c7cfd983"
     },
     {
-      "bytes": 2036,
+      "bytes": 2084,
       "path": "setup/openclaw.md",
-      "sha256": "2d294f067f571279682d4e28831658fff1250798c66b2f26528c0ed66fdf459a"
+      "sha256": "ef7069103c04bff24cb58b73c6882ef60e2150c0b3b32c0a5b7c03fd4d86fb54"
     },
     {
-      "bytes": 2802,
+      "bytes": 3011,
       "path": "setup/opencode.md",
-      "sha256": "2f4f93163531e85791e6a5fe664fc1ffb87d5fb035a2ea05f748f9f47d80a4ca"
+      "sha256": "e0f6255947e200612efb6e846e774417147ff050fd5132b9048b6e7d2c3e4a0c"
     },
     {
-      "bytes": 1346,
+      "bytes": 1420,
+      "path": "setup/orca.md",
+      "sha256": "335ad577fa0efd7e4052fb40e99d5bb5e76a78d8fa304d2afafe8f11892ea94e"
+    },
+    {
+      "bytes": 1421,
       "path": "setup/perplexity.md",
-      "sha256": "e9ba79c0339d9236fb30ac3dfd663bd0e80305da5f582a8c927ec6485570d99a"
+      "sha256": "03ed7fb9a88ebbd37503fc3abab584be7b9aae1573dddb58ad63e9f85e5c82fa"
     },
     {
-      "bytes": 2038,
+      "bytes": 2199,
       "path": "setup/pi.md",
-      "sha256": "9bae2d8a700313a9b39dd2ddc7b5b73cca241b96c5fd045d6da8480c317b164f"
+      "sha256": "dad6e07b6e4b1b68b0a4ae9877a1b330683047fd312b86c80353bb86cb91501b"
     },
     {
-      "bytes": 779,
+      "bytes": 854,
       "path": "setup/poke.md",
-      "sha256": "d0163fb622bb55a7b41f4d4c28d0cc16c8c2022f707a3cdd3fa5af529ac57e40"
+      "sha256": "c67a3fb4f7ef6d9ecce5df7c04205945d195e8299dafd0c6306489cffdd1091c"
     },
     {
-      "bytes": 1140,
+      "bytes": 1215,
       "path": "setup/raycast.md",
-      "sha256": "f95578001736d17a8b133fb062cd6cd732d42616a0df7c7844dd65ce592b9e76"
+      "sha256": "b27bfc41b1ed359f0c249f235dd84ea98879a89634994becd2ace73a582a0939"
     },
     {
       "bytes": 441,
@@ -5727,34 +5822,34 @@
       "sha256": "254f7ed5ea0e9ad8b1f467565cddc4203073b224bf43d7508955f7f491653e5f"
     },
     {
-      "bytes": 6692,
+      "bytes": 7258,
       "path": "setup/sections.json",
-      "sha256": "ad04a8bbe775ed09ddaa258ab076bba4769fa1d6a8c09b8f4fd2e2e865cb05d7"
+      "sha256": "43418bb1c41800d219730a827681ab660a7e22ceb759d6140ea87a4d6d8b271b"
     },
     {
-      "bytes": 689,
+      "bytes": 463,
       "path": "setup/t3-chat.md",
-      "sha256": "325990beb479a2e14d9724741e57c4edd63d5febe68aef7a1364fc5aed520b88"
+      "sha256": "106da6285787356760b2e4de93ba1250966c3dd5d734fa5666317c428df81421"
     },
     {
-      "bytes": 3096,
+      "bytes": 3359,
       "path": "setup/vscode.md",
-      "sha256": "f1ceec1fadd91d0275e98bd378a5b288939b3ce67e6f88fe5432b959ce5da7f7"
+      "sha256": "908f3aa7df63b798f73a6d6a14682cdbc3c642b4b3db6f3b5955f2c29db11547"
     },
     {
-      "bytes": 2355,
+      "bytes": 2541,
       "path": "setup/warp.md",
-      "sha256": "a3358e41e7754638e411d236b6329f8b279f62e9e6ad12be964390403521edae"
+      "sha256": "93962a21e40457aa65f375fb38df07a71aee98648d561a165058708002852e56"
     },
     {
-      "bytes": 1626,
+      "bytes": 451,
       "path": "setup/windsurf.md",
-      "sha256": "43c6d073c9ada564ee194f5847a2cd37f6825ab6dd898fd51fb898955866e2a0"
+      "sha256": "6b09dd370b287d68d95d926e5a0ddf3d87d4937d8b8bffa4b1502b5c5227bb86"
     },
     {
-      "bytes": 2696,
+      "bytes": 2881,
       "path": "setup/zed.md",
-      "sha256": "4c78c3b4a2abdbabf6b75ce8694750336f81e2fcd630cb6a49ae248c40fafd8b"
+      "sha256": "7a3db7915739c679adc14d486257997490f51d0ac7212d96213ff0a1f5ff9e04"
     }
   ],
   "generator": "spacefast-public-docs",

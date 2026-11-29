@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "agents": [
     {
-      "id": "claude-code",
-      "name": "Claude Code",
+      "id": "claude-app",
+      "name": "Claude",
       "group": "featured",
-      "path": "/setup/claude-code/"
+      "path": "/setup/claude-app/"
     },
     {
       "id": "chatgpt",
@@ -14,16 +14,10 @@
       "path": "/setup/chatgpt/"
     },
     {
-      "id": "grok-bot",
-      "name": "Grok Bot",
+      "id": "cursor",
+      "name": "Cursor",
       "group": "featured",
-      "path": "/setup/grok-bot/"
-    },
-    {
-      "id": "muse",
-      "name": "Muse",
-      "group": "featured",
-      "path": "/setup/muse/"
+      "path": "/setup/cursor/"
     },
     {
       "id": "antigravity",
@@ -32,10 +26,16 @@
       "path": "/setup/antigravity/"
     },
     {
-      "id": "cursor",
-      "name": "Cursor",
+      "id": "grok-bot",
+      "name": "Grok Bot",
       "group": "featured",
-      "path": "/setup/cursor/"
+      "path": "/setup/grok-bot/"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "group": "featured",
+      "path": "/setup/openclaw/"
     },
     {
       "id": "raycast",
@@ -44,10 +44,16 @@
       "path": "/setup/raycast/"
     },
     {
-      "id": "any-mcp",
-      "name": "Any MCP client",
+      "id": "muse",
+      "name": "Muse",
       "group": "featured",
-      "path": "/setup/any-mcp/"
+      "path": "/setup/muse/"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "group": "supported",
+      "path": "/setup/claude-code/"
     },
     {
       "id": "claude-desktop",
@@ -56,22 +62,10 @@
       "path": "/setup/claude-desktop/"
     },
     {
-      "id": "claude-app",
-      "name": "Claude",
-      "group": "supported",
-      "path": "/setup/claude-app/"
-    },
-    {
       "id": "claude-cowork",
       "name": "Claude Cowork",
       "group": "supported",
       "path": "/setup/claude-cowork/"
-    },
-    {
-      "id": "chatgpt-work",
-      "name": "ChatGPT Work",
-      "group": "supported",
-      "path": "/setup/chatgpt-work/"
     },
     {
       "id": "codex",
@@ -80,16 +74,22 @@
       "path": "/setup/codex/"
     },
     {
-      "id": "chatgpt-space",
-      "name": "dots and ChatGPT Space",
+      "id": "chatgpt-work",
+      "name": "ChatGPT Work",
       "group": "supported",
-      "path": "/setup/chatgpt-space/"
+      "path": "/setup/chatgpt-work/"
     },
     {
-      "id": "windsurf",
-      "name": "Windsurf",
+      "id": "dots",
+      "name": "dots",
       "group": "supported",
-      "path": "/setup/windsurf/"
+      "path": "/setup/dots/"
+    },
+    {
+      "id": "chatgpt-space",
+      "name": "ChatGPT Space",
+      "group": "supported",
+      "path": "/setup/chatgpt-space/"
     },
     {
       "id": "vscode",
@@ -134,16 +134,28 @@
       "path": "/setup/devin-cloud/"
     },
     {
-      "id": "grok-build",
-      "name": "Grok Build",
+      "id": "conductor",
+      "name": "Conductor",
       "group": "supported",
-      "path": "/setup/grok-build/"
+      "path": "/setup/conductor/"
     },
     {
-      "id": "openclaw",
-      "name": "OpenClaw",
+      "id": "orca",
+      "name": "Orca",
       "group": "supported",
-      "path": "/setup/openclaw/"
+      "path": "/setup/orca/"
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "group": "supported",
+      "path": "/setup/goose/"
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "group": "supported",
+      "path": "/setup/kiro/"
     },
     {
       "id": "hermes",
@@ -158,22 +170,40 @@
       "path": "/setup/pi/"
     },
     {
-      "id": "conductor",
-      "name": "Conductor",
+      "id": "lm-studio",
+      "name": "LM Studio",
       "group": "supported",
-      "path": "/setup/conductor/"
+      "path": "/setup/lm-studio/"
     },
     {
-      "id": "instinct",
-      "name": "Instinct",
+      "id": "mistral",
+      "name": "Mistral Le Chat",
       "group": "supported",
-      "path": "/setup/instinct/"
+      "path": "/setup/mistral/"
     },
     {
       "id": "perplexity",
       "name": "Perplexity",
       "group": "supported",
       "path": "/setup/perplexity/"
+    },
+    {
+      "id": "any-mcp",
+      "name": "Any MCP client",
+      "group": "supported",
+      "path": "/setup/any-mcp/"
+    },
+    {
+      "id": "grok-build",
+      "name": "Grok Build",
+      "group": "supported",
+      "path": "/setup/grok-build/"
+    },
+    {
+      "id": "instinct",
+      "name": "Instinct",
+      "group": "supported",
+      "path": "/setup/instinct/"
     },
     {
       "id": "microsoft-copilot",
@@ -184,7 +214,7 @@
     {
       "id": "t3-chat",
       "name": "T3 Chat",
-      "group": "supported",
+      "group": "deprecated",
       "path": "/setup/t3-chat/"
     },
     {
@@ -230,6 +260,12 @@
       "path": "/setup/grok/"
     },
     {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "group": "deprecated",
+      "path": "/setup/windsurf/"
+    },
+    {
       "id": "gemini-cli",
       "name": "Gemini CLI",
       "group": "deprecated",
@@ -256,13 +292,8 @@
   ],
   "connect": [
     {
-      "id": "directory-connector",
-      "name": "Directory connector",
-      "path": "/connect/directory-connector/"
-    },
-    {
       "id": "marketplace",
-      "name": "Marketplace listing",
+      "name": "Official listing",
       "path": "/connect/marketplace/"
     },
     {

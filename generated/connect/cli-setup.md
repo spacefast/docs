@@ -1,11 +1,11 @@
 ---
 title: "Spacefast CLI: connect an agent to Spacefast"
-description: "Run `npx -y spacefast setup agent`, which detects your agents and sets each one up."
+description: "Run the Spacefast CLI setup command, which detects your agents and configures each one."
 seo:
   canonical: "https://spacefast.com/docs/connect/cli-setup/"
 ---
 
-Run `npx -y spacefast setup agent`, which detects your agents and sets each one up.
+Run the Spacefast CLI setup command, which detects your agents and configures each one.
 
 ## How it works
 
@@ -23,15 +23,15 @@ Setting up several agents on one computer in one step.
 
 ## Agents that support it
 
-- [Claude Code](/setup/claude-code/)
 - [Cursor](/setup/cursor/)
+- [OpenClaw](/setup/openclaw/)
+- [Claude Code](/setup/claude-code/)
 - [Codex](/setup/codex/)
 - [VS Code](/setup/vscode/)
 - [GitHub Copilot CLI](/setup/github-copilot/)
 - [OpenCode](/setup/opencode/)
 - [Zed](/setup/zed/)
 - [Devin Desktop](/setup/devin-desktop/)
-- [OpenClaw](/setup/openclaw/)
 - [Hermes](/setup/hermes/)
 - [Pi](/setup/pi/)
 - [Amp](/setup/amp/)
