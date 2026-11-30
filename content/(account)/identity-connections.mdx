@@ -7,24 +7,15 @@ An identity connection lets visitors prove who they are with a sign-in system yo
 
 | Type | `type` | Use it when | You provide |
 | --- | --- | --- | --- |
-| **OpenID Connect** | `oidc` | Your company signs people in through an OIDC provider | Issuer, client ID, and client secret |
+| **OpenID Connect** | `oidc` | Your OIDC provider issues OAuth ID-JAG identity assertions for your team | Issuer, client ID, and client secret |
 | **White-label signer** | `signer` | You run your own portal and sign each visitor's identity yourself | Issuer, sign-in URL, and Ed25519 public keys |
 
 Owners and admins create, update, and revoke connections. A connection that team members use to sign in to Spacefast can be changed or revoked only by a team owner, in the dashboard. Every team member can list them. An OAuth token needs the `teams:create` scope to change a connection and `teams:read` to list them.
 
-## Register Spacefast with your OIDC provider
+## How each connection type is used
 
-To use `oidc`, register Spacefast in your provider first as a web app with a client secret. Use these values:
-
-| Setting | Value |
-| --- | --- |
-| Redirect URI | `https://api.spacefast.com/identity/callback` |
-| Grant type | Authorization code. Spacefast also sends a PKCE `S256` challenge and a nonce |
-| Client authentication | HTTP Basic (`client_secret_basic`) |
-| Scopes | `openid email profile` |
-| ID token algorithms | `RS256`, `PS256`, `ES256`, or `EdDSA` |
-
-Spacefast reads `<issuer>/.well-known/openid-configuration` over HTTPS. The `issuer` value in that document must match the issuer you enter. If your tenant sets `presentation.accessHandoffOrigin`, the redirect URI is `/identity/callback` on that origin instead. See [Partner API configuration](/platforms/partner-api/configuration).
+- **`oidc` connections** trust an OIDC issuer for OAuth identity assertion grants (ID-JAG). Spacefast reads `<issuer>/.well-known/openid-configuration` over HTTPS and verifies `RS256`, `PS256`, `ES256`, or `EdDSA` signatures against the issuer's JWKS. Browser visitors sign in to Spaces through Sign in with Spacefast (with team SSO offered there when configured), not through a per-Space OIDC callback.
+- **`signer` connections** trust Ed25519 proofs signed by your own portal and exchanged through the signer proof-exchange lane.
 
 ## Add a connection in the dashboard
 
@@ -114,8 +105,6 @@ Over HTTP, call [`createSpaceShareEntry`](/api/reference/spaces/createspaceshare
 
 Roles, paths, and targets work as they do for every other grant. See [Spacefast Share](/share).
 
-A visitor who cannot open a page sees the Space's access page. It shows **Continue with** and the connection name for each connection that an active grant on that Space trusts. A connection with no grant on the Space does not appear there.
-
 ## Build a signer
 
 A signer connection lets your portal prove a visitor's identity with an Ed25519 key registered on the connection. The proof's subject must match the subject on a Space grant. A signer proof lives at most 30 minutes, and never longer than the connection's session lifetime.
@@ -171,14 +160,3 @@ A revoked connection stays in [`listTeamIdentityConnections`](/api/reference/tea
 | `forbidden` | 403 | Your role cannot change connections, or a signer proof was rejected |
 | `team_owner_required` | 403 | Team members sign in to Spacefast through this connection, so only an owner can change it, in the dashboard |
 | `identity_connection_issuer_exists` | 409 | The team already has an active connection for that issuer |
-
-OIDC sign-in failures show to the visitor during the round trip:
-
-| Code | Status | Meaning |
-| --- | --- | --- |
-| `oidc_discovery_failed` | 503 or 422 | The discovery document did not load, or it is not valid |
-| `oidc_discovery_issuer_mismatch` | 422 | The discovery document names a different issuer |
-| `oidc_token_exchange_rejected` | 422 | The provider refused the authorization code or the client credentials |
-| `oidc_issuer_mismatch` | 422 | The ID token `iss` does not match the connection |
-| `oidc_audience_mismatch` | 422 | The ID token `aud` does not include the client ID |
-| `oidc_state_expired` | 422 | The sign-in took longer than 10 minutes. Start again |
