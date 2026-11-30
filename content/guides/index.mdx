@@ -1,0 +1,84 @@
+---
+title: Guides
+description: Starters, framework builds, publishing recipes, and platform migration guides for Spacefast
+---
+
+Start a new Space from a starter template, wire a full-stack app in one Space, configure a framework build, or move an existing website onto Spacefast.
+
+## Build your first full-stack Space
+
+Use a signed-in [CLI](/cli), a team with SpacePress enabled, and a custom domain you control for the form’s email notifications.
+
+1. Create the project and add the [contact form starter](/guides/starters).
+
+   ```bash
+   sf init my-space
+   cd my-space
+   sf add form
+   ```
+
+2. Set the `to` address in `sp/contact.ts` to your inbox. Run `sf check`, then `sf publish` from the project directory.
+3. Attach your domain, make it primary, and [verify its DKIM records](/email#set-up-your-sending-domain). Wait until the sending domain is ready.
+4. Open `/contact` on your Space. Submit a message you can recognize, such as `First form test`. Check your inbox for the notification.
+5. Run `sf db tables` to find the table for `contactMessages`. Use the name it prints in `sf db rows list TABLE` and look for your message. See [Inspect tables and rows](/database#inspect-tables-and-rows).
+
+To let someone else try the form, [create a viewer link](/share).
+
+## Starters
+
+<CardGroup cols={1}>
+  <Card title="Starters and templates" href="/guides/starters" icon="package">
+    Scaffold a new project with `sf init` or add starter source files for forms, sign-in, and streaming AI routes with `sf add`.
+  </Card>
+</CardGroup>
+
+## Frameworks
+
+<CardGroup cols={1}>
+  <Card title="Frameworks and builds" href="/guides/frameworks" icon="hammer">
+    See how Spacefast detects frameworks, picks install and build commands, runs builds, and wires adapter packages.
+  </Card>
+</CardGroup>
+
+## Recipes
+
+<CardGroup cols={2}>
+  <Card title="Plain HTML" href="/guides/recipes/html" icon="file-code">
+    Publish a folder of HTML, CSS, and assets with no build step and no package manager.
+  </Card>
+  <Card title="Vite" href="/guides/recipes/vite" icon="zap">
+    Build a Vite app, publish `dist`, and catch blank builds with `@spacefast/vite-plugin`.
+  </Card>
+  <Card title="Next.js" href="/guides/recipes/next" icon="layers">
+    Build a supported Next.js release with server rendering or publish a prebuilt static export.
+  </Card>
+  <Card title="Astro" href="/guides/recipes/astro" icon="rocket">
+    Build a static or server-rendered Astro Space and validate routing with `@spacefast/astro`.
+  </Card>
+</CardGroup>
+
+## Migrate
+
+<CardGroup cols={2}>
+  <Card title="Copy a website" href="/guides/migrate" icon="globe">
+    Capture a live public website into a static Space from your browser or with `sf migrate`.
+  </Card>
+  <Card title="Move from another platform" href="/guides/migrate-from" icon="arrow-right-left">
+    Compare what carries across automatically and pick the guide for your current platform.
+  </Card>
+  <Card title="Move from Vercel" href="/guides/migrate-from/vercel" icon="zap">
+    Carry over `vercel.json` settings, routing rules, crons, and supported Next.js builds.
+  </Card>
+  <Card title="Move from Netlify" href="/guides/migrate-from/netlify" icon="cloud">
+    Carry over `netlify.toml` settings, redirects, and headers, then rewrite Netlify Functions.
+  </Card>
+  <Card title="Move from Cloudflare Pages" href="/guides/migrate-from/cloudflare-pages" icon="route">
+    Carry over `wrangler.toml`, `_redirects`, and `_headers`, then move Pages Functions to `functions/`.
+  </Card>
+  <Card title="Move from GitHub Pages" href="/guides/migrate-from/github-pages" icon="git-branch">
+    Connect your GitHub repository so Spacefast builds Jekyll and other generators on every push.
+  </Card>
+  <Card title="Move from here.now" href="/guides/migrate-from/here-now" icon="send">
+    Publish the same folder from the same agent and choose who can open the Space.
+  </Card>
+</CardGroup>

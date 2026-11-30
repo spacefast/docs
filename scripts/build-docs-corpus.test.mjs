@@ -41,16 +41,38 @@ test("turns Blume's agent-readable output into ranked corpus records", () => {
   assert.match(pages[1].body, /## Install/u);
 });
 
-test("includes the Partner API at the reference tier", () => {
-  const pages = parseLlmsFull(`# Partner API
-Source: https://spacefast.com/docs/partners/api/reference
+test("classifies moved IA routes, API guides, and generated references into the right kind and tier", () => {
+  const cases = [
+    ["/", "guide", "essential"],
+    ["/quickstart", "guide", "essential"],
+    ["/build", "guide", "essential"],
+    ["/agents", "workflow", "essential"],
+    ["/agents/anonymous-and-claim", "workflow", "essential"],
+    ["/publish", "workflow", "essential"],
+    ["/guides/recipes/astro", "recipe", "full"],
+    ["/api", "api", "full"],
+    ["/api/authentication", "api", "full"],
+    ["/api/reference/spaces/getspace", "api", "reference"],
+    ["/platforms/api/reference", "api", "reference"],
+    ["/cli", "cli", "full"],
+    ["/cli/reference", "cli", "reference"],
+    ["/cli/reference/publish", "cli", "reference"],
+    ["/errors/rate_limited", "error", "reference"],
+  ];
 
-Tenant and customer operations.
-`);
-  assert.deepEqual(
-    pages.map(({ path, tier }) => ({ path, tier })),
-    [{ path: "/partners/api/reference", tier: "reference" }],
-  );
+  const source = cases
+    .map(
+      ([route]) =>
+        `# Page ${route}\nSource: https://spacefast.com/docs${route === "/" ? "" : route}\n\nSummary text for ${route}.`,
+    )
+    .join("\n---\n");
+
+  const byPath = new Map(parseLlmsFull(source).map((page) => [page.path, page]));
+  for (const [route, kind, tier] of cases) {
+    const page = byPath.get(route);
+    assert.ok(page, `missing parsed page for ${route}`);
+    assert.deepEqual({ kind: page.kind, tier: page.tier }, { kind, tier }, route);
+  }
 });
 
 test("writes a versioned corpus artifact", async () => {

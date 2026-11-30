@@ -42,10 +42,10 @@ test("a browser-first reader sees Drop before the CLI install on the homepage", 
   const home = await builtPage("/");
   const publish = await builtPage("/publish");
   const drop = home.indexOf("no install, no account required");
-  const install = home.indexOf("npm install -g spacefast");
-  assert.ok(drop >= 0 && install > drop, "show Drop before the install command");
-  assert.match(home, /\[Drop\]\(\/docs\/publish\/#publish\)/u);
-  assert.match(publish.replaceAll("**", ""), /Drop takes a folder/iu);
+  const install = home.indexOf("npx spacefast setup");
+  assert.ok(drop >= 0 && install > drop, "show Drop before the CLI command");
+  assert.match(home, /\[Drop\]\(\/docs\/publish\/#drop\)/u);
+  assert.match(publish.replaceAll("**", ""), /^## Drop\n+Drop takes a folder/mu);
 });
 
 test("Quickstart gives a no-install route before the CLI steps", async () => {
@@ -53,7 +53,7 @@ test("Quickstart gives a no-install route before the CLI steps", async () => {
   const drop = quickstart.indexOf("Don't want to install anything?");
   const install = quickstart.indexOf("Install the CLI");
   assert.ok(drop >= 0 && install > drop, "offer Drop before CLI instructions");
-  assert.match(quickstart.slice(drop, install), /\[Drop\]\(\/docs\/publish\/#publish\)/u);
+  assert.match(quickstart.slice(drop, install), /\[Drop\]\(\/docs\/publish\/#drop\)/u);
 });
 
 test("unfamiliar homepage terms have a linked glossary with definitions", async () => {
@@ -65,17 +65,16 @@ test("unfamiliar homepage terms have a linked glossary with definitions", async 
   }
 });
 
-test("Database gives the Zero prerequisite before query instructions", async () => {
+test("Database explains automatic provisioning and code access before CLI commands", async () => {
   const database = await builtPage("/database");
-  const prerequisite = database.indexOf("Don't have a database yet?");
-  const query = database.indexOf("## Query it from code");
-  assert.ok(prerequisite >= 0 && query > prerequisite);
-  assert.match(database.slice(prerequisite, query), /\[Zero\]\(\/docs\/zero-runtime\/\)/u);
-  assert.match(database.slice(prerequisite, query), /kind: "zero"/u);
-  assert.match(database.slice(prerequisite, query), /\[runtime block\]\(\/docs\/zero-runtime\/#declare-it\)/u);
-  assert.match(database.slice(prerequisite, query), /`server`/u);
-  assert.match(database.slice(prerequisite, query), /server file is required/iu);
-  assert.match(database.slice(prerequisite, query), /sf init --runtime zero/u);
+  const how = database.indexOf("## How a Space gets a database");
+  const query = database.indexOf("## Query from code");
+  const inspect = database.indexOf("## Inspect tables and rows");
+  assert.ok(how >= 0 && query > how && inspect > query);
+  assert.match(database.slice(how, query), /dedicated MySQL database automatically/iu);
+  assert.match(database.slice(how, query), /env\.DB/u);
+  assert.match(database.slice(query, inspect), /env\.DB\.prepare/u);
+  assert.match(database.slice(query, inspect), /import \{ db \} from "spacepress"/u);
 });
 
 test("Troubleshooting gives a first diagnostic step before the error catalog", async () => {
@@ -95,7 +94,7 @@ const firstFactCases = [
   {
     route: "/crons",
     question: "Where is a schedule set, and when does it take effect?",
-    evidence: [/no dashboard editor/iu, /sf\.jsonc/u, /publish/iu],
+    evidence: [/no dashboard editor/iu, /spacefast\.config\.ts/u, /publish/iu],
   },
   {
     route: "/environment-variables",
@@ -129,3 +128,18 @@ for (const { route, question, evidence } of firstFactCases) {
     for (const pattern of evidence) assert.match(lead, pattern);
   });
 }
+
+test("each CLI command has the same anchor in the full and family references", async () => {
+  const index = await builtPage("/cli/reference");
+  const commands = [...index.matchAll(/^- \[`sf ([a-z0-9-]+)[^`]*`\]\(#(sf-[a-z0-9-]+)\)/gmu)];
+  assert.ok(commands.length > 0, "the full reference lists its commands");
+  const readHtml = (route) => readFile(path.join(dist, route, "index.html"), "utf8");
+  const full = await readHtml("cli/reference");
+  const families = new Map();
+  for (const [, topic, anchor] of commands) {
+    if (!families.has(topic)) families.set(topic, await readHtml(`cli/reference/${topic}`));
+    for (const html of [full, families.get(topic)]) {
+      assert.ok(html.includes(`id="${anchor}"`), `missing anchor ${anchor} for sf ${topic}`);
+    }
+  }
+});

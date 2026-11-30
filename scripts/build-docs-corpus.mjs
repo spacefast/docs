@@ -8,7 +8,8 @@ const DOCS_BASE = "/docs";
 const ESSENTIAL_PATHS = new Set([
   "/",
   "/agents",
-  "/anonymous-and-claim",
+  "/agents/anonymous-and-claim",
+  "/build",
   "/publish",
   "/quickstart",
 ]);
@@ -28,19 +29,22 @@ function normalizePath(url) {
 
 function pageMetadata(path) {
   if (
-    ["/api/reference", "/partners/api/reference", "/platforms/api/reference"].some(
+    ["/api/reference", "/platforms/api/reference"].some(
       (prefix) => path === prefix || path.startsWith(`${prefix}/`),
     )
   ) return { kind: "api", tier: "reference" };
-  if (path === "/api") return { kind: "api", tier: "full" };
+  if (path === "/api" || path.startsWith("/api/")) return { kind: "api", tier: "full" };
+  if (path === "/cli/reference" || path.startsWith("/cli/reference/")) {
+    return { kind: "cli", tier: "reference" };
+  }
   if (path === "/cli" || path.startsWith("/cli/")) return { kind: "cli", tier: "full" };
   if (path === "/errors" || path.startsWith("/errors/")) {
     return { kind: "error", tier: "reference" };
   }
-  if (path === "/agents" || path === "/anonymous-and-claim" || path === "/publish") {
+  if (path === "/agents" || path === "/agents/anonymous-and-claim" || path === "/publish") {
     return { kind: "workflow", tier: ESSENTIAL_PATHS.has(path) ? "essential" : "full" };
   }
-  if (path.startsWith("/recipes/")) return { kind: "recipe", tier: "full" };
+  if (path.startsWith("/guides/recipes/")) return { kind: "recipe", tier: "full" };
   return { kind: "guide", tier: ESSENTIAL_PATHS.has(path) ? "essential" : "full" };
 }
 
