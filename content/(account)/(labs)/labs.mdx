@@ -25,16 +25,16 @@ Three team-context features share one private storage home on your team, which y
 
 Every feature currently available through [**Team settings → Labs**](https://my.spacefast.com/?to=/:team/settings/labs):
 
-| Feature | Stage | How to join | Notes |
-| --- | --- | --- | --- |
-| [Team Memories](/team-memories) | Private Beta | Join the waitlist | Shared team facts read automatically by connected agents |
-| [Team Skills](/team-skills) | Private Beta | Apply with a short note | Reusable team practices for connected agents |
-| [Design System](/design-system) | Private Beta | Join the waitlist | Brand colors, typography, voice, and assets |
-| [Spacefast Stats](/stats) | Private Beta | Join the waitlist | Live visitor insights (**Now** and **Trends**) and the on-Space Stats drawer |
-| [SpacePress](/build) | Private Beta | Join the waitlist | Managed full-stack TypeScript app runtime |
-| Commerce | Private Beta | Join the waitlist | Sell digital downloads and physical products through Stripe Connect (no standalone docs yet) |
-| Desktop Apps | Private Beta | Join the waitlist | Package Spaces as macOS, Windows, and Linux apps (requires SpacePress; no standalone docs yet) |
-| Mobile Apps | Private Beta | Join the waitlist | Package Spaces for iPhone and Android via Expo Go (requires SpacePress; no standalone docs yet) |
+| Feature | Feature key | Stage | How to join | Notes |
+| --- | --- | --- | --- | --- |
+| [Team Memories](/team-memories) | `agents.memories` | Private Beta | Join the waitlist | Shared team facts read automatically by connected agents |
+| [Team Skills](/team-skills) | `agents.skills` | Private Beta | Apply with a short note | Reusable team practices for connected agents |
+| [Design System](/design-system) | `agents.design_system` | Private Beta | Join the waitlist | Brand colors, typography, voice, and assets |
+| [Spacefast Stats](/stats) | `analytics.hud` | Private Beta | Join the waitlist | Live visitor insights (**Now** and **Trends**) and the on-Space Stats drawer |
+| [SpacePress](/build) | `spacepress` | Private Beta | Join the waitlist | Managed full-stack TypeScript app runtime |
+| Commerce | `sell` | Private Beta | Join the waitlist | Sell digital downloads and physical products through Stripe Connect (no standalone docs yet) |
+| Desktop Apps | `desktop.apps` | Private Beta | Join the waitlist | Package Spaces as macOS, Windows, and Linux apps (requires SpacePress; no standalone docs yet) |
+| Mobile Apps | `mobile.apps` | Private Beta | Join the waitlist | Package Spaces for iPhone and Android via Expo Go (requires SpacePress; no standalone docs yet) |
 
 ## How joining works
 
@@ -69,7 +69,7 @@ All paths below start with `/v1/teams/{teamId}`. See the [API reference](/api/re
 | `POST /labs/{featureKey}` | [`enrollTeamLabs`](/api/reference/teams/enrollteamlabs) | Join a feature or submit a request; send `{"note":"..."}` for features that require a note |
 | `DELETE /labs/{featureKey}` | [`leaveTeamLabs`](/api/reference/teams/leaveteamlabs) | Leave an active feature or withdraw a pending request |
 
-Use the API keys listed in the [Available Labs features](#available-labs-features) table above as `{featureKey}`.
+Use the `Feature key` values in the [Available Labs features](#available-labs-features) table above (or the `key` field returned by `GET /v1/teams/{teamId}/labs`) as `{featureKey}`.
 
 ## Shared team context setup
 

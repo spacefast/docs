@@ -61,6 +61,7 @@ const moved: [from: string, to: string][] = [
   ["/agents/cursor", "/setup/cursor"],
   ["/agents/other-clients", "/setup/any-mcp"],
   ["/agents/sf-setup", "/connect/cli-setup"],
+  ["/connect/directory-connector", "/connect/marketplace"],
   ["/agents/share-chatgpt-html", "/setup/chatgpt"],
   ["/agents/share-claude-artifact", "/setup/claude-app"],
   ["/workshop-start", "/agents"],

@@ -1099,8 +1099,8 @@ const events = await client.get("/v1/spaces/{spaceId}/activity", {
     title: "Export team activity as CSV",
     operationId: "createTeamActivityExport",
     cli: {
-      command: "sf source archive",
-      code: `sf source archive --space quiet-harbor --output ./quiet-harbor.tar.gz`,
+      command: "sf api",
+      code: `sf api POST /v1/teams/team_example/activity/exports --input '{"spaceId":"spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c"}'`,
     },
     api: {
       code: `curl -sS -X POST https://api.spacefast.com/v1/teams/team_example/activity/exports \\
@@ -1135,8 +1135,8 @@ const job = await client.post("/v1/teams/{teamId}/activity/exports", {
     title: "Request a Space transfer",
     operationId: "createSpaceTransfer",
     cli: {
-      command: "sf transfers list",
-      code: `sf transfers list --space quiet-harbor`,
+      command: "sf spaces transfer",
+      code: `sf spaces transfer team_destination --space quiet-harbor`,
     },
     api: {
       code: `curl -sS -X POST https://api.spacefast.com/v1/space-transfers \\
@@ -1608,8 +1608,8 @@ const claimed = await client.post("/v1/claim", {
     title: "Check domain availability",
     operationId: "getDomainAvailability",
     cli: {
-      command: "sf domains check",
-      code: `sf domains check quiet-harbor.dev`,
+      command: "sf api",
+      code: `sf api GET /v1/domains/research/availability?domain=quiet-harbor.dev`,
     },
     api: {
       code: `curl -sS "https://api.spacefast.com/v1/domains/research/availability?domain=quiet-harbor.dev" \\
@@ -1736,8 +1736,8 @@ const memory = await client.post("/v1/teams/{teamId}/memories", {
     title: "List team skills",
     operationId: "listTeamSkills",
     cli: {
-      command: "sf skills status",
-      code: `sf skills status`,
+      command: "sf api",
+      code: `sf api GET /v1/teams/team_example/skills`,
     },
     api: {
       code: `curl -sS https://api.spacefast.com/v1/teams/team_example/skills \\

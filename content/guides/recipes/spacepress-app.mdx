@@ -48,8 +48,20 @@ SpacePress infers input validation directly from your TypeScript parameter types
 
 ```ts sp/tasks.ts
 import { mutation, query } from "spacepress";
-import { HttpError } from "spacepress/server";
+import { db, HttpError } from "spacepress/server";
 import { tasks } from "spacepress/server/db";
+import { tasks as tasksTable } from "./schema";
+
+export const createTask = mutation(
+  { access: "authenticated" },
+  async ({ title }: { title: string }, ctx) => {
+    const [row] = await db
+      .insert(tasksTable)
+      .values({ title, ownerId: ctx.user!.id })
+      .returning();
+    return row;
+  },
+);
 
 export const listMyTasks = query(
   { access: "authenticated" },
@@ -75,7 +87,7 @@ sf check
 sf publish
 ```
 
-Open the returned access link, sign in through `/__spacefast/sign-in`, verify a task mutation saves and reloads, then repeat on your custom domain once HTTPS is active. Preview publishes (`sf publish --target preview`) run against an isolated SQLite database per version so preview testing never touches live MySQL data.
+Open the returned access link, sign in through `/__spacefast/sign-in`, call `createTask` to insert a task, then call `listMyTasks` and `completeTask` with the returned task `id` to confirm writes save and reload. Repeat on your custom domain once HTTPS is active. Preview publishes (`sf publish --target preview`) run against an isolated SQLite database per version so preview testing never touches live MySQL data.
 
 ## Next steps
 

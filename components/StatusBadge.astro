@@ -180,16 +180,20 @@ const tipId = `sf-status-tip-${badge.status}-${createHash("sha256").update(badge
         ? document.activeElement.closest<HTMLElement>("[data-sf-status-badge]")
         : null;
       if (activeWrap) dismissWrap(activeWrap);
+      document.querySelectorAll<HTMLElement>("[data-sf-status-badge]:hover").forEach((wrap) => {
+        dismissWrap(wrap);
+      });
     });
     document.addEventListener("focusout", (event) => {
       const target = event.target as Element | null;
       const wrap = target?.closest<HTMLElement>("[data-sf-status-badge]") ?? null;
-      if (wrap && !wrap.contains(event.relatedTarget as Node | null)) clearDismissed(wrap);
+      if (wrap && !wrap.contains(event.relatedTarget as Node | null) && !wrap.matches(":hover")) {
+        clearDismissed(wrap);
+      }
     });
     document.addEventListener("pointerleave", (event) => {
-      const target = event.target as Element | null;
-      const wrap = target?.closest<HTMLElement>("[data-sf-status-badge]") ?? null;
-      if (wrap) clearDismissed(wrap);
+      if (!(event.target instanceof HTMLElement) || !event.target.matches("[data-sf-status-badge]")) return;
+      if (!event.target.matches(":focus-within")) clearDismissed(event.target);
     }, true);
   }
 </script>

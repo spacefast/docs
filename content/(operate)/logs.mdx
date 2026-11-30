@@ -113,7 +113,7 @@ Repeat `--remote-addr`, `--ja3-hash`, `--method`, `--status`, `--user-agent`, or
 
 ## Retention
 
-Log retention is a plan limit covering runtime and edge logs: Personal keeps 1 day, Go keeps 3 days, Pro keeps 7 days, and Enterprise offers custom retention plus log drains. Build logs are kept with each version.
+Runtime log retention is a plan limit: Personal keeps 1 day, Go keeps 3 days, Pro keeps 7 days, and Enterprise offers custom retention plus log drains. Edge request logs retain at most 24 hours (subject to any shorter plan limit). Build logs are kept with each version.
 
 A request that reaches past your plan's window is not silently truncated. It answers with what it can plus a `log_retention_clamped` warning naming the effective `since`. See [Limits](/limits) and [Pricing](/pricing).
 

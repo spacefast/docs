@@ -3,7 +3,7 @@ title: llms.txt preamble
 description: Agent guidance placed at the top of dist/llms.txt through agents.llmsTxt.details. The underscore keeps it out of the site; verify-prose still lints it.
 ---
 
-Spacefast is the build companion and infrastructure for people and AI agents. One Space combines static files, full-stack SpacePress apps (collections, SQL tables, ORM queries, server actions, jobs, TSX pages, WooCommerce, and WordPress REST and Abilities), MySQL, Workers, object storage, transactional email, crons, connectors, custom domains, and sharing. Everything is configured in `spacefast.config.ts` and driven through the CLI, REST API, SDK, MCP, or Poppy. Billing changes require a person in the dashboard.
+Spacefast is the build companion and infrastructure for people and AI agents. One Space combines static files, full-stack SpacePress apps (collections, SQL tables, ORM queries, server actions, jobs, TSX pages, WooCommerce, and WordPress REST and Abilities), MySQL, Workers, object storage, transactional email, crons, connectors, custom domains, and sharing. Everything is configured in `spacefast.config.ts` and driven through the CLI, REST API, SDK, MCP, or Poppy. Plan upgrades, downgrades, cancellations, and billing-portal edits require a person in the dashboard, while plan-code redemption, team credit redemption, and held-purchase confirmation expose bearer-authenticated API routes.
 
 Read this header first. It gives you exact machine-readable endpoints, sharp edges, setup paths, and reference pointers before the authored page index.
 
@@ -39,10 +39,10 @@ Every authored page works both ways. For OpenAPI references, parse the machine-r
 - **New Spaces start private.** Unless the team changed its default, a bare `liveUrl` requires sign-in. Confirm access or create a viewer share link before declaring a Space public.
 - **Reuse `.spacefast/` on updates.** Do not list Spaces before a normal publish, and pass `createNew: true` only when the user asks for a separate Space.
 - **SpacePress is a managed application server.** No custom origin code runs outside SpacePress (no arbitrary PHP, third-party WordPress plugins, theme ZIPs, `.htaccess`/`.user.ini`, or `wp plugin install`). Use `spacepress.config.ts`, `sp/`, and `"spacepress/*"` imports; put Node/npm code in Workers and external APIs in Connectors. Validate with `sf check` and deploy with `sf publish` (never run `spacepress login`, `spacepress push`, or `spacepress dev`). Read visitor-scoped data from `"spacepress/server/db"`. Use `.column()` / `storageName` / `.alias()` (not `.was()`), and omit `locales` (currently disabled). On `feature_unavailable`, tell a team owner or admin to join SpacePress under Settings → Labs.
-- **Idempotency and polling.** Send an `Idempotency-Key` on `POST` mutations and poll `operation_status` or `GET /v1/operations/{operationId}` until terminal (`succeeded`, `failed`, or `canceled`).
+- **Idempotency and polling.** Send an `Idempotency-Key` on `POST` mutations. When a response returns an operation handle, poll `operation_status` or `GET /v1/operations/{operationId}` until terminal (`succeeded`, `failed`, or `canceled`); synchronous `201` responses have no operation to poll.
 - **Approvals and pauses.** When an action pauses for approval or hits Emergency Pause, wait for the person's decision and call `resume_execution` with the saved `executionId`. Never start a duplicate mutation to work around a pending approval.
 - **Never print secrets.** Keep `sfa_`, `sfm_`, `sfc_` keys, upload tokens, and `.spacefast/state.json` out of logs and replies.
-- **Human-only actions.** Billing changes, team membership/role edits, and approving/denying approval requests always require a signed-in person in the dashboard.
+- **Human-only actions.** Plan checkout or cancellation in the billing portal and approving or denying approval requests require a signed-in person in the dashboard. Team membership and role edits work through the API with an accepted credential; only an owner can grant the owner role.
 
 ## Task-to-reference pointers
 

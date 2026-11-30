@@ -19,11 +19,11 @@ The default `astro build`. Spacefast uses that command when your `package.json` 
 sf publish
 ```
 
-That detects Astro, installs dependencies, runs `astro build`, and uploads `dist`. To build locally and upload the output directly:
+That detects Astro, installs dependencies, runs `astro build`, and uploads `dist`. To build locally and upload the archive (preserving `spacefast.config.ts` and `functions/`):
 
 ```bash
-npm run build
-sf publish ./dist --prebuilt
+sf build
+sf publish .spacefast/build-output.tgz --prebuilt
 ```
 
 ## Move an existing Astro site to Spacefast

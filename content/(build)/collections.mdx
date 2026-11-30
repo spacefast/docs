@@ -183,6 +183,7 @@ export async function GET() {
         id: String(doc.id),
         url: `/docs/${doc.slug}`,
         title: doc.title,
+        content_html: doc.content ?? "",
         date_published: doc.publishedAt,
       })),
     },

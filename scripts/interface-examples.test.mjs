@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import {
   INTERFACE_EXAMPLES,
@@ -172,7 +173,7 @@ function walkMdx(dir) {
 }
 
 test("every <InterfaceExamples id=... /> in content/ references a valid catalog entry", () => {
-  const contentDir = path.resolve(new URL("../content", import.meta.url).pathname);
+  const contentDir = fileURLToPath(new URL("../content", import.meta.url));
   const usedIds = new Set();
   for (const file of walkMdx(contentDir)) {
     const source = readFileSync(file, "utf8");

@@ -10,7 +10,7 @@ Temporary visual reviews stay separate from persistent [Comments](/comments): ea
 ## How a visual review works
 
 1. **Start a temporary visual review** for a ready version with [`createSpaceVersionVisualReview`](/api/reference/versions/createspaceversionvisualreview) (`POST /v1/spaces/{spaceId}/versions/{versionId}/visual-reviews`). Spacefast returns the `reviewId` and a secret one-hour browser review URL.
-2. **Inspect the pinned deployment** via [`getSpaceVisualPreview`](/api/reference/spaces/getspacevisualpreview) (`GET /v1/spaces/{spaceId}/visual-preview`) or read an initial page screenshot with [`getSpaceVersionVisualScreenshot`](/api/reference/versions/getspaceversionvisualscreenshot) (`GET /v1/spaces/{spaceId}/versions/{versionId}/visual-screenshot`).
+2. **Inspect the pinned deployment** via [`getSpaceVisualPreview`](/api/reference/spaces/getspacevisualpreview) (`GET /v1/spaces/{spaceId}/visual-preview?versionId={versionId}`) or read an initial page screenshot with [`getSpaceVersionVisualScreenshot`](/api/reference/versions/getspaceversionvisualscreenshot) (`GET /v1/spaces/{spaceId}/versions/{versionId}/visual-screenshot`).
 3. **Submit one annotated feedback batch** in the browser (or via [`submitVisualReview`](/api/reference/spaces/submitvisualreview), `POST /v1/visual-reviews/{reviewId}/submission`) with unique note IDs, selected page element context, and optional PNG screenshots (`captureStatus: "ready"` only when an image is attached).
 4. **Read the feedback back** in your agent or workflow with [`getVisualReview`](/api/reference/spaces/getvisualreview) (`GET /v1/visual-reviews/{reviewId}`). Submitted notes stay readable after the one-hour review session expires; open a new review session for another round of annotations.
 

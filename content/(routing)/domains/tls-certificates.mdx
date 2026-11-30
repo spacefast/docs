@@ -13,7 +13,7 @@ TLS is the modern successor to SSL. The UI and API still use the familiar name S
 
 Spacefast issues certificates through Let's Encrypt and Google Trust Services. Issuance uses the ACME HTTP-01 challenge, so each hostname must resolve to the supplied infra addresses and allow the certificate authority to fetch its challenge over HTTP.
 
-If your domain uses Spacefast DNS, attaching it to a Space configures the apex and `www` routing records automatically so validation and certificate issuance run on their own. You only need to intervene if pre-existing conflicting records (`A`, `AAAA`, `CNAME`, or `ALIAS`) or restrictive `CAA` records in the zone block issuance. Clear conflicting records in a Spacefast DNS zone with [`sf domains dns replace`](/cli/reference/domains#sf-domains-dns-replace-domain).
+If your domain uses Spacefast DNS, attaching a hostname to a Space configures its routing records automatically (attaching either the apex or `www` sets up both names in that pair) so validation and certificate issuance run on their own. You only need to intervene if pre-existing conflicting records (`A`, `AAAA`, `CNAME`, or `ALIAS`) or restrictive `CAA` records in the zone block issuance. Clear conflicting records in a Spacefast DNS zone with [`sf domains dns replace`](/cli/reference/domains#sf-domains-dns-replace-domain).
 
 The apex (`example.com`) and `www` (`www.example.com`) are validated and managed independently. One hostname can have an active certificate while the other is still pending or reporting an error. Check every hostname returned by your domain setup.
 

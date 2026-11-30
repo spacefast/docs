@@ -5,6 +5,7 @@
  * Row explanations open from a small "i" next to the row name (hover, focus or
  * tap); labels such as Beta sit on the row name, and the price lives in the cell.
  */
+import { createHash } from "node:crypto";
 import { contentHref } from "blume/components/content/base-href.ts";
 import { pricingTable } from "../scripts/pricing-next.mjs";
 
@@ -17,6 +18,8 @@ interface Props {
 const { table, row: rowLabel } = Astro.props;
 const { columns, groups, highlight } = pricingTable(table, rowLabel);
 const span = columns.length + 1;
+const tipIdFor = (group: string, label: string) =>
+  `sf-pricing-tip-${createHash("sha256").update(`${table}:${rowLabel ?? ""}:${group}:${label}`).digest("hex").slice(0, 10)}`;
 ---
 
 <div class="sf-pricing not-prose" data-pricing-table={table} tabindex="0" role="region" aria-label={`${rowLabel ? rowLabel.replaceAll(" | ", ", ") : `${table} pricing table`}, scroll sideways for every plan`}>
@@ -46,19 +49,23 @@ const span = columns.length + 1;
               <th scope="row">
                 {row.href ? <a class="sf-label" href={contentHref(row.href)}>{row.label}</a> : <span class="sf-label">{row.label}</span>}
                 {row.tag && <span class:list={["sf-tag", `sf-tag-${row.tag}`]}>{{ beta: "Beta", soon: "Soon", comp: "Complimentary" }[row.tag]}</span>}
-                {row.tip && (
-                  <span class="sf-tip-wrap">
-                    <button
-                      type="button"
-                      class="sf-tip"
-                      aria-expanded="false"
-                      aria-label={`About ${row.label}`}
-                    >
-                      <span class="sf-tip-mark" aria-hidden="true">i</span>
-                    </button>
-                    <span class="sf-tip-body" role="tooltip">{row.tip}</span>
-                  </span>
-                )}
+                {row.tip && (() => {
+                  const tipId = tipIdFor(group, row.label);
+                  return (
+                    <span class="sf-tip-wrap">
+                      <button
+                        type="button"
+                        class="sf-tip"
+                        aria-expanded="false"
+                        aria-label={`About ${row.label}`}
+                        aria-describedby={tipId}
+                      >
+                        <span class="sf-tip-mark" aria-hidden="true">i</span>
+                      </button>
+                      <span id={tipId} class="sf-tip-body" role="tooltip">{row.tip}</span>
+                    </span>
+                  );
+                })()}
               </th>
               {row.values.map((value, index) => (
                 <td class:list={[{ "sf-highlight": columns[index]?.name === highlight, "sf-none": value === "—" }]} data-label={columns[index]?.name}>
@@ -327,14 +334,19 @@ const span = columns.length + 1;
         ? document.activeElement.closest(".sf-pricing .sf-tip-wrap")
         : null;
       if (activeWrap) dismissWrap(activeWrap);
+      document.querySelectorAll(".sf-pricing .sf-tip-wrap:hover").forEach((wrap) => {
+        dismissWrap(wrap);
+      });
     });
     document.addEventListener("focusout", (event) => {
       const wrap = event.target instanceof Element ? event.target.closest(".sf-pricing .sf-tip-wrap") : null;
-      if (wrap && !wrap.contains(event.relatedTarget)) clearDismissed(wrap);
+      if (wrap && !wrap.contains(event.relatedTarget) && !wrap.matches(":hover")) {
+        clearDismissed(wrap);
+      }
     });
     document.addEventListener("pointerleave", (event) => {
-      const wrap = event.target instanceof Element ? event.target.closest(".sf-pricing .sf-tip-wrap") : null;
-      if (wrap) clearDismissed(wrap);
+      if (!(event.target instanceof Element) || !event.target.matches(".sf-pricing .sf-tip-wrap")) return;
+      if (!event.target.matches(":focus-within")) clearDismissed(event.target);
     }, true);
   }
 </script>

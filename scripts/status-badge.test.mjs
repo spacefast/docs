@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import { resolveStatusBadge, statusBadgeMarkdown } from "./status-badge.mjs";
 
-const contentDir = path.resolve(new URL("../content", import.meta.url).pathname);
+const contentDir = fileURLToPath(new URL("../content", import.meta.url));
 
 function walkMdx(dir) {
   const results = [];
