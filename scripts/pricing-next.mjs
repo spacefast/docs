@@ -434,7 +434,7 @@ const ROW_LINKS = {
   "Private by default, share links, passwords": "/share",
   "Invitations and access requests": "/share#invite-people",
   "Comments on any page": "/comments",
-  "Show & Tell: share public Spaces for discovery": "/spaces#show-and-tell",
+  "Show & Tell: share public Spaces for discovery": "/spaces#show--tell",
   "Live comment updates": "/comments",
   "Custom access page without Spacefast branding": "/customization",
   // Features table: Agents
@@ -538,8 +538,13 @@ function fullPricingTable(name) {
 const TAG_TEXT = { beta: "Beta", soon: "Soon", comp: "Complimentary" };
 const md = (value) => String(value).replaceAll("*", String.raw`\*`).replaceAll("|", String.raw`\|`);
 
+function prefixBase(href, base) {
+  if (!base || href.startsWith("http://") || href.startsWith("https://")) return href;
+  return `${base.replace(/\/$/u, "")}${href}`;
+}
+
 /** The same table as plain Markdown, for .md pages, llms-full.txt and MCP. */
-export function pricingTableMarkdown(name, rowLabels) {
+export function pricingTableMarkdown(name, rowLabels, base = "") {
   const { columns, groups } = pricingTable(name, rowLabels);
   const head = columns.map((c) => [c.name, c.tag ? `(${TAG_TEXT[c.tag]})` : "", c.note ? `— ${c.note}` : ""].filter(Boolean).join(" "));
   const lines = [`| Item | ${head.map(md).join(" | ")} |`, `| --- | ${columns.map(() => "---").join(" | ")} |`];
@@ -547,7 +552,7 @@ export function pricingTableMarkdown(name, rowLabels) {
   for (const [group, rows] of groups) {
     if (group) lines.push(`| **${md(group)}** | ${columns.map(() => "").join(" | ")} |`);
     for (const item of rows) {
-      const label = item.href ? `[${md(item.label)}](${item.href})` : md(item.label);
+      const label = item.href ? `[${md(item.label)}](${prefixBase(item.href, base)})` : md(item.label);
       lines.push(`| ${label}${item.tag ? ` (${TAG_TEXT[item.tag]})` : ""} | ${item.values.map(md).join(" | ")} |`);
       if (item.tip) notes.push(`- **${md(item.label)}**: ${md(item.tip)}`);
     }

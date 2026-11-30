@@ -1,4 +1,5 @@
 ---
+import { createHash } from "node:crypto";
 import { resolveStatusBadge } from "../scripts/status-badge.mjs";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 
 const { status, note } = Astro.props;
 const badge = resolveStatusBadge(status, note);
+const tipId = `sf-status-tip-${badge.status}-${createHash("sha256").update(badge.note).digest("hex").slice(0, 8)}`;
 ---
 
 <span class="sf-status-wrap not-prose" data-sf-status-badge>
@@ -15,12 +17,12 @@ const badge = resolveStatusBadge(status, note);
     type="button"
     class:list={["sf-status-badge", `sf-status-badge-${badge.variant}`]}
     aria-expanded="false"
-    aria-label={`${badge.label}: ${badge.note}`}
+    aria-describedby={tipId}
   >
     <span>{badge.label}</span>
     <span class="sf-status-info" aria-hidden="true">i</span>
   </button>
-  <span class="sf-status-tip" role="tooltip">{badge.note}</span>
+  <span id={tipId} class="sf-status-tip" role="tooltip">{badge.note}</span>
 </span>
 
 <style>
@@ -122,8 +124,8 @@ const badge = resolveStatusBadge(status, note);
     transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
   }
 
-  .sf-status-wrap:hover .sf-status-tip,
-  .sf-status-wrap:focus-within .sf-status-tip,
+  .sf-status-wrap:not([data-dismissed="true"]):hover .sf-status-tip,
+  .sf-status-wrap:not([data-dismissed="true"]):focus-within .sf-status-tip,
   .sf-status-wrap[data-open="true"] .sf-status-tip {
     opacity: 1;
     visibility: visible;
@@ -135,10 +137,20 @@ const badge = resolveStatusBadge(status, note);
 <script>
   if (!(window as unknown as { __sfStatusBadgeInit?: boolean }).__sfStatusBadgeInit) {
     (window as unknown as { __sfStatusBadgeInit?: boolean }).__sfStatusBadgeInit = true;
-    const closeAll = (except?: Element | null) => {
+    const dismissWrap = (wrap: HTMLElement | null) => {
+      if (!wrap) return;
+      wrap.dataset.open = "false";
+      wrap.dataset.dismissed = "true";
+      wrap.querySelector("button")?.setAttribute("aria-expanded", "false");
+    };
+    const clearDismissed = (wrap: HTMLElement | null) => {
+      if (wrap?.dataset.dismissed === "true") delete wrap.dataset.dismissed;
+    };
+    const closeAll = (except?: Element | null, dismiss = false) => {
       document.querySelectorAll<HTMLElement>("[data-sf-status-badge][data-open='true']").forEach((wrap) => {
         if (wrap === except) return;
         wrap.dataset.open = "false";
+        if (dismiss) wrap.dataset.dismissed = "true";
         wrap.querySelector("button")?.setAttribute("aria-expanded", "false");
       });
     };
@@ -153,11 +165,31 @@ const badge = resolveStatusBadge(status, note);
       if (!wrap) return;
       const next = wrap.dataset.open !== "true";
       closeAll(next ? wrap : null);
-      wrap.dataset.open = next ? "true" : "false";
-      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      if (next) {
+        clearDismissed(wrap);
+        wrap.dataset.open = "true";
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        dismissWrap(wrap);
+      }
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeAll();
+      if (event.key !== "Escape") return;
+      closeAll(null, true);
+      const activeWrap = document.activeElement instanceof Element
+        ? document.activeElement.closest<HTMLElement>("[data-sf-status-badge]")
+        : null;
+      if (activeWrap) dismissWrap(activeWrap);
     });
+    document.addEventListener("focusout", (event) => {
+      const target = event.target as Element | null;
+      const wrap = target?.closest<HTMLElement>("[data-sf-status-badge]") ?? null;
+      if (wrap && !wrap.contains(event.relatedTarget as Node | null)) clearDismissed(wrap);
+    });
+    document.addEventListener("pointerleave", (event) => {
+      const target = event.target as Element | null;
+      const wrap = target?.closest<HTMLElement>("[data-sf-status-badge]") ?? null;
+      if (wrap) clearDismissed(wrap);
+    }, true);
   }
 </script>

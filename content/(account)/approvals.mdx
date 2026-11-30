@@ -47,6 +47,6 @@ For a full account-wide stop that revokes every credential acting as you (and ca
 - **Space Work Mode:** Read or update your code-review work mode for a Space with [`getSpaceWorkMode`](/api/reference/spaces/getspaceworkmode) and [`setSpaceWorkMode`](/api/reference/spaces/setspaceworkmode) (`GET / PUT /v1/spaces/{spaceId}/work-mode`). Writes accept an optional `If-Match` header with `ETag` concurrency checks and return HTTP `412` ([`approval_policy_changed`](/errors/approval_policy_changed)) if settings changed after you read them.
 - **Session approval rules:** Hosted MCP can remember approved safe calls for the current session so you do not re-approve identical actions. Sibling sessions sharing one OAuth grant keep separate rules, and ineligible actions fall back to a one-time approval.
 
-## CLI, API, MCP, and SDK
+## CLI, API, and SDK
 
 <InterfaceExamples id="approvals-get" />

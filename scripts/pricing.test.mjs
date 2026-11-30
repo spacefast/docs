@@ -53,7 +53,8 @@ test("every feature row on pricing has a one-line tip and a docs link", async ()
     assert.ok(typeof item.tip === "string" && item.tip.trim().length > 10, `Missing tip for feature row: ${item.label}`);
     assert.ok(typeof item.href === "string" && item.href.startsWith("/"), `Missing docs href for feature row: ${item.label}`);
   }
-  const md = pricingTableMarkdown("features");
-  assert.match(md, /\[SpacePress full-stack TypeScript runtime\]\(\/build\)/u);
-  assert.match(md, /\[Spacefast Stats\]\(\/stats#browser-stats-spacefast-stats\)/u);
+  const md = pricingTableMarkdown("features", undefined, "/docs");
+  assert.match(md, /\[SpacePress full-stack TypeScript runtime\]\(\/docs\/build\)/u);
+  assert.match(md, /\[Spacefast Stats\]\(\/docs\/stats#browser-stats-spacefast-stats\)/u);
+  assert.match(md, /\[Show & Tell: share public Spaces for discovery\]\(\/docs\/spaces#show--tell\)/u);
 });

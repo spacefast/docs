@@ -29,8 +29,8 @@ export default defineConfig({
 4. **Build and publish:**
 
 ```bash
-npx nuxt generate
-sf publish ./.output/public --prebuilt
+sf build
+sf publish .spacefast/build-output.tgz --prebuilt
 ```
 
 Or let Spacefast build remotely from source:
@@ -39,4 +39,4 @@ Or let Spacefast build remotely from source:
 sf publish --remote
 ```
 
-New Spaces start private: open the returned access link to verify rendered routes and assets, then adjust access in [Spacefast Share](/share) and repeat on your custom domain once HTTPS is active. See [Frameworks and builds](/guides/frameworks) for build overrides and variables.
+Running `sf build` packages `spacefast.config.ts` and `functions/` with the built site; publishing `./.output/public --prebuilt` alone uploads static files only. New Spaces use your team's default access setting (private unless changed): confirm that setting before publishing private material, open the returned access link to verify rendered routes and assets, then adjust access in [Spacefast Share](/share) and repeat on your custom domain once HTTPS is active. See [Frameworks and builds](/guides/frameworks) for build overrides and variables.

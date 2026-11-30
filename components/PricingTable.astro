@@ -124,7 +124,7 @@ const span = columns.length + 1;
     background: var(--blume-background);
     box-shadow: 1px 0 0 var(--blume-border);
   }
-  tbody th[scope="row"]:has(.sf-tip-wrap:hover, .sf-tip-wrap:focus-within, .sf-tip[aria-expanded="true"]) {
+  tbody th[scope="row"]:has(.sf-tip-wrap:not([data-dismissed="true"]):hover, .sf-tip-wrap:not([data-dismissed="true"]):focus-within, .sf-tip[aria-expanded="true"]) {
     z-index: 4;
   }
   thead th:first-child {
@@ -267,13 +267,13 @@ const span = columns.length + 1;
     letter-spacing: 0;
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
   }
-  .sf-tip-wrap:hover .sf-tip-body,
-  .sf-tip-wrap:focus-within .sf-tip-body,
+  .sf-tip-wrap:not([data-dismissed="true"]):hover .sf-tip-body,
+  .sf-tip-wrap:not([data-dismissed="true"]):focus-within .sf-tip-body,
   .sf-tip[aria-expanded="true"] + .sf-tip-body {
     display: block;
   }
-  /* The table scrolls sideways, which also clips vertically, so the last rows open their tip upward. */
-  tbody:last-child tr:nth-last-child(-n + 3) .sf-tip-body {
+  /* The table scrolls sideways, which also clips vertically, so lower rows open their tip upward without clipping the first row of short filtered tables. */
+  tbody:last-child tr:nth-child(n + 2):nth-last-child(-n + 3) .sf-tip-body {
     top: auto;
     bottom: calc(100% + 0.4rem);
   }
@@ -289,23 +289,52 @@ const span = columns.length + 1;
 <script is:inline>
   if (!window.__sfPricingTipsBound) {
     window.__sfPricingTipsBound = true;
-    const closeAll = (except) => {
+    const dismissWrap = (wrap) => {
+      if (!wrap) return;
+      wrap.dataset.dismissed = "true";
+      wrap.querySelector(".sf-tip")?.setAttribute("aria-expanded", "false");
+    };
+    const clearDismissed = (wrap) => {
+      if (wrap?.dataset.dismissed === "true") delete wrap.dataset.dismissed;
+    };
+    const closeAll = (except, { dismiss = false } = {}) => {
       document.querySelectorAll('.sf-pricing .sf-tip[aria-expanded="true"]').forEach((btn) => {
-        if (btn !== except) btn.setAttribute("aria-expanded", "false");
+        if (btn === except) return;
+        btn.setAttribute("aria-expanded", "false");
+        if (dismiss) dismissWrap(btn.closest(".sf-tip-wrap"));
       });
     };
     document.addEventListener("click", (event) => {
       const target = event.target instanceof Element ? event.target.closest(".sf-pricing .sf-tip") : null;
       if (target) {
+        const wrap = target.closest(".sf-tip-wrap");
         const open = target.getAttribute("aria-expanded") === "true";
         closeAll(target);
-        target.setAttribute("aria-expanded", open ? "false" : "true");
+        if (open) {
+          dismissWrap(wrap);
+        } else {
+          clearDismissed(wrap);
+          target.setAttribute("aria-expanded", "true");
+        }
         return;
       }
       closeAll(null);
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeAll(null);
+      if (event.key !== "Escape") return;
+      closeAll(null, { dismiss: true });
+      const activeWrap = document.activeElement instanceof Element
+        ? document.activeElement.closest(".sf-pricing .sf-tip-wrap")
+        : null;
+      if (activeWrap) dismissWrap(activeWrap);
     });
+    document.addEventListener("focusout", (event) => {
+      const wrap = event.target instanceof Element ? event.target.closest(".sf-pricing .sf-tip-wrap") : null;
+      if (wrap && !wrap.contains(event.relatedTarget)) clearDismissed(wrap);
+    });
+    document.addEventListener("pointerleave", (event) => {
+      const wrap = event.target instanceof Element ? event.target.closest(".sf-pricing .sf-tip-wrap") : null;
+      if (wrap) clearDismissed(wrap);
+    }, true);
   }
 </script>

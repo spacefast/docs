@@ -96,7 +96,7 @@ curl -sS -X POST https://api.spacefast.com/v1/publish \
   --data-binary @site.zip
 ```
 
-Omit the `Authorization` header to publish an unclaimed anonymous Space and receive a `claim` link and `sfc_` Space key. New Spaces start private: open the access link in the response or make the Space public with [Spacefast Share](/share).
+Omit the `Authorization` header to publish an unclaimed anonymous Space and receive a `claim` link and `sfc_` Space key. New team Spaces use the team's default access setting (private unless changed): confirm that setting before publishing private material, open the access link in the response, or adjust access with [Spacefast Share](/share).
 
 For declared multi-file manifests (`Content-Type: application/json`), send file paths and byte sizes (`{ "files": [{ "path": "index.html", "size": 28 }] }`, not inline file contents), upload each file to its returned signed upload target, and call [`finalizeSpaceVersion`](/api/reference/versions/finalizespaceversion).
 

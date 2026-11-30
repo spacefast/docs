@@ -21,6 +21,7 @@ for (const [routePath, methods] of Object.entries(openapi.paths)) {
       openapiOps.set(operation.operationId, {
         method: method.toUpperCase(),
         path: routePath,
+        operation,
       });
     }
   }
@@ -33,17 +34,27 @@ test("every centralized interface example resolves against generated OpenAPI and
   for (const id of ids) {
     const raw = INTERFACE_EXAMPLES[id];
     const resolved = resolveInterfaceExample(id);
+    const hasMcp = raw.mcp !== null;
 
-    assert.equal(resolved.surfaces.length, 4, `${id} must expose CLI, API, MCP, and JS SDK`);
+    assert.equal(
+      resolved.surfaces.length,
+      hasMcp ? 4 : 3,
+      `${id} must expose ${hasMcp ? "CLI, API, MCP, and JS SDK" : "CLI, API, and JS SDK"}`,
+    );
     assert.deepEqual(
       resolved.surfaces.map((s) => s.label),
-      ["CLI", "API", "MCP", "JS SDK"],
+      hasMcp ? ["CLI", "API", "MCP", "JS SDK"] : ["CLI", "API", "JS SDK"],
     );
 
     const op = openapiOps.get(raw.operationId);
     assert.ok(op, `${id}: operationId ${raw.operationId} missing from generated/openapi/api.json`);
 
-    // API curl snippet must hit the real OpenAPI path stem
+    const params = op.operation.parameters ?? [];
+    const allowedTopLevel = new Set(params.map((p) => p.name));
+    const allowedQuery = new Set(params.filter((p) => p.in === "query").map((p) => p.name));
+    const hasJsonBody = Boolean(op.operation.requestBody?.content?.["application/json"]);
+
+    // API curl snippet must hit the real OpenAPI path stem and only valid query params
     const apiSurface = resolved.surfaces.find((s) => s.key === "api");
     const pathPattern = new RegExp(
       op.path
@@ -56,6 +67,16 @@ test("every centralized interface example resolves against generated OpenAPI and
       pathPattern,
       `${id}: API curl snippet does not match OpenAPI path ${op.path}`,
     );
+    const curlQueryMatch = apiSurface.code.match(/\?([A-Za-z0-9_=&%-]+)/u);
+    if (curlQueryMatch) {
+      for (const pair of curlQueryMatch[1].split("&")) {
+        const key = pair.split("=")[0];
+        assert.ok(
+          allowedQuery.has(key),
+          `${id}: API curl query param "${key}" not declared in OpenAPI (${[...allowedQuery].join(", ")})`,
+        );
+      }
+    }
 
     // SDK snippet must import @spacefast/sdk and either use publishDirect or call the exact OpenAPI path template
     const sdkSurface = resolved.surfaces.find((s) => s.key === "sdk");
@@ -70,13 +91,49 @@ test("every centralized interface example resolves against generated OpenAPI and
         sdkSurface.code.includes(`client.${sdkMethod}(`),
         `${id}: SDK snippet must call client.${sdkMethod}(...)`,
       );
+      const sdkQueryMatch = sdkSurface.code.match(/query:\s*\{([^}]+)\}/u);
+      if (sdkQueryMatch) {
+        for (const match of sdkQueryMatch[1].matchAll(/([A-Za-z0-9_]+)\s*:/gu)) {
+          assert.ok(
+            allowedQuery.has(match[1]),
+            `${id}: SDK query param "${match[1]}" not declared in OpenAPI (${[...allowedQuery].join(", ")})`,
+          );
+        }
+      }
     }
 
-    // MCP snippet must parse as valid JSON with tool + arguments
+    // MCP snippet (when present) must parse as valid JSON and nest requestBody fields under body
     const mcpSurface = resolved.surfaces.find((s) => s.key === "mcp");
-    const parsedMcp = JSON.parse(mcpSurface.code);
-    assert.equal(parsedMcp.tool, resolved.mcpToolName, `${id}: MCP tool mismatch`);
-    assert.equal(typeof parsedMcp.arguments, "object", `${id}: MCP arguments must be an object`);
+    if (hasMcp) {
+      const parsedMcp = JSON.parse(mcpSurface.code);
+      assert.equal(parsedMcp.tool, resolved.mcpToolName, `${id}: MCP tool mismatch`);
+      assert.equal(typeof parsedMcp.arguments, "object", `${id}: MCP arguments must be an object`);
+      if (parsedMcp.tool === raw.operationId) {
+        for (const key of Object.keys(parsedMcp.arguments)) {
+          if (key === "body" && hasJsonBody) {
+            assert.equal(
+              typeof parsedMcp.arguments.body,
+              "object",
+              `${id}: MCP body must be a nested object`,
+            );
+            continue;
+          }
+          assert.ok(
+            allowedTopLevel.has(key),
+            `${id}: MCP top-level argument "${key}" is not a declared OpenAPI parameter; nest requestBody fields under "body"`,
+          );
+        }
+        if (hasJsonBody && op.operation.requestBody?.required) {
+          assert.ok(
+            "body" in parsedMcp.arguments,
+            `${id}: MCP arguments must nest required JSON requestBody under "body"`,
+          );
+        }
+      }
+    } else {
+      assert.equal(mcpSurface, undefined);
+      assert.equal(resolved.mcpToolName, null);
+    }
 
     // Every surface must have at least one reference link
     for (const surface of resolved.surfaces) {
@@ -86,12 +143,13 @@ test("every centralized interface example resolves against generated OpenAPI and
       }
     }
 
-    // Markdown export must contain all 4 surfaces and zero raw JSX
+    // Markdown export must contain all exposed surfaces and zero raw JSX
     const md = interfaceExamplesMarkdown(id, "/docs");
     assert.doesNotMatch(md, /<InterfaceExamples/u);
     assert.match(md, /#### CLI/u);
     assert.match(md, /#### API/u);
-    assert.match(md, /#### MCP/u);
+    if (hasMcp) assert.match(md, /#### MCP/u);
+    else assert.doesNotMatch(md, /#### MCP/u);
     assert.match(md, /#### JS SDK/u);
     assert.match(md, /\/docs\/cli\/reference\/[a-z0-9-]+#/u);
     assert.match(md, /\/docs\/api\/reference\//u);

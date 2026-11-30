@@ -23,7 +23,7 @@ Every authored page works both ways. For OpenAPI references, parse the machine-r
 | --- | --- |
 | Full docs corpus (all pages) | `https://spacefast.com/docs/llms-full.txt` |
 | REST API OpenAPI spec | `https://api.spacefast.com/openapi.json` |
-| Partner API OpenAPI spec | `https://api.spacefast.com/partner/openapi.json` |
+| Partner API OpenAPI spec | `https://api.spacefast.com/openapi.partner.json` |
 | Agent onboarding playbook | `https://spacefast.com/setup.md` |
 | HTTP publish contract | `https://spacefast.com/publish-spec.json` |
 | Raw Spacefast skill | `https://api.spacefast.com/skill` |
@@ -31,7 +31,8 @@ Every authored page works both ways. For OpenAPI references, parse the machine-r
 | Poppy discovery (per Space) | `https://<space-host>/.well-known/poppy.json` |
 | Search docs by keyword | `GET https://api.spacefast.com/v1/docs/search?q=<query>` |
 | Read one docs page by slug | `GET https://api.spacefast.com/v1/docs/pages/{slug}` |
-| Ask docs endpoint | `POST https://api.spacefast.com/v1/docs/ask` |
+| Ask docs (one question, `askDocs`) | `POST https://api.spacefast.com/v1/docs/answer` |
+| Ask docs (streaming chat) | `POST https://api.spacefast.com/v1/docs/ask` |
 
 ## Agent gotchas
 
@@ -40,7 +41,7 @@ Every authored page works both ways. For OpenAPI references, parse the machine-r
 - **SpacePress is a managed application server.** No custom origin code runs outside SpacePress (no arbitrary PHP, third-party WordPress plugins, theme ZIPs, `.htaccess`/`.user.ini`, or `wp plugin install`). Use `spacepress.config.ts`, `sp/`, and `"spacepress/*"` imports; put Node/npm code in Workers and external APIs in Connectors. Validate with `sf check` and deploy with `sf publish` (never run `spacepress login`, `spacepress push`, or `spacepress dev`). Read visitor-scoped data from `"spacepress/server/db"`. Use `.column()` / `storageName` / `.alias()` (not `.was()`), and omit `locales` (currently disabled). On `feature_unavailable`, tell a team owner or admin to join SpacePress under Settings → Labs.
 - **Idempotency and polling.** Send an `Idempotency-Key` on `POST` mutations and poll `operation_status` or `GET /v1/operations/{operationId}` until terminal (`succeeded`, `failed`, or `canceled`).
 - **Approvals and pauses.** When an action pauses for approval or hits Emergency Pause, wait for the person's decision and call `resume_execution` with the saved `executionId`. Never start a duplicate mutation to work around a pending approval.
-- **Never print secrets.** Keep `sfa_`, `sfm_`, `sfs_` keys, upload tokens, and `.spacefast/state.json` out of logs and replies.
+- **Never print secrets.** Keep `sfa_`, `sfm_`, `sfc_` keys, upload tokens, and `.spacefast/state.json` out of logs and replies.
 - **Human-only actions.** Billing changes, team membership/role edits, and approving/denying approval requests always require a signed-in person in the dashboard.
 
 ## Task-to-reference pointers

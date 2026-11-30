@@ -27,6 +27,14 @@ const moved: [from: string, to: string][] = [
   ["/zero", "/guides/zero-migration"],
   ["/zero-runtime", "/guides/zero-migration"],
   ["/zero-migration", "/guides/zero-migration"],
+  // Consolidated infrastructure pages
+  ["/infrastructure/ddos-protection", "/traffic-rules"],
+  ["/infrastructure/defensive-mode", "/traffic-rules#defensive-mode-and-browser-challenges"],
+  ["/infrastructure/rate-limiting", "/traffic-rules#edge-rate-limiting-429-vs-capacity-599-and-challenges-403"],
+  ["/infrastructure/edge-request-logs", "/logs#edge-request-logs"],
+  ["/infrastructure/http-security-headers", "/headers"],
+  ["/infrastructure/domain-verification-records", "/domains/verification"],
+  ["/infrastructure/tls-certificates", "/domains/tls-certificates"],
   // Guides tab
   ["/frameworks", "/guides/frameworks"],
   ["/migrate", "/guides/migrate"],

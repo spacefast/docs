@@ -54,15 +54,15 @@ export default defineConfig({
 });
 ```
 
-3. **Move redirects, headers, and env vars:** keep redirects and headers in `spacefast.config.ts` (Spacefast also imports existing `vercel.json`, `netlify.toml`, `_redirects`, and `_headers`). Set required build variables with `sf env set KEY value`.
+3. **Move redirects, headers, and env vars:** keep redirects and headers in `spacefast.config.ts` (Spacefast also imports existing `vercel.json`, `netlify.toml`, `_redirects`, and `_headers`). Pipe secret values through stdin (`printf '%s' "$VALUE" | sf env set KEY --value-from-stdin`) so they stay out of shell history.
 4. **Build and publish:**
 
 ```bash
-npm run build
-sf publish ./dist --prebuilt
+sf build
+sf publish .spacefast/build-output.tgz --prebuilt
 ```
 
-Or run `sf publish` to let Spacefast build remotely. If you added `spacefast.config.ts` or routing files, run `sf check` first to validate them. New Spaces start private: open the returned access link, or change access with [Spacefast Share](/share).
+Or run `sf publish --remote` to let Spacefast build remotely from source. Running `sf build` before `--prebuilt` keeps `spacefast.config.ts` and `functions/` inside the archive (publishing `./dist --prebuilt` alone uploads static files only). Run `sf check` first to validate routing and config. New Spaces use your team's default access setting (private unless changed): confirm that setting before publishing private material, open the returned access link, or adjust access with [Spacefast Share](/share).
 
 ## Publish receipt
 

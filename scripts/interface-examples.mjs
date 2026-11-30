@@ -136,10 +136,12 @@ export const INTERFACE_EXAMPLES = {
     },
     mcp: {
       args: {
-        teamId: "team_example",
-        slug: "quiet-harbor",
-        title: "Quiet Harbor",
-        access: "private",
+        body: {
+          teamId: "team_example",
+          slug: "quiet-harbor",
+          title: "Quiet Harbor",
+          access: "private",
+        },
       },
     },
     sdk: {
@@ -178,8 +180,9 @@ const created = await client.post("/v1/spaces", {
     mcp: {
       tool: "publish",
       args: {
-        path: "dist",
         spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
+        requestId: "01J8ZQ7WYX3M4N5P6R7S8T9V0W",
+        files: [{ path: "index.html", content: "<h1>Hello Spacefast</h1>" }],
         description: "Publish production build",
       },
     },
@@ -249,7 +252,9 @@ const versions = await client.get("/v1/spaces/{spaceId}/versions", {
       args: {
         spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
         versionId: "ver_8c1d2e3f4a5b6c7d",
-        channel: "live",
+        body: {
+          channel: "live",
+        },
       },
     },
     sdk: {
@@ -288,7 +293,9 @@ const promoted = await client.post("/v1/spaces/{spaceId}/versions/{versionId}/pr
       args: {
         spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
         name: "live",
-        promotion: "manual",
+        body: {
+          promotion: "manual",
+        },
       },
     },
     sdk: {
@@ -325,9 +332,11 @@ await client.patch("/v1/spaces/{spaceId}/channels/{name}", {
     mcp: {
       args: {
         spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-        repositoryFullName: "acme/quiet-harbor",
-        productionBranch: "main",
-        autoDeployProduction: true,
+        body: {
+          repositoryFullName: "acme/quiet-harbor",
+          productionBranch: "main",
+          autoDeployProduction: true,
+        },
       },
     },
     sdk: {
@@ -398,8 +407,10 @@ const builds = await client.get("/v1/spaces/{spaceId}/builds", {
       args: {
         spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
         name: "API_ORIGIN",
-        value: "https://api.example.com",
-        secret: false,
+        body: {
+          value: "https://api.example.com",
+          secret: false,
+        },
       },
     },
     sdk: {
@@ -461,15 +472,10 @@ const db = await client.get("/v1/spaces/{spaceId}/db", {
       code: `sf api GET /v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/users`,
     },
     api: {
-      code: `curl -sS "https://api.spacefast.com/v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/users?limit=50" \\
+      code: `curl -sS "https://api.spacefast.com/v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/users?perPage=50" \\
   -H "Authorization: Bearer $SPACEFAST_API_KEY"`,
     },
-    mcp: {
-      args: {
-        spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-        limit: 50,
-      },
-    },
+    mcp: null,
     sdk: {
       code: `import { createSpacefastClient } from "@spacefast/sdk";
 
@@ -480,7 +486,7 @@ const client = createSpacefastClient({
 
 const users = await client.get("/v1/spaces/{spaceId}/users", {
   path: { spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c" },
-  query: { limit: 50 },
+  query: { perPage: 50 },
 });`,
     },
   },
@@ -521,18 +527,14 @@ const objects = await client.get("/v1/spaces/{spaceId}/storage", {
     title: "List team connectors",
     operationId: "listConnectors",
     cli: {
-      command: "sf connectors",
-      code: `sf connectors --team team_example`,
+      command: "sf connectors list",
+      code: `sf connectors list --team team_example`,
     },
     api: {
       code: `curl -sS "https://api.spacefast.com/v1/connectors?team=team_example" \\
   -H "Authorization: Bearer $SPACEFAST_API_KEY"`,
     },
-    mcp: {
-      args: {
-        team: "team_example",
-      },
-    },
+    mcp: null,
     sdk: {
       code: `import { createSpacefastClient } from "@spacefast/sdk";
 
@@ -563,7 +565,9 @@ const connectors = await client.get("/v1/connectors", {
     mcp: {
       args: {
         spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-        target: "/api/digest",
+        body: {
+          target: "/api/digest",
+        },
       },
     },
     sdk: {
@@ -594,12 +598,7 @@ const run = await client.post("/v1/spaces/{spaceId}/crons/run", {
   -H "Content-Type: application/json" \\
   -d '{"args":["post","list","--format=json"]}'`,
     },
-    mcp: {
-      args: {
-        spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-        args: ["post", "list", "--format=json"],
-      },
-    },
+    mcp: null,
     sdk: {
       code: `import { createSpacefastClient } from "@spacefast/sdk";
 
@@ -664,8 +663,10 @@ const result = await client.post("/v1/spaces/{spaceId}/apply", {
     mcp: {
       args: {
         spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-        name: "example.com",
-        primary: true,
+        body: {
+          name: "example.com",
+          primary: true,
+        },
       },
     },
     sdk: {
@@ -698,9 +699,11 @@ const domain = await client.post("/v1/spaces/{spaceId}/domains", {
     },
     mcp: {
       args: {
-        teamId: "team_example",
-        contactId: "cnt_example",
-        domains: [{ name: "example.dev", period: 1 }],
+        body: {
+          teamId: "team_example",
+          contactId: "cnt_example",
+          domains: [{ name: "example.dev", period: 1 }],
+        },
       },
     },
     sdk: {
@@ -799,14 +802,16 @@ await client.post("/v1/spaces/{spaceId}/domains/{domainId}/dns/replace", {
       code: `curl -sS -X POST https://api.spacefast.com/v1/domains/dom_example/registration \\
   -H "Authorization: Bearer $SPACEFAST_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"action":"transfer","authCode":"EPP-AUTH-CODE","contactId":"cnt_example"}'`,
+  -d '{"action":"transfer_in","authCode":"EPP-AUTH-CODE","contactId":"cnt_example"}'`,
     },
     mcp: {
       args: {
         domainId: "dom_example",
-        action: "transfer",
-        authCode: "EPP-AUTH-CODE",
-        contactId: "cnt_example",
+        body: {
+          action: "transfer_in",
+          authCode: "EPP-AUTH-CODE",
+          contactId: "cnt_example",
+        },
       },
     },
     sdk: {
@@ -820,7 +825,7 @@ const client = createSpacefastClient({
 const transfer = await client.post("/v1/domains/{domainId}/registration", {
   path: { domainId: "dom_example" },
   body: {
-    action: "transfer",
+    action: "transfer_in",
     authCode: "EPP-AUTH-CODE",
     contactId: "cnt_example",
   },
@@ -938,8 +943,10 @@ const routing = await client.get("/v1/spaces/{spaceId}/routing/compute", {
     mcp: {
       args: {
         spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-        expectedRevision: 3,
-        general: { level: "public" },
+        body: {
+          expectedRevision: 3,
+          general: { level: "public" },
+        },
       },
     },
     sdk: {
@@ -1104,7 +1111,9 @@ const events = await client.get("/v1/spaces/{spaceId}/activity", {
     mcp: {
       args: {
         teamId: "team_example",
-        spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
+        body: {
+          spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
+        },
       },
     },
     sdk: {
@@ -1137,8 +1146,10 @@ const job = await client.post("/v1/teams/{teamId}/activity/exports", {
     },
     mcp: {
       args: {
-        spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-        to: { principalType: "team", principalId: "team_destination" },
+        body: {
+          spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
+          to: { principalType: "team", principalId: "team_destination" },
+        },
       },
     },
     sdk: {
@@ -1174,8 +1185,10 @@ const transfer = await client.post("/v1/space-transfers", {
     mcp: {
       args: {
         teamId: "team_example",
-        name: "Acme Portal",
-        redirectUris: ["https://app.example.com/callback"],
+        body: {
+          name: "Acme Portal",
+          redirectUris: ["https://app.example.com/callback"],
+        },
       },
     },
     sdk: {
@@ -1241,8 +1254,10 @@ const rules = await client.get("/v1/spaces/{spaceId}/rules", {
     },
     mcp: {
       args: {
-        category: "docs",
-        message: "Add an SDK example for tags",
+        body: {
+          category: "docs",
+          message: "Add an SDK example for tags",
+        },
       },
     },
     sdk: {
@@ -1278,9 +1293,11 @@ await client.post("/v1/feedback", {
     mcp: {
       args: {
         spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-        config: { tags: [] },
-        title: "Add analytics tag",
-        releaseEnvironment: "production",
+        body: {
+          config: { tags: [] },
+          title: "Add analytics tag",
+          releaseEnvironment: "production",
+        },
       },
     },
     sdk: {
@@ -1317,9 +1334,11 @@ await client.post("/v1/spaces/{spaceId}/tags/apply", {
     },
     mcp: {
       args: {
-        name: "CI publish",
-        scope: { kind: "team", teamId: "team_example" },
-        permissions: ["spaces:read", "spaces:publish"],
+        body: {
+          name: "CI publish",
+          scope: { kind: "team", teamId: "team_example" },
+          permissions: ["spaces:read", "spaces:publish"],
+        },
       },
     },
     sdk: {
@@ -1355,8 +1374,10 @@ const key = await client.post("/v1/api-keys", {
     },
     mcp: {
       args: {
-        name: "Acme Engineering",
-        slug: "acme-eng",
+        body: {
+          name: "Acme Engineering",
+          slug: "acme-eng",
+        },
       },
     },
     sdk: {
@@ -1377,8 +1398,8 @@ const team = await client.post("/v1/teams", {
     title: "Create an Enterprise subteam",
     operationId: "createSubTeam",
     cli: {
-      command: "sf teams",
-      code: `sf api POST /v1/teams/team_example/subteams --input '{"name":"Platform"}'`,
+      command: "sf teams subteams create NAME",
+      code: `sf teams subteams create "Platform" --team team_example`,
     },
     api: {
       code: `curl -sS -X POST https://api.spacefast.com/v1/teams/team_example/subteams \\
@@ -1389,7 +1410,9 @@ const team = await client.post("/v1/teams", {
     mcp: {
       args: {
         teamId: "team_example",
-        name: "Platform",
+        body: {
+          name: "Platform",
+        },
       },
     },
     sdk: {
@@ -1483,11 +1506,13 @@ const usage = await client.get("/v1/teams/{teamId}/usage", {
     mcp: {
       args: {
         teamId: "team_example",
-        type: "oidc",
-        name: "Okta",
-        issuer: "https://acme.okta.com",
-        clientId: "0oa_example",
-        clientSecret: "replace_me",
+        body: {
+          type: "oidc",
+          name: "Okta",
+          issuer: "https://acme.okta.com",
+          clientId: "0oa_example",
+          clientSecret: "replace_me",
+        },
       },
     },
     sdk: {
@@ -1527,8 +1552,10 @@ const connection = await client.post("/v1/teams/{teamId}/identity-connections", 
     mcp: {
       args: {
         teamId: "team_example",
-        kind: "domain",
-        value: "example.com",
+        body: {
+          kind: "domain",
+          value: "example.com",
+        },
       },
     },
     sdk: {
@@ -1557,14 +1584,9 @@ await client.post("/v1/teams/{teamId}/auto-enroll", {
       code: `curl -sS -X POST https://api.spacefast.com/v1/claim \\
   -H "Authorization: Bearer $SPACEFAST_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"key":"sfs_example_space_key","teamId":"team_example"}'`,
+  -d '{"key":"sfc_example_space_key","teamId":"team_example"}'`,
     },
-    mcp: {
-      args: {
-        key: "sfs_example_space_key",
-        teamId: "team_example",
-      },
-    },
+    mcp: null,
     sdk: {
       code: `import { createSpacefastClient } from "@spacefast/sdk";
 
@@ -1575,7 +1597,7 @@ const client = createSpacefastClient({
 
 const claimed = await client.post("/v1/claim", {
   body: {
-    key: "sfs_example_space_key",
+    key: "sfc_example_space_key",
     teamId: "team_example",
   },
 });`,
@@ -1616,18 +1638,14 @@ const availability = await client.get("/v1/domains/research/availability", {
     title: "Inspect an agent approval request",
     operationId: "getApproval",
     cli: {
-      command: "sf continue",
+      command: "sf api",
       code: `sf api GET /v1/approvals/apr_example`,
     },
     api: {
       code: `curl -sS https://api.spacefast.com/v1/approvals/apr_example \\
   -H "Authorization: Bearer $SPACEFAST_API_KEY"`,
     },
-    mcp: {
-      args: {
-        approvalId: "apr_example",
-      },
-    },
+    mcp: null,
     sdk: {
       code: `import { createSpacefastClient } from "@spacefast/sdk";
 
@@ -1646,8 +1664,8 @@ const approval = await client.get("/v1/approvals/{approvalId}", {
     title: "Read a team design system",
     operationId: "getTeamDesignSystem",
     cli: {
-      command: "sf design",
-      code: `sf design --team team_example`,
+      command: "sf api",
+      code: `sf api GET /v1/teams/team_example/design-system`,
     },
     api: {
       code: `curl -sS https://api.spacefast.com/v1/teams/team_example/design-system \\
@@ -1688,9 +1706,11 @@ const designSystem = await client.get("/v1/teams/{teamId}/design-system", {
     mcp: {
       args: {
         teamId: "team_example",
-        title: "Voice",
-        body: "Keep copy direct.",
-        category: "voice",
+        body: {
+          title: "Voice",
+          body: "Keep copy direct.",
+          category: "voice",
+        },
       },
     },
     sdk: {
@@ -1757,31 +1777,35 @@ export function resolveInterfaceExample(id) {
 
   const op = resolveOperationRef(entry.operationId);
   const cliRef = resolveCliRef(entry.cli.command);
-  const mcpToolName = entry.mcp.tool ?? op.operationId;
-  const builtinMcp = BUILTIN_MCP_TOOLS.get(mcpToolName);
+  const hasMcp = entry.mcp !== null;
+  const mcpToolName = hasMcp ? (entry.mcp.tool ?? op.operationId) : null;
+  const builtinMcp = mcpToolName ? BUILTIN_MCP_TOOLS.get(mcpToolName) : null;
 
-  const mcpCode =
-    entry.mcp.code ??
-    JSON.stringify(
-      {
-        tool: mcpToolName,
-        arguments: entry.mcp.args ?? {},
-      },
-      null,
-      2,
-    );
+  const mcpCode = hasMcp
+    ? (entry.mcp.code ??
+        JSON.stringify(
+          {
+            tool: mcpToolName,
+            arguments: entry.mcp.args ?? {},
+          },
+          null,
+          2,
+        ))
+    : null;
 
   const cliRefs = [{ label: `CLI reference: ${cliRef.heading}`, href: cliRef.href }];
   const apiRefs = [{ label: `API reference: ${op.method} ${op.path}`, href: op.href }];
-  const mcpRefs = builtinMcp
-    ? [
-        { label: builtinMcp.label, href: builtinMcp.href },
-        { label: `Underlying API: ${op.operationId}`, href: op.href },
-      ]
-    : [
-        { label: "MCP server reference", href: "/agents/mcp-server#available-tools" },
-        { label: `Tool schema: ${mcpToolName}`, href: op.href },
-      ];
+  const mcpRefs = !hasMcp
+    ? []
+    : builtinMcp
+      ? [
+          { label: builtinMcp.label, href: builtinMcp.href },
+          { label: `Underlying API: ${op.operationId}`, href: op.href },
+        ]
+      : [
+          { label: "MCP server reference", href: "/agents/mcp-server#available-tools" },
+          { label: `Tool schema: ${mcpToolName}`, href: op.href },
+        ];
   const sdkRefs = [
     { label: "TypeScript SDK reference", href: "/api/sdk" },
     { label: `API operation: ${op.method} ${op.path}`, href: op.href },
@@ -1790,11 +1814,15 @@ export function resolveInterfaceExample(id) {
   const allRefs = [
     { surface: "CLI", label: cliRef.heading, href: cliRef.href },
     { surface: "API", label: `${op.method} ${op.path}`, href: op.href },
-    {
-      surface: "MCP",
-      label: mcpToolName,
-      href: builtinMcp ? builtinMcp.href : "/agents/mcp-server#available-tools",
-    },
+    ...(hasMcp
+      ? [
+          {
+            surface: "MCP",
+            label: mcpToolName,
+            href: builtinMcp ? builtinMcp.href : "/agents/mcp-server#available-tools",
+          },
+        ]
+      : []),
     { surface: "JS SDK", label: "@spacefast/sdk", href: "/api/sdk" },
   ];
 
@@ -1820,13 +1848,17 @@ export function resolveInterfaceExample(id) {
         code: entry.api.code.trim(),
         refs: apiRefs,
       },
-      {
-        key: "mcp",
-        label: "MCP",
-        lang: "json",
-        code: mcpCode.trim(),
-        refs: mcpRefs,
-      },
+      ...(hasMcp
+        ? [
+            {
+              key: "mcp",
+              label: "MCP",
+              lang: "json",
+              code: mcpCode.trim(),
+              refs: mcpRefs,
+            },
+          ]
+        : []),
       {
         key: "sdk",
         label: "JS SDK",

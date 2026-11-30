@@ -150,6 +150,6 @@ To rebuild the connected repository automatically when editors publish or update
 
 Picking a Space saves the site as the default `wordpress` source (replacing any existing source named `wordpress`), copies site title, description, and search visibility, and queues a production build. Subsequent published post, page, media, term, menu, or user changes wait through a 60-second quiet window before starting one production build on the Space's saved production branch. Drafts and revisions do not trigger builds, and **Build now** skips the wait. Delivery runs through WP-Cron (configure a scheduled hit to `wp-cron.php` if `DISABLE_WP_CRON` is set; check **Tools → Site Health** for stuck deliveries).
 
-## CLI, API, MCP, and SDK
+## CLI, API, and SDK
 
 <InterfaceExamples id="wordpress-wp-cli" />

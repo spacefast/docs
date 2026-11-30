@@ -82,8 +82,8 @@ export default defineConfig({
 5. **Build and publish:**
 
 ```bash
-npm run build
-sf publish ./build --prebuilt
+sf build
+sf publish .spacefast/build-output.tgz --prebuilt
 ```
 
 Or let Spacefast build remotely from source:
@@ -92,4 +92,4 @@ Or let Spacefast build remotely from source:
 sf publish --remote
 ```
 
-New Spaces start private: open the returned access link, or change access with [Spacefast Share](/share). See [Frameworks and builds](/guides/frameworks) for build overrides and variables.
+Running `sf build` packages `spacefast.config.ts` and `functions/` with the built site; publishing `./build --prebuilt` alone uploads static files only. New Spaces use your team's default access setting (private unless changed): confirm that setting before publishing private material, open the returned access link, or adjust access with [Spacefast Share](/share). See [Frameworks and builds](/guides/frameworks) for build overrides and variables.

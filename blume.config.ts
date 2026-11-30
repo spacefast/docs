@@ -182,7 +182,8 @@ export default defineConfig({
     markdownComponents: {
       InterfaceExamples: ({ props }) =>
         interfaceExamplesMarkdown(String(props.id), deploymentBase),
-      PricingTable: ({ props }) => pricingTableMarkdown(String(props.table), props.row ? String(props.row) : undefined),
+      PricingTable: ({ props }) =>
+        pricingTableMarkdown(String(props.table), props.row ? String(props.row) : undefined, deploymentBase),
       RequestLifecycle: () => requestLifecycleMarkdown(),
       SpacefastStage: () =>
         `\`\`\`ts\nimport { defineConfig } from "spacefast/config";\n\nexport default defineConfig({\n  name: "quiet-harbor",\n  app: {\n    collections: { posts: { title: "Posts" } },\n    actions: { subscribe: { access: "anyone" } },\n  },\n  crons: [{ path: "/api/digest", schedule: "daily" }],\n});\n\`\`\``,

@@ -52,6 +52,10 @@ Visitors manage their own emails and sign-in methods at **Account settings**. Sp
 
 ## Manage Users through the CLI or API
 
+:::note
+The `/v1/spaces/{spaceId}/users*` management endpoints below belong to the legacy Zero app-user runtime and are deprecated in the OpenAPI schema with no replacement management route. New [SpacePress](/build) apps use built-in Sign in with Spacefast (`/__spacefast/sign-in`, `sf add auth`, and `ctx.user`), and [migrating off Zero](/guides/zero-migration) covers moving existing apps.
+:::
+
 Select the Space explicitly or run inside a linked project directory:
 
 ```bash
@@ -72,6 +76,6 @@ Read `GET /v1/spaces/{spaceId}/users/settings` ([`getSpaceUsersSettings`](/api/r
 
 These are Space management operations and require a manager session or a scoped [API key](/api-keys). An end-user app session cannot administer the Users directory.
 
-## CLI, API, MCP, and SDK
+## CLI, API, and SDK
 
 <InterfaceExamples id="app-users-list" />
