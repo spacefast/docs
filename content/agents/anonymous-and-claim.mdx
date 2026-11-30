@@ -86,7 +86,7 @@ The CLI equivalent starts a browser login for you if you are not signed in.
 </Step>
 <Step title="Pick a team">
 
-If you belong to one writable team, Spacefast selects it automatically. Otherwise the claim comes back asking which one, with the choices attached, and you repeat the request with your answer:
+Spacefast never picks a team for you, even if you belong to only one. On the claim page, you choose the team when you choose **Claim This Space**. A [`claimSpace`](/api/reference/publishing/claimspace) request without a `teamId` comes back as `team_required` with the choices attached and changes nothing. Repeat the request with your answer, or pass `--team` to the CLI:
 
 ```bash
 sf spaces claim --space spc_9f2c1ab34d5e4f6789ab01cd23ef4567 --team acme
