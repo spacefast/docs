@@ -1609,7 +1609,7 @@ const claimed = await client.post("/v1/claim", {
     operationId: "getDomainAvailability",
     cli: {
       command: "sf api",
-      code: `sf api GET /v1/domains/research/availability?domain=quiet-harbor.dev`,
+      code: `sf api GET "/v1/domains/research/availability?domain=quiet-harbor.dev"`,
     },
     api: {
       code: `curl -sS "https://api.spacefast.com/v1/domains/research/availability?domain=quiet-harbor.dev" \\
