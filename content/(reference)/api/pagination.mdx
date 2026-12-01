@@ -41,7 +41,7 @@ Ordering belongs to the endpoint. Versions are newest first, while storage objec
 
 A cursor is an opaque continuation value. Do not parse it, build one, or store it as a durable bookmark. Pass back exactly what you got.
 
-## The loop
+## Paginate through all results
 
 Stop when `nextCursor` is `null`. Never re-send a cursor you have already used. If the response hands back the same cursor you sent, that's a broken page, not the end. Looping on it spins forever. Treat it as an error.
 

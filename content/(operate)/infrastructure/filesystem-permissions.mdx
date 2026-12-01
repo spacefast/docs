@@ -1,32 +1,25 @@
 ---
 title: Filesystem permissions
-description: Understand PHP filesystem controls and how they differ from published versions and application data.
+description: How immutable published versions differ from runtime storage and temporary read-only containment modes
 ---
 
-A published Space version is an immutable snapshot. Changing files means publishing a new version. PHP filesystem permissions are a separate control over writes made by PHP web requests.
+A published Space version is an immutable snapshot. Changing published files means publishing a new version. Runtime filesystem write controls are a separate platform-managed layer used for incident containment, not a config setting for everyday apps.
 
-## What the infra control does
+## Immutable versions vs. runtime data
 
-Spacefast's infra has three PHP filesystem permission modes:
+Keep published files and mutable application data separate:
 
-| Value | Effect on PHP web requests |
-| --- | --- |
-| `rw` | PHP can read and write the Space's filesystem. This is the default. |
-| `ro` | PHP can read files but cannot write them. Uploads, updates, and other file-writing operations can fail. |
-| `loggedin` | Changes write behavior for some logged-in WordPress requests. The feature is evolving and requires testing against the Space's actual workflows. |
+- **Published version files:** Immutable per version; update them with [Publishing](/publish) and roll back instantly with [Versions](/versions).
+- **Structured records:** Store in [Database](/database).
+- **User uploads and generated assets:** Store in [Object storage](/object-storage).
 
-Spacefast sets the mode for every Space. There is no `sf.jsonc` field for it. Use [publish](/publish), [Database](/database), and [Storage](/object-storage) for the changes your application needs.
+## Platform read-only containment
 
-## Read-only files do not mean read-only data
+During a security incident, Spacefast support can place a Space's runtime filesystem into temporary read-only mode so web requests can read files without writing to disk.
 
-A PHP filesystem restriction does not make the database read-only or prevent WordPress administration from changing database content. It also does not change SSH or SFTP access controls.
+Read-only containment does **not**:
 
-For your Space, keep the two kinds of data separate. Published version files stay with their snapshot. Application records belong in [Database](/database), and mutable media belongs in [Storage](/object-storage).
+- Make the database read-only or block database updates
+- Remove existing malicious files or rotate compromised credentials
 
-## Security incidents
-
-Read-only mode can help contain filesystem changes during an investigation. It does not remove malicious files or rotate compromised credentials. It can also break legitimate uploads, plugin updates, scheduled tasks, and integrations that write files.
-
-Contact Spacefast support before depending on an infra filesystem restriction. Check all affected application workflows after a policy change, including logged-out requests and background work.
-
-<WpCloudDocs title="Filesystem permissions" href="https://wp.cloud/docs/security/site-security/filesystem-permissions/" />
+Because read-only containment can interrupt runtime writes, scheduled tasks, and uploads, contact Spacefast support before relying on it and verify logged-out requests and background jobs after any change.

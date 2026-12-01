@@ -1,0 +1,611 @@
+/*
+ * Request lifecycle diagram (islands/RequestLifecycle.tsx).
+ *
+ * A vertical rail of stages with a second track, the return lane, that carries
+ * a response past the stages it skips. Neutral greys and the one brand green:
+ * in dark mode the lit path is green; in light mode it is ink, and the green
+ * appears only as a ground with ink on it.
+ */
+.sf-rl {
+  --rl-canvas: #f5f5f5;
+  --rl-surface: #ffffff;
+  --rl-ink: #141414;
+  --rl-muted: #6a6a6a;
+  --rl-hair: color-mix(in oklch, #141414 10%, transparent);
+  --rl-hover: color-mix(in oklch, #141414 4%, transparent);
+  --rl-track: #d4d4d4;
+  --rl-signal: #141414;
+  --rl-spark: #a3a3a3;
+  --rl-green: #1efe57;
+  --rl-on-green: #141414;
+  --rl-decisive-ring: 0 0 0 1.5px #141414;
+
+  /* Track geometry: centres of the main track and the return lane, and the node's height in a row. */
+  --rl-main: 13px;
+  --rl-lane: 35px;
+  --rl-gutter: 58px;
+  --rl-y: 22px;
+  --rl-at: 0s;
+
+  container-type: inline-size;
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--rl-hair);
+  border-radius: 12px;
+  background: var(--rl-canvas);
+  color: var(--rl-ink);
+  font-family: var(--blume-font-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="dark"] .sf-rl {
+  --rl-canvas: #0a0a0a;
+  --rl-surface: #141414;
+  --rl-ink: #ffffff;
+  --rl-muted: #8e8e8e;
+  --rl-hair: color-mix(in oklch, #ffffff 10%, transparent);
+  --rl-hover: color-mix(in oklch, #ffffff 5%, transparent);
+  --rl-track: #2c2c2c;
+  --rl-signal: #1efe57;
+  --rl-spark: #ffffff;
+  --rl-decisive-ring: 0 0 0 3px color-mix(in oklch, #1efe57 24%, transparent);
+}
+
+.sf-rl *,
+.sf-rl *::before,
+.sf-rl *::after {
+  box-sizing: border-box;
+}
+
+.sf-rl :where(p, ol, ul, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sf-rl code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--blume-font-mono);
+  font-size: 0.92em;
+}
+
+.sf-rl svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sf-rl :where(button, a) {
+  touch-action: manipulation;
+}
+
+.sf-rl :where(button, a):focus-visible {
+  outline: 2px solid var(--rl-signal);
+  outline-offset: 2px;
+}
+
+/* Example picker and the result of the chosen request. */
+.sf-rl-head {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--rl-hair);
+}
+
+/* Row spacing is a margin on each pill, so the zero-height row break adds none of its own. */
+.sf-rl-pills {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  margin-top: -6px;
+}
+
+/* The examples sit as two even rows when the column has room; narrower, they wrap freely. */
+.sf-rl-pill-break {
+  display: none;
+}
+
+@container (min-width: 560px) {
+  .sf-rl-pill-break {
+    display: block;
+    flex-basis: 100%;
+  }
+}
+
+.sf-rl-pill {
+  margin-top: 6px;
+  padding: 3px 11px;
+  border: 1px solid var(--rl-hair);
+  border-radius: 999px;
+  background: var(--rl-surface);
+  color: var(--rl-muted);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 20px;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.sf-rl-pill:hover {
+  border-color: color-mix(in oklch, var(--rl-ink) 26%, transparent);
+  color: var(--rl-ink);
+}
+
+.sf-rl-pill[aria-checked="true"] {
+  border-color: var(--rl-green);
+  background: var(--rl-green);
+  color: var(--rl-on-green);
+  font-weight: 500;
+}
+
+/*
+ * Every example's summary shares one grid cell and only the chosen one shows,
+ * so the block is as tall as the longest and the rail never jumps.
+ */
+.sf-rl-summaries {
+  display: grid;
+  margin-top: 14px;
+}
+
+.sf-rl-summary {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.sf-rl-summary[data-current] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+
+.sf-rl-announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sf-rl-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.sf-rl .sf-rl-request {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sf-rl-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--rl-muted);
+}
+
+.sf-rl-outcome {
+  font-size: 13px;
+}
+
+.sf-rl-note {
+  margin-top: 6px;
+  color: var(--rl-muted);
+  font-size: 13px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.sf-rl-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--rl-green);
+  color: var(--rl-on-green);
+  font-family: var(--blume-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* A request that stops short answers in ink, not green. */
+.sf-rl-status[data-tone="stop"] {
+  background: var(--rl-ink);
+  color: var(--rl-canvas);
+}
+
+/* The rail. */
+.sf-rl-rail {
+  padding: 8px 12px 10px;
+}
+
+.sf-rl-row {
+  position: relative;
+}
+
+.sf-rl-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 8px 11px var(--rl-gutter);
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.sf-rl-stage {
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+button.sf-rl-stage:hover,
+button.sf-rl-stage[aria-expanded="true"] {
+  background: var(--rl-hover);
+}
+
+.sf-rl-row[data-exit] .sf-rl-stage {
+  min-height: 36px;
+  padding-bottom: 3px;
+}
+
+.sf-rl-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sf-rl-title {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color 240ms ease var(--rl-at);
+}
+
+.sf-rl-qualifier {
+  color: var(--rl-muted);
+  font-size: 12.5px;
+}
+
+.sf-rl-row[data-state="skipped"] .sf-rl-title {
+  color: var(--rl-muted);
+  font-weight: 400;
+}
+
+.sf-rl-verdict {
+  flex: none;
+  color: var(--rl-muted);
+  font-family: var(--blume-font-mono);
+  font-size: 12px;
+}
+
+.sf-rl-verdict[data-decisive] {
+  color: var(--rl-ink);
+  font-weight: 500;
+}
+
+.sf-rl-chevron {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  color: var(--rl-muted);
+  opacity: 0.55;
+  transition:
+    transform 180ms ease,
+    opacity 140ms ease;
+}
+
+button.sf-rl-stage:hover .sf-rl-chevron,
+button.sf-rl-stage[aria-expanded="true"] .sf-rl-chevron {
+  opacity: 1;
+}
+
+button.sf-rl-stage[aria-expanded="true"] .sf-rl-chevron {
+  transform: rotate(90deg);
+}
+
+/* Exit branch: where a request leaves the main track at this stage. */
+.sf-rl-exit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  padding: 0 32px 9px var(--rl-gutter);
+  color: var(--rl-muted);
+  font-size: 12.5px;
+  line-height: 18px;
+  transition: color 240ms ease var(--rl-at);
+}
+
+.sf-rl-elbow {
+  width: 14px;
+  height: 14px;
+  margin: -6px 0 0 1px;
+  color: var(--rl-track);
+  stroke-width: 2;
+  transition: color 240ms ease var(--rl-at);
+}
+
+.sf-rl-exit[data-lit] {
+  color: var(--rl-ink);
+}
+
+.sf-rl-exit[data-lit] .sf-rl-elbow {
+  color: var(--rl-signal);
+}
+
+.sf-rl-exit .sf-rl-status,
+.sf-rl-row-end .sf-rl-status {
+  margin-left: auto;
+}
+
+.sf-rl-row-end .sf-rl-stage {
+  padding-right: 32px;
+}
+
+.sf-rl-row-end .sf-rl-status {
+  margin-top: 2px;
+}
+
+/* Tracks: every piece is drawn twice, the unlit rail and the lit signal over it. */
+.sf-rl-tracks {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rl-gutter);
+  pointer-events: none;
+}
+
+.sf-rl-p {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  background: var(--rl-track);
+}
+
+/* Lit pieces sit above unlit ones, so a skipped branch never paints over the signal. */
+.sf-rl-p.sf-rl-lit {
+  z-index: 1;
+  background: var(--rl-signal);
+}
+
+.sf-rl-in,
+.sf-rl-out {
+  left: calc(var(--rl-main) - 1px);
+  width: 2px;
+}
+
+/* Pieces that continue from the row above start a pixel early, so no seam shows where two meet. */
+.sf-rl-in {
+  top: -1px;
+  height: calc(var(--rl-y) - 7px);
+}
+
+.sf-rl-out {
+  top: calc(var(--rl-y) + 8px);
+  bottom: 0;
+}
+
+.sf-rl-lane-in,
+.sf-rl-lane-out {
+  left: calc(var(--rl-lane) - 1px);
+  width: 2px;
+}
+
+.sf-rl-lane-in {
+  top: -1px;
+  height: calc(var(--rl-y) + 1px);
+}
+
+.sf-rl-lane-out {
+  top: calc(var(--rl-y) - 1px);
+  bottom: 0;
+}
+
+/* The lane opens here, so it starts where the branch's corner ends. */
+.sf-rl-row[data-lane-start] .sf-rl-lane-out {
+  top: calc(var(--rl-y) + 9px);
+}
+
+/* Corners between the two tracks: a border with one rounded corner, not a filled bar. */
+.sf-rl-branch,
+.sf-rl-merge {
+  left: calc(var(--rl-main) + 8px);
+  width: calc(var(--rl-lane) - var(--rl-main) - 7px);
+  border: 0 solid var(--rl-track);
+  border-right-width: 2px;
+  background: none;
+}
+
+.sf-rl-branch {
+  top: calc(var(--rl-y) - 1px);
+  height: 10px;
+  border-top-width: 2px;
+  border-top-right-radius: 10px;
+}
+
+.sf-rl-merge {
+  top: -1px;
+  height: calc(var(--rl-y) + 2px);
+  border-bottom-width: 2px;
+  border-bottom-right-radius: 10px;
+}
+
+.sf-rl-branch.sf-rl-lit,
+.sf-rl-merge.sf-rl-lit {
+  border-color: var(--rl-signal);
+  background: none;
+}
+
+.sf-rl-dot {
+  top: calc(var(--rl-y) - 5px);
+  left: calc(var(--rl-main) - 5px);
+  width: 10px;
+  height: 10px;
+  overflow: visible;
+  border: 2px solid var(--rl-track);
+  border-radius: 50%;
+  background: var(--rl-canvas);
+}
+
+.sf-rl-dot.sf-rl-lit {
+  border: 0;
+  background: var(--rl-signal);
+}
+
+/* The stage that decided the response: the green, ringed so it reads on white. */
+.sf-rl-dot.sf-rl-lit[data-decisive] {
+  top: calc(var(--rl-y) - 6px);
+  left: calc(var(--rl-main) - 6px);
+  width: 12px;
+  height: 12px;
+  background: var(--rl-green);
+  box-shadow: var(--rl-decisive-ring);
+}
+
+.sf-rl-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rl-signal);
+  border-radius: 50%;
+}
+
+/* The ambient pulse: a short band of light that crosses each lit piece in turn. */
+.sf-rl-spark {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent calc(50% - 16px),
+    var(--rl-spark) 50%,
+    transparent calc(50% + 16px)
+  );
+}
+
+/* Inspector. */
+.sf-rl-panel-clip {
+  overflow: hidden;
+}
+
+.sf-rl-panel {
+  margin: 4px 8px 12px var(--rl-gutter);
+  padding: 13px 15px 12px;
+  border: 1px solid var(--rl-hair);
+  border-radius: 10px;
+  background: var(--rl-surface);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sf-rl-rule {
+  text-wrap: pretty;
+}
+
+.sf-rl-branches {
+  display: grid;
+  gap: 0;
+  margin-top: 11px;
+  border-top: 1px solid var(--rl-hair);
+}
+
+.sf-rl-branches li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 7px 0 7px 14px;
+  border-bottom: 1px solid var(--rl-hair);
+  color: var(--rl-muted);
+  position: relative;
+}
+
+.sf-rl-branches li::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--rl-track);
+  border-radius: 50%;
+}
+
+/* The branch the chosen example takes. */
+.sf-rl-branches li[data-taken] {
+  color: var(--rl-ink);
+}
+
+.sf-rl-branches li[data-taken]::before {
+  border-color: var(--rl-signal);
+  background: var(--rl-signal);
+}
+
+.sf-rl-target {
+  text-align: right;
+}
+
+.sf-rl-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  color: var(--rl-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, currentColor 30%, transparent);
+  text-underline-offset: 4px;
+}
+
+.sf-rl-jump:hover {
+  text-decoration-color: currentColor;
+}
+
+.sf-rl-jump svg {
+  width: 13px;
+  height: 13px;
+}
+
+@container (max-width: 520px) {
+  .sf-rl-head {
+    padding: 14px 14px 12px;
+  }
+
+  .sf-rl-rail {
+    padding: 6px 6px 8px;
+  }
+
+  .sf-rl-qualifier {
+    display: block;
+    line-height: 18px;
+  }
+
+  .sf-rl-panel {
+    margin-right: 4px;
+    padding: 12px 12px 11px;
+  }
+
+  .sf-rl-target {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-rl *,
+  .sf-rl *::before {
+    transition: none !important;
+  }
+}

@@ -8,7 +8,7 @@ It carries a stable `code` and a `type` URI that links to one of the pages below
 `code` in clients. The meaning of a `code` stays stable, while `detail` text can change.
 Retired codes leave with the API that owns them.
 
-There are 1015 error codes in the registry.
+There are 1033 error codes in the registry.
 
 | Code | Meaning |
 | --- | --- |
@@ -38,6 +38,8 @@ There are 1015 error codes in the registry.
 | [`anonymous_share_link_limit`](/errors/anonymous_share_link_limit) | This unclaimed Space already has as many active Links as an unclaimed Space may keep. |
 | [`anonymous_space_limit_reached`](/errors/anonymous_space_limit_reached) | This client already holds the maximum number of unclaimed spaces. |
 | [`api_key_scope_underivable`](/errors/api_key_scope_underivable) | A concrete access policy cannot be derived from the requested scope and permissions. |
+| [`approval_policy_blocked`](/errors/approval_policy_blocked) | An account, Space, team, or organization approval policy blocks this agent action. |
+| [`approval_policy_changed`](/errors/approval_policy_changed) | The approval settings changed after you read them. |
 | [`archive_too_large`](/errors/archive_too_large) | The uploaded archive exceeds the maximum allowed size. |
 | [`artifact_cookie_scan_failed`](/errors/artifact_cookie_scan_failed) | A script artifact could not be inspected for shared-domain cookie writes. |
 | [`artifact_decompression_limit_exceeded`](/errors/artifact_decompression_limit_exceeded) | A precompressed .gz or .br artifact exceeded the decoded size or expansion-ratio safety limit. |
@@ -69,6 +71,7 @@ There are 1015 error codes in the registry.
 | [`build_timeout`](/errors/build_timeout) | The build exceeded its time limit before producing a version. |
 | [`cache_purge_domain_required`](/errors/cache_purge_domain_required) | A purge request must name the domain to purge. |
 | [`cache_purge_path_required`](/errors/cache_purge_path_required) | A purge request must name at least one path. |
+| [`campaign_edit_conflict`](/errors/campaign_edit_conflict) | This campaign changed after the editor loaded it, so the save, preview or send was refused. |
 | [`cast_backend_error`](/errors/cast_backend_error) | The comments service turned this request down. |
 | [`cast_backend_unavailable`](/errors/cast_backend_unavailable) | The comments service didn't answer. |
 | [`catalog_unavailable`](/errors/catalog_unavailable) | The connector catalog could not be built right now. |
@@ -332,6 +335,7 @@ There are 1015 error codes in the registry.
 | [`invalid_file_path`](/errors/invalid_file_path) | A file path in the request is not a valid space path. |
 | [`invalid_grant`](/errors/invalid_grant) | The authorization grant is invalid or was already used. |
 | [`invalid_idempotency_key`](/errors/invalid_idempotency_key) | The request requires a valid Idempotency-Key or a secret for anonymous publish retries. |
+| [`invalid_if_match`](/errors/invalid_if_match) | The If-Match header has invalid entity-tag syntax. |
 | [`invalid_publish_archive`](/errors/invalid_publish_archive) | The uploaded archive cannot be read as a valid zip. |
 | [`invalid_publish_path`](/errors/invalid_publish_path) | A file path in the publish payload is not allowed. |
 | [`invalid_publish_payload`](/errors/invalid_publish_payload) | The publish payload is malformed. |
@@ -440,6 +444,7 @@ There are 1015 error codes in the registry.
 | [`policy_authority_revoked`](/errors/policy_authority_revoked) | Spacefast did not publish this access change. The recorded requester is missing, inactive, or not permitted to change this Space's access. |
 | [`policy_exceeds_grantor`](/errors/policy_exceeds_grantor) | The requested key policy grants more than your own credential allows. |
 | [`prebuilt_metadata_invalid`](/errors/prebuilt_metadata_invalid) | The metadata file next to the prebuilt archive exists but cannot be read or parsed, so the build's runtime shape is unknown. |
+| [`precondition_failed`](/errors/precondition_failed) | None of the strong entity-tags in If-Match match the current resource. |
 | [`primary_contact_ineligible`](/errors/primary_contact_ineligible) | The account cannot be this Space's primary contact. It is not a current member of the owning team and has no accepted editor or manager role on the Space. |
 | [`primary_email_not_removable`](/errors/primary_email_not_removable) | The primary email address cannot be removed while it is the primary. |
 | [`principal_closed`](/errors/principal_closed) | The external principal is closed. Its spaces are deleted and cannot be modified. |
@@ -717,6 +722,11 @@ There are 1015 error codes in the registry.
 | [`storage_quota_exceeded`](/errors/storage_quota_exceeded) | The operation would exceed its storage allowance. |
 | [`storage_unavailable`](/errors/storage_unavailable) | The runtime cannot read or persist object storage. |
 | [`stripe_error`](/errors/stripe_error) | The billing provider reported an error. |
+| [`subscription_edit_conflict`](/errors/subscription_edit_conflict) | The subscription revision changed after the version this request names. |
+| [`subscription_release_conflict`](/errors/subscription_release_conflict) | The subscription's live revision changed before this release was applied. |
+| [`subscription_revision_immutable`](/errors/subscription_revision_immutable) | Released or abandoned subscription revisions can't change. |
+| [`subscription_revision_not_draft`](/errors/subscription_revision_not_draft) | Only a draft subscription revision can be submitted. |
+| [`subscription_revision_not_submitted`](/errors/subscription_revision_not_submitted) | A subscription revision must be submitted before it is approved. |
 | [`subteam_nesting_unsupported`](/errors/subteam_nesting_unsupported) | Only a regular top-level team can have subteams. Subteams, system teams, and partner teams can't. |
 | [`superadmin_automattic_email_required`](/errors/superadmin_automattic_email_required) | The user needs a verified @automattic.com or @a8c.com email address before receiving the superadmin role. |
 | [`superadmin_proxy_required`](/errors/superadmin_proxy_required) | Superadmin access requires the operator proxy. |
@@ -726,13 +736,21 @@ There are 1015 error codes in the registry.
 | [`system_space_conflict`](/errors/system_space_conflict) | The tenant's system space changed since the value you sent as `baseSystemSpaceId`, so the update was rejected. |
 | [`system_space_invalid`](/errors/system_space_invalid) | The requested system space does not exist, is disabled, or belongs to another tenant. |
 | [`system_team_immutable`](/errors/system_team_immutable) | This team is operated by Spacefast. Its name, slug and lifecycle are fixed, so renaming or deleting it was refused. |
+| [`tag_graph_revision_conflict`](/errors/tag_graph_revision_conflict) | The tag revision's graph changed after the version this request names, or the request named no version. |
+| [`tag_release_conflict`](/errors/tag_release_conflict) | The tag release pointer or the revision changed before this release was applied. |
 | [`tag_review_admin_required`](/errors/tag_review_admin_required) | This Space requires review for tag changes, and only an owner or admin can approve, release or roll back its tags. A team's tags count when any Space that inherits them requires review; that Space is in `details.spaceId`. |
 | [`tag_review_inheritance_through_tags`](/errors/tag_review_inheritance_through_tags) | This Space requires review, so its team tag inheritance turns on only in Tags settings, which checks that the team's released tags were reviewed. |
 | [`tag_review_person_required`](/errors/tag_review_person_required) | A Space under tag review puts tag code live only when one person submitted it and another approved or released it. A credential with no person behind it (a partner, machine, or platform credential) counts as nobody: it submitted the revision, or it is approving or releasing one that needs a second person. For a team revision, the Space that requires review is in `details.spaceId`. |
 | [`tag_review_required`](/errors/tag_review_required) | A Space under tag review can't take a one-call apply that also releases. For a team, this applies when any Space that inherits the team's tags requires review; that Space is in `details.spaceId`. |
 | [`tag_review_self_approval`](/errors/tag_review_self_approval) | This Space requires review for tag changes, and the person who submitted a tag revision cannot also be the second person: approve it, or release, roll back or inherit a revision they approved themselves, which includes one approved before review was turned on. A Space under review also can't move into a team whose released tags its submitter approved. A team's tags count when any Space that inherits them requires review; that Space is in `details.spaceId`. |
 | [`tag_revision_changed_since_submit`](/errors/tag_revision_changed_since_submit) | This tag revision was edited after it was submitted, while no review applied. Under review it is approved and released only as its submitter sent it. |
+| [`tag_revision_immutable`](/errors/tag_revision_immutable) | Published or abandoned tag revisions can't be edited. |
+| [`tag_revision_not_approved`](/errors/tag_revision_not_approved) | Only an approved tag revision can be released. |
+| [`tag_revision_not_draft`](/errors/tag_revision_not_draft) | Only a draft tag revision can be submitted. |
+| [`tag_revision_not_submitted`](/errors/tag_revision_not_submitted) | A tag revision must be submitted before it is approved. |
+| [`tag_revision_published`](/errors/tag_revision_published) | Published tag revisions are immutable and can't be abandoned. |
 | [`tag_store_moving`](/errors/tag_store_moving) | Tags are moving to a new store, a one-time step that takes a few seconds. Tag changes wait until it finishes; published tags keep serving. |
+| [`tag_validation_failed`](/errors/tag_validation_failed) | The tag revision has validation errors, so it can't be submitted, approved or released yet. |
 | [`takeover_notice_window`](/errors/takeover_notice_window) | The hostname was recently bound elsewhere. A takeover notice window applies. |
 | [`team_deleted`](/errors/team_deleted) | The team was deleted before the domain could be registered, so the payment for it was refunded. |
 | [`team_design_system_asset_not_found`](/errors/team_design_system_asset_not_found) | The attachment does not belong to this team's design-system media. |

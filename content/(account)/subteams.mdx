@@ -3,7 +3,7 @@ title: Subteams
 description: Split an Enterprise team into subteams, each with its own members and Spaces, on the parent's plan and seats
 ---
 
-<Badge variant="accent">Enterprise</Badge>
+<StatusBadge status="enterprise" note="Subteams are included on the Enterprise plan." />
 
 A subteam is a team inside your team. It has its own name, URL, members, and Spaces. It uses the parent team's plan, seats, and billing.
 
@@ -97,3 +97,7 @@ A parent team cannot be deleted while it has subteams. Delete every subteam firs
 | `team_has_subteams` | 409 | The parent team still has subteams |
 | `not_found` | 404 | The subteam does not exist, or the user is not a member of the parent team |
 | `forbidden` | 403 | Your role cannot manage members, or you are not in the subteam whose members you asked for |
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="subteams-create" />

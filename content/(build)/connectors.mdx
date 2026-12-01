@@ -1,11 +1,10 @@
 ---
 title: Connectors
 description: Connect an external service once and call its tools from Space pages, Workers, local AI agents, and scripts while credentials stay sealed in Spacefast
-sidebar:
-  badge: Public Beta
 ---
 
-<Badge variant="success">Public Beta</Badge>
+<StatusBadge status="go-plus" note="Included on Go, Pro, and Enterprise plans. Personal teams receive feature_unavailable." />
+<StatusBadge status="public-beta" note="Connectors are in Public Beta while the tool catalog, policy engine, and API settle." />
 
 Connectors let your team connect an external service once (an OpenAPI spec, a GraphQL endpoint, or a remote MCP server) and call its tools from Space pages, [Workers](/functions), local AI agents, and scripts. Credentials stay sealed in Spacefast and never enter prompts, source code, or browsers.
 
@@ -434,6 +433,11 @@ sf connectors delete linear --yes
 ```
 
 Deleting a connector disconnects every account on it, then deletes the connector and its tools. Built-in connectors cannot be removed.
+
+
+## CLI, API, and SDK
+
+<InterfaceExamples id="connectors-list" />
 
 ## Reference
 

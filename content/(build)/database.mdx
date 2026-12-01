@@ -47,9 +47,9 @@ export default async function Blog() {
 
 When trusted server code needs to bypass visitor filters explicitly, call `.system` on the kind (for example, `posts.system.list({ limit: 100 })` or `posts.system.get(id)`).
 
-### Trusted Drizzle-inspired ORM (`db`)
+### Trusted typed ORM (`db`)
 
-Inside server actions, hooks, and background jobs, you can also use the Drizzle-inspired `db` API to run typed queries and mutations directly:
+Inside server actions, hooks, and background jobs, you can also use the typed `db` API to run typed queries and mutations directly:
 
 ```ts sp/app/page.tsx
 import { db } from "spacepress";
@@ -99,7 +99,7 @@ SpacePress evaluates access rules on an ordered role ladder: `guest < subscriber
 
 - **Migrations:** Commit each generated migration folder under `sp/_generated/migrations/`. SpacePress folds `ops.json` files in order and writes a new numbered migration folder whenever a `table()` schema changes. Removing a column or table retires it while preserving stored data.
 - **Safe renames:** Keep physical SQL names intact with `.column("old_name")` and `storageName: "old_table"`, and accept old API field names with `.alias("oldName")`.
-- **Soft deletes and revisions:** Configure `retention` (`"forever"` by default, or durations like `"30d"` and `keepLast`) and query soft-deleted rows with `deleted: "exclude" | "include" | "only"`.
+- **Soft deletes and revisions:** Both `collection()` and `table()` turn on soft deletes and native revisions by default, with `"forever"` retention unless you opt into `retention` (such as `deleted: "90d"` or `revisions: { keepLast: 50, maxAge: "365d" }`). Query soft-deleted rows with `deleted: "exclude" | "include" | "only"`, and inspect or restore history with `kind.revisions.{list,get,diff,restore}`. See [Collections and CMS](/collections#native-revisions-and-optimistic-concurrency).
 
 ## Inspect tables and rows
 
@@ -138,7 +138,7 @@ sf db console --show-secret
 
 Spacefast takes automatic MySQL backups for every Space. Personal runs daily backups with a 7-day self-service restore window; Go runs hourly backups with 7-day restore; Pro and Enterprise run hourly backups with 30-day restore. See [Backups, archives, and exports](/exports) for full Space exports and restore details.
 
-For Spaces running an existing [Zero 0.8](/zero-migration) capsule, `sf db export` walks every declared table in stable 500-row keyset pages through `GET /v1/spaces/{spaceId}/db/export` and writes one atomic JSON backup (`mode 0600`):
+For Spaces running an existing [Zero 0.8](/guides/zero-migration) capsule, `sf db export` walks every declared table in paginated 500-row batches through `GET /v1/spaces/{spaceId}/db/export` and writes one atomic JSON backup (`mode 0600`):
 
 ```bash
 sf db export
@@ -149,7 +149,7 @@ Without `--output`, Spacefast writes `spacefast-backup-<space>-<timestamp>.json`
 
 ## Legacy Zero 0.8 schema commands
 
-The declared-schema commands (`sf db`, `sf db dump`, `sf db migrate`, and `sf db export`) apply only to existing [Zero 0.8](/zero-migration) capsules that declare a capsule schema. Running them against a Worker returns [`runtime_kind_mismatch`](/errors/runtime_kind_mismatch), and running them against a static Space returns [`db_not_available`](/errors/db_not_available). Use `sf db tables`, `sf db rows`, and `sf db console` instead for Workers and SpacePress apps.
+The declared-schema commands (`sf db`, `sf db dump`, `sf db migrate`, and `sf db export`) apply only to existing [Zero 0.8](/guides/zero-migration) capsules that declare a capsule schema. Running them against a Worker returns [`runtime_kind_mismatch`](/errors/runtime_kind_mismatch), and running them against a static Space returns [`db_not_available`](/errors/db_not_available). Use `sf db tables`, `sf db rows`, and `sf db console` instead for Workers and SpacePress apps.
 
 ```bash
 sf db
@@ -188,3 +188,6 @@ sf db migrate
 | [`migrateSpaceDatabase`](/api/reference/database/migratespacedatabase) | `POST /v1/spaces/{spaceId}/db/migrate` |
 
 See [`sf db`](/cli/reference/db#sf-db-target) in the CLI reference for every subcommand and flag.
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="database-inspect" />

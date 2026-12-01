@@ -105,7 +105,7 @@ export async function POST(
 }
 ```
 
-For Spaces running an app, run `sf app env` ([`sf app env`](/cli/reference/app#sf-app-env)) to inspect scoped app environment variables (secrets masked by default; pass `--reveal` for plaintext). Existing [Zero 0.8](/zero-migration) apps read the same values from `ctx.env`, and also accept `.env.lakebed.server` (which acts as the full Space-scope list and deletes omitted Space variables on publish).
+For Spaces running an app, run `sf app env` ([`sf app env`](/cli/reference/app#sf-app-env)) to inspect scoped app environment variables (secrets masked by default; pass `--reveal` for plaintext). Existing [Zero 0.8](/guides/zero-migration) apps read the same values from `ctx.env`.
 
 An anonymous first publish, before you have an account, syncs nothing and reports `skipped: "anonymous"`.
 
@@ -166,4 +166,7 @@ Team variables live at [**Variables**](https://my.spacefast.com/?to=/:team/varia
 | [`setTeamVariable`](/api/reference/variables/setteamvariable) | `PUT /v1/teams/{teamId}/variables/{name}` |
 | [`deleteTeamVariable`](/api/reference/variables/deleteteamvariable) | `DELETE /v1/teams/{teamId}/variables/{name}` |
 
-Each mutation returns a nullable `operation` handle for the debounced re-finalize it coalesced into. See [`sf env`](/cli/reference/env#sf-env) in the CLI reference for full command options.
+Each mutation returns a nullable `operation` handle for the batched update operation. See [`sf env`](/cli/reference/env#sf-env) in the CLI reference for full command options.
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="env-set" />

@@ -85,32 +85,32 @@ curl "https://api.spacefast.com/v1/spaces/spc_xxxxxxxx/analytics?window=7d" \
 
 There is no window-level request total in the payload. Sum `series[].requests` for it, which is what the dashboard does.
 
-## Browser stats (Now and Trends)
+## Browser stats (Spacefast Stats)
 
-<Badge variant="warning">Labs</Badge>
+<StatusBadge status="private-beta" note="Spacefast Stats is in Private Beta. Join in Team settings → Labs to enable browser visitor analytics for your team." />
+
+Spacefast Stats adds live visitor insights (**Now**), historical trends (**Trends**), and an on-Space Stats drawer to every Space on enrolled teams. Join through [**Team settings → Labs**](https://my.spacefast.com/?to=/:team/settings/labs) (see [Labs](/labs)).
 
 Open the Space and choose [**Stats**](https://my.spacefast.com/?to=/:team/:space/stats) in the sidebar to see who is on your Space right now (**Now**) and how visits change over 7, 30, or 90 days (**Trends**). You must be signed in as an editor of the Space.
 
 ### Requirements and controls
 
-- **Team access**: Browser stats aren't available to every team yet. Once your team has access, Spacefast tracks every Space by default unless an editor switches it off.
+- **Team access**: Spacefast Stats is in Private Beta via [Labs](/labs). Once your team is enrolled, Spacefast tracks every Space by default unless an editor switches it off.
 - **Per-Space switch**: on the [**Stats**](https://my.spacefast.com/?to=/:team/:space/stats) page, choose **Turn Off** to stop tracking a Space or **Turn On Stats** to resume it from the next visit. Turning it off keeps existing history.
 - **Page Enhancements**: collecting visits on published pages requires **Page Enhancements** enabled in the Space's settings (`superpowers.enabled` in [the configuration file](/config-file#access-public-identity-theme-and-snippets)). Opening the dashboard does not start collection while Page Enhancements is off.
 - **Comments not required for the dashboard**: the dashboard **Now** and **Trends** cards do not require [Comments](/comments). If only one of the live or history services is configured on a deployment, only its card appears.
 
-### What Now and Trends show
+### Features included in Spacefast Stats
 
-| View | What it shows |
+| Feature | What it shows and how it works |
 | --- | --- |
-| **Now** | Live visitor count, active pages, and recent arrivals |
-| **Now** | Traffic sources, countries, engagement, and recent events where available |
-| **Trends** | Visitors, page views, and engaged time over 7, 30, or 90 days |
-| **Trends** | Top pages, period-over-period comparisons, and engagement by page |
-| **Trends** | Referrers and scroll depth |
+| **Now (live view)** | Real-time active visitor count, active pages, recent arrivals, traffic sources, countries, engagement, and recent events where available |
+| **Trends (7 / 30 / 90 days)** | Visitors, page views, engaged time, top pages, period-over-period comparisons, engagement by page, referrers, and scroll depth |
+| **On-Space Stats drawer** | Opens directly on the live Space when **Page Enhancements** and [Comments](/comments) are both enabled, letting editors watch live traffic without switching tabs |
+| **Adaptive analytics profiles** | Automatically orders the most relevant live views first based on what kind of Space you published |
+| **Privacy-first collection** | Strips IP addresses, raw user agents, and browser fingerprints; honors analytics consent refusal and Global Privacy Control (`GPC`); counts visitors without consent using a daily rotating UTC hash (raw events retained up to 395 days) |
 
-The Space's analytics profile orders which live views appear first. Any measurement a source cannot supply is shown as unavailable or left out, never counted as zero. Visitor analytics counts visitors in aggregate without listing individual people.
-
-Browser events carry no IP address, raw user agent, or browser fingerprint. Spacefast drops events whenever the visitor denies analytics consent or sends Global Privacy Control (`GPC`). A visitor who has not consented is counted per UTC day with a daily rotating hash, so multi-day totals are not additive. Spacefast keeps raw events for up to 395 days.
+Any measurement a source cannot supply is shown as unavailable or left out, never counted as zero. Visitor analytics counts visitors in aggregate without listing individual people.
 
 If **Trends** cannot be reached, reload the page to try again. A gap or an error is not evidence that nobody visited.
 
@@ -118,9 +118,12 @@ If **Trends** cannot be reached, reload the page to try again. A gap or an error
 
 For a published Space, the **Stats** page links straight to the live Space:
 
-- **`Spacebar Stats`** appears when both **Page Enhancements** and [Comments](/comments) are enabled on the live Space (not only on previews), opening the live Space with its on-Space Stats drawer.
+- **On-Space Stats drawer** appears when both **Page Enhancements** and [Comments](/comments) are enabled on the live Space (not only on previews), opening the live Space with its on-Space Stats drawer.
 - Otherwise, the button opens the live Space without the drawer.
 
 ## Third-party analytics tags
 
 To run external analytics such as Google Analytics, Plausible, or PostHog with consent controls and reviewed releases, use [Tag Manager](/tag-manager). You can also add a Google Analytics measurement ID or Google Tag Manager container ID under [**Customization**](https://my.spacefast.com/?to=/:team/:space/customization); see [Customization](/customization).
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="analytics-read" />

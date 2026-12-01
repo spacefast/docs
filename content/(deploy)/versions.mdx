@@ -5,7 +5,7 @@ description: Immutable versions, the live channel, promotion policies, and rollb
 
 A rollback points `live` back at a retained, ready version and doesn't rebuild it. By default it applies your current rewrites, which makes a new version from that version's files. Deleted or expired versions cannot be rollback targets.
 
-## A version is a snapshot
+## Immutable version snapshots
 
 A publish that changes files creates a version, an immutable snapshot of those files and the config they finalized with. Nothing modifies a version after it is ready. A publish with no changes can return `noop_publish` without creating a version.
 
@@ -152,7 +152,7 @@ To browse rather than diff, [`listSpaceVersionFiles`](/api/reference/versions/li
 
 To compare two completed versions directly, call [`compareSpaceDeploymentVersions`](/api/reference/versions/comparespacedeploymentversions) (`GET /v1/spaces/{spaceId}/versions/compare`; reading file contents requires `versions:download`). To inspect the compiled `_redirects` and `_headers` artifacts a version serves, use [`listSpaceVersionConventionArtifacts`](/api/reference/versions/listspaceversionconventionartifacts) and [`getSpaceVersionConventionArtifactContent`](/api/reference/versions/getspaceversionconventionartifactcontent).
 
-## Where each thing lives
+## Storage by version vs. Space
 
 | Task | CLI | Dashboard |
 | --- | --- | --- |
@@ -162,3 +162,8 @@ To compare two completed versions directly, call [`compareSpaceDeploymentVersion
 | Go back | [`sf rollback v12`](/cli/reference/rollback#sf-rollback-version) | **Roll back to** on [**Overview**](https://my.spacefast.com/?to=/:team/:space) |
 | Delete one | [`sf versions delete v12`](/cli/reference/versions#sf-versions-delete-version) | Version detail page |
 | Change promotion policy | [`sf channels set live --promotion manual`](/cli/reference/channels#sf-channels-set-name) | **Publishing** on **Versions**: **Automatic** or **Manual** |
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="versions-list" />
+
+<InterfaceExamples id="versions-promote" />

@@ -1,11 +1,22 @@
 ---
-title: Copy a website
-description: Copy a public website into a static Space from your browser or with sf migrate, then finish the move with a claim and a domain
+title: Migrate a website or app
+description: Pick the right migration path for a static website, framework repo, multi-app workspace, HTTP-only script, legacy Spacefast app, or another platform
 ---
 
-Give Spacefast the URL of a live website and it publishes a static copy to a new Space. Your original website stays where it is, and copying it again makes another Space.
+Pick the path that matches what you have today. Every path leaves your existing website untouched until you point your custom domain.
 
-## Copy from your browser
+## Choose your migration path
+
+| What you have | Fastest mechanical path |
+| --- | --- |
+| Public static website (no source repo) | Open [spacefast.com/migrate](https://spacefast.com/migrate/) or run `sf migrate site https://example.com` |
+| Framework repository (Astro, Next.js, Vite, SvelteKit, Nuxt, Docusaurus, Hugo) | Follow the mechanical recipe ([Astro](/guides/recipes/astro), [Next.js](/guides/recipes/next), [Vite](/guides/recipes/vite), [SvelteKit](/guides/recipes/sveltekit), [Nuxt](/guides/recipes/nuxt), [Docusaurus](/guides/recipes/docusaurus), [Hugo](/guides/recipes/hugo)) and run `sf publish` |
+| Multi-app workspace (pnpm, Turborepo, Bun, npm workspaces) | Follow [Multi-app workspaces](/guides/recipes/workspaces) with `--root-directory` and `--install-directory` |
+| Another platform (Vercel, Netlify, Cloudflare Pages, GitHub Pages, Glitch, Val Town, here.now) | Follow [Move from another platform](/guides/migrate-from) |
+| Legacy `zero.config.ts` or `content.managed` Spacefast app | Run `sf migrate app --from zero` (or `--from content.managed`) |
+| No CLI (HTTP request only) | Upload directly via [`POST /v1/publish`](#publish-with-a-single-http-request) |
+
+## Copy a public website from your browser
 
 Open [spacefast.com/migrate](https://spacefast.com/migrate/), paste the address, and select **Migrate**. If you belong to more than one team, pick the one that receives the copy.
 
@@ -13,24 +24,24 @@ The page shows each step and counts pages as they're copied. A small website tak
 
 Keep the tab open until it finishes. Signed in, the copy keeps going if you close it, and the new Space shows up in your [dashboard](https://my.spacefast.com). Signed out, the tab holds your only claim link, so if you close it you can't claim the copy.
 
-When it finishes, the page links to the copy and says how many pages it copied. Check it before you move anything. See [Know what the copy contains](#know-what-the-copy-contains).
+When it finishes, the page links to the copy and says how many pages it copied. Check it before you move anything. See [What the site capture includes](#what-the-site-capture-includes).
 
-## Copy from the CLI
+## Copy a public website from the CLI
 
-`sf migrate` does the same from a terminal. It doesn't read your current directory.
+[`sf migrate site`](/cli/reference/migrate#sf-migrate-site-url) (shorthand: [`sf migrate`](/cli/reference/migrate#sf-migrate-url)) runs the same capture from a terminal. It doesn't read your current directory.
 
 ```bash
-sf migrate https://example.com
+sf migrate site https://example.com
 ```
 
 The CLI starts a capture build, follows it until the copy is published, and prints the result. A capture takes a while. The build can run for up to 75 minutes, and the CLI waits 15 minutes by default. To wait for the whole capture, raise the timeout:
 
 ```bash
-sf migrate https://example.com --wait-timeout 4500
+sf migrate site https://example.com --wait-timeout 4500
 ```
 
 ```text
-sf migrate URL [--team <value>] [--name <value>] [--idempotency-key <value>]
+sf migrate site URL [--team <value>] [--name <value>] [--idempotency-key <value>]
   [--wait | --no-wait] [--wait-timeout <seconds>] [--show-secret]
 ```
 
@@ -53,7 +64,43 @@ sf migrate URL [--team <value>] [--name <value>] [--idempotency-key <value>]
 
 The global flags (`--api-url`, `--profile`, `--token`, `-y`, `--json`) also apply. See [`sf migrate`](/cli/reference/migrate#sf-migrate-url) and [the CLI overview](/cli).
 
-## Choose what the URL can be
+## Move a legacy Spacefast app to SpacePress (`sf migrate app`)
+
+Convert a `zero.config.ts` or `content.managed` project into SpacePress source files offline without running user code:
+
+```bash
+sf migrate app --from zero --dry-run
+sf migrate app --from zero
+sf check
+sf publish
+```
+
+Pass `--from content.managed` for a legacy managed-content project, `--dir <path>` to target a subdirectory, and `--force` to overwrite existing files. The command validates that the generated SpacePress project compiles before writing anything.
+
+## Publish with a single HTTP request
+
+If you cannot install `sf`, upload static files or an archive in one `POST` to [`/v1/publish`](/api/reference/publishing/createpublish) (full machine contract at `https://spacefast.com/publish-spec.json`):
+
+```bash
+# Single or multiple files as multipart/form-data
+curl -sS -X POST https://api.spacefast.com/v1/publish \
+  -H "Authorization: Bearer $SPACEFAST_API_KEY" \
+  -F "files=@index.html"
+```
+
+```bash
+# Entire site as a ZIP archive (application/zip, application/x-tar, or application/gzip)
+curl -sS -X POST https://api.spacefast.com/v1/publish \
+  -H "Authorization: Bearer $SPACEFAST_API_KEY" \
+  -H "Content-Type: application/zip" \
+  --data-binary @site.zip
+```
+
+Omit the `Authorization` header to publish an unclaimed anonymous Space and receive a `claim` link and `sfc_` Space key. New team Spaces use the team's default access setting (private unless changed): confirm that setting before publishing private material, open the access link in the response, or adjust access with [Spacefast Share](/share).
+
+For declared multi-file manifests (`Content-Type: application/json`), send file paths and byte sizes (`{ "files": [{ "path": "index.html", "size": 28 }] }`, not inline file contents), upload each file to its returned signed upload target, and call [`finalizeSpaceVersion`](/api/reference/versions/finalizespaceversion).
+
+## Allowed source URLs
 
 The URL must:
 
@@ -63,7 +110,7 @@ The URL must:
 - not be a Spacefast hostname
 - be at most 2,048 characters long
 
-## Know what the copy contains
+## What the site capture includes
 
 The capture renders the website as portable HTML and publishes those files as a static Space. If the capture produces no HTML file, the build fails.
 
@@ -120,9 +167,9 @@ Use the same URL, `--team`, `--name`, and credential as the first run. The CLI k
 
 To return at once and check later, pass `--no-wait`. The receipt has the build ID. Follow it with [`sf builds logs`](/cli/reference/builds#sf-builds-logs-build), or repeat the run with the key.
 
-## Finish the move
+## Claim and attach a custom domain
 
-1. To keep an anonymous copy, open the **Claim** link and pick a team. An unclaimed copy stops serving after 33 hours and 20 minutes. See [The clock](/agents/anonymous-and-claim#the-clock).
+1. To keep an anonymous copy, open the **Claim** link and pick a team. An unclaimed copy stops serving after 33 hours and 20 minutes. See [Expiry and recovery window](/agents/anonymous-and-claim#expiry-and-recovery-window).
 2. To serve the copy on your own domain, attach the domain to the new Space. See [Custom domains](/domains).
 3. To edit the copy after you claim it, download it with `sf spaces download --space` and the ID from the `Space` line. Change the files, then publish them with `sf publish --space` and the same ID.
 

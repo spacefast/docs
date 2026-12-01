@@ -154,7 +154,10 @@ const representativePages = [
   ["cli/reference/domains/index.html", `${docsRoot}/cli/reference/domains`, "sf domains add"],
   ["errors/index.html", `${docsRoot}/errors`, "Error reference"],
   ["errors/rate_limited/index.html", `${docsRoot}/errors/rate_limited`, "rate_limited"],
-  ["zero-migration/index.html", `${docsRoot}/zero-migration`, "Zero 0.8"],
+  ["guides/zero-migration/index.html", `${docsRoot}/guides/zero-migration`, "Zero 0.8"],
+  ["traffic-rules/index.html", `${docsRoot}/traffic-rules`, "Traffic Rules"],
+  ["visual-reviews/index.html", `${docsRoot}/visual-reviews`, "Visual reviews"],
+  ["approvals/index.html", `${docsRoot}/approvals`, "Emergency Pause"],
   ["headers/index.html", `${docsRoot}/headers`, "spacefast.config.ts"],
   ["platforms/index.html", `${docsRoot}/platforms`, "Partner API"],
 ];
@@ -288,7 +291,7 @@ const sidebarExpectations = [
   ["guides/index.html", ["/guides/starters", "/guides/frameworks", "/guides/migrate"], ["/quickstart", "/cli/reference"]],
   ["agents/index.html", ["/agents/mcp-server", "/agents/poppy", "/setup", "/connect"], ["/quickstart", "/cli/reference"]],
   ["setup/vscode/index.html", ["/agents/mcp-server", "/setup/chatgpt", "/connect"], ["/quickstart"]],
-  ["cli/index.html", ["/cli/reference", "/api", "/api/reference", "/config-file", "/limits", "/errors", "/glossary", "/changelog"], ["/quickstart", "/setup/vscode"]],
+  ["cli/index.html", ["/cli/reference", "/api", "/api/reference", "/config-file", "/limits", "/errors", "/glossary", "/upgrading", "/changelog"], ["/quickstart", "/setup/vscode"]],
   ["platforms/index.html", ["/platforms/partner-api", "/platforms/api/reference"], ["/quickstart", "/cli/reference"]],
 ];
 for (const [file, present, absent] of sidebarExpectations) {
@@ -323,7 +326,7 @@ for (const [file, prev, next] of [
   ["quickstart/index.html", "/", "/spaces"],
   ["spaces/index.html", "/quickstart", "/request-lifecycle"],
   ["agents/mcp-server/index.html", "/agents", "/agents/poppy"],
-  ["setup/vscode/index.html", "/setup/windsurf", "/setup/github-copilot"],
+  ["setup/vscode/index.html", "/setup/chatgpt-space", "/setup/github-copilot"],
   ["api/index.html", "/cli/reference/whoami", "/api/authentication"],
 ]) {
   const pager = (await readBuilt(file)).split("</article>").at(-1);

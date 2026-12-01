@@ -27,7 +27,7 @@ sf db export my-space --output ./my-space-backup.json
 sf db export --port 4173
 ```
 
-The CLI reads rows in stable keyset pages and replaces the destination file only after the export completes. Without `--output`, the CLI writes `spacefast-backup-<space>-<timestamp>.json`.
+The CLI reads rows in paginated batches and replaces the destination file only after the export completes. Without `--output`, the CLI writes `spacefast-backup-<space>-<timestamp>.json`.
 
 Over HTTP, list exportable tables and read the schema fence with [`getSpaceDatabaseExport`](/api/reference/database/getspacedatabaseexport) (`GET /v1/spaces/{spaceId}/db/export`), then page through each table with [`getSpaceDatabaseExportPage`](/api/reference/database/getspacedatabaseexportpage) (`GET /v1/spaces/{spaceId}/db/export/{table}?schemaHash=...`). The `schemaHash` and opaque cursor prevent pages from being mixed across exports.
 
@@ -114,3 +114,7 @@ sf spaces list --team acme --inactive-for 90
 - Archived Spaces do not appear.
 
 Over HTTP, call [`listTeamInactiveSpaces`](/api/reference/teams/listteaminactivespaces) (`GET /v1/teams/{teamId}/inactive-spaces?days=90`). `days` defaults to 90.
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="exports-create" />

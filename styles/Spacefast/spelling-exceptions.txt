@@ -54,6 +54,7 @@ cron
 crons
 crontab
 crontabs
+Customizer
 cutover
 datacenter
 Datacenters
@@ -93,6 +94,7 @@ github
 globals
 gmail
 Googlebot
+grantless
 Gravatar
 grayscale
 Gridsome
@@ -166,6 +168,8 @@ param
 params
 parseable
 passthrough
+Paulo
+pingbacks
 pipeable
 placeable
 plaintext
@@ -274,8 +278,10 @@ tokenizes
 tombstoned
 toolchain
 topbar
+trackbacks
 triaged
 truthy
+Turborepo
 Typesafe
 Typesafe's
 unarchive

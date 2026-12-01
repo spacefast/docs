@@ -1,11 +1,9 @@
 ---
 title: Tag Manager
 description: Govern analytics, marketing, monitoring, and custom tags across Spaces and teams with reviewed revisions, consent rules, preview sessions, and rollback
-sidebar:
-  badge: Public Beta
 ---
 
-<Badge variant="success">Public Beta</Badge>
+<StatusBadge status="public-beta" note="Tag Manager is in Public Beta while tag templates and review workflows settle." />
 
 Tag Manager manages analytics, marketing, support, monitoring, and custom tags across a Space or a whole team. Changes move through versioned revisions, per-environment releases, and consent rules. You can roll back any environment to an earlier approved revision without republishing your Space.
 
@@ -167,3 +165,7 @@ Tag IDs cannot contain `--`.
 | Space releases and apply | [`applySpaceTagConfig`](/api/reference/tags/applyspacetagconfig), [`releaseSpaceTagRevision`](/api/reference/tags/releasespacetagrevision), [`rollbackSpaceTagRelease`](/api/reference/tags/rollbackspacetagrelease) |
 | Preview and inheritance | [`createSpaceTagPreviewSession`](/api/reference/tags/createspacetagpreviewsession), [`getSpaceTagInheritance`](/api/reference/tags/getspacetaginheritance), [`updateSpaceTagInheritance`](/api/reference/tags/updatespacetaginheritance) |
 | Team tags | [`listTeamTagRevisions`](/api/reference/tags/listteamtagrevisions), [`listTeamTagTemplates`](/api/reference/tags/listteamtagtemplates) |
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="tags-apply" />

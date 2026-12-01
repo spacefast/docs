@@ -31,7 +31,7 @@ sf logs https://example.com access
 sf logs runtime --follow
 ```
 
-The first positional argument is a target: a Space ID, slug, live URL, or custom domain. The second is the kind (`access`, `edge`, or `runtime`, defaulting to `access`). The command shifts a bare kind out of the first slot, so `sf logs runtime` and `sf logs my-space runtime` both work. See [Edge request logs](/infrastructure/edge-request-logs) for edge-specific filters such as `--hostname`, `--status`, `--method`, `--remote-addr`, `--asn`, `--ja3-hash`, and `--user-agent`.
+The first positional argument is a target: a Space ID, slug, live URL, or custom domain. The second is the kind (`access`, `edge`, or `runtime`, defaulting to `access`). The command shifts a bare kind out of the first slot, so `sf logs runtime` and `sf logs my-space runtime` both work. See [Edge request logs](#edge-request-logs) below for edge-specific filters.
 
 | Flag | Default | What it does |
 | --- | --- | --- |
@@ -72,23 +72,48 @@ Runtime entries carry structured fields:
 
 In server runtime code, `ctx.log.info(message, data)`, `warn`, and `error` write to this stream, alongside output from Workers, background jobs, and connectors (filterable with `--source`). A static Space returns an empty runtime stream because it runs no code.
 
-## Two things that surprise people
+## Indexing delay and empty pages
 
 :::caution[A line you just triggered will not be in the next page]
-A record is written on the origin, shipped off the box, and indexed before it can be read back. Runtime lines lag behind execution. If a line is missing right after a request, wait and page again.
+A record is written on the origin, shipped off the origin, and indexed before it can be read back. Runtime lines lag behind execution. If a line is missing right after a request, wait and page again.
 :::
 
 **An empty page does not mean the end of the log.** A response can carry `hasMore: true` with no entries, which means the scan stopped early rather than that nothing is left. Keep following the cursor. The CLI prints `More: --cursor <nextCursor>` even for an empty page for this reason.
 
+## Edge request logs
+
+Edge request logs return individual requests handled by Spacefast's edge network, including cache hits, rate limits, and browser challenges that never reach your Space's origin. Each query covers one assigned hostname (defaulting to the primary hostname; an apex and its `www` twin are queried separately).
+
+```bash
+sf logs edge --space my-site
+sf logs edge --space my-site --hostname example.com --status 429
+sf logs edge --space my-site --status 403 --json
+```
+
+| CLI flag | Selects |
+| --- | --- |
+| `--hostname` | One hostname assigned to the Space |
+| `--remote-addr` | Client IPv4 or IPv6 source address |
+| `--ja3-hash` | JA3 TLS fingerprint (exact 32 hexadecimal characters; matched lowercase) |
+| `--method` | HTTP method such as `GET` or `POST` (matched uppercase) |
+| `--status` | HTTP response status such as `403` or `429` |
+| `--user-agent` | Exact complete `User-Agent` header value |
+| `--asn` | Autonomous system number (ASN) of the source IP |
+| `--since`, `--until` | ISO 8601 timestamps (`--since` inclusive, `--until` exclusive) |
+
+Repeat `--remote-addr`, `--ja3-hash`, `--method`, `--status`, `--user-agent`, or `--asn` to match multiple values (OR within one field, AND across fields). `--hostname`, `--since`, and `--until` accept one value each.
+
+- **Window and retention:** Edge logs retain the past **24 hours** (plan retention can shorten that window). Each query defaults to the past hour and can span **at most one hour**; reuse the previous `--until` as the next `--since` to walk contiguous windows without gaps.
+- **Record fields:** Entries carry `timestamp`, `hostname`, `method`, `path`, `status`, client IP, user agent, country, timing, `cacheStatus`, `rateLimited`, `rateLimitReason`, and `defensiveMode` (`cookieStatus`, `challengeReason`, `challengeResult`). Access credentials in URLs are redacted.
+- **5,000-record cap:** Each query returns up to 100 entries per page (cursors bind to a snapshot for five minutes) and at most **5,000 records** total. An `edge_logs_truncated` warning means matching records past 5,000 were omitted; narrow the window or add filters. Use [Stats](/stats) for aggregated traffic trends beyond 24 hours.
+
 ## Filters
 
-`--request-id` and `--handler` are applied over pages already fetched, so give a `--limit` large enough to cover the window you care about.
-
-Use `--since` and `--until` for an ISO 8601 time window. Edge logs have their own [window and retention limits](/infrastructure/edge-request-logs#filters-and-time-windows).
+`--request-id` and `--handler` are applied over pages already fetched, so give a `--limit` large enough to cover the window you care about. Use `--since` and `--until` for an ISO 8601 time window.
 
 ## Retention
 
-Log retention is a plan limit covering runtime and edge logs: Personal keeps 1 day, Go keeps 3 days, Pro keeps 7 days, and Enterprise offers custom retention plus log drains. Build logs are kept with each version.
+Runtime log retention is a plan limit: Personal keeps 1 day, Go keeps 3 days, Pro keeps 7 days, and Enterprise offers custom retention plus log drains. Edge request logs retain at most 24 hours (subject to any shorter plan limit). Build logs are kept with each version.
 
 A request that reaches past your plan's window is not silently truncated. It answers with what it can plus a `log_retention_clamped` warning naming the effective `since`. See [Limits](/limits) and [Pricing](/pricing).
 
@@ -111,3 +136,7 @@ sf builds logs bld_123 --follow
 | [`listSpaceEdgeLogs`](/api/reference/activity/listspaceedgelogs) | `GET /v1/spaces/{spaceId}/logs/edge` |
 | [`listSpaceRuntimeLogs`](/api/reference/activity/listspaceruntimelogs) | `GET /v1/spaces/{spaceId}/logs/runtime` |
 | [`listBuildLogs`](/api/reference/builds/listbuildlogs) | `GET /v1/builds/{buildId}/logs` |
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="logs-runtime" />

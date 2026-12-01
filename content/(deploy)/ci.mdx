@@ -5,7 +5,7 @@ description: Run sf publish from GitHub Actions or GitLab CI with a deploy token
 
 A CI pipeline can publish pushes to your production branch. Use `--target preview` for pull requests to leave the `live` channel unchanged; an ordinary publish can move it.
 
-## Set it up
+## Create a CI credential
 
 <Steps>
   <Step title="Mint a deploy token or API key">
@@ -54,7 +54,7 @@ A CI pipeline can publish pushes to your production branch. Use `--target previe
 
 Manage existing deploy tokens with [`sf deploy-tokens list`](/cli/reference/deploy-tokens#sf-deploy-tokens-list), [`sf deploy-tokens update`](/cli/reference/deploy-tokens#sf-deploy-tokens-update-id) (change target, paths, or expiry without changing the secret), [`sf deploy-tokens rotate`](/cli/reference/deploy-tokens#sf-deploy-tokens-rotate-id), and [`sf deploy-tokens revoke`](/cli/reference/deploy-tokens#sf-deploy-tokens-revoke-id). Pass `--show-secret` when scripting creation or rotation with `--json`.
 
-## The workflow
+## Workflow examples
 
 <Tabs>
 <Tab title="GitHub Actions">
@@ -158,8 +158,12 @@ The fields a script usually checks:
 | `data.next.action` | `done` when there is nothing left to do |
 | `data.diagnostics` | Dropped paths, warnings, and `noop_publish` |
 
-A publish whose files reproduce the live version byte for byte creates no version and reports the `noop_publish` diagnostic. That is a success, not a failure. The whole receipt is documented on [Publishing](/publish).
+A publish whose files reproduce the live version byte for byte creates no version and reports the `noop_publish` diagnostic. That is a success, not a failure. The whole receipt is documented on [Publishing](/publish). To notify downstream systems automatically when a build or publish completes, configure [Webhooks](/api/webhooks).
 
 ## Rate limits
 
 Publishing is capped per hour, both per person or API key and per account, with the numbers set by your plan. A pipeline that publishes on every push to a busy repository can reach them. A `429` carries `Retry-After` in seconds. See [Rate limits](/api/rate-limits).
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="api-keys-create" />

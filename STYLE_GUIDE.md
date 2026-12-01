@@ -111,6 +111,18 @@ safe. The credential-prefix table can stay below; the rotation condition cannot.
 "after this page" framing. The intermediate step, where the sentence was
 merely shorter but still templated, is history now; don't resurrect it.)
 
+## Use direct technical headings
+
+Name the concrete technical concept, resource, or task in every `##` and `###` heading so readers and agents can scan the table of contents and link to stable anchors. Never use cute, cryptic, or essay-style headings.
+
+| Avoid | Use instead |
+| --- | --- |
+| `The clock` | `Expiry and recovery window` |
+| `The gotcha` | `Routing validation (failOnRoutingError)` / `Static vs. SPA mode` |
+| `Two things that surprise people` | `Indexing delay and empty pages` |
+| `The shape` / `The loop` / `The header` | `Problem Details format` / `Paginate through all results` / `Authorization header` |
+| `Claim it` / `Checking on it` / `Set it up` | `Claim an anonymous Space` / `Check Space and claim status` / `Create a CI credential` |
+
 ## Don't template the opening sentence
 
 The example above still has a problem, caught in a later pass: "After this
@@ -204,6 +216,7 @@ that is.
 
 ## Brand and vocabulary
 
+- **Canonical product names live in the Glossary.** Every Spacefast product and feature name, its exact capitalization, and its one-line definition lives in [content/(reference)/glossary.mdx](content/(reference)/glossary.mdx). Define terms once there and link to `/glossary` instead of duplicating product definitions across guides. For agent-oriented naming checklists, see [.agents/skills/spacefast-product-naming/SKILL.md](.agents/skills/spacefast-product-naming/SKILL.md).
 - **GitHub, JavaScript, TypeScript, npm, Node.js, macOS, OpenAPI, email,
   website** — exact casing, every time (`Branding.yml`).
 - **Spacefast** is capitalized in prose. Identifiers stay lowercase and get

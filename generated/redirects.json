@@ -260,6 +260,11 @@
     "to": "/api/reference/account/createapikey"
   },
   {
+    "from": "/api/operations/createapprovalrule",
+    "status": 301,
+    "to": "/api/reference/agent/createapprovalrule"
+  },
+  {
     "from": "/api/operations/createconnection",
     "status": 301,
     "to": "/api/reference/connectors/createconnection"
@@ -323,6 +328,11 @@
     "from": "/api/operations/createspace",
     "status": 301,
     "to": "/api/reference/spaces/createspace"
+  },
+  {
+    "from": "/api/operations/createspaceapprovalrule",
+    "status": 301,
+    "to": "/api/reference/spaces/createspaceapprovalrule"
   },
   {
     "from": "/api/operations/createspacebuild",
@@ -525,6 +535,11 @@
     "to": "/api/reference/activity/createteamactivityexport"
   },
   {
+    "from": "/api/operations/createteamapprovalrule",
+    "status": 301,
+    "to": "/api/reference/teams/createteamapprovalrule"
+  },
+  {
     "from": "/api/operations/createteamautoenrollentry",
     "status": 301,
     "to": "/api/reference/teams/createteamautoenrollentry"
@@ -580,6 +595,11 @@
     "to": "/api/reference/activity/createwebhook"
   },
   {
+    "from": "/api/operations/decideapproval",
+    "status": 301,
+    "to": "/api/reference/agent/decideapproval"
+  },
+  {
     "from": "/api/operations/declineteaminvitation",
     "status": 301,
     "to": "/api/reference/teams/declineteaminvitation"
@@ -613,6 +633,11 @@
     "from": "/api/operations/deletespace",
     "status": 301,
     "to": "/api/reference/spaces/deletespace"
+  },
+  {
+    "from": "/api/operations/deletespaceapprovalrule",
+    "status": 301,
+    "to": "/api/reference/spaces/deletespaceapprovalrule"
   },
   {
     "from": "/api/operations/deletespacecomment",
@@ -683,6 +708,11 @@
     "from": "/api/operations/deleteteam",
     "status": 301,
     "to": "/api/reference/teams/deleteteam"
+  },
+  {
+    "from": "/api/operations/deleteteamapprovalrule",
+    "status": 301,
+    "to": "/api/reference/teams/deleteteamapprovalrule"
   },
   {
     "from": "/api/operations/deleteteamautoenrollentry",
@@ -840,6 +870,11 @@
     "to": "/api/reference/agent/getapproval"
   },
   {
+    "from": "/api/operations/getapprovalpolicy",
+    "status": 301,
+    "to": "/api/reference/agent/getapprovalpolicy"
+  },
+  {
     "from": "/api/operations/getbuild",
     "status": 301,
     "to": "/api/reference/builds/getbuild"
@@ -945,6 +980,11 @@
     "to": "/api/reference/account/getemailpreferences"
   },
   {
+    "from": "/api/operations/getenterpriseeffectivepolicy",
+    "status": 301,
+    "to": "/api/reference/teams/getenterpriseeffectivepolicy"
+  },
+  {
     "from": "/api/operations/getfeedback",
     "status": 301,
     "to": "/api/reference/spaces/getfeedback"
@@ -958,6 +998,11 @@
     "from": "/api/operations/getgrantapprovalpolicy",
     "status": 301,
     "to": "/api/reference/account/getgrantapprovalpolicy"
+  },
+  {
+    "from": "/api/operations/getgrantapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/account/getgrantapprovalpolicylegacy"
   },
   {
     "from": "/api/operations/getipranges",
@@ -1043,6 +1088,11 @@
     "from": "/api/operations/getspaceapprovalpolicy",
     "status": 301,
     "to": "/api/reference/spaces/getspaceapprovalpolicy"
+  },
+  {
+    "from": "/api/operations/getspaceapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/spaces/getspaceapprovalpolicylegacy"
   },
   {
     "from": "/api/operations/getspaceavatar",
@@ -1350,6 +1400,11 @@
     "to": "/api/reference/teams/getteamapprovalpolicy"
   },
   {
+    "from": "/api/operations/getteamapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/teams/getteamapprovalpolicylegacy"
+  },
+  {
     "from": "/api/operations/getteambilling",
     "status": 301,
     "to": "/api/reference/teams/getteambilling"
@@ -1545,6 +1600,11 @@
     "to": "/api/reference/account/listapikeys"
   },
   {
+    "from": "/api/operations/listapprovalrules",
+    "status": 301,
+    "to": "/api/reference/agent/listapprovalrules"
+  },
+  {
     "from": "/api/operations/listapprovals",
     "status": 301,
     "to": "/api/reference/agent/listapprovals"
@@ -1713,6 +1773,11 @@
     "from": "/api/operations/listspaceactivity",
     "status": 301,
     "to": "/api/reference/activity/listspaceactivity"
+  },
+  {
+    "from": "/api/operations/listspaceapprovalrules",
+    "status": 301,
+    "to": "/api/reference/spaces/listspaceapprovalrules"
   },
   {
     "from": "/api/operations/listspacebuilds",
@@ -1968,6 +2033,11 @@
     "from": "/api/operations/listteamactivity",
     "status": 301,
     "to": "/api/reference/activity/listteamactivity"
+  },
+  {
+    "from": "/api/operations/listteamapprovalrules",
+    "status": 301,
+    "to": "/api/reference/teams/listteamapprovalrules"
   },
   {
     "from": "/api/operations/listteamautoenrollentries",
@@ -2465,6 +2535,11 @@
     "to": "/api/reference/account/revokeapikey"
   },
   {
+    "from": "/api/operations/revokeapprovalrule",
+    "status": 301,
+    "to": "/api/reference/agent/revokeapprovalrule"
+  },
+  {
     "from": "/api/operations/revokecredential",
     "status": 301,
     "to": "/api/reference/account/revokecredential"
@@ -2585,6 +2660,11 @@
     "to": "/api/reference/account/setgrantapprovalpolicy"
   },
   {
+    "from": "/api/operations/setgrantapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/account/setgrantapprovalpolicylegacy"
+  },
+  {
     "from": "/api/operations/setprimaryaccountemail",
     "status": 301,
     "to": "/api/reference/account/setprimaryaccountemail"
@@ -2595,9 +2675,19 @@
     "to": "/api/reference/spaces/setspaceapprovalpolicy"
   },
   {
+    "from": "/api/operations/setspaceapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/spaces/setspaceapprovalpolicylegacy"
+  },
+  {
     "from": "/api/operations/setspaceconnectorpublicserving",
     "status": 301,
     "to": "/api/reference/spaces/setspaceconnectorpublicserving"
+  },
+  {
+    "from": "/api/operations/setspaceemergencypause",
+    "status": 301,
+    "to": "/api/reference/spaces/setspaceemergencypause"
   },
   {
     "from": "/api/operations/setspacesourceavailability",
@@ -2630,6 +2720,16 @@
     "to": "/api/reference/teams/setteamapprovalpolicy"
   },
   {
+    "from": "/api/operations/setteamapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/teams/setteamapprovalpolicylegacy"
+  },
+  {
+    "from": "/api/operations/setteamemergencypause",
+    "status": 301,
+    "to": "/api/reference/teams/setteamemergencypause"
+  },
+  {
     "from": "/api/operations/setteamvariable",
     "status": 301,
     "to": "/api/reference/variables/setteamvariable"
@@ -2648,6 +2748,11 @@
     "from": "/api/operations/signoutofsharedspace",
     "status": 301,
     "to": "/api/reference/account/signoutofsharedspace"
+  },
+  {
+    "from": "/api/operations/simulateapprovalpolicy",
+    "status": 301,
+    "to": "/api/reference/agent/simulateapprovalpolicy"
   },
   {
     "from": "/api/operations/stagespacesourceworkspacechanges",
@@ -3320,6 +3425,11 @@
     "to": "/api/reference/account/createapikey"
   },
   {
+    "from": "/api/reference/operations/createapprovalrule",
+    "status": 301,
+    "to": "/api/reference/agent/createapprovalrule"
+  },
+  {
     "from": "/api/reference/operations/createconnection",
     "status": 301,
     "to": "/api/reference/connectors/createconnection"
@@ -3383,6 +3493,11 @@
     "from": "/api/reference/operations/createspace",
     "status": 301,
     "to": "/api/reference/spaces/createspace"
+  },
+  {
+    "from": "/api/reference/operations/createspaceapprovalrule",
+    "status": 301,
+    "to": "/api/reference/spaces/createspaceapprovalrule"
   },
   {
     "from": "/api/reference/operations/createspacebuild",
@@ -3585,6 +3700,11 @@
     "to": "/api/reference/activity/createteamactivityexport"
   },
   {
+    "from": "/api/reference/operations/createteamapprovalrule",
+    "status": 301,
+    "to": "/api/reference/teams/createteamapprovalrule"
+  },
+  {
     "from": "/api/reference/operations/createteamautoenrollentry",
     "status": 301,
     "to": "/api/reference/teams/createteamautoenrollentry"
@@ -3640,6 +3760,11 @@
     "to": "/api/reference/activity/createwebhook"
   },
   {
+    "from": "/api/reference/operations/decideapproval",
+    "status": 301,
+    "to": "/api/reference/agent/decideapproval"
+  },
+  {
     "from": "/api/reference/operations/declineteaminvitation",
     "status": 301,
     "to": "/api/reference/teams/declineteaminvitation"
@@ -3673,6 +3798,11 @@
     "from": "/api/reference/operations/deletespace",
     "status": 301,
     "to": "/api/reference/spaces/deletespace"
+  },
+  {
+    "from": "/api/reference/operations/deletespaceapprovalrule",
+    "status": 301,
+    "to": "/api/reference/spaces/deletespaceapprovalrule"
   },
   {
     "from": "/api/reference/operations/deletespacecomment",
@@ -3743,6 +3873,11 @@
     "from": "/api/reference/operations/deleteteam",
     "status": 301,
     "to": "/api/reference/teams/deleteteam"
+  },
+  {
+    "from": "/api/reference/operations/deleteteamapprovalrule",
+    "status": 301,
+    "to": "/api/reference/teams/deleteteamapprovalrule"
   },
   {
     "from": "/api/reference/operations/deleteteamautoenrollentry",
@@ -3900,6 +4035,11 @@
     "to": "/api/reference/agent/getapproval"
   },
   {
+    "from": "/api/reference/operations/getapprovalpolicy",
+    "status": 301,
+    "to": "/api/reference/agent/getapprovalpolicy"
+  },
+  {
     "from": "/api/reference/operations/getbuild",
     "status": 301,
     "to": "/api/reference/builds/getbuild"
@@ -4005,6 +4145,11 @@
     "to": "/api/reference/account/getemailpreferences"
   },
   {
+    "from": "/api/reference/operations/getenterpriseeffectivepolicy",
+    "status": 301,
+    "to": "/api/reference/teams/getenterpriseeffectivepolicy"
+  },
+  {
     "from": "/api/reference/operations/getfeedback",
     "status": 301,
     "to": "/api/reference/spaces/getfeedback"
@@ -4018,6 +4163,11 @@
     "from": "/api/reference/operations/getgrantapprovalpolicy",
     "status": 301,
     "to": "/api/reference/account/getgrantapprovalpolicy"
+  },
+  {
+    "from": "/api/reference/operations/getgrantapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/account/getgrantapprovalpolicylegacy"
   },
   {
     "from": "/api/reference/operations/getipranges",
@@ -4103,6 +4253,11 @@
     "from": "/api/reference/operations/getspaceapprovalpolicy",
     "status": 301,
     "to": "/api/reference/spaces/getspaceapprovalpolicy"
+  },
+  {
+    "from": "/api/reference/operations/getspaceapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/spaces/getspaceapprovalpolicylegacy"
   },
   {
     "from": "/api/reference/operations/getspaceavatar",
@@ -4410,6 +4565,11 @@
     "to": "/api/reference/teams/getteamapprovalpolicy"
   },
   {
+    "from": "/api/reference/operations/getteamapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/teams/getteamapprovalpolicylegacy"
+  },
+  {
     "from": "/api/reference/operations/getteambilling",
     "status": 301,
     "to": "/api/reference/teams/getteambilling"
@@ -4605,6 +4765,11 @@
     "to": "/api/reference/account/listapikeys"
   },
   {
+    "from": "/api/reference/operations/listapprovalrules",
+    "status": 301,
+    "to": "/api/reference/agent/listapprovalrules"
+  },
+  {
     "from": "/api/reference/operations/listapprovals",
     "status": 301,
     "to": "/api/reference/agent/listapprovals"
@@ -4773,6 +4938,11 @@
     "from": "/api/reference/operations/listspaceactivity",
     "status": 301,
     "to": "/api/reference/activity/listspaceactivity"
+  },
+  {
+    "from": "/api/reference/operations/listspaceapprovalrules",
+    "status": 301,
+    "to": "/api/reference/spaces/listspaceapprovalrules"
   },
   {
     "from": "/api/reference/operations/listspacebuilds",
@@ -5028,6 +5198,11 @@
     "from": "/api/reference/operations/listteamactivity",
     "status": 301,
     "to": "/api/reference/activity/listteamactivity"
+  },
+  {
+    "from": "/api/reference/operations/listteamapprovalrules",
+    "status": 301,
+    "to": "/api/reference/teams/listteamapprovalrules"
   },
   {
     "from": "/api/reference/operations/listteamautoenrollentries",
@@ -5525,6 +5700,11 @@
     "to": "/api/reference/account/revokeapikey"
   },
   {
+    "from": "/api/reference/operations/revokeapprovalrule",
+    "status": 301,
+    "to": "/api/reference/agent/revokeapprovalrule"
+  },
+  {
     "from": "/api/reference/operations/revokecredential",
     "status": 301,
     "to": "/api/reference/account/revokecredential"
@@ -5645,6 +5825,11 @@
     "to": "/api/reference/account/setgrantapprovalpolicy"
   },
   {
+    "from": "/api/reference/operations/setgrantapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/account/setgrantapprovalpolicylegacy"
+  },
+  {
     "from": "/api/reference/operations/setprimaryaccountemail",
     "status": 301,
     "to": "/api/reference/account/setprimaryaccountemail"
@@ -5655,9 +5840,19 @@
     "to": "/api/reference/spaces/setspaceapprovalpolicy"
   },
   {
+    "from": "/api/reference/operations/setspaceapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/spaces/setspaceapprovalpolicylegacy"
+  },
+  {
     "from": "/api/reference/operations/setspaceconnectorpublicserving",
     "status": 301,
     "to": "/api/reference/spaces/setspaceconnectorpublicserving"
+  },
+  {
+    "from": "/api/reference/operations/setspaceemergencypause",
+    "status": 301,
+    "to": "/api/reference/spaces/setspaceemergencypause"
   },
   {
     "from": "/api/reference/operations/setspacesourceavailability",
@@ -5690,6 +5885,16 @@
     "to": "/api/reference/teams/setteamapprovalpolicy"
   },
   {
+    "from": "/api/reference/operations/setteamapprovalpolicylegacy",
+    "status": 301,
+    "to": "/api/reference/teams/setteamapprovalpolicylegacy"
+  },
+  {
+    "from": "/api/reference/operations/setteamemergencypause",
+    "status": 301,
+    "to": "/api/reference/teams/setteamemergencypause"
+  },
+  {
     "from": "/api/reference/operations/setteamvariable",
     "status": 301,
     "to": "/api/reference/variables/setteamvariable"
@@ -5708,6 +5913,11 @@
     "from": "/api/reference/operations/signoutofsharedspace",
     "status": 301,
     "to": "/api/reference/account/signoutofsharedspace"
+  },
+  {
+    "from": "/api/reference/operations/simulateapprovalpolicy",
+    "status": 301,
+    "to": "/api/reference/agent/simulateapprovalpolicy"
   },
   {
     "from": "/api/reference/operations/stagespacesourceworkspacechanges",
@@ -6240,6 +6450,11 @@
     "to": "/api/reference/account/getgrantapprovalpolicy"
   },
   {
+    "from": "/api/reference/resources/account/methods/get_grant_approval_policy_legacy",
+    "status": 301,
+    "to": "/api/reference/account/getgrantapprovalpolicylegacy"
+  },
+  {
     "from": "/api/reference/resources/account/methods/get_me",
     "status": 301,
     "to": "/api/reference/account/getme"
@@ -6353,6 +6568,11 @@
     "from": "/api/reference/resources/account/methods/set_grant_approval_policy",
     "status": 301,
     "to": "/api/reference/account/setgrantapprovalpolicy"
+  },
+  {
+    "from": "/api/reference/resources/account/methods/set_grant_approval_policy_legacy",
+    "status": 301,
+    "to": "/api/reference/account/setgrantapprovalpolicylegacy"
   },
   {
     "from": "/api/reference/resources/account/methods/set_primary_account_email",
@@ -6545,6 +6765,16 @@
     "to": "/api/reference/agent/approveapproval"
   },
   {
+    "from": "/api/reference/resources/agent/methods/create_approval_rule",
+    "status": 301,
+    "to": "/api/reference/agent/createapprovalrule"
+  },
+  {
+    "from": "/api/reference/resources/agent/methods/decide_approval",
+    "status": 301,
+    "to": "/api/reference/agent/decideapproval"
+  },
+  {
     "from": "/api/reference/resources/agent/methods/deny_approval",
     "status": 301,
     "to": "/api/reference/agent/denyapproval"
@@ -6555,9 +6785,19 @@
     "to": "/api/reference/agent/getapproval"
   },
   {
+    "from": "/api/reference/resources/agent/methods/get_approval_policy",
+    "status": 301,
+    "to": "/api/reference/agent/getapprovalpolicy"
+  },
+  {
     "from": "/api/reference/resources/agent/methods/get_context",
     "status": 301,
     "to": "/api/reference/agent/getcontext"
+  },
+  {
+    "from": "/api/reference/resources/agent/methods/list_approval_rules",
+    "status": 301,
+    "to": "/api/reference/agent/listapprovalrules"
   },
   {
     "from": "/api/reference/resources/agent/methods/list_approvals",
@@ -6573,6 +6813,16 @@
     "from": "/api/reference/resources/agent/methods/resume_action",
     "status": 301,
     "to": "/api/reference/agent/resumeaction"
+  },
+  {
+    "from": "/api/reference/resources/agent/methods/revoke_approval_rule",
+    "status": 301,
+    "to": "/api/reference/agent/revokeapprovalrule"
+  },
+  {
+    "from": "/api/reference/resources/agent/methods/simulate_approval_policy",
+    "status": 301,
+    "to": "/api/reference/agent/simulateapprovalpolicy"
   },
   {
     "from": "/api/reference/resources/builds",
@@ -7525,6 +7775,11 @@
     "to": "/api/reference/spaces/createspace"
   },
   {
+    "from": "/api/reference/resources/spaces/methods/create_space_approval_rule",
+    "status": 301,
+    "to": "/api/reference/spaces/createspaceapprovalrule"
+  },
+  {
     "from": "/api/reference/resources/spaces/methods/create_space_claim_reminder",
     "status": 301,
     "to": "/api/reference/spaces/createspaceclaimreminder"
@@ -7620,6 +7875,11 @@
     "to": "/api/reference/spaces/deletespace"
   },
   {
+    "from": "/api/reference/resources/spaces/methods/delete_space_approval_rule",
+    "status": 301,
+    "to": "/api/reference/spaces/deletespaceapprovalrule"
+  },
+  {
     "from": "/api/reference/resources/spaces/methods/delete_space_comment",
     "status": 301,
     "to": "/api/reference/spaces/deletespacecomment"
@@ -7693,6 +7953,11 @@
     "from": "/api/reference/resources/spaces/methods/get_space_approval_policy",
     "status": 301,
     "to": "/api/reference/spaces/getspaceapprovalpolicy"
+  },
+  {
+    "from": "/api/reference/resources/spaces/methods/get_space_approval_policy_legacy",
+    "status": 301,
+    "to": "/api/reference/spaces/getspaceapprovalpolicylegacy"
   },
   {
     "from": "/api/reference/resources/spaces/methods/get_space_avatar",
@@ -7863,6 +8128,11 @@
     "from": "/api/reference/resources/spaces/methods/list_space_access_primary_contact_candidates",
     "status": 301,
     "to": "/api/reference/spaces/listspaceaccessprimarycontactcandidates"
+  },
+  {
+    "from": "/api/reference/resources/spaces/methods/list_space_approval_rules",
+    "status": 301,
+    "to": "/api/reference/spaces/listspaceapprovalrules"
   },
   {
     "from": "/api/reference/resources/spaces/methods/list_space_channel_history",
@@ -8085,9 +8355,19 @@
     "to": "/api/reference/spaces/setspaceapprovalpolicy"
   },
   {
+    "from": "/api/reference/resources/spaces/methods/set_space_approval_policy_legacy",
+    "status": 301,
+    "to": "/api/reference/spaces/setspaceapprovalpolicylegacy"
+  },
+  {
     "from": "/api/reference/resources/spaces/methods/set_space_connector_public_serving",
     "status": 301,
     "to": "/api/reference/spaces/setspaceconnectorpublicserving"
+  },
+  {
+    "from": "/api/reference/resources/spaces/methods/set_space_emergency_pause",
+    "status": 301,
+    "to": "/api/reference/spaces/setspaceemergencypause"
   },
   {
     "from": "/api/reference/resources/spaces/methods/set_space_user_suspended",
@@ -8520,6 +8800,11 @@
     "to": "/api/reference/teams/createteam"
   },
   {
+    "from": "/api/reference/resources/teams/methods/create_team_approval_rule",
+    "status": 301,
+    "to": "/api/reference/teams/createteamapprovalrule"
+  },
+  {
     "from": "/api/reference/resources/teams/methods/create_team_auto_enroll_entry",
     "status": 301,
     "to": "/api/reference/teams/createteamautoenrollentry"
@@ -8570,6 +8855,11 @@
     "to": "/api/reference/teams/deleteteam"
   },
   {
+    "from": "/api/reference/resources/teams/methods/delete_team_approval_rule",
+    "status": 301,
+    "to": "/api/reference/teams/deleteteamapprovalrule"
+  },
+  {
     "from": "/api/reference/resources/teams/methods/delete_team_auto_enroll_entry",
     "status": 301,
     "to": "/api/reference/teams/deleteteamautoenrollentry"
@@ -8615,6 +8905,11 @@
     "to": "/api/reference/teams/ensureteamcontext"
   },
   {
+    "from": "/api/reference/resources/teams/methods/get_enterprise_effective_policy",
+    "status": 301,
+    "to": "/api/reference/teams/getenterpriseeffectivepolicy"
+  },
+  {
     "from": "/api/reference/resources/teams/methods/get_join_link",
     "status": 301,
     "to": "/api/reference/teams/getjoinlink"
@@ -8643,6 +8938,11 @@
     "from": "/api/reference/resources/teams/methods/get_team_approval_policy",
     "status": 301,
     "to": "/api/reference/teams/getteamapprovalpolicy"
+  },
+  {
+    "from": "/api/reference/resources/teams/methods/get_team_approval_policy_legacy",
+    "status": 301,
+    "to": "/api/reference/teams/getteamapprovalpolicylegacy"
   },
   {
     "from": "/api/reference/resources/teams/methods/get_team_billing",
@@ -8758,6 +9058,11 @@
     "from": "/api/reference/resources/teams/methods/list_sub_teams",
     "status": 301,
     "to": "/api/reference/teams/listsubteams"
+  },
+  {
+    "from": "/api/reference/resources/teams/methods/list_team_approval_rules",
+    "status": 301,
+    "to": "/api/reference/teams/listteamapprovalrules"
   },
   {
     "from": "/api/reference/resources/teams/methods/list_team_auto_enroll_entries",
@@ -8943,6 +9248,16 @@
     "from": "/api/reference/resources/teams/methods/set_team_approval_policy",
     "status": 301,
     "to": "/api/reference/teams/setteamapprovalpolicy"
+  },
+  {
+    "from": "/api/reference/resources/teams/methods/set_team_approval_policy_legacy",
+    "status": 301,
+    "to": "/api/reference/teams/setteamapprovalpolicylegacy"
+  },
+  {
+    "from": "/api/reference/resources/teams/methods/set_team_emergency_pause",
+    "status": 301,
+    "to": "/api/reference/teams/setteamemergencypause"
   },
   {
     "from": "/api/reference/resources/teams/methods/set_usage_budget",
@@ -9400,6 +9715,11 @@
     "to": "/partners/api/reference/spaces/createspace"
   },
   {
+    "from": "/partner-api/operations/createspaceapprovalrule",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/createspaceapprovalrule"
+  },
+  {
     "from": "/partner-api/operations/createspacebuild",
     "status": 301,
     "to": "/partners/api/reference/builds/createspacebuild"
@@ -9615,6 +9935,11 @@
     "to": "/partners/api/reference/spaces/deletespace"
   },
   {
+    "from": "/partner-api/operations/deletespaceapprovalrule",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/deletespaceapprovalrule"
+  },
+  {
     "from": "/partner-api/operations/deletespacecomment",
     "status": 301,
     "to": "/partners/api/reference/spaces/deletespacecomment"
@@ -9718,6 +10043,11 @@
     "from": "/partner-api/operations/finalizespaceversion",
     "status": 301,
     "to": "/partners/api/reference/versions/finalizespaceversion"
+  },
+  {
+    "from": "/partner-api/operations/getapprovalpolicy",
+    "status": 301,
+    "to": "/partners/api/reference/agent/getapprovalpolicy"
   },
   {
     "from": "/partner-api/operations/getatomicjobcompletion",
@@ -9848,6 +10178,11 @@
     "from": "/partner-api/operations/getspaceapprovalpolicy",
     "status": 301,
     "to": "/partners/api/reference/spaces/getspaceapprovalpolicy"
+  },
+  {
+    "from": "/partner-api/operations/getspaceapprovalpolicylegacy",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/getspaceapprovalpolicylegacy"
   },
   {
     "from": "/partner-api/operations/getspaceavatar",
@@ -10263,6 +10598,11 @@
     "from": "/partner-api/operations/listspaceactivity",
     "status": 301,
     "to": "/partners/api/reference/activity/listspaceactivity"
+  },
+  {
+    "from": "/partner-api/operations/listspaceapprovalrules",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/listspaceapprovalrules"
   },
   {
     "from": "/partner-api/operations/listspacebuilds",
@@ -10840,6 +11180,11 @@
     "to": "/partners/api/reference/spaces/setspaceapprovalpolicy"
   },
   {
+    "from": "/partner-api/operations/setspaceapprovalpolicylegacy",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/setspaceapprovalpolicylegacy"
+  },
+  {
     "from": "/partner-api/operations/setspacesourceavailability",
     "status": 301,
     "to": "/partners/api/reference/git/setspacesourceavailability"
@@ -10863,6 +11208,11 @@
     "from": "/partner-api/operations/setupspaceemail",
     "status": 301,
     "to": "/partners/api/reference/spaces/setupspaceemail"
+  },
+  {
+    "from": "/partner-api/operations/simulateapprovalpolicy",
+    "status": 301,
+    "to": "/partners/api/reference/agent/simulateapprovalpolicy"
   },
   {
     "from": "/partner-api/operations/stagespacesourceworkspacechanges",
@@ -11235,6 +11585,11 @@
     "to": "/partners/api/reference#agent"
   },
   {
+    "from": "/partner-api/resources/agent/methods/get_approval_policy",
+    "status": 301,
+    "to": "/partners/api/reference/agent/getapprovalpolicy"
+  },
+  {
     "from": "/partner-api/resources/agent/methods/get_context",
     "status": 301,
     "to": "/partners/api/reference/agent/getcontext"
@@ -11248,6 +11603,11 @@
     "from": "/partner-api/resources/agent/methods/resume_action",
     "status": 301,
     "to": "/partners/api/reference/agent/resumeaction"
+  },
+  {
+    "from": "/partner-api/resources/agent/methods/simulate_approval_policy",
+    "status": 301,
+    "to": "/partners/api/reference/agent/simulateapprovalpolicy"
   },
   {
     "from": "/partner-api/resources/builds",
@@ -12140,6 +12500,11 @@
     "to": "/partners/api/reference/spaces/createspace"
   },
   {
+    "from": "/partner-api/resources/spaces/methods/create_space_approval_rule",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/createspaceapprovalrule"
+  },
+  {
     "from": "/partner-api/resources/spaces/methods/create_space_claim_reminder",
     "status": 301,
     "to": "/partners/api/reference/spaces/createspaceclaimreminder"
@@ -12230,6 +12595,11 @@
     "to": "/partners/api/reference/spaces/deletespace"
   },
   {
+    "from": "/partner-api/resources/spaces/methods/delete_space_approval_rule",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/deletespaceapprovalrule"
+  },
+  {
     "from": "/partner-api/resources/spaces/methods/delete_space_comment",
     "status": 301,
     "to": "/partners/api/reference/spaces/deletespacecomment"
@@ -12293,6 +12663,11 @@
     "from": "/partner-api/resources/spaces/methods/get_space_approval_policy",
     "status": 301,
     "to": "/partners/api/reference/spaces/getspaceapprovalpolicy"
+  },
+  {
+    "from": "/partner-api/resources/spaces/methods/get_space_approval_policy_legacy",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/getspaceapprovalpolicylegacy"
   },
   {
     "from": "/partner-api/resources/spaces/methods/get_space_avatar",
@@ -12438,6 +12813,11 @@
     "from": "/partner-api/resources/spaces/methods/list_space_access_primary_contact_candidates",
     "status": 301,
     "to": "/partners/api/reference/spaces/listspaceaccessprimarycontactcandidates"
+  },
+  {
+    "from": "/partner-api/resources/spaces/methods/list_space_approval_rules",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/listspaceapprovalrules"
   },
   {
     "from": "/partner-api/resources/spaces/methods/list_space_channel_history",
@@ -12638,6 +13018,11 @@
     "from": "/partner-api/resources/spaces/methods/set_space_approval_policy",
     "status": 301,
     "to": "/partners/api/reference/spaces/setspaceapprovalpolicy"
+  },
+  {
+    "from": "/partner-api/resources/spaces/methods/set_space_approval_policy_legacy",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/setspaceapprovalpolicylegacy"
   },
   {
     "from": "/partner-api/resources/spaces/methods/set_space_user_suspended",
@@ -13210,6 +13595,11 @@
     "to": "/partners/api/reference/spaces/createspace"
   },
   {
+    "from": "/partners/api/reference/operations/createspaceapprovalrule",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/createspaceapprovalrule"
+  },
+  {
     "from": "/partners/api/reference/operations/createspacebuild",
     "status": 301,
     "to": "/partners/api/reference/builds/createspacebuild"
@@ -13425,6 +13815,11 @@
     "to": "/partners/api/reference/spaces/deletespace"
   },
   {
+    "from": "/partners/api/reference/operations/deletespaceapprovalrule",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/deletespaceapprovalrule"
+  },
+  {
     "from": "/partners/api/reference/operations/deletespacecomment",
     "status": 301,
     "to": "/partners/api/reference/spaces/deletespacecomment"
@@ -13528,6 +13923,11 @@
     "from": "/partners/api/reference/operations/finalizespaceversion",
     "status": 301,
     "to": "/partners/api/reference/versions/finalizespaceversion"
+  },
+  {
+    "from": "/partners/api/reference/operations/getapprovalpolicy",
+    "status": 301,
+    "to": "/partners/api/reference/agent/getapprovalpolicy"
   },
   {
     "from": "/partners/api/reference/operations/getatomicjobcompletion",
@@ -13658,6 +14058,11 @@
     "from": "/partners/api/reference/operations/getspaceapprovalpolicy",
     "status": 301,
     "to": "/partners/api/reference/spaces/getspaceapprovalpolicy"
+  },
+  {
+    "from": "/partners/api/reference/operations/getspaceapprovalpolicylegacy",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/getspaceapprovalpolicylegacy"
   },
   {
     "from": "/partners/api/reference/operations/getspaceavatar",
@@ -14073,6 +14478,11 @@
     "from": "/partners/api/reference/operations/listspaceactivity",
     "status": 301,
     "to": "/partners/api/reference/activity/listspaceactivity"
+  },
+  {
+    "from": "/partners/api/reference/operations/listspaceapprovalrules",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/listspaceapprovalrules"
   },
   {
     "from": "/partners/api/reference/operations/listspacebuilds",
@@ -14650,6 +15060,11 @@
     "to": "/partners/api/reference/spaces/setspaceapprovalpolicy"
   },
   {
+    "from": "/partners/api/reference/operations/setspaceapprovalpolicylegacy",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/setspaceapprovalpolicylegacy"
+  },
+  {
     "from": "/partners/api/reference/operations/setspacesourceavailability",
     "status": 301,
     "to": "/partners/api/reference/git/setspacesourceavailability"
@@ -14673,6 +15088,11 @@
     "from": "/partners/api/reference/operations/setupspaceemail",
     "status": 301,
     "to": "/partners/api/reference/spaces/setupspaceemail"
+  },
+  {
+    "from": "/partners/api/reference/operations/simulateapprovalpolicy",
+    "status": 301,
+    "to": "/partners/api/reference/agent/simulateapprovalpolicy"
   },
   {
     "from": "/partners/api/reference/operations/stagespacesourceworkspacechanges",
@@ -15045,6 +15465,11 @@
     "to": "/partners/api/reference#agent"
   },
   {
+    "from": "/partners/api/reference/resources/agent/methods/get_approval_policy",
+    "status": 301,
+    "to": "/partners/api/reference/agent/getapprovalpolicy"
+  },
+  {
     "from": "/partners/api/reference/resources/agent/methods/get_context",
     "status": 301,
     "to": "/partners/api/reference/agent/getcontext"
@@ -15058,6 +15483,11 @@
     "from": "/partners/api/reference/resources/agent/methods/resume_action",
     "status": 301,
     "to": "/partners/api/reference/agent/resumeaction"
+  },
+  {
+    "from": "/partners/api/reference/resources/agent/methods/simulate_approval_policy",
+    "status": 301,
+    "to": "/partners/api/reference/agent/simulateapprovalpolicy"
   },
   {
     "from": "/partners/api/reference/resources/builds",
@@ -15950,6 +16380,11 @@
     "to": "/partners/api/reference/spaces/createspace"
   },
   {
+    "from": "/partners/api/reference/resources/spaces/methods/create_space_approval_rule",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/createspaceapprovalrule"
+  },
+  {
     "from": "/partners/api/reference/resources/spaces/methods/create_space_claim_reminder",
     "status": 301,
     "to": "/partners/api/reference/spaces/createspaceclaimreminder"
@@ -16040,6 +16475,11 @@
     "to": "/partners/api/reference/spaces/deletespace"
   },
   {
+    "from": "/partners/api/reference/resources/spaces/methods/delete_space_approval_rule",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/deletespaceapprovalrule"
+  },
+  {
     "from": "/partners/api/reference/resources/spaces/methods/delete_space_comment",
     "status": 301,
     "to": "/partners/api/reference/spaces/deletespacecomment"
@@ -16103,6 +16543,11 @@
     "from": "/partners/api/reference/resources/spaces/methods/get_space_approval_policy",
     "status": 301,
     "to": "/partners/api/reference/spaces/getspaceapprovalpolicy"
+  },
+  {
+    "from": "/partners/api/reference/resources/spaces/methods/get_space_approval_policy_legacy",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/getspaceapprovalpolicylegacy"
   },
   {
     "from": "/partners/api/reference/resources/spaces/methods/get_space_avatar",
@@ -16248,6 +16693,11 @@
     "from": "/partners/api/reference/resources/spaces/methods/list_space_access_primary_contact_candidates",
     "status": 301,
     "to": "/partners/api/reference/spaces/listspaceaccessprimarycontactcandidates"
+  },
+  {
+    "from": "/partners/api/reference/resources/spaces/methods/list_space_approval_rules",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/listspaceapprovalrules"
   },
   {
     "from": "/partners/api/reference/resources/spaces/methods/list_space_channel_history",
@@ -16448,6 +16898,11 @@
     "from": "/partners/api/reference/resources/spaces/methods/set_space_approval_policy",
     "status": 301,
     "to": "/partners/api/reference/spaces/setspaceapprovalpolicy"
+  },
+  {
+    "from": "/partners/api/reference/resources/spaces/methods/set_space_approval_policy_legacy",
+    "status": 301,
+    "to": "/partners/api/reference/spaces/setspaceapprovalpolicylegacy"
   },
   {
     "from": "/partners/api/reference/resources/spaces/methods/set_space_user_suspended",

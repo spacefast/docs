@@ -155,7 +155,7 @@ Every top-level key accepted by `spacefast.config.ts` and `sf.jsonc`:
 | `build` | object | Repository and local build commands, directories, presets, and timeout | [Publish from Git](/git) |
 | `placement` | `{ burstable?, edge? }` | Worker bursting and opt-in edge placement for eligible redirects and headers | [Infrastructure](/infrastructure) |
 | `markdownNegotiation` | boolean | Accepted flag; runtime enforcement is not active yet | — |
-| `system` | object | Control-plane manifest for a Partner API tenant's system Space | [Partner configuration](/platforms/partner-api/configuration) |
+| `system` | object | Partner tenant configuration for a Partner API system Space | [Partner configuration](/platforms/partner-api/configuration) |
 
 ## Key details
 
@@ -185,7 +185,7 @@ Rules declared in Space settings (through the dashboard, CLI, or API) match ahea
 One `runtime` block per version, discriminated on `kind`:
 
 - `kind: "functions"`: optional `entry` (auto-detected from `.open-next/worker.js`, `handler.ts`/`js`/`mjs`, or `functions/` when omitted; naming a missing file fails publish) and optional `compatibilityDate` (`YYYY-MM-DD`). See [Functions](/functions).
-- `kind: "zero"`: `server` (required) and `client` (defaults to the scaffold entry). See [Migrating from Zero 0.8](/zero-migration).
+- `kind: "zero"`: `server` (required) and `client` (defaults to the scaffold entry). See [Migrating from Zero 0.8](/guides/zero-migration).
 
 `crons` accepts up to 8 entries, each with `path` (literal `/...` path up to 512 chars, no wildcards, placeholders, or query string) and `schedule` (`hourly`, `daily`, `twicedaily`, `weekly`, `Nh`/`Nd`/`Nw`, or a numeric five-field crontab). Your plan determines how many declared crons run; see [Crons](/crons).
 

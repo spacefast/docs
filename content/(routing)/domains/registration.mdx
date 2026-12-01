@@ -54,6 +54,17 @@ Ask your agent to find and buy a domain. In an MCP host that supports MCP Apps, 
 For agent workflows, see [Domain research for assistants](/agents/domain-research).
 
 </Tab>
+<Tab title="SSH">
+
+Search and compare domain names interactively from any terminal without installing the CLI:
+
+```bash
+ssh fastdomainsearch.com
+```
+
+Sign in once through the browser device flow to buy domains or save results to your team. Spacefast remembers your SSH public key for future sessions (up to 7 days without use and 30 days at most).
+
+</Tab>
 <Tab title="API">
 
 Check live availability before buying, save a registrant contact, then call [`purchaseDomain`](/api/reference/domains/purchasedomain) (`POST /v1/domains/purchases`). Each entry in `domains` is an object with `name`:
@@ -219,6 +230,11 @@ Check upcoming expiration dates in team [**Domains**](https://my.spacefast.com/?
 | [`domain_registration_not_renewable`](/errors/domain_registration_not_renewable) | Registration is not active or expired | Inspect status with `sf domains registration` |
 | [`registrar_unavailable`](/errors/registrar_unavailable) | Registrar could not be reached | Retry shortly; paid purchases retry automatically |
 | [`registrar_writes_disabled`](/errors/registrar_writes_disabled) | Registrar writes are paused; nothing charged | Try again later |
+
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="domains-register" />
 
 ## Next steps
 

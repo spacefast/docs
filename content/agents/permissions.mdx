@@ -64,7 +64,16 @@ Press **Review** to see the rationale the agent gave, which Space or domain it t
 
 Only risky operations prompt: publishing over a live Space, deploying, rolling a version back, buying a domain, and changing DNS. Routine publishing doesn't, because people stop reading a prompt that appears on every publish.
 
-Ask for one of those to see the flow end to end.
+### Approval inbox, Team Reviews, session rules, and Emergency Pause
+
+Spacefast routes personal approval prompts, **Team Reviews** (grant approvals, tag revisions, connector serving requests, and parked connector calls), approval policies, Work Mode, and **Emergency Pause** through one approval system. See [Approvals and Emergency Pause](/approvals) for every policy scope, dry-run simulation (`POST /v1/approvals/policy/simulate`), and Pause endpoint:
+
+- **Team Reviews:** Team owners and admins review team-scoped actions in the same inbox. Access checks scope visible rows and personal rules to the teams and Spaces you administer.
+- **Session approval rules:** Hosted MCP can remember approved safe calls for the current session so you do not re-approve identical actions. Sibling sessions sharing a grant keep separate rules, and ineligible actions fall back to a one-time approval.
+- **Emergency Pause:** A field-level pause stops agent mutations (such as Space writes and join-link creation) while keeping human dashboard work and read-only calls running. Saving other approval categories preserves Pause.
+- **Work Mode concurrency:** Updating Work Mode (`PUT /v1/spaces/{spaceId}/work-mode`) accepts an optional `If-Match` header with `ETag` concurrency checks and returns HTTP `412` if the policy changed since you read it.
+
+Ask for one of those risky actions to see the approval flow end to end.
 
 <Prompt description="Roll this Space back to the previous version." actions={["copy"]}>
 Roll this Space back to the previous version.
@@ -96,3 +105,6 @@ A handoff link lives 15 minutes and can be redeemed once. A team can have 10 pen
 - **Stop All Agent Access** is the account-wide emergency stop. It revokes everything acting as you and cancels handoff links that were never redeemed. Team-owned automation is not yours alone, so it survives.
 
 Team owners and admins have the same control from the team's [**Agents**](https://my.spacefast.com/?to=/:team/agents) page, under **Who can act here**. **Remove from team** takes an agent's reach into that one team away and leaves the rest alone.
+## CLI, API, and SDK
+
+<InterfaceExamples id="approvals-get" />

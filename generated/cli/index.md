@@ -8483,16 +8483,16 @@ Install MCP client config.
 ```text
 USAGE
   $ sf mcp install [--api-url <URL>] [--cwd <DIR>] [-d] [--no-color] [--non-interactive] [--profile
-    <NAME>] [--token <TOKEN>] [-y] [--agent auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|ope
-    ncode|zed|devin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|clawhub|cod
-    eium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--local | --remote | --oauth] [--read-only |
+    <NAME>] [--token <TOKEN>] [-y] [--agent auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|ope
+    ncode|zed|devin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-cli|clawhu
+    b|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--local | --remote | --oauth] [--read-only |
     --groups <GROUPS>]
 
 FLAGS
   --agent=<option>...  Agent/client to configure. Repeat to configure more than one.
-                       <options: auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|opencode|zed|d
-                       evin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|cla
-                       whub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
+                       <options: auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|opencode|zed|d
+                       evin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-cl
+                       i|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
   --groups=<GROUPS>    List only tools in these permission groups, comma-separated: spaces, publishing, domains, teams,
                        money.
   --local              Use checkout-aware local stdio MCP instead of the hosted proxy.
@@ -9270,21 +9270,22 @@ USAGE
   $ sf plugins [--api-url <URL>] [--cwd <DIR>] [-d] [--no-color] [--non-interactive] [--profile
     <NAME>] [--token <TOKEN>] [-y] [--agent agy|amp|antigravity|any-mcp|app.devin.ai|chatgpt|chatgpt-space|chatgpt-work|
     claude|claude-app|claude-code|claude-code-cli|claude-cowork|claude-desktop|claude.ai|clawhub|cline|codeium|codex|com
-    et|conductor|conductor.build|continue|copilot|copilot.com|cowork|cursor|devin|devin-cloud|devin-desktop|dots|droid|e
-    arendil|factory|factory-droid|gemini|gemini-cli|github-copilot|github-copilot-app|grok|grok-bot|grok-build|grok.com|
-    grokbot|hermes|indent|instinct|instinct.com|jules|jules.google|microsoft-copilot|muse|muse.ai|openclaw|opencode|perp
-    lexity|perplexity.ai|pi|pi.dev|poke|raycast|roo|roo-code|roocode|t3|t3-chat|t3.chat|vscode|warp|windsurf|zed]
-    [--dry-run]
+    et|conductor|conductor.build|continue|copilot|copilot.com|cowork|cursor|devin|devin-cloud|devin-desktop|dot|dots|dro
+    id|earendil|factory|factory-droid|gemini|gemini-cli|github-copilot|github-copilot-app|goose|grok|grok-bot|grok-build
+    |grok.com|grokbot|hermes|indent|instinct|instinct.com|jules|jules.google|kiro|lm-studio|lmstudio|microsoft-copilot|m
+    istral|muse|muse.ai|openclaw|opencode|orca|perplexity|perplexity.ai|pi|pi.dev|poke|raycast|roo|roo-code|roocode|t3|t
+    3-chat|t3.chat|vibe|vscode|warp|windsurf|zed] [--dry-run]
 
 FLAGS
   --agent=<option>
       [default: claude-code] Plugin-capable agent to configure.
       <options: agy|amp|antigravity|any-mcp|app.devin.ai|chatgpt|chatgpt-space|chatgpt-work|claude|claude-app|claude-code|
       claude-code-cli|claude-cowork|claude-desktop|claude.ai|clawhub|cline|codeium|codex|comet|conductor|conductor.build|c
-      ontinue|copilot|copilot.com|cowork|cursor|devin|devin-cloud|devin-desktop|dots|droid|earendil|factory|factory-droid|
-      gemini|gemini-cli|github-copilot|github-copilot-app|grok|grok-bot|grok-build|grok.com|grokbot|hermes|indent|instinct
-      |instinct.com|jules|jules.google|microsoft-copilot|muse|muse.ai|openclaw|opencode|perplexity|perplexity.ai|pi|pi.dev
-      |poke|raycast|roo|roo-code|roocode|t3|t3-chat|t3.chat|vscode|warp|windsurf|zed>
+      ontinue|copilot|copilot.com|cowork|cursor|devin|devin-cloud|devin-desktop|dot|dots|droid|earendil|factory|factory-dr
+      oid|gemini|gemini-cli|github-copilot|github-copilot-app|goose|grok|grok-bot|grok-build|grok.com|grokbot|hermes|inden
+      t|instinct|instinct.com|jules|jules.google|kiro|lm-studio|lmstudio|microsoft-copilot|mistral|muse|muse.ai|openclaw|o
+      pencode|orca|perplexity|perplexity.ai|pi|pi.dev|poke|raycast|roo|roo-code|roocode|t3|t3-chat|t3.chat|vibe|vscode|war
+      p|windsurf|zed>
 
   --dry-run
       Print the pinned installer command without changing agent configuration.
@@ -10804,15 +10805,15 @@ Sign in, install Spacefast, and publish this project.
 ```text
 USAGE
   $ sf setup [--api-url <URL>] [--cwd <DIR>] [-d] [--no-color] [--non-interactive] [--profile
-    <NAME>] [--token <TOKEN>] [-y] [--open] [-T <TEAM>] [--agent auto|all|generic|claude-code|cursor|codex|windsurf|vsco
-    de|github-copilot|opencode|zed|devin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude
-    -code-cli|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project] [--publish]
+    <NAME>] [--token <TOKEN>] [-y] [--open] [-T <TEAM>] [--agent auto|all|generic|cursor|openclaw|claude-code|codex|vsco
+    de|github-copilot|opencode|zed|devin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|c
+    laude-code-cli|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project] [--publish]
 
 FLAGS
   --agent=<option>...  Agent to set up. Repeat to set up more than one.
-                       <options: auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|opencode|zed|d
-                       evin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|cla
-                       whub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
+                       <options: auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|opencode|zed|d
+                       evin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-cl
+                       i|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
   --project            Install into this project only: skills in this folder, no plugins.
   --[no-]publish       Publish this project after setting up. In a terminal it asks; without one it publishes only with
                        --yes.
@@ -10866,17 +10867,17 @@ Install Spacefast agent tooling.
 ```text
 USAGE
   $ sf setup agent [--api-url <URL>] [--cwd <DIR>] [-d] [--no-color] [--non-interactive] [--profile
-    <NAME>] [--token <TOKEN>] [-y] [--open] [--agent auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-co
-    pilot|opencode|zed|devin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|cl
-    awhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project] [--local | --remote | --oauth]
-    [--skip-mcp] [--read-only | --groups <GROUPS>] [--force] [--agent-name <value> --handoff]
+    <NAME>] [--token <TOKEN>] [-y] [--open] [--agent auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-co
+    pilot|opencode|zed|devin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-c
+    li|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project] [--local | --remote |
+    --oauth] [--skip-mcp] [--read-only | --groups <GROUPS>] [--force] [--agent-name <value> --handoff]
 
 FLAGS
   -y, --yes                 Skip prompts, auto-detect agents, and accept hosted MCP through `sf mcp proxy`.
       --agent=<option>...   Agent/client to configure. Repeat to configure more than one.
-                            <options: auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|opencode|
-                            zed|devin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-co
-                            de-cli|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
+                            <options: auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|opencode|
+                            zed|devin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|clau
+                            de-code-cli|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
       --agent-name=<value>  With --handoff, the name your user calls you, or your product name, such as Claude Code. The
                             user sees it as the connection's name. Defaults to the detected agent. A product name also
                             picks the client to set up when --agent is not given.
@@ -12432,15 +12433,15 @@ Install or update Spacefast agent skills.
 ```text
 USAGE
   $ sf skills install [--api-url <URL>] [--cwd <DIR>] [-d] [--no-color] [--non-interactive] [--profile
-    <NAME>] [--token <TOKEN>] [-y] [--agent auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|ope
-    ncode|zed|devin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|clawhub|cod
-    eium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project] [--list] [--force]
+    <NAME>] [--token <TOKEN>] [-y] [--agent auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|ope
+    ncode|zed|devin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-cli|clawhu
+    b|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project] [--list] [--force]
 
 FLAGS
   --agent=<option>...  Agent to install for. `auto` configures detected agents plus .agents/skills.
-                       <options: auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|opencode|zed|d
-                       evin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|cla
-                       whub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
+                       <options: auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|opencode|zed|d
+                       evin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-cl
+                       i|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
   --force              Overwrite locally modified or unverified Spacefast skill files.
   --list               List bundled skill files without installing.
   --project            Install into this project instead of the agent's global skills directory.
@@ -12481,15 +12482,15 @@ Remove Spacefast agent skills.
 ```text
 USAGE
   $ sf skills remove [--api-url <URL>] [--cwd <DIR>] [-d] [--no-color] [--non-interactive] [--profile
-    <NAME>] [--token <TOKEN>] [-y] [--agent auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|ope
-    ncode|zed|devin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|clawhub|cod
-    eium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project] [--force]
+    <NAME>] [--token <TOKEN>] [-y] [--agent auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|ope
+    ncode|zed|devin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-cli|clawhu
+    b|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project] [--force]
 
 FLAGS
   --agent=<option>...  Agent to remove from. Repeat to remove from more than one.
-                       <options: auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|opencode|zed|d
-                       evin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|cla
-                       whub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
+                       <options: auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|opencode|zed|d
+                       evin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-cl
+                       i|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
   --force              Remove locally modified or unverified Spacefast skill files.
   --project            Remove project-local skills instead of global skills.
 
@@ -12528,15 +12529,15 @@ Check Spacefast skill installation.
 ```text
 USAGE
   $ sf skills status [--api-url <URL>] [--cwd <DIR>] [-d] [--no-color] [--non-interactive] [--profile
-    <NAME>] [--token <TOKEN>] [-y] [--agent auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|ope
-    ncode|zed|devin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|clawhub|cod
-    eium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project]
+    <NAME>] [--token <TOKEN>] [-y] [--agent auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|ope
+    ncode|zed|devin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-cli|clawhu
+    b|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev...] [--project]
 
 FLAGS
   --agent=<option>...  Agent to check. `auto` checks detected agents plus .agents/skills.
-                       <options: auto|all|generic|claude-code|cursor|codex|windsurf|vscode|github-copilot|opencode|zed|d
-                       evin-desktop|openclaw|hermes|pi|conductor|amp|warp|factory-droid|cline|claude|claude-code-cli|cla
-                       whub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
+                       <options: auto|all|generic|cursor|openclaw|claude-code|codex|vscode|github-copilot|opencode|zed|d
+                       evin-desktop|conductor|orca|hermes|pi|amp|warp|factory-droid|cline|windsurf|claude|claude-code-cl
+                       i|clawhub|codeium|conductor.build|copilot|droid|earendil|factory|pi.dev>
   --project            Check project-local skills instead of global skill directories.
 
 GLOBAL FLAGS

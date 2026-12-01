@@ -5,7 +5,7 @@ description: Build a Next.js app with the bundled Spacefast adapter on a support
 
 Spacefast detects Next.js from its `next` dependency. A project that also depends on `nextra` matches the Nextra row instead, which builds and outputs the same way.
 
-## What to build
+## Build command
 
 Spacefast runs `next build` by default. On Next 16.4.5 and later 16.4 releases, the CLI first points Next at the bundled `@spacefast/next-adapter` through the `NEXT_ADAPTER_PATH` environment variable, so you add nothing to `next.config`. The adapter opts the build into immutable static assets and writes down what Next produced for the classifier to read.
 
@@ -18,7 +18,7 @@ Spacefast runs `next build` by default. On Next 16.4.5 and later 16.4 releases, 
 
 Spacefast builds the same releases OpenNext 1.20.17 supports. Its minimum versions follow Next.js security releases, so every older release has published [security advisories](https://github.com/vercel/next.js/security/advisories), and Spacefast refuses to build it. Only stable releases count; Spacefast refuses canary and other prerelease versions.
 
-## The output directory
+## Output directory
 
 Static exports write to `out`. Server-rendered builds package the server entry and static assets automatically.
 
@@ -30,7 +30,7 @@ sf publish
 
 Add redirects, headers, crons, or custom build settings in `spacefast.config.ts` if you need them; see [Project configuration](/config-file).
 
-## What the receipt shows
+## Publish receipt
 
 ```text
 Published: https://quiet-harbor.space.fast

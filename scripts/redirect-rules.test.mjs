@@ -64,7 +64,7 @@ test("the routing map stays well under budget and redirects moved public pages i
   for (const [source, destination] of [
     ["/access", "/share/"],
     ["/routing", "/redirects/"],
-    ["/zero-runtime", "/zero-migration/"],
+    ["/zero-runtime", "/guides/zero-migration/"],
     ["/cli/domains", "/cli/reference/#sf-domains"],
     ["/api/reference/account/getv1authemails", "/api/reference/account/listaccountemails/"],
   ]) {

@@ -1,0 +1,38 @@
+---
+title: Visual reviews
+description: Open temporary one-hour review sessions on deployed Space versions, capture annotated PNG screenshots, and hand structured feedback back to an agent
+---
+
+Visual reviews open a temporary, version-bound browser session so you can inspect a deployed preview, annotate page elements with notes and PNG screenshots, and hand a single structured feedback batch back to an AI agent or teammate before promoting that version to `live`.
+
+Temporary visual reviews stay separate from persistent [Comments](/comments): each review expires after **one hour**, uses a private one-hour review link pinned to one Space version, and accepts one submitted feedback batch.
+
+## How a visual review works
+
+1. **Start a temporary visual review** for a ready version with [`createSpaceVersionVisualReview`](/api/reference/versions/createspaceversionvisualreview) (`POST /v1/spaces/{spaceId}/versions/{versionId}/visual-reviews`). Spacefast returns the `reviewId` and a secret one-hour browser review URL.
+2. **Inspect the pinned deployment** via [`getSpaceVisualPreview`](/api/reference/spaces/getspacevisualpreview) (`GET /v1/spaces/{spaceId}/visual-preview?versionId={versionId}`) or read an initial page screenshot with [`getSpaceVersionVisualScreenshot`](/api/reference/versions/getspaceversionvisualscreenshot) (`GET /v1/spaces/{spaceId}/versions/{versionId}/visual-screenshot`).
+3. **Submit one annotated feedback batch** in the browser (or via [`submitVisualReview`](/api/reference/spaces/submitvisualreview), `POST /v1/visual-reviews/{reviewId}/submission`) with unique note IDs, selected page element context, and optional PNG screenshots (`captureStatus: "ready"` only when an image is attached).
+4. **Read the feedback back** in your agent or workflow with [`getVisualReview`](/api/reference/spaces/getvisualreview) (`GET /v1/visual-reviews/{reviewId}`). Submitted notes stay readable after the one-hour review session expires; open a new review session for another round of annotations.
+
+## Space thumbnails and social cards
+
+Two read endpoints capture public or authorized visual snapshots outside a review session:
+
+| Endpoint | Operation | What it returns |
+| --- | --- | --- |
+| `GET /v1/spaces/{spaceId}/thumbnail` | [`getSpaceThumbnail`](/api/reference/spaces/getspacethumbnail) | Captured thumbnail of a live Space (public for public Spaces, credential-gated for private Spaces) |
+| `GET /v1/screenshots/page` | [`getPageScreenshot`](/api/reference/spaces/getpagescreenshot) | `1200x630` social card (`og:image`) of a public page; returns `503` with `Retry-After` while rendering |
+
+## Error codes
+
+| Code | Cause | Recovery |
+| --- | --- | --- |
+| [`visual_review_expired`](/errors/visual_review_expired) | The one-hour temporary review session expired | Open a new review session for the version; already submitted feedback stays readable |
+| [`visual_review_forbidden`](/errors/visual_review_forbidden) | The caller cannot access the review or its version | Use the account that started the review and confirm Space access |
+| [`visual_review_submitted`](/errors/visual_review_submitted) | The review already received a different feedback batch | Read the existing submission or start a new visual review for follow-up notes |
+| [`visual_review_invalid_note`](/errors/visual_review_invalid_note) | Duplicate note ID or `captureStatus: "ready"` without an attached image | Use unique note IDs and match `captureStatus` to whether an image is present |
+| [`visual_review_invalid_image`](/errors/visual_review_invalid_image) | Attached screenshot is not a valid PNG payload | Re-capture as PNG or submit the note without an image |
+| [`visual_review_context_too_large`](/errors/visual_review_context_too_large) | Selected DOM context exceeds the per-note limit | Select a smaller element and submit again |
+| [`visual_review_too_large`](/errors/visual_review_too_large) | Total feedback batch exceeds the screenshot delivery limit | Remove one or more screenshots and submit again |
+
+See [Channels and previews](/channels) and the Space's [**Versions**](https://my.spacefast.com/?to=/:team/:space/versions) page to publish preview versions (`sf publish --target preview`) and promote verified builds to `live`.

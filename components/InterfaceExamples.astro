@@ -1,0 +1,158 @@
+---
+/*
+ * Centralized CLI / API / MCP / JS SDK switcher backed by
+ * scripts/interface-examples.mjs. Every reference link is resolved directly
+ * from generated/openapi/api.json and generated/cli/index.md so links stay
+ * pinned to shipped contracts. Uses Blume's synced <Tabs> so picking an
+ * interface switches every example across the page.
+ */
+import CodeBlock from "blume/components/content/CodeBlock.astro";
+import Tab from "blume/components/content/Tab.astro";
+import Tabs from "blume/components/content/Tabs.astro";
+import { contentHref } from "blume/components/content/base-href.ts";
+
+import { resolveInterfaceExample } from "../scripts/interface-examples.mjs";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const example = resolveInterfaceExample(id);
+---
+
+<div class="sf-interface-examples not-prose" data-interface-example={example.id}>
+  <Tabs syncKey="sf-interface" hash={false}>
+    {example.surfaces.map((surface) => (
+      <Tab title={surface.label} class="sf-ex-panel">
+        <CodeBlock code={surface.code} lang={surface.lang} icons={false} />
+        <nav class="sf-ex-refs" aria-label={`${surface.label} references`}>
+          <div class="sf-ex-primary-refs">
+            {surface.refs.map((ref, index) => (
+              <>
+                {index > 0 && <span class="sf-ex-sep" aria-hidden="true">·</span>}
+                <a class="sf-ex-link" href={contentHref(ref.href)}>{ref.label}</a>
+              </>
+            ))}
+          </div>
+          <div class="sf-ex-all-refs" role="group" aria-label="All interface references">
+            {example.allRefs.map((ref) => (
+              <a
+                class:list={["sf-ex-pill", { "sf-ex-pill-active": ref.surface === surface.label }]}
+                href={contentHref(ref.href)}
+                title={`${ref.surface}: ${ref.label}`}
+              >
+                {ref.surface}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </Tab>
+    ))}
+  </Tabs>
+</div>
+
+<style>
+  .sf-interface-examples {
+    margin: 1.25rem 0 1.75rem;
+  }
+
+  .sf-interface-examples :global(blume-tabs) {
+    margin: 0;
+  }
+
+  .sf-interface-examples :global(.sf-ex-panel) {
+    padding: 0 !important;
+  }
+
+  .sf-interface-examples :global(.sf-ex-panel > .prose) {
+    margin: 0;
+  }
+
+  .sf-interface-examples :global(.sf-ex-panel pre) {
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .sf-ex-refs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.6rem 0.9rem;
+    border-top: 1px solid var(--blume-border);
+    background: color-mix(in oklch, var(--blume-code-background) 65%, var(--blume-background));
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .sf-ex-primary-refs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--blume-muted-foreground);
+  }
+
+  .sf-ex-link {
+    color: var(--blume-foreground);
+    font-family: var(--blume-font-mono);
+    font-size: 0.75rem;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, currentColor 28%, transparent);
+    text-underline-offset: 3px;
+    touch-action: manipulation;
+    transition: text-decoration-color 140ms ease;
+  }
+
+  .sf-ex-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .sf-ex-link:focus-visible,
+  .sf-ex-pill:focus-visible {
+    outline: 2px solid var(--blume-foreground);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  .sf-ex-sep {
+    color: var(--blume-muted-foreground);
+  }
+
+  .sf-ex-all-refs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .sf-ex-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--blume-border);
+    color: var(--blume-muted-foreground);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  }
+
+  .sf-ex-pill:hover {
+    border-color: color-mix(in oklch, var(--blume-foreground) 28%, transparent);
+    color: var(--blume-foreground);
+  }
+
+  .sf-ex-pill-active {
+    border-color: color-mix(in oklch, var(--blume-foreground) 22%, transparent);
+    background: var(--blume-muted);
+    color: var(--blume-foreground);
+  }
+</style>

@@ -5,7 +5,6 @@ export default defineMeta({
   collapsed: false,
   pages: [
     "share",
-    "sso",
     "comments",
     "stats",
     "tag-manager",
@@ -17,7 +16,7 @@ export default defineMeta({
     "production-checklist",
     "performance",
     "troubleshooting",
-    "feedback",
     "infrastructure",
+    "feedback",
   ],
 });

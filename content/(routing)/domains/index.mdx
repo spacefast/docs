@@ -91,14 +91,14 @@ If existing `A`, `AAAA`, `CNAME`, or `ALIAS` records in a Spacefast DNS zone blo
 
 ### When a TXT record appears
 
-Most domains need no TXT record. One appears only when the hostname is already in use elsewhere and you must prove control (see [Domain verification records](/infrastructure/domain-verification-records)):
+Most domains need no TXT record. One appears only when the hostname is already in use elsewhere and you must prove control (see [Domain verification records](/domains/verification)):
 
 - **Another provider holds the hostname**: Publish the `TXT` record named for the hostname whose value starts with `atomic-domain-`. Remove any `CNAME` at that name first, because a `TXT` record cannot share a name with a `CNAME`. Keep only one `atomic-domain-` record per hostname; two cause the claim to fail.
 - **Another Space serves the hostname**: Adding it to your Space creates a claim and returns a `_spacefast-claim.<domain>` `TXT` record. Publish it at your DNS provider and run `sf domains check`. Once Spacefast observes it, the hostname moves to your Space and stops serving the old one. A claim does not expire and changes nothing until proven. If you manage both Spaces, you can remove the domain from the old Space and add it here instead.
 
-Spacefast provisions and renews certificates automatically once DNS validates. See [TLS certificates](/infrastructure/tls-certificates) and [IP ranges](/infrastructure/ip-ranges).
+Spacefast provisions and renews certificates automatically once DNS validates. See [TLS certificates](/domains/tls-certificates) and [IP ranges](/infrastructure/ip-ranges).
 
-## Apex and www travel together
+## Apex and `www` hostnames
 
 Adding a registrable apex or its `www` twin sets up both: `example.com` includes `www.example.com`, and `www.example.com` includes `example.com`. Other subdomains, such as `app.example.com`, connect on their own.
 
@@ -259,6 +259,13 @@ www.example.com  purpose=www   dns=not_configured txt=missing   ssl=missing
 ### Preflight before adding
 
 [`preflightDomain`](/api/reference/domains/preflightdomain) (`GET /v1/domains/preflight?name=example.com`) runs name validation and serving checks before creating any record. Its `canHost` field is advisory: `false` still lets you add the domain and claim it with TXT proof, and `null` means the check was unavailable.
+
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="domains-add" />
+
+<InterfaceExamples id="domains-verify" />
 
 ## Next steps
 

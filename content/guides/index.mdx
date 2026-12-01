@@ -43,6 +43,12 @@ To let someone else try the form, [create a viewer link](/share).
 ## Recipes
 
 <CardGroup cols={2}>
+  <Card title="SpacePress blog and CMS" href="/guides/recipes/spacepress-blog" icon="book-open">
+    Typed collections, Markdown sync, drafts, revisions, RSS/Atom feeds, XML sitemaps, and TSX pages in one Space.
+  </Card>
+  <Card title="SpacePress full-stack app" href="/guides/recipes/spacepress-app" icon="layers">
+    Dedicated MySQL tables, typed server actions, Sign in with Spacefast, progressive forms, and background jobs.
+  </Card>
   <Card title="Plain HTML" href="/guides/recipes/html" icon="file-code">
     Publish a folder of HTML, CSS, and assets with no build step and no package manager.
   </Card>
@@ -53,15 +59,30 @@ To let someone else try the form, [create a viewer link](/share).
     Build a supported Next.js release with server rendering or publish a prebuilt static export.
   </Card>
   <Card title="Astro" href="/guides/recipes/astro" icon="rocket">
-    Build a static or server-rendered Astro Space and validate routing with `@spacefast/astro`.
+    Deploy static or server-rendered Astro, or move an existing Astro project off another platform.
+  </Card>
+  <Card title="SvelteKit" href="/guides/recipes/sveltekit" icon="code">
+    Swap in `@sveltejs/adapter-static`, configure prerendering or SPA fallback, and publish `build`.
+  </Card>
+  <Card title="Nuxt" href="/guides/recipes/nuxt" icon="compass">
+    Remove platform Nitro presets, run `nuxt generate`, and publish `.output/public`.
+  </Card>
+  <Card title="Docusaurus" href="/guides/recipes/docusaurus" icon="book-open">
+    Set `url` and `baseUrl`, run `npm run build`, and publish `build`.
+  </Card>
+  <Card title="Hugo" href="/guides/recipes/hugo" icon="file-text">
+    Set `baseURL`, build `public`, and publish with `sf publish`.
+  </Card>
+  <Card title="Multi-app workspaces" href="/guides/recipes/workspaces" icon="folder-tree">
+    Publish apps from pnpm, Turborepo, Bun, or npm workspaces with `--root-directory` and `--install-directory`.
   </Card>
 </CardGroup>
 
 ## Migrate
 
 <CardGroup cols={2}>
-  <Card title="Copy a website" href="/guides/migrate" icon="globe">
-    Capture a live public website into a static Space from your browser or with `sf migrate`.
+  <Card title="Migrate a website or app" href="/guides/migrate" icon="globe">
+    Pick the right mechanical path for a public website, framework repo, multi-app workspace, legacy app, or single HTTP request.
   </Card>
   <Card title="Move from another platform" href="/guides/migrate-from" icon="arrow-right-left">
     Compare what carries across automatically and pick the guide for your current platform.

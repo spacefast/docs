@@ -40,7 +40,7 @@ From the browser, [drop.fast](https://drop.fast) does the same thing while signe
 
 Before claiming, you can publish updates, manage scoped viewer links, and promote or roll back to a version ID from an earlier receipt. Listing version history, downloading files, and exporting app data return [`space_unclaimed`](/errors/space_unclaimed) until someone claims the Space. Run [`sf spaces claim`](/cli/reference/spaces#sf-spaces-claim) in the publishing directory, sign in, then retry.
 
-## The clock
+## Expiry and recovery window
 
 An unclaimed Space serves for **{{anonymous-ttlSeconds}}** after creation or the latest publish that changes files, capped at {{anonymous-publishAbsoluteCapSeconds}} from creation, then stops. A publish that changes nothing creates no version and leaves the deadline where it was.
 
@@ -50,7 +50,7 @@ Opening the claim page when less than an hour remains moves the deadline to one 
 
 To get a warning before the clock runs out, leave an address. Set `email` on the publish body, or call [`createSpaceClaimReminder`](/api/reference/spaces/createspaceclaimreminder). The reminder goes out about 3 hours before expiry. Spacefast stores the address only until the Space is claimed or expires, then deletes it without writing it to logs.
 
-## Caps
+## Anonymous publish limits
 
 Anonymous publishing has stricter limits than the Personal plan:
 
@@ -67,7 +67,7 @@ Exceeding the inline file-count or size ceiling returns [`publish_inline_limit_e
 
 One more difference: an unclaimed Space accepts every file type, but only *serves* text, images, fonts, JSON, web manifests, JavaScript, PDF, gzip, XML, RSS, and Atom. Other file types, such as archives or executables, upload normally but return `403` until you claim the Space. Full numbers are on [Limits](/limits).
 
-## Claim it
+## Claim an anonymous Space
 
 <Steps>
 <Step title="Open the claim link">
@@ -126,7 +126,7 @@ If you keep access, the agent's next request trades the demoted key for an API k
 
 For what a credential like this can and cannot do, see [what agents are allowed to do](/agents/permissions).
 
-## Rotating the key
+## Rotate the Space key
 
 If the key leaked, replace it with [`sf spaces key rotate`](/cli/reference/spaces#sf-spaces-key-rotate) or [`rotateSpaceKey`](/api/reference/publishing/rotatespacekey):
 
@@ -136,7 +136,7 @@ sf spaces key rotate --space spc_9f2c1ab34d5e4f6789ab01cd23ef4567
 
 You get a fresh `claim` receipt. The old key, its `url`, its claim link, and every view session opened through it stop working immediately. Explicit recipient links you created keep working because those are separate credentials.
 
-## Checking on it
+## Check Space and claim status
 
 Check live status and the claim deadline with [`sf status`](/cli/reference/status#sf-status):
 
@@ -145,3 +145,7 @@ sf status --include-claim-url
 ```
 
 Over HTTP, [`getSpaceClaimStatus`](/api/reference/publishing/getspaceclaimstatus) with the space key as bearer returns the publish status, live URL, current version, and claim state and deadline.
+
+## CLI, API, and SDK
+
+<InterfaceExamples id="space-claim" />

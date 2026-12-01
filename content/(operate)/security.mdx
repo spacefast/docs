@@ -51,9 +51,7 @@ Crawler identification is separate from Space access. Requests claiming to be `G
 
 Whether genuine `GPTBot`, `ClaudeBot`, or `PerplexityBot` requests pass is not established, and there is no documented guarantee that AI crawlers are allowed. Private and preview hostnames also carry access and indexing restrictions independent of this challenge.
 
-When reporting a challenge, include the URL, time, status, response body, `User-Agent`, and source IP. An absent [edge request log](/infrastructure/edge-request-logs) row is not evidence that a request was allowed.
-
-WP Cloud's `ssl-social-crawler-redirect` endpoint is unrelated: its documented purpose is HTTPS-to-HTTP redirects for Facebook, Twitter, and LinkedIn to retain historic share counts, not AI-crawler access.
+When reporting a challenge, include the URL, time, status, response body, `User-Agent`, and source IP. An absent [edge request log](/logs#edge-request-logs) row is not evidence that a request was allowed.
 
 ## Report abusive content
 
@@ -67,22 +65,20 @@ curl -X POST https://api.spacefast.com/v1/abuse-reports \
 
 `category` accepts `malware`, `phishing`, `spam`, `copyright`, `illegal_content`, or `other`. `description` takes 10 to 5,000 characters. Spacefast reviews reports and may disable the Space.
 
-## Infrastructure security
+## Infrastructure and governance
 
-Spacefast runs on managed infrastructure with automated failover, edge DDoS mitigation, TLS management, and traffic rules. See the infrastructure guides for each layer:
+Spacefast pairs team governance controls with managed edge protection, TLS management, and automated failover:
 
 | Area | Guide |
 | --- | --- |
-| Overview of platform-managed vs Space-managed controls | [Infrastructure](/infrastructure) |
-| Edge DDoS mitigation and firewall rules | [DDoS protection](/infrastructure/ddos-protection) |
-| Browser challenge mode during active attacks | [Defensive Mode](/infrastructure/defensive-mode) |
-| Edge rate limiting vs API rate limits | [Rate limiting](/infrastructure/rate-limiting) |
-| Managed TLS issuance, renewal, and custom certificates | [TLS certificates](/infrastructure/tls-certificates) |
-| Security response headers and platform-owned transport headers | [HTTP and security headers](/infrastructure/http-security-headers) |
-| PHP filesystem modes vs immutable versions | [Filesystem permissions](/infrastructure/filesystem-permissions) |
-| Edge request logs, challenge verdicts, and filters | [Edge request logs](/infrastructure/edge-request-logs) |
-| Edge and origin IP ranges and outbound behavior | [IP ranges](/infrastructure/ip-ranges) |
-| DNS verification records and ownership proof | [Domain verification records](/infrastructure/domain-verification-records) |
-| Automatic region failover | [Automated failover](/infrastructure/automated-failover) |
-| Edge caching and origin pools | [Origin and edge servers](/infrastructure/origin-edge-servers) |
-| Hardware specs, compression, and server boundaries | [Server specifications and settings](/infrastructure/server-specs-settings) |
+| Approval policies, Team Reviews, Work Mode, and Emergency Pause | [Approvals and Emergency Pause](/approvals) |
+| Edge firewall, DDoS protection, Defensive Mode, and edge rate limiting | [Traffic Rules and firewall](/traffic-rules) |
+| Managed TLS issuance, renewal, and custom certificates | [TLS certificates](/domains/tls-certificates) |
+| DNS verification records and ownership proof | [Domain verification records](/domains/verification) |
+| Security response headers, CORS, and HSTS | [Response headers](/headers) |
+| Edge request logs, challenge verdicts, and filters | [Logs](/logs#edge-request-logs) |
+| Overview of platform-managed network, failover, IPs, specs, and read-only containment | [Infrastructure](/infrastructure) |
+
+## CLI, API, MCP, and SDK
+
+<InterfaceExamples id="security-rules" />

@@ -5,6 +5,7 @@
  * Row explanations open from a small "i" next to the row name (hover, focus or
  * tap); labels such as Beta sit on the row name, and the price lives in the cell.
  */
+import { createHash } from "node:crypto";
 import { contentHref } from "blume/components/content/base-href.ts";
 import { pricingTable } from "../scripts/pricing-next.mjs";
 
@@ -17,6 +18,8 @@ interface Props {
 const { table, row: rowLabel } = Astro.props;
 const { columns, groups, highlight } = pricingTable(table, rowLabel);
 const span = columns.length + 1;
+const tipIdFor = (group: string, label: string) =>
+  `sf-pricing-tip-${createHash("sha256").update(`${table}:${rowLabel ?? ""}:${group}:${label}`).digest("hex").slice(0, 10)}`;
 ---
 
 <div class="sf-pricing not-prose" data-pricing-table={table} tabindex="0" role="region" aria-label={`${rowLabel ? rowLabel.replaceAll(" | ", ", ") : `${table} pricing table`}, scroll sideways for every plan`}>
@@ -46,12 +49,23 @@ const span = columns.length + 1;
               <th scope="row">
                 {row.href ? <a class="sf-label" href={contentHref(row.href)}>{row.label}</a> : <span class="sf-label">{row.label}</span>}
                 {row.tag && <span class:list={["sf-tag", `sf-tag-${row.tag}`]}>{{ beta: "Beta", soon: "Soon", comp: "Complimentary" }[row.tag]}</span>}
-                {row.tip && (
-                  <span class="sf-tip" tabindex="0" role="note" aria-label={row.tip}>
-                    <span class="sf-tip-mark" aria-hidden="true">i</span>
-                    <span class="sf-tip-body" aria-hidden="true">{row.tip}</span>
-                  </span>
-                )}
+                {row.tip && (() => {
+                  const tipId = tipIdFor(group, row.label);
+                  return (
+                    <span class="sf-tip-wrap">
+                      <button
+                        type="button"
+                        class="sf-tip"
+                        aria-expanded="false"
+                        aria-label={`About ${row.label}`}
+                        aria-describedby={tipId}
+                      >
+                        <span class="sf-tip-mark" aria-hidden="true">i</span>
+                      </button>
+                      <span id={tipId} class="sf-tip-body" role="tooltip">{row.tip}</span>
+                    </span>
+                  );
+                })()}
               </th>
               {row.values.map((value, index) => (
                 <td class:list={[{ "sf-highlight": columns[index]?.name === highlight, "sf-none": value === "—" }]} data-label={columns[index]?.name}>
@@ -117,7 +131,7 @@ const span = columns.length + 1;
     background: var(--blume-background);
     box-shadow: 1px 0 0 var(--blume-border);
   }
-  tbody th[scope="row"]:has(.sf-tip:hover, .sf-tip:focus) {
+  tbody th[scope="row"]:has(.sf-tip-wrap:not([data-dismissed="true"]):hover, .sf-tip-wrap:not([data-dismissed="true"]):focus-within, .sf-tip[aria-expanded="true"]) {
     z-index: 4;
   }
   thead th:first-child {
@@ -203,29 +217,40 @@ const span = columns.length + 1;
   :global(:root[data-theme="dark"]) .sf-tag-comp {
     color: #4ade80;
   }
-  .sf-tip {
+  .sf-tip-wrap {
     position: relative;
+    display: inline-block;
+    margin-left: 0.35rem;
+    vertical-align: 1px;
+  }
+  .sf-tip {
     display: inline-grid;
     place-items: center;
-    width: 1rem;
-    height: 1rem;
-    margin-left: 0.35rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    padding: 0;
     border: 1px solid var(--blume-border);
     border-radius: 999px;
+    background: transparent;
     color: var(--blume-muted-foreground);
     font-size: 0.625rem;
     line-height: 1;
-    cursor: help;
-    vertical-align: 1px;
+    cursor: pointer;
+    touch-action: manipulation;
   }
   .sf-tip-mark {
     font: italic 600 0.625rem/1 Georgia, serif;
   }
   .sf-tip:hover,
-  .sf-tip:focus-visible {
+  .sf-tip:focus-visible,
+  .sf-tip[aria-expanded="true"] {
     color: var(--blume-foreground);
     border-color: var(--blume-foreground);
     outline: none;
+  }
+  .sf-tip:focus-visible {
+    outline: 2px solid var(--blume-foreground);
+    outline-offset: 2px;
   }
   .sf-tip-body {
     display: none;
@@ -234,7 +259,7 @@ const span = columns.length + 1;
     top: calc(100% + 0.4rem);
     z-index: 20;
     width: max-content;
-    max-width: min(18rem, 70vw);
+    max-width: min(19rem, 72vw);
     padding: 0.5rem 0.65rem;
     border: 1px solid var(--blume-border);
     border-radius: 0.375rem;
@@ -249,12 +274,13 @@ const span = columns.length + 1;
     letter-spacing: 0;
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
   }
-  .sf-tip:hover .sf-tip-body,
-  .sf-tip:focus .sf-tip-body {
+  .sf-tip-wrap:not([data-dismissed="true"]):hover .sf-tip-body,
+  .sf-tip-wrap:not([data-dismissed="true"]):focus-within .sf-tip-body,
+  .sf-tip[aria-expanded="true"] + .sf-tip-body {
     display: block;
   }
-  /* The table scrolls sideways, which also clips vertically, so the last rows open their tip upward. */
-  tbody:last-child tr:nth-last-child(-n + 3) .sf-tip-body {
+  /* The table scrolls sideways, which also clips vertically, so lower rows open their tip upward without clipping the first row of short filtered tables. */
+  tbody:last-child tr:nth-child(n + 2):nth-last-child(-n + 3) .sf-tip-body {
     top: auto;
     bottom: calc(100% + 0.4rem);
   }
@@ -266,3 +292,61 @@ const span = columns.length + 1;
     clip: rect(0 0 0 0);
   }
 </style>
+
+<script is:inline>
+  if (!window.__sfPricingTipsBound) {
+    window.__sfPricingTipsBound = true;
+    const dismissWrap = (wrap) => {
+      if (!wrap) return;
+      wrap.dataset.dismissed = "true";
+      wrap.querySelector(".sf-tip")?.setAttribute("aria-expanded", "false");
+    };
+    const clearDismissed = (wrap) => {
+      if (wrap?.dataset.dismissed === "true") delete wrap.dataset.dismissed;
+    };
+    const closeAll = (except, { dismiss = false } = {}) => {
+      document.querySelectorAll('.sf-pricing .sf-tip[aria-expanded="true"]').forEach((btn) => {
+        if (btn === except) return;
+        btn.setAttribute("aria-expanded", "false");
+        if (dismiss) dismissWrap(btn.closest(".sf-tip-wrap"));
+      });
+    };
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target.closest(".sf-pricing .sf-tip") : null;
+      if (target) {
+        const wrap = target.closest(".sf-tip-wrap");
+        const open = target.getAttribute("aria-expanded") === "true";
+        closeAll(target);
+        if (open) {
+          dismissWrap(wrap);
+        } else {
+          clearDismissed(wrap);
+          target.setAttribute("aria-expanded", "true");
+        }
+        return;
+      }
+      closeAll(null);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      closeAll(null, { dismiss: true });
+      const activeWrap = document.activeElement instanceof Element
+        ? document.activeElement.closest(".sf-pricing .sf-tip-wrap")
+        : null;
+      if (activeWrap) dismissWrap(activeWrap);
+      document.querySelectorAll(".sf-pricing .sf-tip-wrap:hover").forEach((wrap) => {
+        dismissWrap(wrap);
+      });
+    });
+    document.addEventListener("focusout", (event) => {
+      const wrap = event.target instanceof Element ? event.target.closest(".sf-pricing .sf-tip-wrap") : null;
+      if (wrap && !wrap.contains(event.relatedTarget) && !wrap.matches(":hover")) {
+        clearDismissed(wrap);
+      }
+    });
+    document.addEventListener("pointerleave", (event) => {
+      if (!(event.target instanceof Element) || !event.target.matches(".sf-pricing .sf-tip-wrap")) return;
+      if (!event.target.matches(":focus-within")) clearDismissed(event.target);
+    }, true);
+  }
+</script>

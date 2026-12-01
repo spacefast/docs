@@ -65,7 +65,7 @@ After that, signing in asks for a **Code** on a second screen. One field accepts
 There is no side door. Turn two-factor off, then set it up again for a fresh set. Turning it off needs a confirmation check first.
 :::
 
-## Confirm it's you
+## Re-authentication for sensitive actions
 
 Sensitive changes ask you to prove it's you again before they go through: setting or changing a password, connecting or disconnecting a provider, turning two-factor on or off, and adding, removing, or repointing account email addresses.
 
@@ -151,6 +151,9 @@ Your primary address gets account mail, drives the Gravatar avatar, and is the a
 | List sign-in methods | [`GET /v1/auth/methods`](/api/reference/account/listauthmethods) |
 | Set or change password | [`POST /v1/auth/password`](/api/reference/account/setaccountpassword) |
 | List account emails | [`GET /v1/auth/emails`](/api/reference/account/listaccountemails) |
+| Add, verify, remove, or set primary email | [`POST /v1/auth/emails`](/api/reference/account/addaccountemail), [`/verify`](/api/reference/account/verifyaccountemail), [`/{emailId}/primary`](/api/reference/account/setprimaryaccountemail), [`DELETE /{emailId}`](/api/reference/account/deleteaccountemail) |
+| Read or update email notification preferences | [`GET /v1/me/email-preferences`](/api/reference/account/getemailpreferences), [`PUT /v1/me/email-preferences`](/api/reference/account/updateemailpreferences) |
+| Update privacy settings | [`PATCH /v1/me/privacy`](/api/reference/account/updateprivacysettings) |
 | Start device login | [`POST /v1/auth/device`](/api/reference/account/startdeviceauthorization) |
 | Poll device login | [`POST /v1/auth/device/poll`](/api/reference/account/polldeviceauthorization) |
 | List active credentials | [`GET /v1/me/credentials`](/api/reference/account/listcredentials) |

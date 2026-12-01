@@ -5,7 +5,7 @@ seo:
   canonical: "https://spacefast.com/docs/setup/gemini-cli/"
 ---
 
-Spacefast no longer has a setup for Gemini CLI. Google stopped serving Gemini CLI to personal accounts and moved them to Antigravity CLI, which brings your skills and MCP servers with it.
+Spacefast no longer has a setup for Gemini CLI. Google ended Gemini CLI access for personal accounts (enterprise and API-key users retain access on Google's side). Spacefast recommends Antigravity CLI, which carries over your skills and MCP servers.
 
 Use [Antigravity](/setup/antigravity/) instead.
 

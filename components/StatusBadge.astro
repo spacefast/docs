@@ -1,0 +1,199 @@
+---
+import { createHash } from "node:crypto";
+import { resolveStatusBadge } from "../scripts/status-badge.mjs";
+
+interface Props {
+  status: "labs" | "beta" | "private-beta" | "public-beta" | "go-plus" | "pro-plus" | "enterprise";
+  note?: string;
+}
+
+const { status, note } = Astro.props;
+const badge = resolveStatusBadge(status, note);
+const tipId = `sf-status-tip-${badge.status}-${createHash("sha256").update(badge.note).digest("hex").slice(0, 8)}`;
+---
+
+<span class="sf-status-wrap not-prose" data-sf-status-badge>
+  <button
+    type="button"
+    class:list={["sf-status-badge", `sf-status-badge-${badge.variant}`]}
+    aria-expanded="false"
+    aria-describedby={tipId}
+  >
+    <span>{badge.label}</span>
+    <span class="sf-status-info" aria-hidden="true">i</span>
+  </button>
+  <span id={tipId} class="sf-status-tip" role="tooltip">{badge.note}</span>
+</span>
+
+<style>
+  .sf-status-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin: 0.15rem 0.45rem 0.9rem 0;
+    vertical-align: middle;
+  }
+
+  .sf-status-badge {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .sf-status-badge:focus-visible {
+    outline: 2px solid var(--blume-foreground);
+    outline-offset: 2px;
+  }
+
+  .sf-status-badge-warning {
+    color: #f59e0b;
+    background: color-mix(in oklab, #f59e0b 14%, transparent);
+    border-color: color-mix(in oklab, #f59e0b 32%, transparent);
+  }
+
+  .sf-status-badge-success {
+    color: #22c55e;
+    background: color-mix(in oklab, #22c55e 14%, transparent);
+    border-color: color-mix(in oklab, #22c55e 32%, transparent);
+  }
+
+  .sf-status-badge-accent {
+    color: var(--blume-foreground);
+    background: color-mix(in oklab, var(--blume-foreground) 10%, transparent);
+    border-color: color-mix(in oklab, var(--blume-foreground) 24%, transparent);
+  }
+
+  :global([data-theme="light"]) .sf-status-badge-warning {
+    color: #92400e;
+    background: color-mix(in oklab, #f59e0b 16%, transparent);
+    border-color: color-mix(in oklab, #d97706 38%, transparent);
+  }
+
+  :global([data-theme="light"]) .sf-status-badge-success {
+    color: #166534;
+    background: color-mix(in oklab, #22c55e 16%, transparent);
+    border-color: color-mix(in oklab, #16a34a 38%, transparent);
+  }
+
+  .sf-status-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 9999px;
+    border: 1px solid currentColor;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0.8;
+  }
+
+  .sf-status-tip {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.45rem);
+    z-index: 30;
+    width: max-content;
+    max-width: min(20rem, calc(100vw - 2rem));
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--blume-border);
+    border-radius: var(--blume-radius, 0.5rem);
+    background: var(--blume-background);
+    color: var(--blume-foreground);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.45;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-2px);
+    transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+  }
+
+  .sf-status-wrap:not([data-dismissed="true"]):hover .sf-status-tip,
+  .sf-status-wrap:not([data-dismissed="true"]):focus-within .sf-status-tip,
+  .sf-status-wrap[data-open="true"] .sf-status-tip {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  if (!(window as unknown as { __sfStatusBadgeInit?: boolean }).__sfStatusBadgeInit) {
+    (window as unknown as { __sfStatusBadgeInit?: boolean }).__sfStatusBadgeInit = true;
+    const dismissWrap = (wrap: HTMLElement | null) => {
+      if (!wrap) return;
+      wrap.dataset.open = "false";
+      wrap.dataset.dismissed = "true";
+      wrap.querySelector("button")?.setAttribute("aria-expanded", "false");
+    };
+    const clearDismissed = (wrap: HTMLElement | null) => {
+      if (wrap?.dataset.dismissed === "true") delete wrap.dataset.dismissed;
+    };
+    const closeAll = (except?: Element | null, dismiss = false) => {
+      document.querySelectorAll<HTMLElement>("[data-sf-status-badge][data-open='true']").forEach((wrap) => {
+        if (wrap === except) return;
+        wrap.dataset.open = "false";
+        if (dismiss) wrap.dataset.dismissed = "true";
+        wrap.querySelector("button")?.setAttribute("aria-expanded", "false");
+      });
+    };
+    document.addEventListener("click", (event) => {
+      const target = event.target as Element | null;
+      const btn = target?.closest("[data-sf-status-badge] > button");
+      if (!btn) {
+        closeAll();
+        return;
+      }
+      const wrap = btn.closest<HTMLElement>("[data-sf-status-badge]");
+      if (!wrap) return;
+      const next = wrap.dataset.open !== "true";
+      closeAll(next ? wrap : null);
+      if (next) {
+        clearDismissed(wrap);
+        wrap.dataset.open = "true";
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        dismissWrap(wrap);
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      closeAll(null, true);
+      const activeWrap = document.activeElement instanceof Element
+        ? document.activeElement.closest<HTMLElement>("[data-sf-status-badge]")
+        : null;
+      if (activeWrap) dismissWrap(activeWrap);
+      document.querySelectorAll<HTMLElement>("[data-sf-status-badge]:hover").forEach((wrap) => {
+        dismissWrap(wrap);
+      });
+    });
+    document.addEventListener("focusout", (event) => {
+      const target = event.target as Element | null;
+      const wrap = target?.closest<HTMLElement>("[data-sf-status-badge]") ?? null;
+      if (wrap && !wrap.contains(event.relatedTarget as Node | null) && !wrap.matches(":hover")) {
+        clearDismissed(wrap);
+      }
+    });
+    document.addEventListener("pointerleave", (event) => {
+      if (!(event.target instanceof HTMLElement) || !event.target.matches("[data-sf-status-badge]")) return;
+      if (!event.target.matches(":focus-within")) clearDismissed(event.target);
+    }, true);
+  }
+</script>
