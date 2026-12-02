@@ -38,6 +38,8 @@ const COLLAPSED_ROOTS = [
   "/changelog",
   "/setup",
   "/connect",
+  "/recipes",
+  "/skills",
 ];
 
 // Any stray entry left in "## Other" fails the build so generated families

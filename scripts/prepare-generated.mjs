@@ -13,6 +13,8 @@ const trees = [
   { source: "generated/changelog", target: "content/(reference)/changelog" },
   { source: "generated/setup", target: "content/setup" },
   { source: "generated/connect", target: "content/connect" },
+  { source: "generated/recipes", target: "content/recipes" },
+  { source: "generated/skills", target: "content/skills" },
 ];
 // The Agents tab lists the generated /setup/<agent> pages in the order and
 // groups the exporter writes to generated/setup/sections.json, so this repo
@@ -259,6 +261,21 @@ for (const tree of trees) {
         title: "Ways to connect",
         collapsed: true,
         pages: ["index", "compare", ...sections.connect.map(({ id }) => id)],
+      })});\n`,
+    );
+  }
+  if (tree.source === "generated/recipes" || tree.source === "generated/skills") {
+    const sectionMeta = JSON.parse(await readFile(path.join(target, "sections.json"), "utf8"));
+    if (sectionMeta.schemaVersion !== 1 || !Array.isArray(sectionMeta.pages)) {
+      throw new Error(`${tree.source}/sections.json has an unsupported shape`);
+    }
+    await rm(path.join(target, "sections.json"));
+    await writeFile(
+      path.join(target, "meta.ts"),
+      `import { defineMeta } from "blume";\n\nexport default defineMeta(${JSON.stringify({
+        title: tree.source === "generated/recipes" ? "Agent recipes" : "Skill reference",
+        collapsed: true,
+        pages: ["index", ...sectionMeta.pages],
       })});\n`,
     );
   }

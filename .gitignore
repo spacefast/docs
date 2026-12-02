@@ -10,6 +10,8 @@ content/(reference)/errors/
 content/(reference)/changelog/
 content/setup/
 content/connect/
+content/recipes/
+content/skills/
 public/_redirects
 .env
 .env.*

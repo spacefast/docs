@@ -17,7 +17,7 @@ export const referenceTabPath = "/reference";
 export const agentsTabPath = "/agents";
 const platformsTabPath = "/platforms";
 const referenceGroupLabel = "Reference";
-const agentRoots = ["/setup", "/connect"];
+const agentRoots = ["/setup", "/connect", "/recipes", "/skills"];
 
 export const under = (route: string, root: string) =>
   root === "/" || route === root || route.startsWith(`${root}/`);

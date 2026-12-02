@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    "show-and-tell",
+    "import-design-system",
+    "apply-design-system",
+    "verify-design-system",
+    "update-design",
+    "spacefast",
+    "build-website",
+    "edit-space",
+    "share-space",
+    "custom-domain",
+    "fix-deployment"
+  ]
+}
