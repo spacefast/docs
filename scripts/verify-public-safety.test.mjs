@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+
+import { findPrivateRepositoryLink } from "./private-repository-links.mjs";
 
 const verifier = fileURLToPath(new URL("./verify-public-safety.mjs", import.meta.url));
 
@@ -60,15 +63,12 @@ test("rejects release markers in prose but not a CLI flag that spells one", () =
   }
 });
 
-test("rejects links into a private source repository", () => {
-  const directory = mkdtempSync(join(tmpdir(), "docs-public-safety-"));
-  try {
-    const link = ["https://github.com", "spacefast", "monorepo", "blob", "example"].join("/");
-    writeFileSync(join(directory, "page.md"), `[Source](${link})`);
-    const result = spawnSync(process.execPath, [verifier], { cwd: directory, encoding: "utf8" });
-    assert.equal(result.status, 1);
-    assert.match(result.stderr, /private repository metadata/u);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
+test("recognizes private repository links without exposing their location in the denylist", () => {
+  const repository = "example/private-project";
+  const denied = new Set([createHash("sha256").update(repository).digest("hex")]);
+  for (const destination of [repository, repository.toUpperCase(), `${repository}.git`]) {
+    const text = `[Source](https://github.com/${destination}/blob/example/page.md)`;
+    assert.equal(findPrivateRepositoryLink(text, denied), text.indexOf("github.com"));
   }
+  assert.equal(findPrivateRepositoryLink("https://github.com/example/public-project", denied), undefined);
 });
