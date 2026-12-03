@@ -35,4 +35,4 @@ Pre-stage a custom domain, prove certificate readiness, and cut traffic over wit
 - Open the public HTTPS URL. Verify representative content before removing rollback records.
 
 **MCP helpers:** `show_space_domains`, `resume_execution`. Call other API operations as their named MCP tools.
-**Docs:** `custom-domains`
+**Docs:** [Custom domains](https://spacefast.com/docs/domains)

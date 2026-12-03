@@ -17,7 +17,10 @@ const skippedLockfiles = new Set([
   "skills-lock.json",
   "yarn.lock",
 ]);
-const privateRepositoryNames = [["mono", "blume"].join("-")];
+const privateRepositoryNames = [
+  ["mono", "blume"].join("-"),
+  ["github.com", "spacefast", "monorepo"].join("/"),
+];
 const internalMarkers = [
   ["internal", "only"].join(" "),
   ["private", "only"].join(" "),

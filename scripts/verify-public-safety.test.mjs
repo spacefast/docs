@@ -59,3 +59,16 @@ test("rejects release markers in prose but not a CLI flag that spells one", () =
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("rejects links into a private source repository", () => {
+  const directory = mkdtempSync(join(tmpdir(), "docs-public-safety-"));
+  try {
+    const link = ["https://github.com", "spacefast", "monorepo", "blob", "example"].join("/");
+    writeFileSync(join(directory, "page.md"), `[Source](${link})`);
+    const result = spawnSync(process.execPath, [verifier], { cwd: directory, encoding: "utf8" });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /private repository metadata/u);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

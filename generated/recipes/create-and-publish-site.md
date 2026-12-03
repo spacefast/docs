@@ -41,4 +41,4 @@ Build a responsive website from a brief. Publish it when requested and verify th
 - For a claimed private Space, follow `workflow/publish-receipt` to mint a bounded version preview session with `versions:download` permission. Verify its content and assets before reporting success. Do not recreate a revoked sharing Link.
 
 **MCP helpers:** `publish`, `operation_status`, `show_space_deployments`. Call other API operations as their named MCP tools.
-**Docs:** `quickstart`, `publishing`
+**Docs:** [Quickstart](https://spacefast.com/docs/quickstart), [Publishing a space](https://spacefast.com/docs/publish)

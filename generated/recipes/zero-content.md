@@ -46,4 +46,4 @@ Move a static Space to a Zero capsule whose posts live in WordPress. The content
 - Edit one post in the dashboard. Within about two minutes, the Space's source holds the edit in `content/posts/<slug>.md` (`getSpaceSourceFile`), and the live page shows it.
 
 **MCP helpers:** `resume_execution`, `show_space_preview`. Call other API operations as their named MCP tools.
-**Docs:** `runtimes/zero`
+**Docs:** [Spacefast Zero](https://spacefast.com/docs/guides/zero-migration)

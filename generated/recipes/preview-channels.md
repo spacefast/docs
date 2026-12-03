@@ -40,4 +40,4 @@ Publish branch or pull-request work to an isolated private preview and share it 
 - If `publish.result.receipt.claim` is absent, test the reviewer Link in a signed-out context. Report its scope and expiry.
 
 **MCP helpers:** `publish`, `operation_status`, `show_space_deployments`, `resume_execution`. Call other API operations as their named MCP tools.
-**Docs:** `builds`, `access-control`
+**Docs:** [Build from Git](https://spacefast.com/docs/git), [Spacefast Share](https://spacefast.com/docs/share)

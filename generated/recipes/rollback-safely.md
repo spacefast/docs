@@ -31,4 +31,4 @@ Promote a known-good ready version with current rewrites, then prove the live UR
 - Open the live URL. Verify that the failing path or behavior works again.
 
 **MCP helpers:** `show_space_deployments`, `resume_execution`. Call other API operations as their named MCP tools.
-**Docs:** `versions-and-rollback`
+**Docs:** [Versions, promotion, and rollback](https://spacefast.com/docs/versions)

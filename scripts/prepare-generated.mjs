@@ -202,6 +202,25 @@ if (unknownGroups.length > 0) {
   throw new Error(`Add generated setup groups to setupGroups: ${unknownGroups.map(({ group }) => group).join(", ")}`);
 }
 
+const sectionPages = new Map();
+for (const source of ["generated/recipes", "generated/skills"]) {
+  const directory = path.join(root, source);
+  const manifest = JSON.parse(await readFile(path.join(directory, "sections.json"), "utf8"));
+  const files = await readdir(directory, { withFileTypes: true });
+  const pages = new Set(files
+    .filter((file) => file.isFile() && file.name.endsWith(".md") && file.name !== "index.md")
+    .map((file) => file.name.slice(0, -3)));
+  if (
+    manifest?.schemaVersion !== 1 ||
+    !Array.isArray(manifest.pages) ||
+    manifest.pages.length !== pages.size ||
+    !manifest.pages.every((page) => pages.delete(page))
+  ) {
+    throw new Error(`${source}/sections.json must list each generated page exactly once`);
+  }
+  sectionPages.set(source, manifest.pages);
+}
+
 for (const tree of trees) {
   const source = path.join(root, tree.source);
   const target = path.join(root, tree.target);
@@ -264,18 +283,15 @@ for (const tree of trees) {
       })});\n`,
     );
   }
-  if (tree.source === "generated/recipes" || tree.source === "generated/skills") {
-    const sectionMeta = JSON.parse(await readFile(path.join(target, "sections.json"), "utf8"));
-    if (sectionMeta.schemaVersion !== 1 || !Array.isArray(sectionMeta.pages)) {
-      throw new Error(`${tree.source}/sections.json has an unsupported shape`);
-    }
+  const pages = sectionPages.get(tree.source);
+  if (pages) {
     await rm(path.join(target, "sections.json"));
     await writeFile(
       path.join(target, "meta.ts"),
       `import { defineMeta } from "blume";\n\nexport default defineMeta(${JSON.stringify({
         title: tree.source === "generated/recipes" ? "Agent recipes" : "Skill reference",
         collapsed: true,
-        pages: ["index", ...sectionMeta.pages],
+        pages: ["index", ...pages],
       })});\n`,
     );
   }

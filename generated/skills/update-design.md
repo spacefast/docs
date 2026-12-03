@@ -11,8 +11,8 @@ If a task requires an existing Space and its identity is unclear, call `choose_s
 
 Read the MCP calls and approval policy rules in [Reference](#reference) before a management operation.
 
-1. Resolve only the named existing Space or linked project, its exact editable source revision, and its current preview or live version. Read Design system and Source edits in references.md, including the approval policy.
-2. Read Team Memories and Skills in references.md. Retrieve current standards, applicable memories, enabled team skills, and assets. Compare with the last applied handoff when reliable; otherwise inspect the relevant implementation without assuming every difference is safe to replace.
+1. Resolve only the named existing Space or linked project, its exact editable source revision, and its current preview or live version. Read Design system and Source edits in [Reference](#reference), including the approval policy.
+2. Read Team Memories and Skills in [Reference](#reference). Retrieve current standards, applicable memories, enabled team skills, and assets. Compare with the last applied handoff when reliable; otherwise inspect the relevant implementation without assuming every difference is safe to replace.
 3. Map affected rules to actual components, copy, states, and asset files. Preserve unrelated content, behavior, user-authored handoff text, and independent design choices.
 4. Update source and asset copies, run the real build, and inspect desktop, mobile, and affected states against the current standards. Correct deviations and repeat checks.
 5. Before publishing or deploying new or changed source, run the verify-design-system skill against current saved standards and the exact source/build being deployed. Inspect affected pages and states at desktop and mobile widths, and report gaps. Reuse verification only while the source/build and design revision are unchanged. Report missing standards as unavailable, not a pass. Verify before a source-workspace commit when autoDeploy is enabled. Follow the user's existing publication intent and approval rules.
@@ -116,15 +116,6 @@ On `feature_unavailable`, continue unrelated work. If the user requested a memor
 On team_knowledge_setup_required or team_knowledge_storage_unavailable, explain the required team-context setup or repair; preserve the work already prepared. Do not invent a saved design system.
 
 To verify, list the components and pages affected by the task and inspect the built result at representative desktop and mobile sizes. Check tokens, type, spacing, component rules, editorial conventions, and each required asset against the current saved standards and any design.md handoff. When the task includes corrections, fix actionable deviations, run the project's real build again, and repeat affected checks; for review-only work, report findings without editing. Stop when none remain in scope, or identify the exact missing asset, conflicting standard, or user decision that prevents progress. Report verified areas and unresolved deviations; a successful build alone is not design verification. Publishing follows the user's original deployment intent and the Space's current review mode.
-
-### Source contracts
-
-Code-inspected on lightning-week-design-system at ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a; read the current operation contracts before use.
-
-- [Agent-context contract](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/contracts/team-memory.ts) and [assembly](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/team-memory/agent-context.ts)
-- [Design and asset contracts](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/contracts/team-design-system.ts) and [routes](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/team-design-system.ts)
-- [Source workspaces](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/source-workspaces.ts) and [work-mode/source workflow](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/docs/mcp-prose.ts)
-- [Visual review](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/visual-review.ts) and [version promotion](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/versions.ts)
 
 ### Source edits
 

@@ -29,4 +29,4 @@ Publish an existing build, confirm the new version is actually live, and return 
 - For a claimed private Space, follow `workflow/publish-receipt` to mint a bounded version preview session with `versions:download` permission. Verify its content and assets before reporting success. Do not recreate a revoked sharing Link.
 
 **MCP helpers:** `publish`, `operation_status`, `show_space_deployments`. Call other API operations as their named MCP tools.
-**Docs:** `publishing`, `workflow/publish-receipt`, `workflow/secret-handling`
+**Docs:** [Publishing a space](https://spacefast.com/docs/publish), [Publish receipt fields](https://spacefast.com/docs/publish#reading-the-receipt), [Secret handling rules](https://spacefast.com/docs/publish#ignored-files)

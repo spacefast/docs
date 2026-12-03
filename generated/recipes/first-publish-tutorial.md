@@ -51,4 +51,4 @@ Build and publish a tiny editable page, then try comments, a local design compar
 - Use Spacefast for practice checklist completion. Report only exercises the user actually requested and effects verified on the same Space. Distinguish local appearance previews from published Versions, observed comments from suggested comments, and inspected access from changed access.
 
 **MCP helpers:** `publish`, `operation_status`, `resume_execution`, `show_space_deployments`, `show_space_comments`, `show_space_share`. Call other API operations as their named MCP tools.
-**Docs:** `recipes/create-and-publish-site`, `publishing`, `versions-and-rollback`, `access-control`
+**Docs:** [Create and publish a polished website](https://spacefast.com/docs/recipes/create-and-publish-site), [Publishing a space](https://spacefast.com/docs/publish), [Versions, promotion, and rollback](https://spacefast.com/docs/versions), [Spacefast Share](https://spacefast.com/docs/share)

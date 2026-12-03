@@ -11,8 +11,8 @@ If a task requires an existing Space and its identity is unclear, call `choose_s
 
 Read the MCP calls and approval policy rules in [Reference](#reference) before a management operation.
 
-1. Resolve the team and Space, then identify the exact complete source revision and matching built preview or version. Read Design system and Source edits in references.md.
-2. Read Team Memories and Skills in references.md. Retrieve current standards, applicable memories, enabled team skills, and assets. Identify a stale `design.md` or preview before judging compliance; do not treat a missing standard as a pass.
+1. Resolve the team and Space, then identify the exact complete source revision and matching built preview or version. Read Design system and Source edits in [Reference](#reference).
+2. Read Team Memories and Skills in [Reference](#reference). Retrieve current standards, applicable memories, enabled team skills, and assets. Identify a stale `design.md` or preview before judging compliance; do not treat a missing standard as a pass.
 3. Inspect affected pages, components, states, assets, and copy at representative desktop and mobile widths. Tie each finding to the saved rule, implementation location, and rendered evidence.
 4. For a request that includes corrections, change authorized source, rebuild, and repeat affected visual checks. For review-only work, report findings without editing.
 5. Report versions, areas checked, fixes and retests, unresolved gaps, and decisions. Verification does not authorize publication.
@@ -114,15 +114,6 @@ On `feature_unavailable`, continue unrelated work. If the user requested a memor
 On team_knowledge_setup_required or team_knowledge_storage_unavailable, explain the required team-context setup or repair; preserve the work already prepared. Do not invent a saved design system.
 
 To verify, list the components and pages affected by the task and inspect the built result at representative desktop and mobile sizes. Check tokens, type, spacing, component rules, editorial conventions, and each required asset against the current saved standards and any design.md handoff. When the task includes corrections, fix actionable deviations, run the project's real build again, and repeat affected checks; for review-only work, report findings without editing. Stop when none remain in scope, or identify the exact missing asset, conflicting standard, or user decision that prevents progress. Report verified areas and unresolved deviations; a successful build alone is not design verification. Publishing follows the user's original deployment intent and the Space's current review mode.
-
-### Source contracts
-
-Code-inspected on lightning-week-design-system at ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a; read the current operation contracts before use.
-
-- [Agent-context contract](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/contracts/team-memory.ts) and [assembly](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/team-memory/agent-context.ts)
-- [Design and asset contracts](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/contracts/team-design-system.ts) and [routes](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/team-design-system.ts)
-- [Source workspaces](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/source-workspaces.ts) and [work-mode/source workflow](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/packages/common/src/docs/mcp-prose.ts)
-- [Visual review](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/visual-review.ts) and [version promotion](https://github.com/spacefast/monorepo/blob/ce84995e4f7a6cd4e0e3e4b9c7d63dd175825b3a/apps/control-plane/src/api-contracts/core/versions.ts)
 
 ### Source edits
 

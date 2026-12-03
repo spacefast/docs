@@ -34,4 +34,4 @@ Create narrowly scoped Grants, People, and Links, then verify a concrete request
 - Test a new Link in the intended signed-out context. Confirm that unrelated resources stay inaccessible.
 
 **MCP helpers:** `resume_execution`. Call other API operations as their named MCP tools.
-**Docs:** `access-control`
+**Docs:** [Spacefast Share](https://spacefast.com/docs/share)

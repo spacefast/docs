@@ -28,4 +28,4 @@ Create a repository-aware GitHub Actions workflow that builds and publishes with
 - Inspect the publish receipt and live URL; a green build step alone is not serving proof.
 
 **MCP helpers:** none. Call other API operations as their named MCP tools.
-**Docs:** `builds`, `publishing`, `workflow/secret-handling`
+**Docs:** [Build from Git](https://spacefast.com/docs/git), [Publishing a space](https://spacefast.com/docs/publish), [Secret handling rules](https://spacefast.com/docs/publish#ignored-files)

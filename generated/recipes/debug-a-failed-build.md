@@ -26,4 +26,4 @@ Use ranked diagnostics and real logs to find why a publish failed or stalled, fi
 - If `publish.result.receipt.claim` is absent, open the affected live path. Verify that the concrete failure does not occur.
 
 **MCP helpers:** `show_space_deployments`, `resume_execution`, `publish`, `operation_status`. Call other API operations as their named MCP tools.
-**Docs:** `troubleshooting`
+**Docs:** [Troubleshooting](https://spacefast.com/docs/troubleshooting)

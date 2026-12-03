@@ -33,4 +33,4 @@ Attach a domain, provide the exact DNS records, and wait for HTTPS serving proof
 - Open the HTTPS URL only after DNS and certificate states are ready. Verify representative content.
 
 **MCP helpers:** `show_space_domains`, `resume_execution`. Call other API operations as their named MCP tools.
-**Docs:** `custom-domains`, `recipes/migrate-dns`
+**Docs:** [Custom domains](https://spacefast.com/docs/domains), [Migrate DNS without avoidable downtime](https://spacefast.com/docs/recipes/migrate-dns)

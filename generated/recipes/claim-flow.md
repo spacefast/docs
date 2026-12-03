@@ -37,4 +37,4 @@ Attach an anonymous space to an account or team before expiry. Keep claim creden
 - When the user next requests a publish, confirm that it succeeds through the saved credential without exposing it.
 
 **MCP helpers:** `publish`, `operation_status`, `resume_execution`. Call other API operations as their named MCP tools.
-**Docs:** `anonymous-publish`, `workflow/continue-after-claim`, `workflow/secret-handling`
+**Docs:** [Anonymous publish and claim](https://spacefast.com/docs/agents/anonymous-and-claim), [Keep publishing after the user claims](https://spacefast.com/docs/agents/anonymous-and-claim#keeping-your-agent-publishing), [Secret handling rules](https://spacefast.com/docs/publish#ignored-files)

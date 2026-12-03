@@ -27,4 +27,4 @@ Add redirect rules to the publish artifact so routing changes are versioned and 
 - If `publish.result.receipt.claim` is absent, verify the final target serves successfully and unrelated assets are not redirected.
 
 **MCP helpers:** `publish`, `operation_status`, `show_space_deployments`. Call other API operations as their named MCP tools.
-**Docs:** `redirects`
+**Docs:** [Redirects](https://spacefast.com/docs/redirects)

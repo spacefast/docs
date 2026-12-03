@@ -36,4 +36,4 @@ Submit a public Space for review, read submission feedback, withdraw an entry, o
 - After withdrawal, query listShowAndTellEntries by entry ID and check that it is hidden. Keep sharing settings separate from inclusion.
 
 **MCP helpers:** `resume_execution`. Call other API operations as their named MCP tools.
-**Docs:** `publishing`
+**Docs:** [Publishing a space](https://spacefast.com/docs/publish)
