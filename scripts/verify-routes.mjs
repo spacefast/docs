@@ -14,6 +14,7 @@ import {
   markdownTwinRules,
 } from "./redirect-rules.mjs";
 import { discoveryFileForUrl } from "./build-llms-index.mjs";
+import { extractRootRelativeHtmlUrls } from "./docs-urls.mjs";
 import { readSidebarRoutes } from "./sidebar-routes.mjs";
 import { websiteDependencies } from "./website-dependencies.mjs";
 
@@ -146,6 +147,10 @@ const representativePages = [
   ["versions/index.html", `${docsRoot}/versions`, "immutable"],
   ["agents/mcp-server/index.html", `${docsRoot}/agents/mcp-server`, "MCP"],
   ["agents/poppy/index.html", `${docsRoot}/agents/poppy`, "Poppy"],
+  ["recipes/index.html", `${docsRoot}/recipes`, "Agent workflow recipes"],
+  ["recipes/first-publish-tutorial/index.html", `${docsRoot}/recipes/first-publish-tutorial`, "Publish your first small Space"],
+  ["skills/index.html", `${docsRoot}/skills`, "Built-in agent skills"],
+  ["skills/spacefast/index.html", `${docsRoot}/skills/spacefast`, "Publish your work"],
   ["api/index.html", `${docsRoot}/api`, "Response envelopes"],
   ["api/versioning/index.html", `${docsRoot}/api/versioning`, "Deprecation"],
   ["api/reference/index.html", `${docsRoot}/api/reference`, "Spacefast API"],
@@ -182,6 +187,10 @@ for (const artifact of [
   "cli.md",
   "cli/reference.md",
   "errors/rate_limited.md",
+  "recipes.md",
+  "recipes/first-publish-tutorial.md",
+  "skills.md",
+  "skills/spacefast.md",
   "llms.txt",
   "llms-full.txt",
   "sitemap.xml",
@@ -583,8 +592,7 @@ for (const redirect of activeCompatibilityRedirects) {
 }
 for (const file of htmlFiles) {
   const html = await readFile(path.join(dist, file), "utf8");
-  for (const match of html.matchAll(/\b(?:action|href|src)=["'](\/[^"']*)["']/giu)) {
-    const url = match[1];
+  for (const url of extractRootRelativeHtmlUrls(html)) {
     if (url.startsWith("//") || websiteDependencies.includes(url)) continue;
     if (url !== deploymentBase && !url.startsWith(`${deploymentBase}/`)) {
       throw new Error(`Built URL misses the ${deploymentBase} base in dist/${file}: ${url}`);

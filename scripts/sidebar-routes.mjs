@@ -8,14 +8,18 @@ const GENERATED_ROUTES = [
   "/connect",
   "/errors",
   "/platforms/api/reference",
+  "/recipes",
   "/setup",
+  "/skills",
 ];
 const GENERATED_DIRECTORIES = new Set([
   "content/(reference)/changelog",
   "content/(reference)/cli/commands",
   "content/(reference)/errors",
   "content/connect",
+  "content/recipes",
   "content/setup",
+  "content/skills",
 ]);
 
 function routeFromContentPath(relativePath) {

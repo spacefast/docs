@@ -13,6 +13,8 @@ export default defineMeta({
     "agents",
     "setup",
     "connect",
+    "recipes",
+    "skills",
     "reference",
     "platforms",
   ],

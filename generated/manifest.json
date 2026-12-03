@@ -1,5 +1,5 @@
 {
-  "contentDigest": "2fda60db98a451c626cad75300734ae93b05d3072b2a9cc388a0af6ddcf0d8b9",
+  "contentDigest": "fdc79cb850419ad75cbbd4b1d3a0854ccaad4c62116a08995ea442ec7726e1fb",
   "counts": {
     "apiOperations": 615,
     "changelogPackages": 28,
@@ -7,8 +7,10 @@
     "connectPages": 11,
     "errorCodes": 1033,
     "partnerOperations": 372,
+    "recipePages": 14,
     "redirects": 3456,
-    "setupPages": 48
+    "setupPages": 48,
+    "skillPages": 11
   },
   "files": [
     {
@@ -5597,6 +5599,86 @@
       "sha256": "5dd17249b2aeda5395f9dde8e6d25814f2f7a417d623ee643ff8f82a3fe4d13e"
     },
     {
+      "bytes": 3067,
+      "path": "recipes/agent-publish.md",
+      "sha256": "a88d8f205b5765ff7faa5a685098d5e759fb93c8caa4a649bd16038c1b657de6"
+    },
+    {
+      "bytes": 6223,
+      "path": "recipes/claim-flow.md",
+      "sha256": "4e7d1fc0fe6d583dc0b42f30b4f9c6b22af7b6daf9949535a735544a97347b86"
+    },
+    {
+      "bytes": 6938,
+      "path": "recipes/create-and-publish-site.md",
+      "sha256": "e9ede657a720fcae7197d76e80faa57338100bfc3a6cee15ffcbf939f6738052"
+    },
+    {
+      "bytes": 5264,
+      "path": "recipes/custom-domain.md",
+      "sha256": "c03ff413b69804a363e61ab1b02d85c3d5f455f0668595a81aa86c2c0dfd9b04"
+    },
+    {
+      "bytes": 2288,
+      "path": "recipes/debug-a-failed-build.md",
+      "sha256": "5db12e3fb368b65ac935dbf341ab005140dc55d781776305ff2529350aa8d200"
+    },
+    {
+      "bytes": 14553,
+      "path": "recipes/first-publish-tutorial.md",
+      "sha256": "bc3d2746a2e5ab3fa4e39e0124fe928ed62d0f4dd32cc2ef551e5fc3a877caa6"
+    },
+    {
+      "bytes": 1639,
+      "path": "recipes/github-deploys.md",
+      "sha256": "26c96017e26def76aaea46688e0c0196ba039ce0e348810035a43216b2a327cc"
+    },
+    {
+      "bytes": 2934,
+      "path": "recipes/index.md",
+      "sha256": "a177a16b6431d0bed11397e16baa57104eed47cccf8944574f95ff619e8e8810"
+    },
+    {
+      "bytes": 5349,
+      "path": "recipes/manage-access.md",
+      "sha256": "eb73f31588891cba98fb55180bb7db64ddb24a85ac75fa13b9c74d08cb5a9c68"
+    },
+    {
+      "bytes": 5356,
+      "path": "recipes/migrate-dns.md",
+      "sha256": "aa65e1f0ebc2a90486fd19209bc316af51506b4170c28801001411d71cfc24b4"
+    },
+    {
+      "bytes": 6771,
+      "path": "recipes/preview-channels.md",
+      "sha256": "ddb379a69e4398ef14a9caf3da93f2194161d97b1cf3b8aaa7aa48e95926ab5e"
+    },
+    {
+      "bytes": 2415,
+      "path": "recipes/redirects.md",
+      "sha256": "3a9fe0032dfb792470c609551097144f0524d051e0e10c71ea746e5969e25902"
+    },
+    {
+      "bytes": 5052,
+      "path": "recipes/rollback-safely.md",
+      "sha256": "eac04730dd0e90118864b199e0adf614d8b69aa2d3dafe50c4da1613c903a911"
+    },
+    {
+      "bytes": 358,
+      "path": "recipes/sections.json",
+      "sha256": "9f99a43796cd660aba8f1f7b5444b12a4caa88e1bee91d350bc895039778f471"
+    },
+    {
+      "bytes": 6574,
+      "path": "recipes/show-and-tell.md",
+      "sha256": "bd54dff8530b9b7defc70f6ece48b12f731637873c03b6b549140e5390bc5fa4"
+    },
+    {
+      "bytes": 10230,
+      "path": "recipes/zero-content.md",
+      "sha256": "4da2333aa8bab1b25d20bf29409d3bcecd2f714540639bb7d3318df7563dfd5e"
+    },
+    {
       "bytes": 536429,
       "path": "redirects.json",
       "sha256": "a1f3f97d69b51ef8deb59a81320b3e3c97863c4a1f80c86241e80ce587969fe6"
@@ -5850,6 +5932,71 @@
       "bytes": 2881,
       "path": "setup/zed.md",
       "sha256": "7a3db7915739c679adc14d486257997490f51d0ac7212d96213ff0a1f5ff9e04"
+    },
+    {
+      "bytes": 28415,
+      "path": "skills/apply-design-system.md",
+      "sha256": "1039dcd5c8d132069ff27f5e2451eec0bd10edbc7d438a3e77793ae43d41fd3a"
+    },
+    {
+      "bytes": 36991,
+      "path": "skills/build-website.md",
+      "sha256": "e2cc1490e6404991aae446d0d427ba687799f815feb52a08e8d650d8dedd04e5"
+    },
+    {
+      "bytes": 16540,
+      "path": "skills/custom-domain.md",
+      "sha256": "b2759a15ce130cf9565a82ca749993bfc7f37cad4c7b989a2e73af092faf28a4"
+    },
+    {
+      "bytes": 50984,
+      "path": "skills/edit-space.md",
+      "sha256": "6266c325920270b5ea4f602989048f1aa982377efc962aa1f805beccea297eec"
+    },
+    {
+      "bytes": 37606,
+      "path": "skills/fix-deployment.md",
+      "sha256": "2f33e37321f2ec6786d5cc763355e6f5aef24a7da5b5a8fba0ce96a8ca9dd6b4"
+    },
+    {
+      "bytes": 18571,
+      "path": "skills/import-design-system.md",
+      "sha256": "7a966a739a29cf33cb4bd328b7c74ea25fddc963bf89a31055e7b8c0e89a1f2b"
+    },
+    {
+      "bytes": 1865,
+      "path": "skills/index.md",
+      "sha256": "9ccf5b8ac48c75c4bf04ee11c1fa0121a1cd6fd391e8fb32dffd2d4ab8a8b5f7"
+    },
+    {
+      "bytes": 285,
+      "path": "skills/sections.json",
+      "sha256": "3fa18ec8980fada815da4579608a1e77f8fc94760faffcc082ad19480feb4725"
+    },
+    {
+      "bytes": 11787,
+      "path": "skills/share-space.md",
+      "sha256": "12a2d244f3359e27fa9e012ec672f41457ca12ca3dfd5ed15c47c7ce93305292"
+    },
+    {
+      "bytes": 12730,
+      "path": "skills/show-and-tell.md",
+      "sha256": "73720a554dac3d43288cd7d6e1305a7ddaf98a3a899054a30991828d58ebf02b"
+    },
+    {
+      "bytes": 37132,
+      "path": "skills/spacefast.md",
+      "sha256": "ef0910bf8f74d865beb607cabe328602e64fed65feca99b9617901a9c1f31ffe"
+    },
+    {
+      "bytes": 28385,
+      "path": "skills/update-design.md",
+      "sha256": "24a64c6b407f49459de20b2f2f899f7803ca23a8ccda36b575799d720947d713"
+    },
+    {
+      "bytes": 27571,
+      "path": "skills/verify-design-system.md",
+      "sha256": "431091d4a09a445e4cb967de50e3a4783589fa933cecea9528ed91ccaa72ce11"
     }
   ],
   "generator": "spacefast-public-docs",

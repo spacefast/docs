@@ -44,7 +44,12 @@ function pageMetadata(path) {
   if (path === "/agents" || path === "/agents/anonymous-and-claim" || path === "/publish") {
     return { kind: "workflow", tier: ESSENTIAL_PATHS.has(path) ? "essential" : "full" };
   }
-  if (path.startsWith("/guides/recipes/")) return { kind: "recipe", tier: "full" };
+  if (path === "/skills" || path.startsWith("/skills/")) {
+    return { kind: "workflow", tier: "full" };
+  }
+  if (path === "/recipes" || path.startsWith("/recipes/") || path.startsWith("/guides/recipes/")) {
+    return { kind: "recipe", tier: "full" };
+  }
   return { kind: "guide", tier: ESSENTIAL_PATHS.has(path) ? "essential" : "full" };
 }
 

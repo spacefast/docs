@@ -13,6 +13,8 @@ const trees = [
   { source: "generated/changelog", target: "content/(reference)/changelog" },
   { source: "generated/setup", target: "content/setup" },
   { source: "generated/connect", target: "content/connect" },
+  { source: "generated/recipes", target: "content/recipes" },
+  { source: "generated/skills", target: "content/skills" },
 ];
 // The Agents tab lists the generated /setup/<agent> pages in the order and
 // groups the exporter writes to generated/setup/sections.json, so this repo
@@ -200,6 +202,25 @@ if (unknownGroups.length > 0) {
   throw new Error(`Add generated setup groups to setupGroups: ${unknownGroups.map(({ group }) => group).join(", ")}`);
 }
 
+const sectionPages = new Map();
+for (const source of ["generated/recipes", "generated/skills"]) {
+  const directory = path.join(root, source);
+  const manifest = JSON.parse(await readFile(path.join(directory, "sections.json"), "utf8"));
+  const files = await readdir(directory, { withFileTypes: true });
+  const pages = new Set(files
+    .filter((file) => file.isFile() && file.name.endsWith(".md") && file.name !== "index.md")
+    .map((file) => file.name.slice(0, -3)));
+  if (
+    manifest?.schemaVersion !== 1 ||
+    !Array.isArray(manifest.pages) ||
+    manifest.pages.length !== pages.size ||
+    !manifest.pages.every((page) => pages.delete(page))
+  ) {
+    throw new Error(`${source}/sections.json must list each generated page exactly once`);
+  }
+  sectionPages.set(source, manifest.pages);
+}
+
 for (const tree of trees) {
   const source = path.join(root, tree.source);
   const target = path.join(root, tree.target);
@@ -259,6 +280,18 @@ for (const tree of trees) {
         title: "Ways to connect",
         collapsed: true,
         pages: ["index", "compare", ...sections.connect.map(({ id }) => id)],
+      })});\n`,
+    );
+  }
+  const pages = sectionPages.get(tree.source);
+  if (pages) {
+    await rm(path.join(target, "sections.json"));
+    await writeFile(
+      path.join(target, "meta.ts"),
+      `import { defineMeta } from "blume";\n\nexport default defineMeta(${JSON.stringify({
+        title: tree.source === "generated/recipes" ? "Agent recipes" : "Skill reference",
+        collapsed: true,
+        pages: ["index", ...pages],
       })});\n`,
     );
   }

@@ -1,6 +1,8 @@
 import { lstat, readdir, readFile, readlink } from "node:fs/promises";
 import { relative, resolve } from "node:path";
 
+import { findPrivateRepositoryLink } from "./private-repository-links.mjs";
+
 const root = resolve(process.cwd());
 const skippedDirectories = new Set([
   ".blume",
@@ -18,6 +20,9 @@ const skippedLockfiles = new Set([
   "yarn.lock",
 ]);
 const privateRepositoryNames = [["mono", "blume"].join("-")];
+const privateRepositoryHashes = new Set([
+  "42f7f38a94b798eb41840223b6c05edb66352fb55f98ec4442e48c46a0d131e4",
+]);
 const internalMarkers = [
   ["internal", "only"].join(" "),
   ["private", "only"].join(" "),
@@ -116,6 +121,9 @@ const scanText = (path, text) => {
       report(path, lineForOffset(text, match.index), rule.name);
     }
   }
+
+  const link = findPrivateRepositoryLink(text, privateRepositoryHashes);
+  if (link !== undefined) report(path, lineForOffset(text, link), "private repository metadata");
 
   const lower = text.toLowerCase();
   for (const name of privateRepositoryNames) {
