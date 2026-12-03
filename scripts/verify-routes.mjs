@@ -14,6 +14,7 @@ import {
   markdownTwinRules,
 } from "./redirect-rules.mjs";
 import { discoveryFileForUrl } from "./build-llms-index.mjs";
+import { extractRootRelativeHtmlUrls } from "./docs-urls.mjs";
 import { readSidebarRoutes } from "./sidebar-routes.mjs";
 import { websiteDependencies } from "./website-dependencies.mjs";
 
@@ -590,12 +591,8 @@ for (const redirect of activeCompatibilityRedirects) {
   }
 }
 for (const file of htmlFiles) {
-  const html = (await readFile(path.join(dist, file), "utf8")).replace(
-    /<(?:pre|code)\b[^>]*>[\s\S]*?<\/(?:pre|code)>/giu,
-    "",
-  );
-  for (const match of html.matchAll(/\b(?:action|href|src)=["'](\/[^"']*)["']/giu)) {
-    const url = match[1];
+  const html = await readFile(path.join(dist, file), "utf8");
+  for (const url of extractRootRelativeHtmlUrls(html)) {
     if (url.startsWith("//") || websiteDependencies.includes(url)) continue;
     if (url !== deploymentBase && !url.startsWith(`${deploymentBase}/`)) {
       throw new Error(`Built URL misses the ${deploymentBase} base in dist/${file}: ${url}`);
