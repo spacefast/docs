@@ -25,10 +25,12 @@ test("extractRootRelativeHtmlUrls ignores escaped examples in code while validat
     `<script src="/docs/app.js">const s = '<a href="/docs/inline-js/">x</a>';</script>`,
     `<!-- <a href="/docs/commented/">hidden</a> -->`,
     `<a data-href="/docs/data-attr/" href="/docs/real/">real</a>`,
+    `<div data-nav-src="/docs/blume-nav/recipes.html"></div>`,
   ].join("\n");
   assert.deepEqual(extractRootRelativeHtmlUrls(html), [
     "/docs/broken-inside-code/",
     "/docs/app.js",
     "/docs/real/",
+    "/docs/blume-nav/recipes.html",
   ]);
 });
