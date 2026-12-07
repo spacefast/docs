@@ -252,6 +252,7 @@ slugify
 snapshotted
 spacefast
 Spacefast's
+Squarespace
 stderr
 stdin
 stdout
@@ -356,6 +357,7 @@ websocket
 websockets
 whoami
 Windsurf's
+Wix
 wordmark
 workspace's
 worktrees
