@@ -1,6 +1,6 @@
 ---
 title: Approvals and Emergency Pause
-description: Govern personal agent approvals, Team Reviews, standing rules, Space Work Mode, and Emergency Pause across teams and Spaces
+description: Govern personal agent approvals, Team Reviews, standing rules, and Emergency Pause across teams and Spaces
 ---
 
 Spacefast routes personal agent prompts, **Team Reviews** (grant approvals, tag revisions, connector serving requests, and parked connector calls), approval policies, and **Emergency Pause** through **Approvals** (`/approvals`).
@@ -42,9 +42,9 @@ Saving other approval categories preserves an active Emergency Pause so routine 
 
 For a full account-wide stop that revokes every credential acting as you (and cancels unredeemed handoff links) while leaving team-owned automation intact, use **Account settings → Connected apps → Stop All Agent Access**.
 
-## Work Mode and session approval rules
+## Code & deploy policy and session approval rules
 
-- **Space Work Mode:** Read or update your code-review work mode for a Space with [`getSpaceWorkMode`](/api/reference/spaces/getspaceworkmode) and [`setSpaceWorkMode`](/api/reference/spaces/setspaceworkmode) (`GET / PUT /v1/spaces/{spaceId}/work-mode`). Writes accept an optional `If-Match` header with `ETag` concurrency checks and return HTTP `412` ([`approval_policy_changed`](/errors/approval_policy_changed)) if settings changed after you read them.
+- **Code & deploy policy:** Source edits, builds, and deployments follow the Space's unified approval policy (`code_and_deploy`). Read it with [`getApprovalPolicy`](/api/reference/agent/getapprovalpolicy) (`GET /v1/approvals/policy`) and configure it per Space via [`setSpaceApprovalPolicy`](/api/reference/spaces/setspaceapprovalpolicy) or personal standing rules via [`createApprovalRule`](/api/reference/agent/createapprovalrule). The legacy `GET / PUT /v1/spaces/{spaceId}/work-mode` endpoints (`getSpaceWorkMode` / `setSpaceWorkMode`) are deprecated and no longer listed in MCP.
 - **Session approval rules:** Hosted MCP can remember approved safe calls for the current session so you do not re-approve identical actions. Sibling sessions sharing one OAuth grant keep separate rules, and ineligible actions fall back to a one-time approval.
 
 ## CLI, API, and SDK

@@ -47,7 +47,7 @@ The following Zero app-user operations carry a deprecation marker. The public co
 
 Log `Deprecation` (a structured date written as `@<unix-seconds>`), `Sunset` (an HTTP date when scheduled), and the `Link` with `rel="deprecation"`. In automated checks, `sf api --include` prints these headers to stderr. See [versioning and deprecations](/api/versioning).
 
-For approval policy or Work Mode writes that accept `If-Match`, reuse the latest strong `ETag`. For human decisions, prefer `PATCH /v1/approvals/{approvalId}` over the compatibility approve and deny endpoints. On `412`, read the current settings before applying your edit again. On `approval_policy_blocked`, simulate the action through `POST /v1/approvals/policy/simulate` to identify the rule or pause. See [Approvals](/approvals).
+For team and Space approval policy writes (`PUT /v1/teams/{teamId}/approvals/policy`, `PUT /v1/spaces/{spaceId}/approvals/policy`), pass the `revision` from the corresponding `GET` response as `expectedRevision`; a stale write returns `409` (`approval_policy_changed`). Legacy Work Mode writes (`PUT /v1/spaces/{spaceId}/work-mode`) accept `If-Match` with a strong `ETag` and return `412`, but `getSpaceWorkMode` and `setSpaceWorkMode` are deprecated and no longer listed in MCP—prefer `getApprovalPolicy`, `PUT /v1/spaces/{spaceId}/approvals/policy`, and `POST /v1/approvals/rules`. For human decisions, prefer `PATCH /v1/approvals/{approvalId}` over the compatibility approve and deny endpoints. On `409` or `412`, read the current settings before applying your edit again. On `approval_policy_blocked`, simulate the action through `POST /v1/approvals/policy/simulate` to identify the rule or pause. See [Approvals](/approvals).
 
 ### Update request and response handling
 

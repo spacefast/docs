@@ -130,11 +130,11 @@ What changes:
 
 One thing blocks a rename. While `name` is set in your project configuration (`spacefast.config.ts` or `sf.jsonc`), the API refuses to rename the Space, because the next publish would set the old name again. Remove the key or rename it in the file. See [Config file](/config-file).
 
-## Labels, runtime apply, and work mode
+## Labels, runtime apply, and approval policy
 
 - **Labels**: Group Spaces under your team's shared labels with [`addSpaceLabel`](/api/reference/spaces/addspacelabel) (`PUT /v1/spaces/{spaceId}/labels/{labelId}`) and [`removeSpaceLabel`](/api/reference/spaces/removespacelabel). Create and edit labels at the team level; see [Teams and members](/teams#organize-spaces-with-labels).
 - **Apply saved changes**: Push saved Space settings onto the live runtime without running a full publish using [`sf apply`](/cli/reference/apply#sf-apply) (or [`applySpaceRuntimeChanges`](/api/reference/spaces/applyspaceruntimechanges)). Check whether changes are `pending`, `applying`, `live`, or `failed` with [`getSpaceApplyState`](/api/reference/spaces/getspaceapplystate).
-- **Work mode**: Each user has a saved editing mode per Space (`vibe` or `code`, defaulting to `vibe` when unset). Read or update it with [`getSpaceWorkMode`](/api/reference/spaces/getspaceworkmode) and [`setSpaceWorkMode`](/api/reference/spaces/setspaceworkmode) (passing `expectedRevision`).
+- **Approval policy**: Source edits, builds, and deployments follow the Space's unified approval policy (`code_and_deploy`). Read the effective policy with [`getApprovalPolicy`](/api/reference/agent/getapprovalpolicy) or manage Space rules in [Approvals and Emergency Pause](/approvals).
 
 ## Show & Tell
 
