@@ -106,7 +106,7 @@
     {
       "bytes": 99050,
       "path": "changelog/packages/spacefast.md",
-      "sha256": "ea895ee8d99c3933c071265d0aa1aaf9df3de898ed84e543a715a8b4684ccc48"
+      "sha256": "4bf9a79925e1fe7c59fcf21542c47346d90194bd84a1039a6797ae0a76462296"
     },
     {
       "bytes": 3720,
@@ -346,7 +346,7 @@
     {
       "bytes": 106147,
       "path": "changelog/v0-9-0.md",
-      "sha256": "5043e72f5bcdf1c259617a0f3809c0f8b24d7629dd63513f66f088ba8c70a1a1"
+      "sha256": "326087d0bdba036cb9ce254002ef33db8f0a5da1a808a11e5b7ad50862d81172"
     },
     {
       "bytes": 634838,
