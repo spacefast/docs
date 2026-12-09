@@ -66,12 +66,12 @@ Only risky operations prompt: publishing over a live Space, deploying, rolling a
 
 ### Approval inbox, Team Reviews, session rules, and Emergency Pause
 
-Spacefast routes personal approval prompts, **Team Reviews** (grant approvals, tag revisions, connector serving requests, and parked connector calls), approval policies, Work Mode, and **Emergency Pause** through one approval system. See [Approvals and Emergency Pause](/approvals) for every policy scope, dry-run simulation (`POST /v1/approvals/policy/simulate`), and Pause endpoint:
+Spacefast routes personal approval prompts, **Team Reviews** (grant approvals, tag revisions, connector serving requests, and parked connector calls), approval policies, and **Emergency Pause** through one approval system. See [Approvals and Emergency Pause](/approvals) for every policy scope, dry-run simulation (`POST /v1/approvals/policy/simulate`), and Pause endpoint:
 
 - **Team Reviews:** Team owners and admins review team-scoped actions in the same inbox. Access checks scope visible rows and personal rules to the teams and Spaces you administer.
 - **Session approval rules:** Hosted MCP can remember approved safe calls for the current session so you do not re-approve identical actions. Sibling sessions sharing a grant keep separate rules, and ineligible actions fall back to a one-time approval.
 - **Emergency Pause:** A field-level pause stops agent mutations (such as Space writes and join-link creation) while keeping human dashboard work and read-only calls running. Saving other approval categories preserves Pause.
-- **Work Mode concurrency:** Updating Work Mode (`PUT /v1/spaces/{spaceId}/work-mode`) accepts an optional `If-Match` header with `ETag` concurrency checks and returns HTTP `412` if the policy changed since you read it.
+- **Policy concurrency:** Approval policy writes that accept `If-Match` support `ETag` concurrency checks and return HTTP `412` if the policy changed since you read it.
 
 Ask for one of those risky actions to see the approval flow end to end.
 
