@@ -129,7 +129,7 @@ Spacefast injects your Space's variables and platform bindings onto `env`:
 | `env.CONNECTORS` | Calls declared [Connector roles](/connectors#call-from-workers) (`env.CONNECTORS.<role>.<tool>(args)` or `env.CONNECTORS.call(role, tool, args)`) |
 
 :::note[`env.DB` works only on the live version]
-In a preview version every `env.DB` call, reads included, fails with `relay_forbidden`, so a preview never touches live data. Test database code on the live version (`sf promote <version>`), and handle that error in code that also runs in previews. To try data changes on previews, build on [SpacePress](/build): each SpacePress preview gets its own database.
+In a preview version every `env.DB` call, reads included, fails with `relay_forbidden`, so a preview never touches the live database. Test database code on the live version (`sf promote <version>`), and handle that error in code that also runs in previews. To try data changes on previews, build on [SpacePress](/build): each SpacePress preview gets its own database.
 :::
 
 Spacefast withholds these variable names from `env` rather than blanking them, so your code reads them as absent:
