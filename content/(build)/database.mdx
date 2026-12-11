@@ -13,7 +13,7 @@ A Space receives a dedicated MySQL database automatically once provisioned, with
 - **Workers:** Every [Worker](/functions) receives `env.DB`, a D1-shaped SQL binding backed by your Space's MySQL through a broker, so no credentials or DSN ever enter your bundle.
 - **Any provisioned Space:** `sf db tables`, `sf db rows`, and `sf db console` work against the Space's database on any runtime.
 - **SpacePress preview databases:** Each SpacePress preview version runs against its own SQLite database, so preview writes never touch live MySQL data.
-- **Worker previews get no database:** Only the live version reaches `env.DB`. In a preview version every `env.DB` call, reads included, fails with [`relay_forbidden`](/errors/relay_forbidden).
+- **Worker previews get no database:** Only the live version reaches `env.DB`. In a preview version every `env.DB` call, reads included, fails with `relay_forbidden`.
 
 :::caution[There is no external connection string]
 No route, flag, or dashboard field returns a database DSN. Your code reaches MySQL through SpacePress's ORM (`spacepress/server/db` and `db`) or `env.DB`. For direct SQL queries, open the single-use SQL console below.
