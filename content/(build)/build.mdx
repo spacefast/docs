@@ -34,7 +34,7 @@ export default defineConfig({
 });
 ```
 
-Every capability publishes and rolls back with your Space's versions. Preview channels run against an isolated SQLite database per version so preview edits never touch live MySQL data.
+Every capability publishes and rolls back with your Space's versions. Each SpacePress preview version runs against its own SQLite database, so preview edits never touch live MySQL data. Worker previews get no database: only the live version reaches `env.DB`.
 
 ## SpacePress is managed on Spacefast
 

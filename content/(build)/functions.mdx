@@ -123,10 +123,14 @@ Spacefast injects your Space's variables and platform bindings onto `env`:
 | Binding | What it does |
 | --- | --- |
 | `env.<VAR>` | Space and team [Environment variables](/environment-variables) |
-| `env.DB` | D1-shaped SQL binding (`env.DB.prepare(sql).bind(...).all()`) to your Space's [Database](/database) through a broker, with no connection string in the bundle |
+| `env.DB` | D1-shaped SQL binding (`env.DB.prepare(sql).bind(...).all()`) to your Space's [Database](/database) through a broker, with no connection string in the bundle; live version only |
 | `env.SPACE` | Calls your Space's [Collections](/collections) and [Actions](/actions) (`env.SPACE.collection(name)`, `env.SPACE.action(name, input)`, `env.SPACE.query(path, params)`, `env.SPACE.fetch(path, init)`), typed by generated `worker.d.ts`, forwarding the visitor's session cookie (`env.SPACEPRESS` and `env.APP` remain available as aliases) |
 | `env.STORAGE` | Reads and writes runtime [Object storage](/object-storage) (`.upload(file, { public })`, `.get(id)`, `.delete(id)`) |
 | `env.CONNECTORS` | Calls declared [Connector roles](/connectors#call-from-workers) (`env.CONNECTORS.<role>.<tool>(args)` or `env.CONNECTORS.call(role, tool, args)`) |
+
+:::note[`env.DB` works only on the live version]
+In a preview version every `env.DB` call, reads included, fails with [`relay_forbidden`](/errors/relay_forbidden), so a preview never touches live data. Test database code on the live version (`sf promote <version>`), and handle that error in code that also runs in previews. To try data changes on previews, build on [SpacePress](/build): each SpacePress preview gets its own database.
+:::
 
 Spacefast withholds these variable names from `env` rather than blanking them, so your code reads them as absent:
 
