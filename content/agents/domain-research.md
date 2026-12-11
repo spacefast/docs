@@ -9,13 +9,13 @@ Domain research over the REST API needs no account, API key, or sign-in. Spacefa
 
 ## Workflow overview
 
-- **Research, don't brainstorm alone.** Come up with names, then check every one you recommend. Spacefast's search can generate names too.
+- **Let Spacefast generate the names.** Send the person's brief to [search](#find-names-from-a-description) instead of inventing names yourself. Search writes names, checks them, and replaces the ones that are taken. Bring your own ideas only as feedback or extra candidates, and check them like any other name.
 - **Run the requests yourself.** Use the best tool you have, from the [list below](#choose-an-interface). Ask the person to run a command only when you can't.
 - **Check with the live check.** Generated search suggestions use older zone data. Before you call a name available, check it live.
 - **Show results, not JSON.** Give each name with its availability, first-year price, renewal estimate, currency, premium status, and whether Spacefast can sell it. Never turn an API URL into a button, a "check price" link, or a purchase link.
 - **Lead with names people can buy.** Put verified, available, purchasable names first. Mark any name you didn't check as unverified.
 - **Never make anything up.** No invented availability, prices, responses, or tool calls. A failed request tells you nothing about the name.
-- **Keep the brief.** Carry the person's extensions, budget, language, style, and purpose into every follow-up search. If they name no extension, start with `.com` and say so.
+- **Keep the brief.** Carry the person's extensions, budget, language, style, and purpose into every follow-up search. If they name no extension, start with `.com` and say so. Spacefast doesn't sell every extension, and some country extensions can't be checked at all. Check one name first before you build a list around a country or city extension.
 - **Say what you couldn't do.** If you can't reach the API, say so in one line and give the best fallback. One link to a Spacefast page is a fine fallback; an API URL isn't.
 - **Never buy without a yes.** Checking a name isn't buying it. Registration and payment need the person's explicit approval of the names and the total.
 
@@ -43,8 +43,8 @@ Use the first option that works where you run. If it fails, drop to the next.
 2. **Spacefast MCP without Apps.** Call the operation tools and write the results into your reply. They take the same fields as the HTTP requests below, with a request body under `body`: [`searchDomains`](/api/reference/domains/searchdomains) with `{ "body": { "message": "..." } }`, [`checkDomainAvailabilityBatch`](/api/reference/domains/checkdomainavailabilitybatch) with `{ "body": { "mode": "live", "names": ["..."] } }`, and [`getDomainAvailability`](/api/reference/domains/getdomainavailability) with `{ "name": "example.com" }`.
 3. **HTTP requests.** Call the REST API below and parse the JSON.
 4. **A terminal with network access.** Use `curl`, or [`sf domains search`](/cli/reference/domains#sf-domains-search-query) from the CLI.
-5. **Web fetch only.** Write the names yourself, then fetch `GET https://api.spacefast.com/v1/domains/research/availability?name=example.com` once for each. It's a plain `GET` with a JSON answer, no account needed. Search and refine need `POST`, so they're out of reach here. If your tool refuses to open a URL you built, say so instead of offering the URL as a link.
-6. **No network.** Say that you can't check live availability. Offer your ideas as unverified, and give the person `https://my.spacefast.com/domains/search?q=` followed by their brief, URL-encoded. Searching there needs no account.
+5. **Web fetch only.** Search and refine need `POST`, so you can't generate names here. Send the person to `https://my.spacefast.com/domains/search` to describe their project; it writes and checks names with no account. You can still check names the person already has: fetch `GET https://api.spacefast.com/v1/domains/research/availability?name=example.com` once for each. Many chat tools only open URLs that already appear in the conversation or in a page they read, and refuse URLs you build. If yours refuses, say so in one line and stop. Don't turn the URL into a link or a button: it opens raw JSON.
+6. **No network.** Say that you can't check live availability or run search, and send the person to `https://my.spacefast.com/domains/search`. Don't offer names of your own as if Spacefast had checked them.
 
 ## Find names from a description
 
@@ -86,7 +86,7 @@ A search takes about 15 to 20 seconds. The answer holds a `session`, the `sugges
 
 If `complete` is `false`, read `problems`. A [`domain_lookup_rate_limited`](/errors/domain_lookup_rate_limited) problem means search was busy, not that a name is taken. Wait `data.problems[].retryAfterSeconds`, then send `{ "session": data.session }` with no new message to finish the same search.
 
-You can also write names yourself and skip search. Either way, the live check decides.
+If the person brings names of their own, check those live too. Don't replace search with your own list: search knows what's taken and what Spacefast sells.
 
 ## Check one name
 
@@ -228,6 +228,7 @@ Add your own reasoning around the facts: why a name fits, how it reads aloud, wh
 | `available_elsewhere` | It's free, but Spacefast can't sell it. Say so. It can still be connected later if `connectable` is `true` |
 | `available: true` but `purchasable: false` | Often a premium name. Don't offer it for sale |
 | `price` is `null` | Don't guess a price. Say it's unknown |
+| `unknown` with `available: null` and `supportedForPurchase: false` | Spacefast doesn't sell this extension and can't check it. Don't retry. Say so, and suggest an extension Spacefast sells |
 | `unknown` with `available: null`, or a timeout | The check didn't finish. Retry it once on its own. Never report the name as taken |
 | `unknown` with `available: true` | Free, but Spacefast can't sell it. Don't retry; say it isn't for sale here |
 | HTTP 429 with [`domain_lookup_rate_limited`](/errors/domain_lookup_rate_limited) | Wait for `Retry-After` or `retryAfterSeconds`, then retry. Send fewer names at once |
