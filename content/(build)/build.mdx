@@ -34,7 +34,7 @@ export default defineConfig({
 });
 ```
 
-Every capability publishes and rolls back with your Space's versions. Preview channels run against an isolated SQLite database per version so preview edits never touch live MySQL data.
+Every capability publishes and rolls back with your Space's versions. Each SpacePress preview version runs against its own SQLite database, so preview edits never touch live MySQL data. Worker previews get no database: only the live version reaches `env.DB`.
 
 ## SpacePress is managed on Spacefast
 
@@ -88,7 +88,7 @@ Follow [Build your first full-stack Space](/guides#build-your-first-full-stack-s
 - [`sf init`](/cli/reference/init#sf-init-name) scaffolds a SpacePress `app` project by default (`spacefast.config.ts`, a `notes` collection, `sp/actions.ts`, and `sp/app/page.tsx`), or pass `--template static`, `next`, or `astro`. See [Starters and templates](/guides/starters).
 - [`sf add`](/cli/reference/add#sf-add-recipe-directory) writes plain source files you own and edit directly: `form` (contact table, mutation, and form), `shop` (native WooCommerce store, checkout block, and synced products), `auth` (Sign in with Spacefast and `/account`), or `ai-route` (streaming `functions/api/chat.ts` route).
 - [`sf check`](/cli/reference/check#sf-check-dir) validates `spacefast.config.ts` (or `sf.jsonc`), SpacePress schemas and handlers, routing rules, Worker routes, and scans publishable files for secrets in one offline pass.
-- [`sf dev`](/cli/reference/dev#sf-dev) starts your frontend framework dev server and runs `functions/` Workers locally. To test full SpacePress rendering and database writes without touching live MySQL data, publish to a [preview channel](/channels) (each preview version gets its own isolated SQLite database).
+- [`sf dev`](/cli/reference/dev#sf-dev) starts your frontend framework dev server and runs `functions/` Workers locally. To test full SpacePress rendering and database writes without touching live MySQL data, publish to a [preview channel](/channels) (each SpacePress preview version gets its own SQLite database; Worker `env.DB` calls fail in previews).
 - Moving an older Zero 0.8 or `zero.config.ts` Space? See [Migrating from Zero 0.8](/guides/zero-migration).
 
 ## CLI, API, MCP, and SDK
