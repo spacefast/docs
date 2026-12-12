@@ -45,7 +45,9 @@ The recipe imports `store`, `product`, `productCategory`, `productTag`, and `ord
 
 ## Show the cart count in React
 
-When you export `store()`, `spacepress build` generates `commerce.ts`, `cart-store.ts`, and `cart-react.ts` in `sp/_generated/client/`. In a React frontend, create the hooks once so the header and cart use the same store. This example assumes the component file sits next to the `sp/` directory.
+Skip this step if you use the starter storefront. For a custom React frontend, [generate the cart client locally](https://spacepress.dev/docs/integrations/woocommerce/) with the SpacePress compiler. When your project exports `store()`, the compiler writes `commerce.ts`, `cart-store.ts`, and `cart-react.ts` to `sp/_generated/client/`. Check for those files before importing the hooks. `sf check` validates the project without creating them.
+
+Place `CartSummary.tsx` next to the `sp/` directory. Create the hooks once so the header and cart use the same store.
 
 ```tsx CartSummary.tsx
 import * as React from "react";
