@@ -83,7 +83,6 @@ Building a product for other teams? [Create a customer Space in a test tenant](/
 
 Check [your team's access](/labs) for each private beta before you start.
 
-- [Test a digital download](/guides/test-checkout) with Spacefast Commerce.
 - [Package a desktop app](/guides/desktop-app) for Mac, Windows, or Linux.
 - [Open a mobile app](/guides/mobile-app) on an iPhone or Android phone with Expo Go.
 

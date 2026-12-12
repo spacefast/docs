@@ -26,7 +26,7 @@ Turn on preset practices such as SEO, accessibility, and spam protection for you
 
 Store colors, typography, layout, voice, and brand files so every Space matches your brand.
 
-Every feature currently available through [**Team settings → Labs**](https://my.spacefast.com/?to=/:team/settings/labs):
+Check [**Team settings → Labs**](https://my.spacefast.com/?to=/:team/settings/labs) for the features available to your team.
 
 | Feature | Feature key | Stage | How to join | Notes |
 | --- | --- | --- | --- | --- |
@@ -35,7 +35,6 @@ Every feature currently available through [**Team settings → Labs**](https://m
 | [Design System](/design-system) | `agents.design_system` | Private Beta | Join the waitlist | Brand colors, typography, voice, and assets |
 | [Spacefast Stats](/stats) | `analytics.hud` | Private Beta | Join the waitlist | Live visitor insights (**Now** and **Trends**) and the on-Space Stats drawer |
 | [SpacePress](/spacepress) | `spacepress` | Private Beta | Join the waitlist | TypeScript framework for apps on managed WordPress |
-| [Commerce](/guides/test-checkout) | `sell` | Private Beta | Join the waitlist | Sell digital downloads and physical products through Stripe Connect |
 | [Desktop Apps](/guides/desktop-app) | `desktop.apps` | Private Beta | Join the waitlist | Package Spaces as macOS, Windows, and Linux apps (requires SpacePress) |
 | [Mobile Apps](/guides/mobile-app) | `mobile.apps` | Private Beta | Join the waitlist | Package Spaces for iPhone and Android via Expo Go (requires SpacePress) |
 
