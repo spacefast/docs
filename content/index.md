@@ -73,7 +73,7 @@ Keep your home page as HTML. Add a workshop list an editor can change, let stude
 | Task | Where to go |
 | --- | --- |
 | Publish and review | [Previews](/channels), [feedback](/comments), [versions and rollback](/versions), [client handoff](/guides/client-handoff) |
-| Write and edit | [Pages](/pages), [collections](/collections), [editor](/editor), [WordPress](/wordpress), [stores](/woocommerce) |
+| Write and edit | [Pages](/pages), [collections](/collections), [editor](/editor), [WordPress](/wordpress) |
 | Build an app | [Forms](/forms), [actions](/actions), [accounts](/users), [database](/database), [uploads](/object-storage), [email](/email) |
 | Connect services | [Workers](/functions), [connectors](/connectors), [webhooks](/webhooks), [scheduled tasks](/crons) |
 | Run a Space | [Domains](/domains), [traffic rules](/traffic-rules), [analytics](/stats), [logs](/logs), [recovery](/exports) |

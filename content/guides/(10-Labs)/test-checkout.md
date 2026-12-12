@@ -8,7 +8,7 @@ sidebar:
 
 Sell a lighting worksheet from one HTML page. The buyer selects a product by key. Your published catalog supplies the price, currency, and file.
 
-**Private beta.** Check **Commerce** in [Labs](/labs) for the team that owns the test Space. This guide uses Spacefast Commerce. If you already manage products in WordPress, follow the [WooCommerce guide](/guides/start-a-shop).
+**Private beta.** Check **Commerce** in [Labs](/labs) for the team that owns the test Space. This guide uses Spacefast Commerce.
 
 ## Choose the test you need
 

@@ -25,7 +25,6 @@ SpacePress is in [private beta](/labs). Check access before publishing a templat
 | --- | --- | --- |
 | `static` | Only `spacefast.config.ts` | Add `index.html` or use the files you have. |
 | `app` | Both config files, a collection, `sp/actions.ts`, and `sp/app/page.tsx` | [Build a task list](/guides/recipes/spacepress-app). |
-| `shop` | A product, listing and detail pages, and checkout | [Set up a shop](/guides/start-a-shop). |
 | `next` | Next.js and SpacePress side by side | Run `npm install` and `sf dev`. |
 | `astro` | Astro and SpacePress side by side | Run `npm install` and `sf dev`. |
 
@@ -41,7 +40,7 @@ sf init my-space --dry-run --json
 
 | Flag | What it does |
 | --- | --- |
-| `--template=<option>` | Choose `app`, `static`, `next`, `astro`, or `shop` |
+| `--template=<option>` | Set the starting template, for example `static` or `app` |
 | `--space=<space>` | Link the directory to an existing Space in `.spacefast/space.json`. Works only with `--template static`; passing `--space` without `--template` selects `static` |
 | `-T`, `--team=<team>` | Team context when resolving `--space` |
 | `--dry-run` | Print the target directory, template, and file list without writing |
@@ -67,7 +66,7 @@ Pass a second argument to target another directory, or omit it to write into the
 | Recipe | Files written | What it gives you |
 | --- | --- | --- |
 | `form` | `sp/contact.ts`, `sp/app/contact/page.tsx` | A contact form at `/contact` backed by a `contactMessages` table, a rate-limited server mutation (`5/min`), and transactional email via `mail.send()`. [Set the recipient and verify your sending domain](/guides/contact-form) |
-| `shop` | `sp/shop.ts`, `sp/app/shop/[...path]/page.tsx`, `sp/app/products/[slug]/page.tsx`, `sp/app/checkout/page.md`, `content/products/ceramic-mug.md`, `content/product-categories/home.md` | A native WooCommerce `store()` with products, categories, shipping zones, orders, and a `/checkout` block page. Update currency, country, and shipping in `sp/shop.ts` before publishing |
+| `shop` | `sp/shop.ts`, `sp/app/checkout/page.md`, `content/products/ceramic-mug.md`, `content/product-categories/home.md` | A native WooCommerce `store()` with products, categories, shipping zones, orders, and a `/checkout` block page. Update currency, country, and shipping in `sp/shop.ts` before publishing |
 | `auth` | `sp/app/login.tsx`, `sp/app/account/page.tsx` | A sign-in page using [Sign in with Spacefast](/users) alongside WordPress `<LoginForm />`, plus a protected `/account` page that redirects signed-out visitors |
 | `ai-route` | `functions/api/chat.ts` | A streaming `POST /api/chat` [Worker](/functions) route using the AI SDK (`ai` and `@ai-sdk/openai`) |
 

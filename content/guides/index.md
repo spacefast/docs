@@ -52,7 +52,6 @@ Publishing the SpacePress projects below requires [private beta access](/labs). 
 | [Collect contact requests](/guides/contact-form) | Save the message before adding email delivery. |
 | [Build a personal task list](/guides/recipes/spacepress-app) | Verify that two users see different records. |
 | [Build a workshop booking site](/guides/workshop-booking) | Let editors manage the schedule and staff check reservations. |
-| [Start a WooCommerce shop](/guides/start-a-shop) | Check the product and checkout pages before taking payments. |
 
 ## Add a feature to an existing app
 

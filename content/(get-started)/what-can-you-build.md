@@ -1,6 +1,6 @@
 ---
 title: What can you build?
-description: See how one Space can grow into a publication, shop, or booking app.
+description: See how one Space can grow into a publication or booking app.
 sidebar:
   order: 1.5
 ---
@@ -23,7 +23,6 @@ These projects can stay static. Spacefast handles [access](/share), [HTTPS](/dom
 | --- | --- | --- |
 | School journal | [Posts and an editor](/guides/recipes/spacepress-blog) | [Scheduled updates](/drafts), [feeds and search](/search-and-feeds) |
 | Workshop directory | [Collections and fields](/collections) | [A page per workshop](/pages) and [interactive filters](/interactive-components) |
-| Online shop | [A WooCommerce storefront](/woocommerce) | Product pages, shipping rules, and checkout |
 
 Already publish in WordPress? [Keep that editor and build a separate frontend](/guides/wordpress).
 

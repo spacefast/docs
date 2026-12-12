@@ -51,7 +51,7 @@ Spacefast manages WordPress core, the runtime, and its built-in capabilities. [C
 
 ## Capabilities
 
-- [Build pages](/pages), [edit content](/editor), or [run a store](/woocommerce).
+- [Build pages](/pages) or [edit content](/editor).
 - [Handle form submissions](/forms), [send email](/email), and [schedule work](/crons).
 - [Choose storage](/database), [accept uploads](/object-storage), or [connect an external service](/connectors).
 - [Preview a version](/channels), [collect feedback](/comments), and [roll back a release](/versions). Rolling back code does not restore database rows.

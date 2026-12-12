@@ -10,7 +10,7 @@ Choose where editors will work. If they already publish on another WordPress sit
 
 > **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
 
-Spacefast maintains WordPress core, the block editor, custom fields, background jobs, redirects, and [WooCommerce](/woocommerce) when enabled. The managed runtime excludes arbitrary PHP, uploaded themes, third-party plugin installation, file editing in `wp-admin`, and SSH. [Compare WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast) before moving an existing site.
+Spacefast maintains WordPress core, the block editor, custom fields, background jobs, and redirects. The managed runtime excludes arbitrary PHP, uploaded themes, third-party plugin installation, file editing in `wp-admin`, and SSH. [Compare WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast) before moving an existing site.
 
 ## Open SpacePress Admin and one-use sign-in links
 

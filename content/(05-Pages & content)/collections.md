@@ -141,7 +141,14 @@ Use [pages and layouts](/pages) for server-rendered HTML. Add [interactive compo
 
 ## Native WooCommerce stores (`sf add shop`)
 
-[Build a WooCommerce store](/woocommerce) with product pages, a cart, and checkout.
+Add a full WooCommerce store to any Space with `sf add shop`. It scaffolds `sp/shop.ts`, a native WooCommerce checkout block at `sp/app/checkout/page.md`, and sample Markdown product and category files you own and edit:
+
+```bash
+sf add shop --dry-run
+sf add shop
+```
+
+`sp/shop.ts` declares `store()` (currency, country, sell-to regions, shipping zones, and payment methods) alongside `product()`, `productCategory()`, `productTag()`, and `order()`. When a project exports `store()`, the build generates `commerce.ts`, `cart-store.ts`, and `cart-react.ts` in `sp/_generated/client/` with `createCartHooks(React)` (`useCart()` and `useCartCount()`, optimistic quantity updates, and automatic rollback on failure).
 
 ## How content is stored across live and preview
 
