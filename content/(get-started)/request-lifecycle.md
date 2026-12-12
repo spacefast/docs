@@ -17,11 +17,11 @@ Stages run in this order. Each branch shows the next stage or the response that 
    - Miss or bypassed: Redirects, rewrites, and proxies
 4. **[Redirects, rewrites, and proxies](#redirects-rewrites-and-proxies)**
    - Redirect (`301`/`302`/`303`/`307`/`308`): Apply response headers
-   - Proxy (`200` to external URL): Fetch upstream origin → Apply response headers
-   - Rewrite or no match: Access control
+   - A proxy (`200` to an external URL), a local rewrite or a request with no matching rule continues to access control.
 5. **[Access control](#access-control)** (protected Spaces)
    - Denied: Return sign-in or 403
-   - Public or admitted: Static file match
+   - For an allowed proxy request, fetch the upstream response and apply response headers.
+   - Other allowed requests continue to the static file check.
 6. **[Static file match](#static-file-match)**
    - Matched `GET`/`HEAD`: Apply response headers
    - Miss or worker-first route: Worker or app handler
@@ -42,7 +42,7 @@ Example requests traced through those stages:
 | Static file | `GET /about` | DNS and hostname resolution → Traffic rules → Edge cache → Redirects, rewrites, and proxies → Access control → Static file match → Apply response headers → Return response | `200` Published file | A cache miss on a public Space, with no routing rule in the way. The published file answers, and header rules apply on the way out. |
 | Worker | `GET /hello` | DNS and hostname resolution → Traffic rules → Edge cache → Redirects, rewrites, and proxies → Access control → Static file match → Worker or app handler → Apply response headers → Return response | `200` Worker response | No published file matches the path, so Spacefast dispatches the request to the Space's Worker. |
 | Redirect | `GET /blog` | DNS and hostname resolution → Traffic rules → Edge cache → Redirects, rewrites, and proxies → Apply response headers → Return response | `301` Redirect | The first matching rule is a redirect. Redirects answer without checking the static file table. |
-| Proxy | `GET /api/orders` | DNS and hostname resolution → Traffic rules → Edge cache → Redirects, rewrites, and proxies → Fetch upstream origin → Apply response headers → Return response | `200` Upstream response | The first matching rule rewrites to an absolute URL. Spacefast fetches the upstream origin and relays its response. |
+| Proxy | `GET /api/orders` | DNS and hostname resolution → Traffic rules → Edge cache → Redirects, rewrites, and proxies → Access control → Fetch upstream origin → Apply response headers → Return response | `200` Upstream response | The rule points to an external URL. Spacefast checks access to `/api/orders` before contacting the upstream server. |
 | Protected | `GET /reports` | DNS and hostname resolution → Traffic rules → Edge cache → Redirects, rewrites, and proxies → Access control → Return sign-in or 403 | `403` Access page | A protected Space and a visitor without a grant. Protected Spaces skip the shared cache, and the access check answers before any file or handler runs. |
 | Firewall block | `GET /wp-login.php` | DNS and hostname resolution → Traffic rules → Return block or challenge | `403` Blocked at the edge | A firewall rule with the `block` action matches. The edge answers before the request reaches the Space. |
 | 404 / SPA | `GET /missing` | DNS and hostname resolution → Traffic rules → Edge cache → Redirects, rewrites, and proxies → Access control → Static file match → Worker or app handler → 405, SPA fallback, or 404 → Apply response headers → Return response | `404` Not found page | No rule, file, or Worker route matches. A configured or inferred SPA fallback answers `200`; otherwise the nearest `404.html` answers. A path that exists for another HTTP method gets `405`. |
@@ -65,7 +65,7 @@ On a cache miss, Spacefast evaluates compiled rules in order (`_redirects` first
 
 ## Access control
 
-On protected Spaces, Spacefast checks grants (team membership, invited people, share links, passwords, or SSO) before serving files, proxies, storage, or dynamic handlers. Checks run against both the requested path and any rewritten destination. Public Spaces skip this step. See [Share and access](/share).
+On protected Spaces, Spacefast checks grants (team membership, invited people, share links, passwords, or SSO) before serving files, proxies, storage, or dynamic handlers. For a local rewrite, both the requested path and the destination must allow access. For a proxy, Spacefast checks the requested path before it contacts the upstream server. Public Spaces skip this step. See [Share and access](/share).
 
 ## Static file match
 

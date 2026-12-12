@@ -62,7 +62,7 @@ Reference: [API reference: GET /v1/teams/{teamId}/billing](/api/reference/teams/
 
 ```json
 {
-  "tool": "getTeamBilling",
+  "name": "getTeamBilling",
   "arguments": {
     "teamId": "team_example"
   }

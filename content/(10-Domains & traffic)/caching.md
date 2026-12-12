@@ -178,7 +178,7 @@ Reference: [API reference: GET /v1/spaces/{spaceId}/versions/{versionId}/routing
 
 ```json
 {
-  "tool": "getSpaceVersionRoutingSummary",
+  "name": "getSpaceVersionRoutingSummary",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "versionId": "ver_8c1d2e3f4a5b6c7d"

@@ -6,7 +6,7 @@ sidebar:
   label: Backups and exports
 ---
 
-Export your database, source repository, comments, or team activity at any time without lock-in, or archive an unused Space to stop serving while keeping all its data.
+Choose what you need to recover. A [source archive](#source-archives) contains the code for a booking form. The reservations live in [Space DB](/database). Save [uploaded files](/object-storage) and [review comments](#comment-exports) separately.
 
 ## Database backups and exports
 
@@ -19,9 +19,9 @@ Spacefast runs automatic MySQL backups for every Space on top of platform disast
 | Pro and Boost | Hourly, restore 30 days back |
 | Enterprise | Custom |
 
-Spacefast keeps older backups; contact support to restore past the self-service window. See [Database](/database) and [Pricing](/pricing).
+Contact support to restore an older backup beyond the self-service window. See [Pricing](/pricing) for plan details.
 
-[Rehearse a recovery](/guides/recover-data) before a migration. Back up the source, database, stored objects, and feedback separately.
+[Rehearse a recovery](/guides/recover-data) before a migration.
 
 ### Export a Space database
 
@@ -148,7 +148,7 @@ Reference: [API reference: POST /v1/teams/{teamId}/activity/exports](/api/refere
 
 ```json
 {
-  "tool": "createTeamActivityExport",
+  "name": "createTeamActivityExport",
   "arguments": {
     "teamId": "team_example",
     "body": {

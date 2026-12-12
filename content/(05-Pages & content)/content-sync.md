@@ -10,7 +10,7 @@ Use sync when a team works on the same document in both Git and the [editor](/ed
 
 ## Bind guides to Markdown files
 
-Export a collection under `sp/` in your SpacePress project. Its `sync` pattern points to documents in the repository.
+Export a collection under `sp/`. Its `sync` pattern points to documents in the repository.
 
 ```ts sp/guides.ts
 import { collection, f } from "spacepress";
@@ -31,7 +31,7 @@ export const guides = collection(
 
 The `**` pattern maps nested directories to the document hierarchy. An `index.md` file represents the folder item. Preserve the stable `uid` when you rename a synced file or change its slug.
 
-Run `sf check`. To populate an empty Space with the files, set `seed: true` in the existing SpacePress config. Add a [page](/pages) to render the records. The file pattern controls which documents sync, while the page path controls the public URL.
+Run `sf check`. To populate an empty Space with the files, set `seed: true` in your [app config](/collections#inline-app-config-in-spacefastconfigts). Add a [page](/pages) to render the records. The file pattern controls which documents sync, while the page path controls the public URL.
 
 ## Check local changes
 
@@ -43,7 +43,7 @@ Exit code 2 means the check found pending changes. Review them before running `s
 
 Suppose the last shared version said **Meet at the museum at 9 am**. A Git commit moves the meeting to the library. An editor changes the time to 8 am. Keep both changes by comparing the common version with the file and the editor's text. The new sentence should read **Meet at the library at 8 am**.
 
-For a SpacePress collection, preserve the document's `uid` and frontmatter. Check the [framework's sync workflow](https://spacepress.dev/docs/integrations/markdown-sync/) if you run a separate sync process. Seeding an empty database does not keep two copies in sync after someone edits a record.
+Preserve the document's `uid` and frontmatter. Check the [framework's sync workflow](https://spacepress.dev/docs/integrations/markdown-sync/) if you run a separate sync process. Seeding an empty database does not keep two copies in sync after someone edits a record.
 
 ## Resolve a conflict in an existing managed document
 

@@ -17,9 +17,10 @@ Give a deck, website, or app a web address. Choose who can open it and keep the 
 | --- | --- |
 | A conversation with my AI | [Connect your agent](/agents) or [share a deck privately](/guides/private-deck). |
 | An HTML file, ZIP, or folder | Drag it onto [drop.fast](https://drop.fast). [Drop](/publish#drop) needs no installation or account. |
+| Hours, directions, and a list of services | [Make a simple site](/guides/recipes/html). Add a [contact form](/guides/contact-form) if you need inquiries. |
 | A Git repository | [Connect GitHub or push to Spacefast](/git). Check the [build settings for your framework](/guides/frameworks). |
 | A website at another address | [Copy a website you own](/guides/migrate) and check the copy before changing domains. |
-| An idea for an app | [Start a SpacePress project](/build#new-project) or [add accounts to HTML](/guides/static-and-spacepress). |
+| An idea for an app | [Start an app](/build#new-project) or [add accounts to HTML](/guides/static-and-spacepress). |
 | A Space I want to change | [Update the existing Space](/guides/update-a-space), [add a feature](/what-can-you-build), or [troubleshoot a problem](/troubleshooting). |
 
 <a id="with-your-ai"></a>
@@ -66,7 +67,9 @@ Planning regular updates? Start with the [quickstart](/quickstart) to keep the l
 
 ## Build on the same Space
 
-Keep your home page as HTML. Add a workshop list an editor can change, let students sign in, or accept reservations. [See how static files and SpacePress work together](/guides/static-and-spacepress).
+A school can keep its home page in HTML and let an editor change the schedule with [Spacefast Collections](/collections). Students sign in with [Space Users](/users). The app saves reservations in [Space DB](/database) and shows each student their own bookings.
+
+[Build the booking app](/guides/workshop-booking) or [compare ways to build](/build) if you already have a frontend.
 
 <a id="deploy-route-and-operate"></a>
 
@@ -83,7 +86,7 @@ Spacefast manages HTTPS, edge delivery, and automatic failover. See [what Spacef
 
 ## Try a project
 
-[Make a page editable](/guides/editable-page), [build a private dashboard](/guides/private-dashboard), or [take workshop bookings](/guides/workshop-booking). For an existing app, [add a feature](/guides#add-a-feature-to-an-existing-app) or [try a desktop or mobile companion](/guides#labs).
+[Make a page editable](/guides/editable-page), [build a private dashboard](/guides/private-dashboard), or [add accounts to HTML](/guides/static-and-spacepress). For an existing app, [add a feature](/guides#add-a-feature-to-an-existing-app) or [try a desktop or mobile companion](/guides#labs).
 
 ## Reference and platforms
 
@@ -92,5 +95,7 @@ Spacefast manages HTTPS, edge delivery, and automatic failover. See [what Spacef
 ## For AI assistants
 
 Fetch the [docs index](https://spacefast.com/docs/llms.txt) and read individual pages as Markdown by appending `.md`, as in [publish.md](https://spacefast.com/docs/publish.md).
+
+Before calling a tool, check [which connection exposes it](/agents/mcp-tools). Use the current session’s `tools/list` for its exact inputs. The [same read in the CLI, API, MCP, and SDK](/reference#follow-one-operation-across-interfaces) shows where the arguments go.
 
 If someone asks for a domain name, [check availability and prices](/agents/domain-research) before suggesting names. You can do the research without an account.

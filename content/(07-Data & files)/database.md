@@ -1,24 +1,27 @@
 ---
-title: Database
-description: Compare live MySQL, SpacePress previews, and Worker SQL. Inspect tables, open the SQL console, and find backups.
+title: Space DB
+description: Use the built-in ORM or run SQL from a Worker. Compare live MySQL and preview data, inspect rows, and find backups.
 sidebar:
   order: 1
-  label: Database
+  label: Space DB
 ---
 
-Each provisioned Space gets a dedicated MySQL database. Spacefast manages the connection. You can inspect it even when the Space only serves static files.
+Space DB is a managed, MySQL-compatible database for your live Space. Its built-in object-relational mapper (ORM) turns your TypeScript schema into methods like `db.workshops.list()` and applies the visitor's access rules.
+
+On the [workshop booking site](/guides/workshop-booking), editors publish dates in [Spacefast Collections](/collections). A [table](/tables) in the same database links each reservation to a workshop and a student signed in with [Space Users](/users).
 
 ## How a Space gets a database
 
-Use [SpacePress](/spacepress) for collections and app records. A Worker can run SQL directly on the live database, even in a project without SpacePress.
+Spacefast provisions the database with the Space, even for a static site. Use the ORM for visitor data. A [Worker](/functions) can also run SQL directly without an app schema.
 
 | What you need | Live version | Preview version |
 | --- | --- | --- |
-| [Editable content](/collections) and [app records](/tables) in SpacePress | The Space's MySQL database | An isolated SQLite database for that version |
-| Direct SQL in a [Worker](/functions) | `env.DB` uses the Space's MySQL database | Every `env.DB` call, including reads, fails with `relay_forbidden` |
-| Inspect the Space's MySQL tables | `sf db tables`, `sf db rows`, or the SQL console | These commands do not show preview records |
+| Pages, queries, and mutations using the ORM | Space DB | Isolated SQLite database seeded from that version's code on first use |
+| Worker calling [an app action](/actions#call-actions-from-workers) or [a collection](/collections#read-collections-from-workers-and-use-worker-routes) through `env.SPACE` | The live app's data | The same SQLite data as that preview's pages |
+| Worker running SQL through `env.DB` | Space DB | Every call, including a read, fails with `relay_forbidden` |
+| `sf db tables`, `sf db rows`, or the SQL console | Live tables and rows | These tools always target the live database |
 
-Promoting a version uses the live database. Preview records stay in the preview. Use a dedicated test Space for live Worker SQL checks.
+[Promotion](/channels#promote-a-version) applies the new schema to Space DB without copying test bookings. **While a version is live, even its fixed version URL uses live data.** Check [which version is live](/channels#list-channels) before testing writes. Use a separate test Space for [migration checks](/schema-changes#rehearse-the-rename-on-a-test-space) and live Worker SQL.
 
 > [!CAUTION]
 > There is no external connection string. Open the [single-use SQL console](#open-the-sql-console) for direct access. Do not copy console links into app code.
@@ -29,7 +32,7 @@ Promoting a version uses the live database. Preview records stay in the preview.
 
 ### Visitor-scoped SpacePress queries
 
-In a [page](/pages), import `db` from `"spacepress/server"` or use the page's `db` prop. A [query or mutation](/actions) receives `ctx.db`. These reads respect access rules for the current visitor. For example, `ctx.db.bookings.list({ limit: 20 })` returns up to 20 bookings that visitor can read.
+On a [page](/pages), import `db` from `"spacepress/server"` or use the page's `db` prop. A [query or mutation](/actions) receives `ctx.db`. With the [bookings read rule](/tables#define-the-relationship), `ctx.db.bookings.list({ limit: 20 })` returns up to 20 of the signed-in student's own bookings.
 
 <a id="trusted-typed-orm-db"></a>
 
@@ -39,7 +42,7 @@ In a [page](/pages), import `db` from `"spacepress/server"` or use the page's `d
 
 ### Direct SQL from Workers (`env.DB`)
 
-The Worker binding uses a D1-shaped interface backed by MySQL. Check connectivity on a live test Space with a query that reads no customer data.
+The binding has a D1-style JavaScript interface. Write MySQL-compatible SQL. Check connectivity on a live test Space with a query that reads no customer data.
 
 ```ts functions/api/check-db.ts
 export async function GET(request: Request, { env }: { env: { DB: D1Database } }) {
@@ -48,13 +51,13 @@ export async function GET(request: Request, { env }: { env: { DB: D1Database } }
 }
 ```
 
-Open `/api/check-db` and look for the `connected` value. Bind parameters with `.bind(...)` when a query takes input. Direct SQL does not apply SpacePress record permissions. For visitor data, consider [calling an app action](/actions#call-actions-from-workers).
+Open `/api/check-db` and look for `connected` with the value `1`. Bind input with `.bind(...)`. Direct SQL bypasses the ORM's row and field rules. Check authorization in the Worker or [call an app action](/actions#call-actions-from-workers) that checks the caller.
 
 ## Declarative access control, search, and migrations
 
 ### Role ladder and row-level filters
 
-SpacePress checks roles in the order `guest < subscriber < author < editor < admin`. A role requirement admits that role and higher ones. Use [row filters and field masks](/tables) for personal records and [test with separate users](/protect-pages).
+Roles run from `guest < subscriber < author < editor < admin`. A role requirement admits that role and higher ones. Use [row filters and field masks](/tables) for personal records and [test with separate users](/protect-pages).
 
 ### Full-text search (`.searchable()`)
 
@@ -87,7 +90,7 @@ All table and row endpoints require write access (`spaces:write`) and an authent
 
 When you need raw SQL, Spacefast mints a single-use phpMyAdmin sign-in URL and records the access in your Space's [activity log](/activity).
 
-Open [**Database**](https://my.spacefast.com/?to=/:team/:space/database) for the Space in the dashboard and select **Open db console**. From the CLI:
+Open [**Database**](https://my.spacefast.com/?to=/:team/:space/database) for the Space in the dashboard and select **Open Console**. You can also open it from the CLI.
 
 ```bash
 sf db console
@@ -150,39 +153,42 @@ sf db migrate
 | [`migrateSpaceDatabase`](/api/reference/database/migratespacedatabase) | `POST /v1/spaces/{spaceId}/db/migrate` |
 
 See [`sf db`](/cli/reference/db#sf-db-target) in the CLI reference for every subcommand and flag.
+
 ## CLI, API, MCP, and SDK
 
 ### Inspect a Space database
 
+List the tables in a provisioned Space. This reads the **live** database, even if you're testing a preview. An API key needs `spaces:write` for this inspection. Check the Space ID before you run it. The response lists available tables and their columns.
+
 #### CLI
 
 ```bash
-sf db --space quiet-harbor
+sf db tables --space quiet-harbor
 ```
 
-Reference: [CLI reference: sf db [TARGET]](/cli/reference/db#sf-db-target)
+Reference: [CLI reference: sf db tables [SPACE]](/cli/reference/db#sf-db-tables-space)
 
 #### API
 
 ```bash
-curl -sS https://api.spacefast.com/v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/db \
+curl -sS https://api.spacefast.com/v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/db/tables \
   -H "Authorization: Bearer $SPACEFAST_API_KEY"
 ```
 
-Reference: [API reference: GET /v1/spaces/{spaceId}/db](/api/reference/database/getspacedatabase)
+Reference: [API reference: GET /v1/spaces/{spaceId}/db/tables](/api/reference/database/listspacedatabasetables)
 
 #### MCP
 
 ```json
 {
-  "tool": "getSpaceDatabase",
+  "name": "listSpaceDatabaseTables",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c"
   }
 }
 ```
 
-Reference: [MCP server reference](/agents/mcp-server#available-tools) · [Tool schema: getSpaceDatabase](/api/reference/database/getspacedatabase)
+Reference: [MCP server reference](/agents/mcp-server#available-tools) · [Tool schema: listSpaceDatabaseTables](/api/reference/database/listspacedatabasetables)
 
 #### JS SDK
 
@@ -194,9 +200,9 @@ const client = createSpacefastClient({
   apiKey: "<api-key>",
 });
 
-const db = await client.get("/v1/spaces/{spaceId}/db", {
+const db = await client.get("/v1/spaces/{spaceId}/db/tables", {
   path: { spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c" },
 });
 ```
 
-Reference: [TypeScript SDK reference](/api/sdk) · [API operation: GET /v1/spaces/{spaceId}/db](/api/reference/database/getspacedatabase)
+Reference: [TypeScript SDK reference](/api/sdk) · [API operation: GET /v1/spaces/{spaceId}/db/tables](/api/reference/database/listspacedatabasetables)

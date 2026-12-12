@@ -92,7 +92,7 @@ Reference: [API reference: GET /v1/teams/{teamId}/usage](/api/reference/teams/ge
 
 ```json
 {
-  "tool": "getUsage",
+  "name": "getUsage",
   "arguments": {
     "teamId": "team_example"
   }

@@ -1,45 +1,48 @@
 ---
 title: Nuxt
-description: Build and move a Nuxt project to Spacefast with static generation and sf publish
+description: Publish a Nuxt server and API routes, or generate a static site.
 slug: guides/recipes/nuxt
 sidebar:
   order: 6
 ---
 
-Spacefast detects Nuxt from the `nuxt` dependency, runs `nuxt generate`, and publishes `.output/public`.
+Use a server build when a page depends on the visitor or your app handles requests in `server/api/`. Choose static generation when every visitor can see the same HTML until the next build.
 
-## Move or configure a Nuxt project
+<a id="move-or-configure-a-nuxt-project"></a>
 
-1. **Remove platform-specific Nitro presets** (such as Vercel or Netlify presets) from `nuxt.config.ts`:
+## Publish a server-rendered app
 
-```ts nuxt.config.ts
-export default defineNuxtConfig({
-  ssr: true,
-});
+Check [who can open your Space](/share) before publishing private material. Run [`sf publish`](/cli/reference/publish#sf-publish-dir) from the directory that contains your Nuxt project's `package.json`.
+
+```bash
+sf publish
 ```
 
-2. **Add redirects, headers, or SPA fallback** in `spacefast.config.ts` if your app uses client-side fallback routing:
+Spacefast detects the `nuxt` dependency and runs your `build` script, or `nuxt build` if you have none. Leave the output directory on automatic. Spacefast serves assets from `.output/public` and packages the Nitro server in `.output/server` as a [Worker](/functions). Keep your API handlers in `server/api/`. To build remotely from the same source, run `sf publish --remote`.
 
-```ts spacefast.config.ts
-import { defineConfig } from "spacefast/config";
+If you're moving from another host, clear any `NITRO_PRESET` or `SERVER_PRESET` build variable that forces its server format. Spacefast selects Nitro's `cloudflare-module` preset. If Nitro reports `cloudflare-module-legacy`, set `compatibilityDate` in `nuxt.config.ts` to `"2024-09-19"` or later.
 
-export default defineConfig({
-  fallback: "/200.html",
-});
+## Generate a static site
+
+Set the `build` script in `package.json` to `nuxt generate`, then run `sf publish` from the project root. Spacefast publishes the prerendered pages and assets from `.output/public`. Server routes can supply data during generation, but they won't run when visitors open the site.
+
+If you already ran `nuxt generate`, you can upload just the generated files.
+
+```bash
+sf publish ./.output/public --prebuilt
 ```
 
-3. **Move dynamic API routes (if any):** move `server/api/*` handlers that require live server execution into [Workers](/functions) under `functions/api/`.
-4. **Build and publish:**
+If the generated site uses client-side routes, check for `200.html` in the output before setting [SPA fallback](/redirects#spa-fallback) to `"/200.html"`.
+
+## Build first and publish later
+
+Uploading `.output/public` alone leaves out the Nitro server and any [project configuration](/config-file) outside that directory. Run `sf build` at the project root to package your configuration, assets, and any server code together. Then publish the archive.
 
 ```bash
 sf build
 sf publish .spacefast/build-output.tgz --prebuilt
 ```
 
-Or let Spacefast build remotely from source:
+## Check the result
 
-```bash
-sf publish --remote
-```
-
-Running `sf build` runs `nuxt generate` and packages `spacefast.config.ts` and `functions/` into `.spacefast/build-output.tgz` (publishing `./.output/public --prebuilt` alone uploads static files without config or Workers). New Spaces use your team's default access setting (private unless changed): confirm that setting before publishing private material, open the returned access link to verify rendered routes and assets, then adjust access in [Spacefast Share](/share) and repeat on your custom domain once HTTPS is active. See [Frameworks and builds](/guides/frameworks) for build overrides and variables.
+Open a nested route at the returned address and reload it. On a server build, also request a known API route and check its response. If the assets load but the route is missing, check the [build settings](/build-settings) for a static build command or a custom output directory. You can run [`sf build --dry-run`](/cli/reference/build#sf-build-dir) to inspect the detected settings locally.

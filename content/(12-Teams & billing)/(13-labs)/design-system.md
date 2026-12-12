@@ -88,7 +88,7 @@ Reference: [API reference: GET /v1/teams/{teamId}/design-system](/api/reference/
 
 ```json
 {
-  "tool": "getTeamDesignSystem",
+  "name": "getTeamDesignSystem",
   "arguments": {
     "teamId": "team_example"
   }

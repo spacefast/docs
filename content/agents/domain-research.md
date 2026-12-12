@@ -252,7 +252,7 @@ Reference: [CLI reference: sf api METHOD [PATH]](/cli/reference/api#sf-api-metho
 #### API
 
 ```bash
-curl -sS "https://api.spacefast.com/v1/domains/research/availability?name=quiet-harbor.dev"
+curl -sS "https://api.spacefast.com/v1/domains/research/availability?domain=quiet-harbor.dev"
 ```
 
 Reference: [API reference: GET /v1/domains/research/availability](/api/reference/domains/getdomainavailability)
@@ -261,7 +261,7 @@ Reference: [API reference: GET /v1/domains/research/availability](/api/reference
 
 ```json
 {
-  "tool": "getDomainAvailability",
+  "name": "getDomainAvailability",
   "arguments": {
     "domain": "quiet-harbor.dev"
   }

@@ -6,7 +6,7 @@ sidebar:
   label: Pages and layouts
 ---
 
-Keep a file like `about.html` when you update it by publishing a new version. Use a SpacePress page when the same URL needs to reflect an editor's changes, a visitor's account, or a shared app layout.
+For a photography school, keep the homepage in HTML and render the workshop schedule on the server. An editor can then change a date in [Spacefast Collections](/collections) without rebuilding the site. The same Space can serve a [private booking history](/protect-pages) for each student.
 
 ## List workshops at `/workshops`
 
@@ -36,7 +36,7 @@ export default async function Workshops() {
 }
 ```
 
-The list shows the first 20 workshops the visitor can read. A new preview starts with its own data, so you may see **No workshops yet.**
+The list shows the first 20 workshops the visitor can read, sorted by title. If a new preview says **No workshops yet**, [create a workshop in that version](/editor#publish-a-workshop). A preview starts with [its own data](/database#how-a-space-gets-a-database).
 
 ## Give each workshop a detail page
 
@@ -87,7 +87,7 @@ export default function WorkshopsLayout({ children }: LayoutProps) {
 }
 ```
 
-Choose `template = "theme"` when an editor should control the header and footer in the [Site Editor](/wordpress#themes-and-themejson). SpacePress supplies the document shell. Use `metadata` for the title and description, import styles with `import "./app.css"`, and put public images under `public/`.
+Choose `template = "theme"` when an editor should control the header and footer in the [Site Editor](/wordpress#themes-and-themejson). The runtime supplies the document shell. Use `metadata` for the title and description, import styles with `import "./app.css"`, and put public images under `public/`.
 
 ## Choose a built-in component
 

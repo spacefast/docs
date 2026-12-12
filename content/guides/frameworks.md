@@ -26,7 +26,7 @@ With no flags, `sf publish` builds a detected project, and publishes the directo
 
 ## Which directory to publish
 
-Detection uses this table for both paths. For a prebuilt static site, pass the output directory to `sf publish`. For a server-rendered Next.js app, run `sf publish` from the project root so Spacefast can package the server.
+Detection uses this table for both paths. For a prebuilt static site, pass the output directory to `sf publish`. For a server-rendered Next.js or Nuxt app, run `sf publish` from the project root so Spacefast can package the server.
 
 | Framework | Detected by | Default build command | Output directory |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Detection uses this table for both paths. For a prebuilt static site, pass the o
 | [Next.js, server-rendered](/guides/recipes/next) | `next` or `nextra` dependency on a supported release | `next build` | Run `sf publish` from the project root |
 | [Next.js, static export](/guides/recipes/next#output-directory) | Next.js configured with `output: "export"` | `next build` | `out` by default. Run `sf publish ./out --prebuilt` |
 | TanStack Start | `@tanstack/react-start` dependency | package script | `dist/client` |
-| [Nuxt](/guides/recipes/nuxt) | `nuxt` dependency | `nuxt generate` | `.output/public` |
+| [Nuxt](/guides/recipes/nuxt) | `nuxt` dependency | `nuxt build` for server rendering on a Worker. A `nuxt generate` build script publishes static files | Publish from the project root for the server, or `.output/public` for a static site |
 | [Astro](/guides/recipes/astro) | `astro` dependency or `astro.config.*` | `astro build` | `dist` |
 | VitePress | `vitepress` dependency | `vitepress build docs` | `docs/.vitepress/dist` |
 | [SvelteKit](/guides/recipes/sveltekit) | `@sveltejs/kit` dependency | package script | `build` |

@@ -28,7 +28,7 @@ The dashboard covers the common cases. The CLI and API can create any grant.
 | `link` | Whoever holds a share link |
 | `password` | Whoever knows a password |
 | `machine` | Whatever holds a bearer token |
-| `external` | One subject proven by a team SSO or signer connection. See [SSO and external identity](/sso) |
+| `external` | One subject proven by an existing [portal signer](/sso#white-label-signers) |
 
 ## Roles
 
@@ -58,7 +58,7 @@ The **General access** control switches between **Private** and **Public**:
 
 When set to **Public**, **What public visitors can do** sets the role to `viewer` or `commenter`. A Space whose team has turned on [Private spaces only](#defaults-for-new-spaces) cannot be switched to Public.
 
-The page also holds the **Password**, **Share link**, and **People** cards, plus **Access requests**. **Advanced** is collapsed and holds **Path rules**, **Machine credentials**, and **SSO and identity**. It opens automatically when some paths have their own rules. **Path rules** lists public and team grants path by path and can revoke them; creating a path-scoped grant is a CLI or API job.
+The page also holds the **Password**, **Share link**, and **People** cards, plus **Access requests**. Under **Advanced**, **Path rules** lists public and team grants by path and lets you revoke them. Use the CLI or API to create path rules or [grant access through an existing signer](/sso#grant-an-identity-access).
 
 ## Make a Space public
 
@@ -249,7 +249,7 @@ Sign in with Spacefast works in two places: signing visitors in to your private 
 
 ### Visitor sign-in on private Spaces
 
-On a claimed private Space, visitors can choose **Continue with Spacefast** on the access page to sign in with their Spacefast account. Spacefast runs an OpenID Connect authorization code flow with PKCE (`openid`, `profile`, and `email` scopes) through the Space's managed client. It then checks the account's grants against the requested path and returns the visitor to that page.
+On a claimed private Space, Spacefast can send visitors straight to sign-in. If the Space also has a password, visitors can choose **Sign in or request access** on the password page. Teammates can use [member SSO](/member-sign-in) when configured. Spacefast checks the signed-in account's grants against the requested path before returning the visitor to that page.
 
 Visitors can manage their own Space sessions through the API:
 
@@ -279,7 +279,7 @@ Building a [SpacePress](/build) app? You do not need to register a separate OAut
 
 - **On a public Space**: the page loads with no access check.
 - **With a share link**: the token is redeemed before the file is read, so the first request returns the document. The response is never stored in any cache and carries `Referrer-Policy: no-referrer` so the secret does not leak on outbound clicks.
-- **On a protected Space with no proof**: the request answers **403** with the Space's access page and `Cache-Control: private, no-store`. On a claimed Space, the page offers **Continue with Spacefast** and a request-access form. It adds a password box when the Space has a password, and a **Continue with `<provider>`** button for each [SSO connection](/sso) the Space has a grant for.
+- **On a protected Space with no proof**, a browser can go straight to [Sign in with Spacefast](#visitor-sign-in-on-private-spaces). When the Space shows its access page, it returns **403** with `Cache-Control: private, no-store`. The page offers a password field if the Space has a password.
 - **Submitting a password**: the form posts to the same origin and Spacefast verifies it. On success, it sets the visitor's session cookie and redirects with **303** back to the original path. Passwords are capped at 1024 bytes.
 - **With `--require-verified-email`**: a link or password adds one step where the visitor enters an email and clicks a confirmation link within 15 minutes. The proof lasts 1 hour on that credential. Public grants and machine credentials cannot require it.
 
@@ -322,21 +322,29 @@ Only team owners and admins can change these switches, and only from the dashboa
 
 ### Update Space general access
 
+Preview what would change if anyone could view the live Space. The examples below leave access unchanged. Use your own Space ID and inspect the returned effect before deciding whether to apply the change.
+
+The CLI reads the latest revision. For MCP, call [`getSpaceShare`](/api/reference/spaces/getspaceshare) with the same `spaceId` and replace `REVISION_FROM_GET` with its `revision` string. If anyone changed the settings in the meantime, read the new state before trying again.
+
 #### CLI
 
 ```bash
-sf share grant --to public --space quiet-harbor
+sf share set --space spc_example --level public --role viewer --dry-run
 ```
 
-Reference: [CLI reference: sf share grant](/cli/reference/share#sf-share-grant)
+Reference: [CLI reference for sf share set](/cli/reference/share#sf-share-set)
 
 #### API
 
 ```bash
-curl -sS -X PATCH https://api.spacefast.com/v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/share \
+url=https://api.spacefast.com/v1/spaces/spc_example/share
+revision=$(curl --fail-with-body -sS "$url" \
+  -H "Authorization: Bearer $SPACEFAST_API_KEY" | jq -er '.data.revision')
+curl --fail-with-body -sS -X PATCH "$url" \
   -H "Authorization: Bearer $SPACEFAST_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"expectedRevision":3,"general":{"level":"public"}}'
+  -d "$(jq -nc --arg rev "$revision" \
+    '{expectedRevision:$rev,dryRun:true,general:{level:"public",role:"viewer"}}')"
 ```
 
 Reference: [API reference: PATCH /v1/spaces/{spaceId}/share](/api/reference/spaces/updatespaceshare)
@@ -345,13 +353,15 @@ Reference: [API reference: PATCH /v1/spaces/{spaceId}/share](/api/reference/spac
 
 ```json
 {
-  "tool": "updateSpaceShare",
+  "name": "updateSpaceShare",
   "arguments": {
-    "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
+    "spaceId": "spc_example",
     "body": {
-      "expectedRevision": 3,
+      "expectedRevision": "REVISION_FROM_GET",
+      "dryRun": true,
       "general": {
-        "level": "public"
+        "level": "public",
+        "role": "viewer"
       }
     }
   }
@@ -370,13 +380,17 @@ const client = createSpacefastClient({
   apiKey: "<api-key>",
 });
 
-await client.patch("/v1/spaces/{spaceId}/share", {
-  path: { spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c" },
+const path = { spaceId: "spc_example" };
+const current = await client.get("/v1/spaces/{spaceId}/share", { path });
+const preview = await client.patch("/v1/spaces/{spaceId}/share", {
+  path,
   body: {
-    expectedRevision: 3,
-    general: { level: "public" },
+    expectedRevision: current.revision,
+    dryRun: true,
+    general: { level: "public", role: "viewer" },
   },
 });
+console.log(preview.data.effect);
 ```
 
 Reference: [TypeScript SDK reference](/api/sdk) · [API operation: PATCH /v1/spaces/{spaceId}/share](/api/reference/spaces/updatespaceshare)
@@ -406,7 +420,7 @@ Reference: [API reference: POST /v1/teams/{teamId}/oauth-apps](/api/reference/te
 
 ```json
 {
-  "tool": "createOAuthApp",
+  "name": "createOAuthApp",
   "arguments": {
     "teamId": "team_example",
     "body": {

@@ -189,7 +189,7 @@ Reference: [API reference: POST /v1/teams](/api/reference/teams/createteam)
 
 ```json
 {
-  "tool": "createTeam",
+  "name": "createTeam",
   "arguments": {
     "body": {
       "name": "Acme Engineering",

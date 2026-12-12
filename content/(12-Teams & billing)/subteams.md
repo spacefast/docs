@@ -131,7 +131,7 @@ Reference: [API reference: POST /v1/teams/{teamId}/subteams](/api/reference/team
 
 ```json
 {
-  "tool": "createSubTeam",
+  "name": "createSubTeam",
   "arguments": {
     "teamId": "team_example",
     "body": {

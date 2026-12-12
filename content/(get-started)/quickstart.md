@@ -7,6 +7,8 @@ You can publish a folder of static files and get a live `space.fast` URL in one 
 
 For an existing Space, [check the target before you publish](/guides/update-a-space). To add an account page to a static project, [keep your HTML and add an account page](/guides/static-and-spacepress).
 
+Using an assistant? [Choose hosted or On-Device MCP](/agents/mcp-server#choose-a-connection). To compare the commands and tool calls before making changes, [list your Spaces](/reference#follow-one-operation-across-interfaces).
+
 ## Before you start
 
 For the npm commands, install Node.js 22.19 or newer. This example starts with an unlinked project named `my-space` and a built site in `my-space/dist/`. Replace those names with your project and output folder. Other common output folders include `out`, `build`, and `public`.
@@ -77,15 +79,17 @@ For interactive terminal setup, run [`npx -y spacefast setup`](/cli/reference/se
     sf rollback v1
     ```
 
-    [`sf rollback`](/cli/reference/rollback#sf-rollback-version) puts `v1`'s files live without running a build. By default it applies your current rewrites, so the result is a new version. To put `v2` back, run [`sf promote`](/cli/reference/promote#sf-promote-version) (`sf promote v2`).
+    [`sf rollback`](/cli/reference/rollback#sf-rollback-version) puts `v1`'s files back on the live site. Spacefast can reuse `v1` when settings match. If it needs to apply updated settings, it creates a new version from those files. To put `v2`'s files back, run [`sf promote v2`](/cli/reference/promote#sf-promote-version).
 
 5. **Add your domain**
+
+    If this domain already handles website traffic or email, [plan the move](/guides/domain-move) before you change DNS.
 
     ```bash
     sf domains add example.com --role primary
     ```
 
-    [`sf domains add`](/cli/reference/domains#sf-domains-add-hostname) prints the DNS records to create at your DNS provider: a TXT record that proves you control the name, and A records that route traffic. Adding an apex also adds `www` and redirects it to the apex. Check progress with [`sf domains check`](/cli/reference/domains#sf-domains-check-domain):
+    [`sf domains add`](/cli/reference/domains#sf-domains-add-hostname) shows the records to create. Copy those records to the provider that answers DNS for your domain. Your registrar may be a different company. Add a [verification TXT record](/domains/verification) only if Spacefast requests one. Adding an apex also adds `www` and redirects it to the apex. Check progress with [`sf domains check`](/cli/reference/domains#sf-domains-check-domain):
 
     ```bash
     sf domains check example.com
@@ -113,7 +117,7 @@ Push to `push.fast` or connect GitHub and let Spacefast build.
 
 **[Build with Spacefast](/build)**
 
-Add collections, actions, a database, Workers, email, and crons.
+Add Spacefast Collections, Space DB, Space Users, Workers, email, and scheduled tasks.
 
 **[Run in CI](/ci)**
 
@@ -122,6 +126,8 @@ Publish from GitHub Actions or GitLab CI with an API key.
 ## CLI, API, MCP, and SDK
 
 ### Publish files to a Space
+
+Use a test Space you own. Replace the sample slug and `spc_` ID with your [Space details](/reference#follow-one-operation-across-interfaces). The CLI publishes `dist/` and the other examples send a single `index.html` file. Use a fresh idempotency key or `requestId` for each new publish and keep it for retries. The [MCP example](/agents/mcp-server#call-a-tool) shows the parameters for `tools/call`.
 
 #### CLI
 
@@ -147,7 +153,7 @@ Reference: [API reference: POST /v1/publish](/api/reference/publishing/createpub
 
 ```json
 {
-  "tool": "publish",
+  "name": "publish",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "requestId": "01J8ZQ7WYX3M4N5P6R7S8T9V0W",
@@ -175,9 +181,16 @@ const client = createSpacefastClient({
   apiKey: "<api-key>",
 });
 
-const receipt = await publishDirect(client, {
-  spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-  files: [{ path: "index.html", content: "<h1>Hello Spacefast</h1>" }],
+const form = new FormData();
+form.set("spaceId", "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c");
+form.set("index.html", new Blob(["<h1>Hello Spacefast</h1>"], {
+  type: "text/html",
+}), "index.html");
+
+const receipt = await publishDirect({
+  client,
+  body: { kind: "multipart", value: form },
+  idempotencyKey: crypto.randomUUID(),
 });
 ```
 

@@ -10,7 +10,7 @@ Use a hook to respond to a write. Queue a job when the caller can finish without
 
 ## Queue a notification when a request arrives
 
-Replace the recipient with an inbox you control. Live email needs a [verified primary custom domain](/email). A [preview](/channels) holds messages instead of delivering them.
+Replace the recipient with an inbox you control. Live email needs a [verified primary custom domain](/email). Previews [hold app mail by default](/email#send-email-from-actions).
 
 ```ts sp/jobs.ts
 import { f, job, table } from "spacepress";
@@ -53,4 +53,6 @@ Use `beforeCreate` or `beforeUpdate` to validate a change. Use `afterUpdate` for
 
 ## Choose a schedule
 
-Use `every: "1h"` on a recurring job, or register `cron("0 3 * * *", handler)` for a daily task at 03:00 UTC. Use a [scheduled HTTP request](/crons) when a Worker or app route already handles the task. Avoid scheduling the same operation both ways. [Close registration each day](/guides/registration-cutoff) and test the same task by hand as an editor.
+Use `every: "1h"` on a recurring job, or register `cron("0 3 * * *", handler)` for a task due daily at 03:00 UTC. Requests to the app trigger checks for due jobs. On a quiet site a job can run late. To test a delayed job, visit a dynamic page on the same version after the job is due.
+
+Use a [scheduled HTTP request](/crons) when a Worker or app route already handles the task. Avoid scheduling the same operation both ways. [Close registration each day](/guides/registration-cutoff) and test the same task by hand as an editor.

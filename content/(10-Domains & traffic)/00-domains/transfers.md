@@ -180,10 +180,12 @@ Enabling the transfer lock again remains available for recovery even when new tr
 
 ### Start a domain registration transfer
 
+Use a private local file for the authorization code. In an API client, load it from a secret store. Keep real codes out of chat and source control. The MCP example shows the input shape only.
+
 #### CLI
 
 ```bash
-sf domains registration transfer-in example.com
+sf domains registration transfer-in example.com --auth-code-file code.txt
 ```
 
 Reference: [CLI reference: sf domains registration transfer-in DOMAIN](/cli/reference/domains#sf-domains-registration-transfer-in-domain)
@@ -203,7 +205,7 @@ Reference: [API reference: POST /v1/domains/{domainId}/registration](/api/refere
 
 ```json
 {
-  "tool": "createDomainRegistrationAction",
+  "name": "createDomainRegistrationAction",
   "arguments": {
     "domainId": "dom_example",
     "body": {

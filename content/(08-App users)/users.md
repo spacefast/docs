@@ -1,21 +1,23 @@
 ---
-title: App sign-in and accounts
-description: Identify a visitor in SpacePress and protect their account page.
+title: Space Users
+description: Add Sign in with Spacefast to an app, identify each visitor on the server, and protect personal records.
 sidebar:
   order: 1
-  label: Sign-in and accounts
+  label: Space Users
 ---
 
-A school can publish a workshop schedule that anyone can read and let students sign in to see their own reservations. Use **Sign in with Spacefast** inside the app. A student doesn't need a seat on your team.
+With Space Users, visitors can sign in to your app without joining your team. On the [workshop booking site](/guides/workshop-booking), anyone can read the schedule. Students choose **Sign in with Spacefast** to book a workshop and see their own reservations.
 
-[Build a workshop booking site](/guides/workshop-booking) to try a staff view alongside personal records.
+Use [sharing](/share) to decide who can open the Space. Inside the app, [protect pages and records](/protect-pages) to control what each person can read or change.
 
 ## Choose the right kind of access
 
 | Goal | Use |
 | --- | --- |
 | Let one client review a private version | [A Space viewer link](/share) |
-| Give each student a personal booking history | App sign-in and [record access rules](/protect-pages) |
+| Give each student a personal booking history | Space Users and [record access rules](/protect-pages) |
+| Give staff a roster of all bookings | An [editor-only view](/guides/workshop-booking#give-staff-a-separate-view) |
+| Show instructors events from their own calendars | A [visitor connection](/guides/visitor-accounts) to the calendar provider |
 | Manage my own dashboard login | [Your Spacefast account](/authentication) |
 | Authenticate a script that publishes files | [API keys and tokens](/api-keys) |
 | Let employees sign in to the dashboard with a company account | [Team member SSO](/member-sign-in) |
@@ -33,9 +35,9 @@ In the source folder, preview the files the CLI will add.
 sf add auth --dry-run
 ```
 
-If the paths are free, run `sf add auth`. It adds a sign-in screen and a protected page at `/account`. See [the complete HTML example](/guides/static-and-spacepress).
+If the paths are free, run `sf add auth`. It writes `sp/app/login.tsx` and a protected page at `sp/app/account/page.tsx`. You can [keep an existing HTML homepage](/guides/static-and-spacepress).
 
-To send a visitor to the built-in sign-in flow and back to the account page, use a link on the same Space.
+Add this link anywhere on the same Space. The `return` path sends the visitor back to `/account/` after sign-in.
 
 ```html
 <a href="/__spacefast/sign-in?return=/account/">Sign in with Spacefast</a>
@@ -43,9 +45,9 @@ To send a visitor to the built-in sign-in flow and back to the account page, use
 
 ## Check the signed-in user
 
-After sign-in, a query or mutation receives the visitor through `ctx.user` in its first argument. Use that identity when saving records. Never take the owner ID from a browser form.
+After sign-in, a [query or mutation](/actions) receives the visitor as `ctx.user`. For a [booking](/tables#create-a-booking-for-the-signed-in-student), accept the workshop ID from the form and take the student ID from `ctx.user.id` on the server. A visitor can change even a hidden form field.
 
-Test with two accounts in separate browser profiles on the same preview. Create a record as one student. Open the list as the other student and confirm the record is absent. Check the [server-side rules](/protect-pages) too. Hiding a link alone leaves the underlying record accessible.
+Open `/account/` on a [preview](/channels) and confirm that it shows your signed-in name. Then [test with separate student accounts](/protect-pages#test-access-with-separate-accounts). A team member can have editor or admin rights in a preview, so use accounts without staff access for this check.
 
 See [the task app](/guides/recipes/spacepress-app) for a complete read and write example.
 
@@ -67,6 +69,6 @@ See [the task app](/guides/recipes/spacepress-app) for a complete read and write
 
 ## Move account management from Zero
 
-If you bookmarked the old **Users** settings, Google provider setup, or session controls, check which runtime your Space uses. The [legacy Zero user operations](/upgrading#replace-deprecated-operations) have no direct replacements in the current public API.
+Old dashboard **Users** bookmarks open **Share**. The [legacy Zero user operations](/upgrading#replace-deprecated-operations) for accounts, Google provider settings, and sessions have no direct replacements in the current public API.
 
 Before you [migrate a Zero app](/guides/zero-migration), test sign-in with an existing user on a copy of the app. Check that the signed-in user can still open their records and can't read another person's data. A matching email address alone doesn't establish ownership.

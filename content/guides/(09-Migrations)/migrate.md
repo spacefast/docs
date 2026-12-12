@@ -5,21 +5,33 @@ sidebar:
   order: 1
 ---
 
-Pick the path that matches what you have today. Every path leaves your existing website untouched until you point your custom domain.
+Keep your current site available while you test the new one. Use a new Space for the copy. If your project is already linked to a live Space, [publish a preview](/channels#preview-before-going-live) to test changes there.
 
 ## Choose your migration path
 
 | What you have | First step |
 | --- | --- |
-| A live public website without its source, such as one on WordPress, Wix, or Squarespace | Open [spacefast.com/migrate](https://spacefast.com/migrate/) or run `sf migrate site https://example.com` |
+| A public website you own, but no source files | [Copy the public pages as static files](#what-the-site-capture-includes) in your [browser](#copy-a-public-website-from-your-browser) or with [`sf migrate site`](#copy-a-public-website-from-the-cli). Accounts, orders and server code stay with the original service. |
 | Framework repository (Astro, Next.js, Vite, SvelteKit, Nuxt, Docusaurus, Hugo) | Follow the framework guide ([Astro](/guides/recipes/astro), [Next.js](/guides/recipes/next), [Vite](/guides/recipes/vite), [SvelteKit](/guides/recipes/sveltekit), [Nuxt](/guides/recipes/nuxt), [Docusaurus](/guides/recipes/docusaurus), [Hugo](/guides/recipes/hugo)) and run `sf publish` |
 | Multi-app workspace (pnpm, Turborepo, Bun, npm workspaces) | Follow [Multi-app workspaces](/guides/recipes/workspaces) with `--root-directory` and `--install-directory` |
 | Another platform (Vercel, Netlify, Cloudflare Pages, GitHub Pages, Glitch, Val Town, here.now) | Follow [Move from another platform](/guides/migrate-from) |
 | WordPress with an editor you want to keep | [Build a static frontend from public posts](/guides/wordpress) |
-| Plain HTML that needs app sign-in | [Add SpacePress beside the files](/guides/static-and-spacepress) |
+| Plain HTML that needs app sign-in | [Add sign-in beside your static files](/guides/static-and-spacepress) |
 | Zero 0.8 capsule or `zero.config.ts` | [Choose the right Zero migration](/guides/zero-migration) |
 | `content.managed` project | Preview the conversion with `sf migrate app --from content.managed --dry-run` |
 | No CLI (HTTP request only) | Upload directly via [`POST /v1/publish`](#publish-with-a-single-http-request) |
+
+## Map the links and services you need
+
+List the addresses in your sitemap, newsletters and printed materials. Keep each path where you can. For a changed path, [test the redirect with the original query string](/guides/route-checks). For each form, sign-in or checkout, record which service will handle it after the move.
+
+| Old link | What to check on the new site |
+| --- | --- |
+| `/classes/night?utm_source=newsletter` | The visitor reaches `/workshops/night/` with the campaign parameter intact. |
+| `/contact` | A [test message](/guides/contact-form) reaches the intended inbox and replies go to the sender. |
+| A workshop's booking button | The link opens the correct workshop in the booking service. Use its test mode before trying a reservation. |
+
+Use the original links again after [moving the domain](/guides/domain-move). Keep a private export of records you need from the old service.
 
 ## Copy a public website from your browser
 
@@ -68,6 +80,26 @@ sf migrate site URL [--team <value>] [--name <value>] [--idempotency-key <value>
 | `--show-secret` | off | Print the **Open** and **Claim** links in JSON or non-interactive output |
 
 The global flags (`--api-url`, `--profile`, `--token`, `-y`, `--json`) also apply. See [`sf migrate`](/cli/reference/migrate#sf-migrate-url) and [the CLI overview](/cli).
+
+## Copy a public website with an agent
+
+Use [`createPublish`](/api/reference/publishing/createpublish) with `body.sourceUrl`. Replace `team_example` with your team ID and `https://example.com/` with your public site. This creates a new Space. Check the [team's default access](/share) first.
+
+```json
+{
+  "name": "createPublish",
+  "arguments": {
+    "body": {
+      "teamId": "team_example",
+      "sourceUrl": "https://example.com/"
+    }
+  }
+}
+```
+
+[Hosted MCP](/agents/mcp-server#choose-a-connection), including `sf mcp proxy`, and OAuth connections require a domain your team registered through Spacefast or a [Spacefast DNS zone](/domains/dns#nameservers-and-propagation) with verified ownership. Otherwise the API returns `403 source_url_domain_unverified`. On-Device MCP with an API key can copy a public site you own before you move DNS.
+
+Follow `links.status` in the build receipt until the copy finishes. Check [the result](#read-the-result) before sharing the new address.
 
 ## Move a legacy Spacefast app to SpacePress (`sf migrate app`)
 
@@ -119,7 +151,7 @@ The URL must:
 
 The capture renders the website as portable HTML and publishes those files as a static Space. If the capture produces no HTML file, the build fails.
 
-The copy is static files only. Server-side code, accounts, stored data, and domains stay with the old website. Forms, comments, logins, and search that depend on the old server stop working in the copy.
+For example, copying a WordPress, Wix or Squarespace site saves public pages and their assets. Your domain, accounts, stored data and server code stay with the original services. A booking button can still point to its original provider. A form that posted to the old server needs a working destination. Check [each link and service](#map-the-links-and-services-you-need), including search, comments and sign-in.
 
 A large website can finish with only part of its pages copied. The result still publishes, and it says how many pages were copied out of how many it found. Links to pages that weren't copied still point at the old website, so they break once you move your domain. Open the copy and check the pages you need before you switch.
 
@@ -156,7 +188,7 @@ Capture        {"state":"preview_ready",...}
 | `Claim` | The claim link. Anonymous copies only |
 | `Capture` | Capture progress and quality evidence |
 
-New Spaces are private. Use the **Open** link, or share the copy with [Spacefast Share](/share). An unmeasured visual comparison in `Capture` is not a passing comparison. Open the copy and check it yourself.
+Team Spaces inherit the team's default access. Check [sharing settings](/share) before sending the address to anyone. Treat **Open** and **Claim** links as private. An unmeasured visual comparison in `Capture` is not a passing comparison. Open the copy and check it yourself.
 
 With `--json`, `data` is the build receipt plus `idempotencyKey`. The receipt carries `space`, `build`, `next`, `links`, and, when they exist, `version`, `access`, `claim`, and `diagnostics`. JSON and non-interactive output replace the access link, the claim link, and `access.token` with `[REDACTED]`. Pass `--show-secret` to print them. The space key in `claim.key` is always masked.
 
@@ -175,8 +207,8 @@ To return at once and check later, pass `--no-wait`. The receipt has the build I
 ## Claim and attach a custom domain
 
 1. To keep an anonymous copy, open the **Claim** link and pick a team. An unclaimed copy stops serving after {{anonymous-ttlSeconds}}. See [Expiry and recovery window](/agents/anonymous-and-claim#expiry-and-recovery-window).
-2. To serve the copy on your own domain, attach the domain to the new Space. See [Custom domains](/domains).
-3. To edit the copy after you claim it, download it with `sf spaces download --space` and the ID from the `Space` line. Change the files, then publish them with `sf publish --space` and the same ID.
+2. To edit the copy after you claim it, download it with `sf spaces download --space` and the ID from the `Space` line. Change the files, then publish them with `sf publish --space` and the same ID.
+3. Complete the [launch checklist](/production-checklist). When the copy works, [move your domain without interrupting email](/guides/domain-move).
 
 ## Errors
 

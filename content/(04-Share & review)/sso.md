@@ -1,108 +1,77 @@
 ---
 title: SSO and external identity
-description: Grant private Space access through an existing identity provider.
+description: Choose how visitors sign in and grant access through an existing portal.
 sidebar:
   order: 4
   label: Visitor SSO
 ---
 
-A private Space can admit people who sign in somewhere else: your company's OpenID Connect provider, or a portal you run that signs its own identity proofs. The provider proves who someone is. A grant on the Space decides what that identity may open.
+For a private Space, [invite people](/share#invite-people) or give your team access. Visitors sign in with Spacefast. If your company requires [member SSO](/member-sign-in), teammates use that sign-in when they access Spacefast.
 
-Two things have to exist for an SSO sign-in to work:
+If your team already has a **signer** connection, visitors can use your customer portal instead. The portal proves who they are. A grant on the Space decides which pages they can open. A connection alone gives nobody access.
 
-1. An **identity connection** on the team. It names the issuer and holds the client secret or signing keys.
-2. An **external grant** on the Space. It names one subject from that connection, a role, and the paths it covers.
-
-A connection admits nobody by itself. Until a Space has an external grant for its issuer, visitors never see the SSO button.
+<a id="register-spacefast-at-your-provider"></a>
 
 ## Find an existing identity provider
 
-Teams can no longer add identity connections. You can still [manage an existing connection](/identity-connections) and grant its users access to a Space.
+Open [**Team settings → Access**](https://my.spacefast.com/?to=/:team/settings/access) or run [`sf share identity list`](/cli/reference/share#sf-share-identity-list). Find an active `signer` connection and copy its `acn_` ID. Teams can [manage existing connections](/identity-connections) but can no longer add one.
 
-Open [**Team settings → Access**](https://my.spacefast.com/?to=/:team/settings/access) or run [`sf share identity list`](/cli/reference/share#sf-share-identity-list). Use the connection ID for the grant.
-
-### Register Spacefast at your provider
-
-When you create the application at your OpenID Connect provider, register this redirect URI:
-
-```text
-https://api.spacefast.com/identity/callback
-```
-
-Spacefast uses the authorization code flow with PKCE and asks for the `openid email profile` scopes. The provider's discovery document at `/.well-known/openid-configuration` has to be reachable over HTTPS, and its `issuer` has to match the one you entered. Spacefast accepts ID tokens signed with `RS256`, `PS256`, `ES256`, or `EdDSA`.
-
-Spacefast does not check the provider when you save the connection. A wrong issuer or client secret shows up the first time someone signs in, as an error on the callback.
+An OpenID Connect (`oidc`) connection lets Spacefast verify [identity assertions](/identity-connections#how-spacefast-verifies-an-identity) for OAuth clients. It doesn't add a sign-in button to a Space.
 
 ## Grant an identity access
 
-1. Open the Space and go to [**Share**](https://my.spacefast.com/?to=/:team/:space/share).
-2. Expand **Advanced** and find **SSO and identity**.
-3. Pick the **Connection**.
-4. Enter the **Subject**.
-5. Give the grant a **Name**.
-6. Choose paths, a role, and an optional expiry.
-7. Select **Add identity grant** to save it.
+Use the exact `sub` claim in your portal's proof. An email address works only if your portal uses it as `sub`. Each grant covers one subject. Give it a recognizable name because Spacefast stores a hash of the subject.
 
-The subject is the `sub` claim your provider puts in its ID token, matched exactly. It is not an email address unless your provider uses email as `sub`, and there is no wildcard or domain matching. One grant admits one subject. Name the grant after the person or role it stands for, because the stored subject is opaque in every listing.
-
-From the CLI, `--connection` takes the connection ID shown by `sf share identity list` (see [`sf share identity grant`](/cli/reference/share#sf-share-identity-grant)):
+This [identity grant](/cli/reference/share#sf-share-identity-grant) lets Alex view the live `/docs` section for 90 days. Replace the Space, connection ID, and subject with your own.
 
 ```bash
-sf share identity grant --space my-space \
-  --connection acn_xxxxxxxx \
-  --subject 00u1a2b3c4d5e6f7g8h9 \
-  --name "Alex (company sign-in)" \
+sf share identity grant --space example \
+  --connection acn_example \
+  --subject person-42 \
+  --name "Alex (customer portal)" \
   --role viewer --path '/docs/**' --expires 90d
 ```
 
-An external grant can hold any role, from `viewer` to `manager`, and any target: `live`, `all-versions`, `version:<id>`, or `branch:<name>`. Use `--except` on the CLI to exclude paths from the grant. The dashboard form always writes `live` and takes no exclusions; use the CLI or the API for those. A `commenter` role on `live` needs the Space's [Comments](/comments) set to **Everywhere**; otherwise target a version.
+Use `--except` to exclude a path. The default target is `live`. To cover previews, choose `--target all-versions`, `--target version:<id>`, or `--target branch:<name>`. A `commenter` grant on `live` requires [Comments](/comments) set to **Everywhere**.
 
-The grant appears in [`sf share list`](/cli/reference/share#sf-share-list-space). To change its paths or role, revoke it and create a new one. Revoking takes effect on the next request.
+Check the grant with [`sf share list`](/cli/reference/share#sf-share-list-space). To take access away from one person, [revoke their grant](/cli/reference/share#sf-share-revoke-grant) and leave the connection in place.
 
 ## What a visitor sees
 
-On the Space's access page, each connection the Space has a grant for shows as a **Continue with `<name>`** button, next to **Continue with Spacefast** and any password form. The visitor signs in at the provider and comes back to the page they asked for.
+Visitors who open a private Space directly can [sign in with Spacefast](/share#visitor-sign-in-on-private-spaces). If the Space also has a password, the visitor can use it or choose **Sign in or request access**.
 
-After sign-in, Spacefast checks the grant against the path the visitor asked for. An identity with no matching grant is refused with "This identity does not have access to that page." Fix that by adding a grant for its subject, or by widening the paths of the one it has.
-
-An admitted visitor holds the same session as any other: it expires after 7 days idle or 30 days absolute, and [`sf access sessions revoke`](/cli/reference/access#sf-access-sessions-revoke) ends it. Each sign-in counts as one use against a grant's `--max-uses`.
+Visitors who use your portal sign in there. When the portal exchanges a proof, Spacefast checks the subject, path, and target against the grant. If you see “This identity does not have access to that page,” check the exact subject and whether the visitor opened a preview with a live-only grant. Each successful admission counts toward `--max-uses` if you set it.
 
 ## Rotate secrets and keys
 
 **Update** on a connection replaces the client ID or secret, the signer key set, or the session lifetime in place. External grants survive the rotation. Every session admitted through the connection ends, and those visitors sign in again on their next request. Renaming a connection or changing its `--authorize-url` does not end sessions.
 
-For a signer, the replacement key set is complete: list every key that should stay valid. To rotate without downtime, add the new key alongside the old one, switch your portal to the new key, then update again with only the new key.
+For a signer, list every key that should stay valid in the replacement key set. To rotate without downtime, add the new key alongside the old one, switch your portal to the new key, then update again with only the new key.
 
-Rotate secrets or keys with [`sf share identity update`](/cli/reference/share#sf-share-identity-update-connection):
+Use [`sf share identity update`](/cli/reference/share#sf-share-identity-update-connection) for an OIDC client secret or a signer key set.
 
 ```bash
-sf share identity update acn_xxxxxxxx --client-secret "$NEW_SECRET"
-sf share identity update acn_xxxxxxxx --key k2:AAAA...43chars --key k3:BBBB...43chars
+sf share identity update acn_oidc --client-secret "$NEW_SECRET"
+sf share identity update acn_signer --key "k2:$OLD_PUBLIC_KEY" --key "k3:$NEW_PUBLIC_KEY"
 ```
 
 ## Revoke a connection
 
-**Revoke** on a connection ends it, every external grant on the team's Spaces that names its issuer, and every session those grants admitted. The SSO button disappears from each Space's access page.
+Revoking a connection ends every grant and session that uses its issuer across the team's Spaces. You can't reactivate or replace the connection. For a key change, [rotate the keys](#rotate-secrets-and-keys) instead.
 
-Revoke a connection from the CLI with [`sf share identity revoke`](/cli/reference/share#sf-share-identity-revoke-connection):
+Use [`sf share identity revoke`](/cli/reference/share#sf-share-identity-revoke-connection) only when you're ready to disconnect the provider for the whole team.
 
 ```bash
-sf share identity revoke acn_xxxxxxxx
+sf share identity revoke acn_example
 ```
-
-To take access away from one person instead, revoke their grant on the Space and leave the connection alone.
 
 ## White-label signers
 
-A signer connection is for a portal you already run and whose users you want to admit without an OpenID Connect provider. Your portal signs a short-lived proof with an Ed25519 key you registered on the connection, and Spacefast exchanges that proof for a Space session.
-
-Spacefast sends the visitor to your **Sign-in URL** with `spaceId`, `host`, `return`, and `browserState` as query parameters. Your portal proves the visitor and mints a proof with `iss` set to the connection's issuer, `sub` set to the granted subject, and `aud` set to `host`. Your portal then returns the visitor to the Space. Proofs live at most 30 minutes.
-
-The exchange steps between your portal and Spacefast are not yet part of the public API reference. If you are building a signer integration, write to [support@spacefast.com](mailto:support@spacefast.com) for the current protocol.
+Your portal signs a short-lived proof using an Ed25519 key registered on the connection. Set `iss` to the connection's issuer, `sub` to the granted subject, and `aud` to the requested hostname. A proof expires within the connection's session lifetime, with a maximum of 30 minutes. See [signer requirements](/identity-connections#build-a-signer).
 
 ## Team member SSO
 
-External identity connections above control visitor access to individual Spaces. Enterprise plans also support member sign-in through your company's SSO provider for signing in to Spacefast itself. [Check who can still sign in before requiring SSO](/member-sign-in).
+Enterprise teams can require company sign-in for Spacefast itself. [Check who can still sign in before requiring SSO](/member-sign-in).
 
 ## CLI, API, MCP, and SDK
 
@@ -129,7 +98,7 @@ Reference: [API reference: GET /v1/teams/{teamId}/identity-connections](/api/ref
 
 ```json
 {
-  "tool": "listTeamIdentityConnections",
+  "name": "listTeamIdentityConnections",
   "arguments": {
     "teamId": "team_example"
   }

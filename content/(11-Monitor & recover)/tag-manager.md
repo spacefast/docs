@@ -215,7 +215,7 @@ Reference: [API reference: POST /v1/spaces/{spaceId}/tags/apply](/api/reference/
 
 ```json
 {
-  "tool": "applySpaceTagConfig",
+  "name": "applySpaceTagConfig",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "body": {

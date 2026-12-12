@@ -6,15 +6,13 @@ sidebar:
   label: Uploads and object storage
 ---
 
-Object storage holds files uploaded at runtime, separate from published version files. Each object has a 32-character hexadecimal id, and uploads are private unless marked public.
+Use object storage for files that arrive after you publish, such as a PDF generated for a workshop. The file keeps its ID across releases. Uploads are private by default.
 
-[Upload a private attachment](/guides/private-attachments) to connect a PDF to its owner in a SpacePress app. For static images that ship with each release, use [version files](/publish).
+For a student's private field notes, use [a file bucket with an owner check](/guides/private-attachments) and attach the file to a record. For a workshop photo an editor can replace, use the [Media Library](/editor#prepare-a-card-image). A logo that ships with the site belongs in [version files](/publish).
 
 ## What it is
 
-Object storage holds files uploaded while your Space is running — such as visitor uploads, generated PDF files, or media — not the files you publish in a version. Version files live in [Publishing](/publish).
-
-Every object is addressed by a bare 32-character hexadecimal id. There is no key or path hierarchy; the id is the identity. Uploads are private by default; set `public` at upload time to make an object readable by visitors.
+Store the object's ID when you upload it. Two files can share a filename and still have different IDs. Set `public` at upload time only for files visitors should be able to read.
 
 | Field | Notes |
 | --- | --- |
@@ -159,7 +157,7 @@ Reference: [API reference: GET /v1/spaces/{spaceId}/storage](/api/reference/spac
 
 ```json
 {
-  "tool": "listSpaceStorageObjects",
+  "name": "listSpaceStorageObjects",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "limit": 50

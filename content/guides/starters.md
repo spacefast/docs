@@ -7,7 +7,7 @@ Use `sf init` for a new project and `sf add` for a feature in an existing one. B
 
 ## Create a project with `sf init`
 
-Choose a template when you want the same result on every machine. Without `--template`, the CLI selects `static` if you pass `--space`. For a new Space, it selects `app` when it detects SpacePress for your team. Otherwise it falls back to `static`, including when you're signed out.
+For a new app, start with the managed app template. Passing `--template app` also works with CLI versions that otherwise choose a static starter when you’re signed out. When linking an existing Space with `--space`, the CLI selects `static` and leaves your app code in place.
 
 ```bash
 sf init field-school --template app
@@ -23,10 +23,10 @@ The app starter includes an editable Notes collection and a form that greets you
 | --- | --- | --- |
 | `static` | Only `spacefast.config.ts` | Add `index.html` or use the files you have. |
 | `app` | Both config files, a collection, `sp/actions.ts`, and `sp/app/page.tsx` | [Build a task list](/guides/recipes/spacepress-app). |
-| `next` | Next.js and SpacePress side by side | Run `npm install` and `sf dev`. |
-| `astro` | Astro and SpacePress side by side | Run `npm install` and `sf dev`. |
+| `next` | Next.js with a managed backend | Run `npm install` and `sf dev`. |
+| `astro` | Astro with a managed backend | Run `npm install` and `sf dev`. |
 
-Already have a framework? [Publish the existing project](/guides/frameworks) without adding a SpacePress starter.
+Already have a framework? [Publish the existing project](/guides/frameworks) as it is, or [choose which features to add](/build#keep-your-frontend-or-start-fresh).
 
 ### Flags and safety checks
 
@@ -64,7 +64,7 @@ Pass a second argument to target another directory, or omit it to write into the
 | Recipe | Files written | What it gives you |
 | --- | --- | --- |
 | `form` | `sp/contact.ts`, `sp/app/contact/page.tsx` | A contact form at `/contact` backed by a `contactMessages` table, a rate-limited server mutation (`5/min`), and transactional email via `mail.send()`. [Set the recipient and verify your sending domain](/guides/contact-form) |
-| `shop` | `sp/shop.ts`, `sp/app/checkout/page.md`, `content/products/ceramic-mug.md`, `content/product-categories/home.md` | A native WooCommerce `store()` with products, categories, shipping zones, orders, and a `/checkout` block page. Update currency, country, and shipping in `sp/shop.ts` before publishing |
+| `shop` | `sp/shop.ts`, `sp/app/checkout/page.md`, `content/products/ceramic-mug.md`, `content/product-categories/home.md` | A checkout page and sample files. [Verify the catalog](/collections#native-woocommerce-stores-sf-add-shop) before sharing product links. |
 | `auth` | `sp/app/login.tsx`, `sp/app/account/page.tsx` | A sign-in page using [Sign in with Spacefast](/users) alongside WordPress `<LoginForm />`, plus a protected `/account` page that redirects signed-out visitors |
 | `ai-route` | `functions/api/chat.ts` | A streaming `POST /api/chat` [Worker](/functions) route using the AI SDK (`ai` and `@ai-sdk/openai`) |
 

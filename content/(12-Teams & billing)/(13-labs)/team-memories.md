@@ -90,7 +90,7 @@ Reference: [API reference: POST /v1/teams/{teamId}/memories](/api/reference/team
 
 ```json
 {
-  "tool": "createTeamMemory",
+  "name": "createTeamMemory",
   "arguments": {
     "teamId": "team_example",
     "body": {

@@ -105,7 +105,7 @@ Reference: [API reference: POST /v1/teams/{teamId}/auto-enroll](/api/reference/t
 
 ```json
 {
-  "tool": "createTeamAutoEnrollEntry",
+  "name": "createTeamAutoEnrollEntry",
   "arguments": {
     "teamId": "team_example",
     "body": {

@@ -1,20 +1,20 @@
 ---
-title: How SpacePress works
+title: How the app runtime works
 description: Write TypeScript pages and server logic for managed WordPress.
 sidebar:
   order: 2
-  label: How SpacePress works
+  label: How the app runtime works
 ---
 
-Keep a landing page, portfolio, or event flyer in HTML. Add SpacePress when someone needs to edit content, sign in, or save data. For a workshop site, the home page can stay static while an editor updates the schedule and students book places.
+Spacefast runs your pages, data queries, actions, and jobs in a managed version of SpacePress. You write TypeScript in `sp/` and publish with `sf publish` or Git. Spacefast takes care of WordPress, the database connection, and the editor.
 
-SpacePress compiles TypeScript pages and server logic for WordPress. Spacefast builds and runs the app alongside your files. [Compare WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast) or [add an account page to a static site](/guides/static-and-spacepress).
+The compiler turns server code into PHP. Static files and browser scripts can live beside it. [Compare WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast) or [add an account page to a static site](/guides/static-and-spacepress).
 
 ## Follow a workshop through the app
 
-1. **Define the content.** A Workshop [collection](/collections) describes the title, date, and description. An editor creates a workshop and saves a draft.
+1. **Define the content.** A Workshop collection in [Spacefast Collections](/collections) describes the title, date, and description. An editor creates a workshop and saves a draft.
 2. **Display it.** A [page](/pages) reads the published workshops and returns HTML. Add a [client component](/interactive-components) for browser interactions such as filtering the list.
-3. **Take a reservation.** A [server action](/actions) checks the visitor and the submitted fields before it writes a booking to a [table](/tables). Editors can change the description independently of the reservations.
+3. **Take a reservation.** A [server action](/actions) identifies the student through [Space Users](/users) and checks the form before writing a booking to a [Space DB table](/tables). Editors can change the description independently of the reservations.
 4. **Control what each person sees.** Use [record access rules](/protect-pages) so a student can read their own bookings. A staff view can use a separate permission.
 5. **Follow up.** Use a [job](/jobs) for work that can happen after the reservation succeeds, such as a confirmation message.
 

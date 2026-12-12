@@ -10,9 +10,9 @@ Keep your current nameservers and mail provider. To serve a new website at `exam
 
 ## Check what uses the domain
 
-Open the new site at its Spacefast address. Check the home page and a familiar link, such as `/contact`. Confirm that visitors have the [access](/share) you intend.
+Open the new site at its Spacefast address. Check the home page and [the paths visitors already use](/guides/migrate#map-the-links-and-services-you-need), including forms and booking links. Confirm that visitors have the [access](/share) you intend.
 
-Save a copy of the current DNS records. Keep the old site available until you've tested the move.
+Find the nameservers listed at your registrar. The provider running those nameservers manages your DNS records. It can be a different company from the one that sold you the domain. Save a copy of the records there and keep the old site available until you've tested the move.
 
 | Record | Check before changing web traffic |
 | --- | --- |
@@ -26,12 +26,14 @@ If any `MX` record points to `example.com` or `www.example.com`, changing that w
 ## Change the website records
 
 1. Open **Domains → Add domain** on the Space. Enter the domain. Choose whether the main address should include `www`.
-2. Read the [verification instructions](/domains/verification). A `_spacefast-claim` record can move a hostname away from another Space as soon as the check succeeds. Publish it only when you're ready to switch.
-3. At your DNS provider, replace the old website records with the exact values from [**DNS records**](/domains#required-dns-records). Check both the root domain and `www`. Remove obsolete web addresses, including old IPv6 records. Leave unrelated records alone.
+2. Add a [verification record](/domains/verification) only if Spacefast requests one. A `_spacefast-claim` record can move a hostname away from another Space as soon as the check succeeds. Publish it only when you're ready to switch.
+3. If you use an external DNS provider, replace the old website records there with the exact values from [**DNS records**](/domains#required-dns-records). Check both the root domain and `www`. Remove obsolete web addresses, including old IPv6 records. Leave unrelated records alone. With [Spacefast DNS](/domains/dns), Spacefast writes the routing records for you.
 4. Check the domain in Spacefast. Wait for the domain to become active and verify the [HTTPS certificate](/domains/tls-certificates). Keep any required verification records in place.
 
 ## Test web and mail delivery
 
-Open both addresses over HTTPS. One should redirect to the other. Check the contact page again.
+Open both addresses over HTTPS, signed out and without a reviewer link. One should redirect to the other. Try an original newsletter link, including any query string. Check the final address and the page that opens. [Test the contact form](/guides/contact-form) separately from your mailbox.
 
 Send mail from an outside account to your domain, then reply. Confirm that both messages arrive. If either fails, compare the [mail records](/domains/dns#set-up-email) with your saved copy. Check whether any mail destination now points at the website.
+
+If a page fails, try the same path on the Spacefast address. If it works there, check [DNS and certificate diagnostics](/domains#troubleshooting) for both hostnames. If it fails there too, [trace the response](/guides/route-checks#trace-the-deployed-response) before changing DNS again.

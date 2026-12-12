@@ -10,7 +10,7 @@ Yesterday's workshop disappeared from the schedule. Before restoring anything, c
 
 ## Find the smallest change that helps
 
-1. Open the live Space and note its ID, version, and the last time you saw the correct result, including the time zone. A [SpacePress preview](/database) has its own data.
+1. Open the live Space and note its ID, version, and the last time you saw the correct result, including the time zone. [Check which database the version uses](/database#how-a-space-gets-a-database). Promotion leaves test bookings out of the live database.
 2. Check the same record as an editor and as a reader. If an editor sees it, check draft status, publication time, and [read rules](/protect-pages).
 3. Compare the time the problem started with [activity](/activity), recent versions, and schema changes. Save the IDs of a missing record and one that still works.
 
@@ -18,6 +18,7 @@ Yesterday's workshop disappeared from the schedule. Before restoring anything, c
 | --- | --- |
 | The new page stopped displaying existing records | Compare the release with a [known working version](/guides/release-recovery). Check schema compatibility before rolling back. |
 | An editor overwrote or removed an article | Check [revisions and Trash](/drafts). Recover the individual item if possible. |
+| An inquiry disappeared after a site move | Check [which service received the form](/guides/migrate#map-the-links-and-services-you-need). Look for the saved message there before [troubleshooting delivery](/guides/contact-form#turn-on-notifications). |
 | The entire Space was archived | [Restore the archived Space](/exports#archive-and-restore-spaces). This brings back the Space with its existing data. |
 | A download stopped working | Look up the object ID in [Storage](/object-storage). Check its visibility and the URL returned by Spacefast. |
 | Live rows are missing or damaged | Preserve the current state and identify a recovery point before the change. |
@@ -76,4 +77,4 @@ This example assumes an empty test table named `notes` with an auto-increment ke
 
 ## Verify the result
 
-Check the previously missing record, the unaffected record, and a newer edit. Compare the schedule, ownership, and permissions with the original evidence. Check orders against the payment provider before retrying fulfillment. Keep exports private until the owner confirms the recovery.
+Check the previously missing record, the unaffected record, and a newer edit. Compare the schedule, ownership, and permissions with the original evidence. Open the public schedule signed out. Sign in with a test account and confirm that it can see only its own reservations. Check orders against the payment provider before retrying fulfillment. Keep exports private until the owner confirms the recovery.

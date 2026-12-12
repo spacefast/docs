@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-An editor changes the date of a workshop in WordPress. A SpacePress page reads the date and displays it beside a reservation form. Spacefast serves that page at your domain.
+An editor changes the date of a workshop in WordPress. The workshop page reads the date from [Spacefast Collections](/collections) and displays it beside a reservation form. Spacefast serves that page at your domain.
 
 | Name | What it does | What you work with |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ For a brochure or a static frontend, [publish your files](/publish). You can use
 
 ## I want someone else to edit the site
 
-Use a [SpacePress collection](/collections) to define what editors can change. Read those fields on a [page](/pages). An editor can publish an article, replace a photo, or revise a headline without a Git commit. Try [building a blog](/guides/recipes/spacepress-blog).
+Use a [collection](/collections) to define what editors can change. Read those fields on a [page](/pages). An editor can publish an article, replace a photo, or revise a headline without a Git commit. Try [building a blog](/guides/recipes/spacepress-blog).
 
 ## I already run WordPress
 

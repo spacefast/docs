@@ -86,7 +86,7 @@ Reference: [API reference: GET /v1/teams/{teamId}/skills](/api/reference/teams/l
 
 ```json
 {
-  "tool": "listTeamSkills",
+  "name": "listTeamSkills",
   "arguments": {
     "teamId": "team_example"
   }

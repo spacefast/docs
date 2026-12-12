@@ -6,9 +6,9 @@ sidebar:
   label: Use external WordPress
 ---
 
-Keep publishing in your existing WordPress dashboard. A repository build on Spacefast can read your public posts and turn them into HTML. The connection reads data from WordPress and leaves the original site in place.
+Spacefast includes managed [SpacePress](/wordpress-and-spacefast) for editing content inside a Space. Use this guide when editors already publish on a separate WordPress site and you want to keep that workflow. A repository build reads the public posts and turns them into HTML, leaving the original site in place.
 
-If you want to move editing into the Space, start with [WordPress and SpacePress on Spacefast](/wordpress-and-spacefast). For a one-time copy of public pages, use the [website importer](/guides/migrate).
+For a one-time copy of public pages, use the [website importer](/guides/migrate).
 
 ## Check the source
 
@@ -60,13 +60,80 @@ Use `node build.mjs` as the build command and `dist` as the output directory. Th
 
 Build a [branch preview](/channels) and open the journal. Follow a link to the original post. If the list is empty, confirm that the source has published posts. A JSON error often means the requested URL returned a sign-in page or an HTML error.
 
-Change a published title on a test WordPress site. The generated HTML stays the same until another build reads the new title. Rebuild and compare the result.
+Change the title of a recent published post on a test WordPress site. Confirm the new title appears in the public REST response. The journal still shows the old title until you rebuild.
 
-## Trigger a build from WordPress
+## Rebuild after an edit
 
-The [optional plugin](/wordpress#rebuild-when-content-changes) can start a production build on the selected Space. Test it with a dedicated frontend first.
+Run [`sf git build`](/cli/reference/git#sf-git-build) against the connected repository. Replace `example` with your Space and `main` with the branch you want to test. The preview leaves the live site unchanged.
 
-1. On the external WordPress site, install the plugin and connect the test Space under **Settings → Spacefast**.
-2. Edit a draft. Confirm the draft stays off the site.
-3. Publish a change to the title of a recent public post. Leave the site idle for at least a minute so the plugin can group edits.
-4. Check the target Space's [build logs](/logs#build-logs). Once the new version is live, reload the frontend. The title should match the post in WordPress. If no build starts, check WP-Cron under **Tools → Site Health**.
+```bash
+sf git build --space example --ref main --target preview --wait
+```
+
+Open the new preview and check the title. If the old one remains, check the [build logs](/logs#build-logs) and the preview's `WORDPRESS_URL`. This example lists only the five newest posts by publication date. Editing an older post won't move it into the list.
+
+When the public posts are ready to go live, [start a production build or automate rebuilds](/wordpress#rebuild-when-content-changes). A production build reads WordPress again, so it can include edits made since you checked the preview.
+
+## Trigger a preview from WordPress
+
+If you control the **source** WordPress installation, you can have it send a GitHub [repository dispatch](https://docs.github.com/en/rest/repos/repos#create-a-repository-dispatch-event) when a post becomes public, changes, or leaves the public list. This runs a preview build against the connected repository. It does not update the live site.
+
+Save this workflow on your repository's default branch. Set the repository variable `SPACEFAST_SPACE` to the Space ID and the Actions secret `SPACEFAST_TOKEN` to a [Spacefast API key](/api/authentication) with permission to build that Space. Change `main` to your connected branch.
+
+```yaml .github/workflows/wordpress-preview.yml
+name: Preview WordPress changes
+on:
+  repository_dispatch:
+    types: [wordpress-post-changed]
+permissions: {}
+concurrency:
+  group: wordpress-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the journal
+        env:
+          SPACEFAST_TOKEN: ${{ secrets.SPACEFAST_TOKEN }}
+          SPACE: ${{ vars.SPACEFAST_SPACE }}
+        run: npx --yes spacefast@0.17.0 git build --space "$SPACE" --ref main --target preview --wait
+```
+
+On the source server, set `JOURNAL_DISPATCH_TOKEN` in the PHP environment to a fine-grained GitHub token limited to this repository with **Contents** write permission. Keep it out of the web root and the frontend build. If the source site cannot hold a repository credential, use the manual build above.
+
+Save this as a [must-use plugin](https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/) on that source site. Replace `OWNER/REPOSITORY` with the frontend repository. The event sends no post content.
+
+```php wp-content/mu-plugins/journal-preview.php
+<?php
+add_action('transition_post_status', function ($new, $old, $post) {
+    if ($post->post_type !== 'post' || ($old !== 'publish' && $new !== 'publish')) {
+        return;
+    }
+    $token = getenv('JOURNAL_DISPATCH_TOKEN');
+    if (!$token) {
+        error_log('Journal preview needs a dispatch token.');
+        return;
+    }
+    $result = wp_safe_remote_post(
+        'https://api.github.com/repos/OWNER/REPOSITORY/dispatches',
+        [
+            'headers' => [
+                'Authorization' => 'Bearer ' . $token,
+                'Content-Type' => 'application/json',
+            ],
+            'body' => wp_json_encode(['event_type' => 'wordpress-post-changed']),
+            'redirection' => 0,
+            'timeout' => 5,
+        ]
+    );
+    if (is_wp_error($result) || wp_remote_retrieve_response_code($result) !== 204) {
+        error_log('Journal preview dispatch failed. Check the repository and token.');
+    }
+}, 10, 3);
+```
+
+Edit a published post and look for **Preview WordPress changes** in GitHub Actions. A 204 confirms delivery to GitHub. Open the build result to verify the title. Saving a draft should leave the run list unchanged. During a burst of edits, the workflow keeps the running build and the newest pending run. If you also render menus or author profiles, those changes need their own trigger.

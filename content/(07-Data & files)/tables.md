@@ -6,7 +6,7 @@ sidebar:
   label: Tables and access rules
 ---
 
-Use a [collection](/collections) for the workshop description an editor publishes. Use a table for each student's booking. A database index can prevent a duplicate even if two requests arrive at the same time.
+Keep the workshop description in [Spacefast Collections](/collections). Store each booking as a row in a [Space DB](/database) table. The built-in ORM filters reads by student, and a unique index prevents duplicate bookings even when two requests arrive together.
 
 ## Define the relationship
 
@@ -40,7 +40,7 @@ export const bookings = table(
 
 ## Create a booking for the signed-in student
 
-Use a [mutation](/actions) to check registration at the time of the request. This example accepts one booking per student and open workshop. It has no seat limit.
+An editor can close registration while a student has the form open. Use a [mutation](/actions) to check again on submission. This example accepts one booking per student and open workshop. It has no seat limit.
 
 ```ts sp/submissions.ts
 import { mutation } from "spacepress";

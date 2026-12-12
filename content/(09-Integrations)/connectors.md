@@ -14,7 +14,7 @@ Connectors let your team connect an external service once (an OpenAPI spec, a Gr
 
 Connectors are available on Go, Pro, and Enterprise plans. A team on Personal receives [`feature_unavailable`](/errors/feature_unavailable). Enterprise adds team-wide connector allowlists and blocklists.
 
-[Build a private CRM dashboard](/guides/private-dashboard) to test a read-only role with team access.
+[Try a read-only tool with the CLI, API, MCP, or SDK](#inspect-a-connected-tool). To use the same service from a Space, [build a private CRM dashboard](/guides/private-dashboard).
 
 ## How Connectors work
 
@@ -32,8 +32,8 @@ Choose a service, an account, and the operations you want to expose.
 | Surface | Best for | How it runs |
 | --- | --- | --- |
 | **Space pages and Workers** | Showing live data or running actions on a Space with no backend to write | Declare a role, bind an account, and call `space.connectors.<role>.<tool>()` or `env.CONNECTORS` |
-| **AI agents (On-Device MCP)** | Letting Claude Code, Cursor, Codex, or Claude Desktop search and call your team's tools | `sf mcp` exposes `search_connector_tools` under your team's policy and approval rules. Hosted MCP and `sf mcp proxy` omit connector tools |
-| **CLI and API** | Scripts, CI jobs, or testing a call directly | Run a tool or a multi-tool sandbox program with `sf connectors run` or `POST /v1/connectors/runs` |
+| **AI agents (On-Device MCP)** | Letting a local coding agent such as Claude Code or Codex search and call your team's tools | `sf mcp` exposes `search_connector_tools` under your team's policy and approval rules. Hosted MCP and `sf mcp proxy` omit connector tools |
+| **CLI, API, and SDK** | Scripts, CI jobs, or testing a call directly | [Run a tool](#run-a-read-only-tool) or a multi-tool sandbox program with `sf connectors run` or `POST /v1/connectors/runs` |
 
 ### Who can do what
 
@@ -293,9 +293,9 @@ Overrides apply immediately to the live version and persist across future publis
 
 The `/__spacefast/connectors/...` route answers only the Space's own pages. From an AI agent, script, CI job, or terminal, calls run directly against your credential and team policy, with no Space role, no pinned arguments, and no shared reads.
 
-- **AI agents (On-Device MCP):** `sf mcp` and the desktop extension expose one gateway tool, `search_connector_tools`, under your team's policy and approval rules. Hosted MCP and `sf mcp proxy` intentionally omit connector tools and grant no connector scopes. See [MCP server](/agents/mcp-server).
+- **AI agents** use [On-Device MCP](/agents/mcp-server#configure-an-editor) with `sf mcp`. Run `sf mcp install --agent claude-code --local` for Claude Code, then reconnect. The `search_connector_tools` tool finds and runs operations from connected services under your team's rules. Hosted MCP and `sf mcp proxy` omit connector tools and grant no connector scopes.
 - **Dashboard Tools view:** Click **See tools** on a connector row (or open [**Connector tools**](https://my.spacefast.com/?to=/:team/connectors/tools) from the command palette) to browse reachable tools, resolved policy effects, input schemas, and declared safety (**Read-only**, **Writes**, or **Destructive**). Run any tool directly from a form or JSON payload.
-- **CLI and API:** Inspect tools and run one tool or a multi-tool sandbox program with `sf connectors run` or [`createConnectorRun`](/api/reference/connectors/createconnectorrun):
+- **CLI and API** clients can inspect tools and run one tool or a multi-tool sandbox program with `sf connectors run` or [`createConnectorRun`](/api/reference/connectors/createconnectorrun). The [examples below](#inspect-a-connected-tool) show the same call in each interface.
 
 ```bash
 sf connectors inspect hubspot --query deals
@@ -351,9 +351,22 @@ sf connectors delete linear --yes
 
 Deleting a connector disconnects every account on it, then deletes the connector and its tools. Built-in connectors cannot be removed.
 
-## CLI, API, and SDK
+<a id="cli-api-and-sdk"></a>
+
+## CLI, API, MCP, and SDK
+
+Use the same [connected account](#connect-an-account) and team throughout. You need `connectors:read` to inspect tools and `connectors:execute` to run one. Check the [API scopes and team selection](/api/connectors#scopes-and-team-selection) first.
+
+| Interface | Before you start |
+| --- | --- |
+| CLI | [Sign in](/cli#authentication) and check the account with `sf whoami`. |
+| API | Set `SPACEFAST_API_KEY` in your shell. Keep service credentials in the connection. |
+| MCP | Use [On-Device MCP](/agents/mcp-server#connector-access) with your CLI login. The examples show [`tools/call` parameters](/agents/mcp-server#call-a-tool). Hosted MCP and the hosted proxy cannot make these calls. |
+| JS SDK | [Install the SDK](/api/sdk#install). Set `SPACEFAST_API_KEY` in a server-side environment. |
 
 ### List team connectors
+
+Replace `team_example` with your team ID. `listConnectors` lists services registered on that team. To find accounts, run `sf connectors connections list --team team_example` or call [`listConnections`](/api/reference/connectors/listconnections). Use `search_connector_tools` with `action: "search"` to [find a provider operation from MCP](/agents/mcp-server#connector-access).
 
 #### CLI
 
@@ -372,6 +385,17 @@ curl -sS "https://api.spacefast.com/v1/connectors?team=team_example" \
 
 Reference: [API reference: GET /v1/connectors](/api/reference/connectors/listconnectors)
 
+#### MCP
+
+```json
+{
+  "name": "listConnectors",
+  "arguments": { "team": "team_example" }
+}
+```
+
+Reference: [On-Device connector access](/agents/mcp-server#connector-access) · [listConnectors](/api/reference/connectors/listconnectors)
+
 #### JS SDK
 
 ```ts
@@ -388,6 +412,199 @@ const connectors = await client.get("/v1/connectors", {
 ```
 
 Reference: [TypeScript SDK reference](/api/sdk) · [API operation: GET /v1/connectors](/api/reference/connectors/listconnectors)
+
+### Inspect a connected tool
+
+Suppose your team connected an issue tracker. Replace `cxn_example` with the connection ID for the account you intend to use. Check the address, input schema, safety, and policy effect. If the results include several accounts, confirm the account before running anything.
+
+#### CLI
+
+```bash
+sf connectors connections inspect cxn_example --team team_example --query issues --json
+```
+
+Reference: [Inspect a connection](/cli/reference/connectors#sf-connectors-connections-inspect-connection)
+
+#### API
+
+```bash
+curl --fail-with-body -sS \
+  'https://api.spacefast.com/v1/connectors/connections/cxn_example/tools?team=team_example&query=issues' \
+  -H "Authorization: Bearer $SPACEFAST_API_KEY"
+```
+
+Reference: [List connection tools](/api/reference/connectors/listconnectiontools)
+
+#### MCP
+
+```json
+{
+  "name": "search_connector_tools",
+  "arguments": {
+    "action": "search",
+    "team": "team_example",
+    "connector": "cxn_example",
+    "query": "issues"
+  }
+}
+```
+
+Reference: [Search and describe provider tools](/agents/mcp-server#connector-access)
+
+#### JS SDK
+
+```ts
+import { createSpacefastClient } from "@spacefast/sdk";
+
+const client = createSpacefastClient({
+  baseUrl: "https://api.spacefast.com",
+  apiKey: process.env.SPACEFAST_API_KEY,
+});
+const page = await client.get("/v1/connectors/connections/{connectionId}/tools", {
+  path: { connectionId: "cxn_example" },
+  query: { team: "team_example", query: "issues" },
+});
+console.log(page.data);
+```
+
+Reference: [TypeScript SDK](/api/sdk) · [List connection tools](/api/reference/connectors/listconnectiontools)
+
+If MCP search omits `inputSchema`, copy the exact `address` into a second call. Here `issues.list` is an example tool name. Your service supplies its own names and arguments.
+
+```json
+{
+  "name": "search_connector_tools",
+  "arguments": {
+    "action": "describe",
+    "team": "team_example",
+    "address": "cxn_example/issues.list"
+  }
+}
+```
+
+### Run a read-only tool
+
+Choose a tool with `safety: "read_only"`. Stop if the effect is `block`. Replace the sample address and arguments with the ones you checked. In this example the tool accepts a `limit` of five issues.
+
+#### CLI
+
+```bash
+sf connectors run --team team_example --tool cxn_example/issues.list \
+  --args '{"limit":5}' --json
+```
+
+Reference: [Run a connector tool](/cli/reference/connectors#sf-connectors-run-code)
+
+#### API
+
+```bash
+curl --fail-with-body -sS 'https://api.spacefast.com/v1/connectors/runs?team=team_example' \
+  -H "Authorization: Bearer $SPACEFAST_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"input":{"kind":"tool","address":"cxn_example/issues.list","args":{"limit":5}}}'
+```
+
+Reference: [Create a connector run](/api/reference/connectors/createconnectorrun)
+
+#### MCP
+
+```json
+{
+  "name": "search_connector_tools",
+  "arguments": {
+    "action": "execute",
+    "team": "team_example",
+    "address": "cxn_example/issues.list",
+    "arguments": { "limit": 5 }
+  }
+}
+```
+
+Reference: [Run a connected service through On-Device MCP](/agents/mcp-server#connector-access)
+
+#### JS SDK
+
+```ts
+import { createSpacefastClient } from "@spacefast/sdk";
+
+const client = createSpacefastClient({
+  baseUrl: "https://api.spacefast.com",
+  apiKey: process.env.SPACEFAST_API_KEY,
+});
+const run = await client.post("/v1/connectors/runs", {
+  query: { team: "team_example" },
+  body: {
+    input: { kind: "tool", address: "cxn_example/issues.list", args: { limit: 5 } },
+  },
+});
+console.log(run.id, run.status);
+```
+
+Reference: [TypeScript SDK](/api/sdk) · [Create a connector run](/api/reference/connectors/createconnectorrun)
+
+### Check the run
+
+An HTTP success can still carry a failed run. On the run record, look for `succeeded` before using `result`. If the run is still processing, inspect the existing `cxr_` ID. If it needs approval, let a person [review the exact action](/tool-approvals#approve-or-deny-a-parked-run). Keep the original run ID to check the outcome.
+
+#### CLI
+
+```bash
+sf connectors run inspect cxr_example --team team_example --json
+```
+
+Reference: [Inspect a run](/cli/reference/connectors#sf-connectors-run-inspect-run)
+
+#### API
+
+```bash
+curl --fail-with-body -sS 'https://api.spacefast.com/v1/connectors/runs/cxr_example?team=team_example' \
+  -H "Authorization: Bearer $SPACEFAST_API_KEY"
+```
+
+Reference: [Get a connector run](/api/reference/connectors/getconnectorrun)
+
+#### MCP
+
+```json
+{
+  "name": "getConnectorRun",
+  "arguments": { "team": "team_example", "runId": "cxr_example" }
+}
+```
+
+Reference: [On-Device connector access](/agents/mcp-server#connector-access) · [Get a connector run](/api/reference/connectors/getconnectorrun)
+
+#### JS SDK
+
+```ts
+import { createSpacefastClient } from "@spacefast/sdk";
+
+const client = createSpacefastClient({
+  baseUrl: "https://api.spacefast.com",
+  apiKey: process.env.SPACEFAST_API_KEY,
+});
+const run = await client.get("/v1/connectors/runs/{runId}", {
+  path: { runId: "cxr_example" },
+  query: { team: "team_example" },
+});
+if (run.status === "succeeded") console.log(run.result);
+if (run.status === "failed") console.error(run.error);
+```
+
+Reference: [TypeScript SDK](/api/sdk) · [Get a connector run](/api/reference/connectors/getconnectorrun)
+
+The `search_connector_tools` result uses MCP status names. It returns `completed` on success and `error` on failure. For `user_approval_required`, give the person the `approvalUrl` and follow the returned `resumePrompt` with the original `executionId`. For `waiting_for_interaction`, check the same run using `action: "resume"`. This cannot grant approval or start a second call.
+
+```json
+{
+  "name": "search_connector_tools",
+  "arguments": {
+    "action": "resume",
+    "team": "team_example",
+    "executionId": "cxr_example"
+  }
+}
+```
 
 ## Reference
 

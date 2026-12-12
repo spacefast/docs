@@ -1,12 +1,12 @@
 ---
 title: Scheduled tasks
-description: Schedule a GET against one of your own paths. Declare crons in project configuration and publish to apply them
+description: Schedule a GET request to a path on your Space, test the handler, and check recent failures.
 sidebar:
   order: 6
   label: Scheduled tasks
 ---
 
-Use a cron to call a URL on a schedule. For a task that runs inside a SpacePress app, consider a [recurring job](/jobs#choose-a-schedule).
+Use a cron to call a URL on a schedule, such as a Worker that prepares a daily digest. To run a function inside your app, use a [recurring job](/jobs#choose-a-schedule).
 
 Declare HTTP schedules in `spacefast.config.ts` or `sf.jsonc`, then publish and make that version live to apply them. A preview does not replace the live version's schedules.
 
@@ -193,7 +193,7 @@ Reference: [API reference: POST /v1/spaces/{spaceId}/crons/run](/api/reference/s
 
 ```json
 {
-  "tool": "runSpaceCron",
+  "name": "runSpaceCron",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "body": {

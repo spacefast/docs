@@ -81,7 +81,7 @@ One rule in a Space's access list naming an audience (`public`, `team`, a named 
 
 ## Live (the live channel)
 
-The production [channel](#channel) that selects the version served at a Space's live URL and custom domains. Promoting or rolling back repoints `live` at a retained, ready version without rebuilding. Moving `live` to an older version applies your current rewrites by default, which creates a new version from that version's files. Preview publishes and manual promotion policies leave `live` unchanged. See [Versions](/versions).
+The production [channel](#channel) that selects the version served at a Space's live URL and custom domains. Promoting or rolling back points `live` at a ready version. A rollback can reuse the saved version or create a new one if the older files need current settings applied. Preview publishes and manual promotion policies leave `live` unchanged. See [Versions](/versions#promote-and-roll-back).
 
 ## Poppy
 

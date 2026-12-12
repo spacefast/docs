@@ -5,7 +5,7 @@ description: Install the CLI and check flags, output, and exit codes.
 
 `sf` publishes folders and projects to Spacefast and manages versions, domains, access, data, teams, and agent tooling. Every command shares the same global flags, `--json` receipt format, and exit-code table. For every command's full arguments and flags, see the [CLI command reference](/cli/reference).
 
-Looking for the [API](/api/reference), [SDK](/api/sdk), or [project configuration](/config-file)? [Browse all references](/reference).
+Looking for the [API](/api/reference), [MCP tools](/agents/mcp-tools), [SDK](/api/sdk), or [project configuration](/config-file)? [Compare one command across interfaces](/reference#follow-one-operation-across-interfaces).
 
 Use the [upgrade guide](/upgrading) to update commands, configuration, and automation from earlier releases.
 
@@ -369,6 +369,8 @@ Grants are additive, so a Space with no Grants is private. Edit Grants declared 
 `sf teams accept`, `sf teams members remove`, `sf teams invitations resend`, and `sf teams invitations cancel` require a dashboard browser session and return `403 authorization_level_not_allowed` with CLI credentials. `sf api-keys create` prints the one-time secret in human output and masks it under `--json`, so run without `--json` when copying a new key.
 
 ### Agents
+
+For an editor, [choose how to connect](/agents/mcp-server#choose-a-connection) before installing MCP. The default [`sf setup agent`](/cli/reference/setup#sf-setup-agent) configures the hosted proxy. Use `sf setup agent --agent claude-code --local` for On-Device MCP with Claude Code, including [team connectors](/agents/mcp-server#connector-access). Reconnect the editor and [try a read-only call](/agents/mcp-server#call-a-tool).
 
 | Command | What it does |
 | --- | --- |

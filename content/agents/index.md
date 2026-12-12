@@ -100,7 +100,15 @@ To configure agent tooling alone with an installed CLI, run [`sf setup agent`](/
 
 ### Direct MCP
 
-Point any MCP client at `https://mcp.spacefast.com` for hosted OAuth, or run `npx -y spacefast mcp` for local stdio. Hosted MCP has no local filesystem access, so `publish` takes inline files or a completed `uploadId`. To publish a local folder by `path` over local MCP, install the standalone or Homebrew `sf` CLI on macOS or Linux; `npx`, the npm package on Node.js, and Windows take inline files. See [MCP server](/agents/mcp-server).
+Choose the connection that fits your task.
+
+| I need to | Connect with |
+| --- | --- |
+| Work in a web chat or a client with OAuth | [Hosted MCP](/agents/mcp-server#hosted) at `https://mcp.spacefast.com` |
+| Use the hosted tools from an editor with my CLI login | [`sf mcp proxy`](/cli/reference/mcp#sf-mcp-proxy) |
+| Use a linked project or [team connectors](/agents/mcp-server#connector-access) | [On-Device MCP](/agents/mcp-server#on-device) with `sf mcp` or `npx -y spacefast mcp` |
+
+Hosted tools take inline files or a completed `uploadId`. To publish a local folder by `path` over On-Device MCP, install the standalone or Homebrew `sf` CLI on macOS or Linux. With `npx`, the npm package on Node.js, or Windows, send inline files or a completed upload. [Compare setup commands](/agents/mcp-server#configure-an-editor).
 
 ## What an agent can do
 
@@ -108,7 +116,13 @@ Agents call API operations directly through MCP, within the permissions you appr
 
 Use `publish` for files, `operation_status` for an active publish, and Space Apps for visual inspection. Call operation tools such as `searchDocs`, `getDocsPage`, and `listSpaces` directly. Continue a saved approval with `resume_execution`.
 
-The [MCP reference](/agents/mcp-server#available-tools) links the current tool catalog and explains the runtime differences. Read the operation schema before calling it, and check a write with a read before reporting success.
+[Browse MCP tools](/agents/mcp-tools) or [try a read-only call](/agents/mcp-server#call-a-tool). Read the operation schema before calling it, and check a write with a read before reporting success.
+
+**Find a Space without changing it.**
+
+> List up to five Spaces I can access through a team. Show the team, slug and ID of each one. Wait for me to choose a Space before you continue.
+
+[Compare that request across the CLI, API, MCP, and SDK](/reference#follow-one-operation-across-interfaces).
 
 If your team has a saved [Design System](/design-system), your agent can read its standards and files while working on a project. Ask it to apply the system to a new build or bring an existing project into line with the current rules.
 

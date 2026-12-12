@@ -55,8 +55,8 @@ sf rollback v12 --no-refresh-rewrites --space my-space
 sf channels list --space my-space
 ```
 
-If the current rewrites must stay in effect, omit `--no-refresh-rewrites` instead. Spacefast creates a new version with the old files and current rewrites. A rollback requires a retained, ready version.
+If the current rewrites must stay in effect, omit `--no-refresh-rewrites`. Spacefast can reuse the saved version when settings match. If a refresh is needed, Spacefast creates a new version from the old files. A [rollback](/versions#promote-and-roll-back) requires a retained, ready version.
 
-Check the live time, links, and redirects again. Return **Publishing** to its original setting once the exercise is complete.
+Check which version `live` now points to. On a phone, open the live schedule as a visitor. Use [viewer access](/share) for a private test Space. Follow [an old newsletter link](/guides/route-checks#keep-an-old-link-working) and confirm that it opens the right workshop and shows the original time. Return **Publishing** to its original setting once the exercise is complete.
 
 A rollback changes the code serving visitors. It leaves database writes in place. Check schema compatibility before rolling back an app. For lost records, use the [database recovery instructions](/guides/recover-data).

@@ -6,11 +6,9 @@ sidebar:
   label: Workers
 ---
 
-Workers (also called Functions in `sf functions` and `runtime.kind: "functions"`) run server-side JavaScript and TypeScript alongside your Space's static files. `sf publish` detects a supported Worker layout automatically without a `runtime` block; declare one in `spacefast.config.ts` only when you need a custom entry path or compatibility date.
+Workers run JavaScript or TypeScript on the server. Use one to [stream a response](/guides/streaming-ai) or run a compatible npm package. For a booking form that reads and writes [Space DB](/database), a [server action](/actions) is enough.
 
-Workers are available on every account.
-
-[Stream an AI response into an HTML page](/guides/streaming-ai) to see a Worker handle a request alongside static files.
+You can combine both in one Space. A Worker can [call an action to count a student's bookings](/actions#check-which-visitor-the-worker-sees) or [read the workshop catalog](/collections#read-collections-from-workers-and-use-worker-routes). Workers are available on every account. The CLI and config use the name `functions` in `sf functions` and `runtime.kind: "functions"`.
 
 ## Where the code lives
 
@@ -21,9 +19,9 @@ Workers are available on every account.
 | `.open-next/worker.js` | An OpenNext build of a Next.js app | The build's classified routes, or the whole Space when the publish did not run the build |
 | `handler.ts`, `handler.js`, `handler.mjs` | One hand-written Worker at the project root | The whole Space |
 | `functions/` with at least one route module | A file router | Only the routes its files declare |
-| SpacePress `route.ts` with `"use worker";` | SpacePress route files marked for the Worker | Merged with `functions/` into the Space's Worker; collisions with PHP pages or `functions/` fail `sf check` |
+| `sp/app/**/route.ts` with `"use worker";` | App routes marked for the Worker | Merged with `functions/` into the same Worker. Conflicting routes fail `sf check` |
 
-A project without a Worker can still include [SpacePress pages](/pages). An OpenNext build takes precedence over a stray `handler.ts`. Keep `"use worker";` in route files. Handle authentication in the Worker or call an app action with its own access rule. See [HTTP routes](/http-routes) to choose between them.
+An OpenNext build takes precedence over a stray `handler.ts`. For a [route beside an app page](/http-routes), put `"use worker";` first in the route file. Worker code cannot import `spacepress/server` or your server action module. Call the action through `env.SPACE`.
 
 Run `sf publish --dry-run --json` to inspect the four build slots (`static`, `spacepress`, `worker`, and `config`).
 
@@ -31,9 +29,9 @@ Run `sf publish --dry-run --json` to inspect the four build slots (`static`, `sp
 
 Under [default routing](/request-lifecycle), a matching file answers a page request before the Worker runs.
 
-A root `handler.ts` claims the whole Space, receives every path that does not match a file, and its response is final. A `404.html` in the tree is never served for those paths; visitors see whatever the handler returns. To serve a custom 404 page, return HTML from the handler's fallback for browser requests, or use the `functions/` file router instead.
+A root `handler.ts` claims every remaining path after matching files and app routes. Its response is final. To serve a custom 404 page, return HTML from the handler's fallback for browser requests, or use the `functions/` file router.
 
-With a `functions/` file router, an unclaimed path never wakes the Worker. It falls through to static handling: your SPA `fallback` if set, then the nearest `404.html`, then the Spacefast error page. See [Redirects and rewrites](/redirects) and [Customization and error pages](/customization).
+With the `functions/` file router, an unclaimed path never wakes the Worker. If no app page answers, Spacefast can serve your SPA `fallback`, then the nearest `404.html`, then the Spacefast error page. See [Redirects and rewrites](/redirects) and [Customization and error pages](/customization).
 
 ### The `functions/` file router
 
@@ -59,7 +57,7 @@ Each module's filename is its route, and the HTTP methods it exports are the met
 
 Route modules can use `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, or `.cjs`. Spacefast never routes files starting with `_` or `.`, `.d.ts` files, or `*.test.*` / `*.spec.*` files. A catch-all `[...rest]` must be terminal; Spacefast skips one in the middle of a path.
 
-A path that exists for other HTTP methods answers `405` with an `Allow` header. A path missing from the table never wakes the Worker and falls through to static handling.
+A path that exists for other HTTP methods answers `405` with an `Allow` header.
 
 ## Write a handler
 
@@ -129,22 +127,22 @@ Spacefast injects your Space's variables and platform bindings onto `env`:
 | Binding | What it does |
 | --- | --- |
 | `env.<VAR>` | Space and team [Environment variables](/environment-variables) |
-| `env.DB` | D1-shaped SQL binding (`env.DB.prepare(sql).bind(...).all()`) to your Space's [Database](/database) through a broker, with no connection string in the bundle; live version only |
-| `env.SPACE` | Calls your Space's [Collections](/collections) and [Actions](/actions) (`env.SPACE.collection(name)`, `env.SPACE.action(name, input)`, `env.SPACE.query(path, params)`, `env.SPACE.fetch(path, init)`), typed by generated `worker.d.ts`, forwarding the visitor's session cookie (`env.SPACEPRESS` and `env.APP` remain available as aliases) |
+| `env.DB` | Runs [direct SQL on Space DB](/database#direct-sql-from-workers-envdb) on the live version. `env.DB.prepare(sql).bind(...).all()` uses MySQL syntax and skips ORM access rules. |
+| `env.SPACE` | Calls [Spacefast Collections](/collections#read-collections-from-workers-and-use-worker-routes) and [server actions](/actions#call-actions-from-workers) in the same version. The generated `sp/_generated/worker.d.ts` provides types. `env.SPACEPRESS` and `env.APP` remain aliases. |
 | `env.STORAGE` | Reads and writes runtime [Object storage](/object-storage) (`.upload(file, { public })`, `.get(id)`, `.delete(id)`) |
 | `env.CONNECTORS` | Calls declared [Connector roles](/connectors#call-from-workers) (`env.CONNECTORS.<role>.<tool>(args)` or `env.CONNECTORS.call(role, tool, args)`) |
 
 > [!NOTE]
 > **`env.DB` works only on the live version**
 >
-> In a preview version every `env.DB` call, reads included, fails with `relay_forbidden`, so a preview never touches the live database. Test direct SQL on a dedicated test Space running a live version. Handle the error in code that also runs in previews. To try data changes on previews, build on [SpacePress](/build): each SpacePress preview gets its own database.
+> A preview returns `relay_forbidden` even for a `SELECT`. Use `env.SPACE` to exercise the app's [isolated preview data](/database#how-a-space-gets-a-database). Test direct SQL on a separate test Space's live version.
 
 Spacefast withholds these variable names from `env` rather than blanking them, so your code reads them as absent:
 
 | Withheld names | Why |
 | --- | --- |
 | `DATABASE_URL`, `DATABASE_URI`, `MYSQL_URL`, `MYSQL_URI`, `MYSQL_DSN`, `POSTGRES_URL`, `POSTGRES_URI`, `POSTGRESQL_URL`, `POSTGRESQL_URI` | Workers reach the database through `env.DB` only |
-| `SPACE` (on SpacePress Workers) | Reserved for the `env.SPACE` binding; `sf check` and `sf publish` reject a colliding `SPACE` variable or binding |
+| `SPACE` (when the version includes an app) | Reserved for `env.SPACE`. `sf check` and `sf publish` reject a colliding `SPACE` variable or binding |
 | Names starting with `SPACEFAST_` or `ZERO_` | Reserved platform namespace |
 
 ## Outbound HTTP
@@ -229,7 +227,7 @@ Reference: [API reference: GET /v1/spaces/{spaceId}/runtime](/api/reference/runt
 
 ```json
 {
-  "tool": "getSpaceRuntime",
+  "name": "getSpaceRuntime",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c"
   }

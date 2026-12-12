@@ -14,6 +14,8 @@ A domain belongs to a **team**, not to a Space. You add it once to the team's in
 
 ## Connect a domain
 
+Already using the domain for a website or email? [Check the existing records and save a copy](/guides/domain-move#check-what-uses-the-domain) before attaching it. You can keep your current registrar and DNS provider.
+
 1. **Add the domain to a Space**
 
     **CLI**
@@ -36,7 +38,7 @@ A domain belongs to a **team**, not to a Space. You add it once to the team's in
 
 2. **Configure DNS**
 
-    If the domain uses [Spacefast DNS](/domains/dns), Spacefast writes the records automatically. Otherwise, use one-click setup through [Domain Connect](/domains/dns#domain-connect) if your DNS provider supports it. If your provider does not support Domain Connect, copy the required records from the CLI output or the dashboard's **DNS records** card.
+    If the domain uses [Spacefast DNS](/domains/dns), Spacefast writes the records automatically. Otherwise, use one-click setup through [Domain Connect](/domains/dns#domain-connect) if your DNS provider supports it. For manual setup, copy the records shown in the CLI output or the dashboard's **DNS records** card to the provider running your domain's nameservers. Add a [verification TXT record](/domains/verification) only when requested.
 
 3. **Check the domain**
 
@@ -79,11 +81,11 @@ Each record the API returns has four fields: `type`, `name`, `value`, and `purpo
 A subdomain such as `app.example.com` usually gets two `A` records. Spacefast generates addresses for your hostname, so copy the exact values from your setup output.
 
 > [!CAUTION]
-> **Delete old address records first**
+> **Check what uses the old addresses**
 >
-> Every `A` record for the hostname must point at Spacefast. A leftover `A` record from a previous provider blocks verification, even beside the new ones. Remove old `AAAA` records too so IPv6 visitors do not keep going to the old origin.
+> If mail goes to the same hostname as the website, [protect mail delivery](/guides/domain-move) first. When you're ready to switch, replace the old web records. A leftover `A` record from a previous provider can block verification. An obsolete `AAAA` record can send IPv6 visitors to the old site.
 
-If existing `A`, `AAAA`, `CNAME`, or `ALIAS` records in a Spacefast DNS zone block an attachment, clear them with `sf domains dns replace example.com --space my-space`. See [DNS](/domains/dns) for record management, presets, and Domain Connect.
+If existing `A`, `AAAA`, `CNAME`, or `ALIAS` records in a Spacefast DNS zone block an attachment, review [how to replace them](/domains/dns#what-spacefast-manages-in-a-zone). The command `sf domains dns replace example.com --space my-space` replaces records for **every blocked hostname** by default. Use `--name` to select one. Removing the domain later won't restore the old records.
 
 ### When a TXT record appears
 
@@ -284,7 +286,7 @@ Reference: [API reference: POST /v1/spaces/{spaceId}/domains](/api/reference/dom
 
 ```json
 {
-  "tool": "addSpaceCustomDomain",
+  "name": "addSpaceCustomDomain",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "body": {
@@ -338,7 +340,7 @@ Reference: [API reference: POST /v1/domains/{domainId}/verify](/api/reference/do
 
 ```json
 {
-  "tool": "verifyDomain",
+  "name": "verifyDomain",
   "arguments": {
     "domainId": "dom_example"
   }

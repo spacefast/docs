@@ -190,7 +190,7 @@ Reference: [API reference: POST /v1/api-keys](/api/reference/account/createapike
 
 ```json
 {
-  "tool": "createApiKey",
+  "name": "createApiKey",
   "arguments": {
     "body": {
       "name": "CI publish",

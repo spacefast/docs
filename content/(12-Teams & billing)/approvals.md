@@ -53,6 +53,8 @@ For a full account-wide stop that revokes every credential acting as you (and ca
 
 ### Inspect an agent approval request
 
+These examples read an approval by its `apr_` ID. For a paused MCP call, [follow the resume instructions](/agents/mcp-server#approvals) with its `executionId`. Only a person can decide the approval.
+
 #### CLI
 
 ```bash

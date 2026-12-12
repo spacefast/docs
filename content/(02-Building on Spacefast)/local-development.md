@@ -14,7 +14,7 @@ Run the Spacefast CLI in the project root. For a plain HTML folder, that's the d
 | --- | --- |
 | `index.html`, CSS, images | A plain website can start here without a config file. |
 | `spacefast.config.ts` | [Project settings](/config-file) such as redirects, headers, and scheduled requests. Existing `sf.jsonc` projects can keep the JSON format. |
-| `spacepress.config.ts` | SpacePress configuration. Keep it separate from serving settings. Omit the inline `app` block when you use this file. |
+| `spacepress.config.ts` | Some starters put the app schema and seed settings here. Use either this file or the inline `app` block in `spacefast.config.ts`. Check [which settings your CLI supports](/config-file) before moving them. |
 | `sp/app/` | Pages, layouts, and HTTP routes. For example, `sp/app/account/page.tsx` handles the account page. |
 | `sp/` | Application code, including collections, tables, queries, and actions. |
 | `functions/` | Worker endpoints. For example, `functions/api/time.mjs` handles `/api/time`. |

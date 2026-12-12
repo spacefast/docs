@@ -226,6 +226,8 @@ Every code, and whether to retry it, is on [Error codes](/api/errors).
 
 ### Publish files to a Space
 
+Use a test Space you own. Replace the sample slug and `spc_` ID with your [Space details](/reference#follow-one-operation-across-interfaces). The CLI publishes `dist/` and the other examples send a single `index.html` file. Keep the same idempotency key or `requestId` when retrying a request. Start each new publish with a fresh key.
+
 #### CLI
 
 ```bash
@@ -250,7 +252,7 @@ Reference: [API reference: POST /v1/publish](/api/reference/publishing/createpub
 
 ```json
 {
-  "tool": "publish",
+  "name": "publish",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "requestId": "01J8ZQ7WYX3M4N5P6R7S8T9V0W",
@@ -278,9 +280,16 @@ const client = createSpacefastClient({
   apiKey: "<api-key>",
 });
 
-const receipt = await publishDirect(client, {
-  spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
-  files: [{ path: "index.html", content: "<h1>Hello Spacefast</h1>" }],
+const form = new FormData();
+form.set("spaceId", "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c");
+form.set("index.html", new Blob(["<h1>Hello Spacefast</h1>"], {
+  type: "text/html",
+}), "index.html");
+
+const receipt = await publishDirect({
+  client,
+  body: { kind: "multipart", value: form },
+  idempotencyKey: crypto.randomUUID(),
 });
 ```
 

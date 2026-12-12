@@ -198,7 +198,7 @@ Reference: [API reference: POST /v1/spaces](/api/reference/spaces/createspace)
 
 ```json
 {
-  "tool": "createSpace",
+  "name": "createSpace",
   "arguments": {
     "body": {
       "teamId": "team_example",

@@ -190,7 +190,7 @@ Reference: [API reference: POST /v1/api-keys](/api/reference/account/createapike
 
 ```json
 {
-  "tool": "createApiKey",
+  "name": "createApiKey",
   "arguments": {
     "body": {
       "name": "CI publish",
@@ -253,7 +253,7 @@ Reference: [API reference: GET /v1/spaces/{spaceId}/builds](/api/reference/build
 
 ```json
 {
-  "tool": "listSpaceBuilds",
+  "name": "listSpaceBuilds",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "limit": 20

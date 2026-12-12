@@ -1,18 +1,18 @@
 ---
-title: Collections and fields
-description: Model editable content and choose its fields.
+title: Spacefast Collections
+description: Give editors a workshop catalog with typed fields, drafts, and revisions. Choose a collection or a table for each kind of record.
 sidebar:
   order: 3
-  label: Collections and fields
+  label: Spacefast Collections
 ---
 
-Use a collection when someone needs to edit and publish content. A photography school could keep its home page in HTML and let staff manage a workshop catalog in the WordPress editor. Store the students' reservations in a [table](/tables).
+Spacefast Collections let editors publish changes without a code release. Define the fields once in TypeScript. An editor can then change a workshop date, replace a photo, or save a draft in the [block editor](/editor).
 
-Build a [speaker directory](/guides/speaker-directory) for a working example of a taxonomy, searchable biographies, and pagination.
+On the [workshop booking site](/guides/workshop-booking), the homepage stays in HTML. The [schedule](/pages) reads published workshops from a collection. Each reservation goes in a [table](/tables) so the app can limit students to their own bookings.
 
 ## Choose a storage kind
 
-Both the WordPress content and the application's tables live in the Space's database. Choose the builder by what you do with each record.
+Collections and tables share [Space DB](/database) and its built-in ORM. Spacefast manages [SpacePress](/spacepress), the framework behind the `spacepress` imports and `sp/` files below.
 
 | Builder | Backed by | Best for |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Both the WordPress content and the application's tables live in the Space's data
 
 ### Define collections and tables in TypeScript
 
-For a new project, run `sf init field-school --template app` and open the `field-school` directory. For an existing SpacePress project, keep its config. Add the following export to `sp/schema.ts`. If you already import `collection` or `f`, add the missing names to that import.
+For a new project, run `sf init field-school --template app` and open the `field-school` directory. Keep an existing project's config. Add the following export to `sp/schema.ts`. If you already import `collection` or `f`, add the missing names to that import.
 
 ```ts sp/schema.ts
 import { collection, f } from "spacepress";
@@ -50,7 +50,7 @@ export const workshops = collection(
 
 The export name gives you `db.workshops`. The title supplies a default slug. The optional `cover` stores a Media Library reference. The `content` field holds the block editor's rich text. Anyone can read published workshops, and editors can make changes.
 
-Run `sf check`. Add a [list and detail page](/pages) to give each workshop a URL. For a test, publish a [preview](/channels), create a workshop in the [editor](/editor), and check the listing as a signed-out visitor. A [draft](/drafts) should stay out of that view.
+Run `sf check`. Add a [list and detail page](/pages) to give each workshop a URL. In a [preview](/channels), [publish a workshop](/editor#publish-a-workshop) and save another as a draft. Only the published workshop should appear for a signed-out visitor.
 
 ### Field builders and modifiers
 
@@ -67,6 +67,8 @@ Chain modifiers on a field, for example `f.text().max(120).optional()`.
 - **Search:** `.searchable()` (or `.searchable(false)` to exclude title, content, or specific text fields from search)
 - **Access and editor UI:** `.access({ read, create, update })` for per-field masks, `.ui({ label, help, placeholder, width })`, and `.showIf({ ... })` for conditional editor visibility
 - **Safe renames without data loss:** `.column("old_name")` keeps an existing physical SQL column, `storageName: "old_table"` keeps a table name, and `.alias("oldName")` keeps older API and filter names working during a rename
+
+For a collection with categories and searchable biographies, [build a speaker directory](/guides/speaker-directory).
 
 ## Built-in content features
 
@@ -139,27 +141,26 @@ Use [pages and layouts](/pages) for server-rendered HTML. Add [interactive compo
 
 ## Native WooCommerce stores (`sf add shop`)
 
-Add a full WooCommerce store to any Space with `sf add shop`. It scaffolds `sp/shop.ts`, a native WooCommerce checkout block at `sp/app/checkout/page.md`, and sample Markdown product and category files you own and edit:
+The `sf add shop` command writes `sp/shop.ts`, a native WooCommerce checkout block at `sp/app/checkout/page.md`, and sample Markdown product and category files you own and edit:
 
 ```bash
 sf add shop --dry-run
 sf add shop
 ```
 
-`sp/shop.ts` declares `store()` (currency, country, sell-to regions, shipping zones, and payment methods) alongside `product()`, `productCategory()`, `productTag()`, and `order()`. When a project exports `store()`, the build generates `commerce.ts`, `cart-store.ts`, and `cart-react.ts` in `sp/_generated/client/` with `createCartHooks(React)` (`useCart()` and `useCartCount()`, optimistic quantity updates, and automatic rollback on failure).
+`sp/shop.ts` declares `store()` (currency, country, sell-to regions, shipping zones, and payment methods) alongside `product()`, `productCategory()`, `productTag()`, and `order()`. Before sharing the store, open the category and product URLs as a signed-out visitor. A working `/checkout` page only confirms that the block page exists. If a product returns 404, check that its record exists and is published in the same environment.
+
+When a project exports `store()`, the build generates `commerce.ts`, `cart-store.ts`, and `cart-react.ts` in `sp/_generated/client/` with `createCartHooks(React)` (`useCart()` and `useCartCount()`, optimistic quantity updates, and automatic rollback on failure).
 
 ## How content is stored across live and preview
 
-Spacefast stores live collections, custom tables, and WordPress data in your Space's dedicated MySQL database. You do not provision or manage a connection string.
+To review a new date on a published workshop, [stage the edit](/drafts#staged-versions-preview-edits-beside-live-content). To try a new field or layout, [publish a preview](/channels). Each preview has its own records. Workshops created there stay out of the live catalog when you promote the code.
 
-- Inspect any table and read or edit rows by primary key with `sf db tables` and `sf db rows`. See [Database](/database).
-- SpacePress preview versions use an isolated SQLite database per version, seeded from that version's code on its first request. Edits made in a preview never touch live data.
-- Promoting a preview version initializes it against the live MySQL database before switching traffic.
-- Owning team members keep their live Space role when administering a preview version.
+See [Space DB](/database#how-a-space-gets-a-database) for which data each URL, Worker, and database tool uses.
 
 ## Read collections from Workers and `"use worker"` routes
 
-When a Space runs both a SpacePress app and a [Worker](/functions) (from `functions/` or a SpacePress `route.ts` starting with `"use worker";`), Spacefast injects `env.SPACE` into the Worker handler (typed by generated `worker.d.ts`; `env.SPACEPRESS` and `env.APP` remain aliases). Use `env.SPACE.collection(name)` to read and write records while forwarding the visitor's session cookie:
+If the same version includes a collection and a [Worker](/functions#bindings-on-env), call `env.SPACE.collection(name)` with the export name. For example, `await env.SPACE.collection("workshops").list()` reads the catalog above. This route lists built-in posts.
 
 ```ts functions/api/posts.ts
 export async function GET(request: Request, { env }: { env: any }) {
@@ -178,7 +179,7 @@ export async function GET(request: Request, { env }: { env: any }) {
 | `update(id, data)` | `PATCH` | Updated record |
 | `delete(id)` | `DELETE` | Delete response |
 
-`env.SPACE.query(path, params)` runs a `GET` query against the app's REST namespace, and `env.SPACE.fetch(path, init)` forwards `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, or `DELETE` requests to the app runtime.
+`env.SPACE.query(path, params)` runs a `GET` query against the app's REST namespace. `env.SPACE.fetch(path, init)` accepts `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, and `DELETE` for app, identity, and WordPress Abilities routes. For a booking that requires several checks, [call a server action](/actions#call-actions-from-workers) and [test the visitor's identity](/actions#check-which-visitor-the-worker-sees).
 
 ## Admin editor, REST API, and CLI
 
@@ -188,60 +189,20 @@ export async function GET(request: Request, { env }: { env: any }) {
 
 ## SpacePress rules on Spacefast
 
-Use `sf check` before publishing with Git or `sf publish`. Keep your code under `sp/`. Spacefast manages WordPress, so you can skip plugin installation and a separate WordPress deployment. Read [how the managed runtime works](/build) for supported extensions.
+Keep app code under `sp/` and run `sf check` before publishing with Git or `sf publish`. Spacefast runs the app on managed WordPress. Check [supported extensions](/wordpress-and-spacefast) before moving an existing site.
 
 Check [access rules](/protect-pages) before exposing data. Plan [schema changes](/schema-changes) before you rename a field or change a required value.
 
-## CLI, API, MCP, and SDK
+<a id="cli-api-mcp-and-sdk"></a>
 
-### Apply saved runtime changes
+<a id="apply-saved-runtime-changes"></a>
 
-#### CLI
+<a id="cli"></a>
 
-```bash
-sf apply --space quiet-harbor --wait
-```
+<a id="api"></a>
 
-Reference: [CLI reference: sf apply](/cli/reference/apply#sf-apply)
+<a id="mcp"></a>
 
-#### API
+<a id="js-sdk"></a>
 
-```bash
-curl -sS -X POST https://api.spacefast.com/v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/apply \
-  -H "Authorization: Bearer $SPACEFAST_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{}'
-```
-
-Reference: [API reference: POST /v1/spaces/{spaceId}/apply](/api/reference/spaces/applyspaceruntimechanges)
-
-#### MCP
-
-```json
-{
-  "tool": "applySpaceRuntimeChanges",
-  "arguments": {
-    "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c"
-  }
-}
-```
-
-Reference: [MCP server reference](/agents/mcp-server#available-tools) · [Tool schema: applySpaceRuntimeChanges](/api/reference/spaces/applyspaceruntimechanges)
-
-#### JS SDK
-
-```ts
-import { createSpacefastClient } from "@spacefast/sdk";
-
-const client = createSpacefastClient({
-  baseUrl: "https://api.spacefast.com",
-  apiKey: "<api-key>",
-});
-
-const result = await client.post("/v1/spaces/{spaceId}/apply", {
-  path: { spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c" },
-  body: {},
-});
-```
-
-Reference: [TypeScript SDK reference](/api/sdk) · [API operation: POST /v1/spaces/{spaceId}/apply](/api/reference/spaces/applyspaceruntimechanges)
+Changing a collection definition requires a [new version](/publish). To edit the records an existing version displays, use the [content API](/wordpress) or the editor. For settings saved on the Space, [apply runtime changes](/build#apply-saved-runtime-changes).

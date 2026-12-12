@@ -6,13 +6,15 @@ sidebar:
   label: Queries and actions
 ---
 
-Use a query for a read and a mutation for a change. For example, an editor needs a list of unfinished tasks and a way to mark one done. Put the access requirement on both operations, even when only editors can see the button.
+Use a query to [search the workshop catalog](/search-and-feeds#search-workshops). Use a mutation to [reserve a place](/tables#create-a-booking-for-the-signed-in-student). Each server action can check the signed-in visitor through [Space Users](/users) and read records through the [Space DB ORM](/database#query-from-code).
 
-For a complete write, [save a draft note](/guides/draft-notebook) or [collect a contact request](/guides/contact-form).
+Use an [HTTP route](/http-routes) for a specific URL or response format, a [Worker](/functions) for a streaming response, or a [job](/jobs) for work that can wait until the booking succeeds.
 
 ## Write typed queries and mutations
 
-In a [SpacePress project](/guides/starters), export the table and both operations under `sp/`. The export name registers each action. The first parameter gives the handler its context, including `ctx.user` and `ctx.db`. SpacePress derives the input format from the type of the second parameter.
+In an [app project](/guides/starters), export a table and two actions under `sp/`. Here an editor can list unfinished tasks and mark one done. Put the access rule on both actions, even if only editors see the button.
+
+The export name registers each action. The first parameter is the server context. The compiler derives the input format from the type of the second parameter.
 
 ```ts sp/tasks.ts
 import { f, mutation, query, table } from "spacepress";
@@ -55,7 +57,7 @@ A [Worker](#call-actions-from-workers) uses the export name too. [WordPress Abil
 
 ## Scaffold a progressive form with `sf add form`
 
-[Connect a form to a mutation](/forms) and show validation errors beside the fields. To try the whole workflow, [save a contact request and check delivery](/guides/contact-form).
+[Connect a form to a mutation](/forms) and show validation errors beside the fields. Try the whole workflow by [saving a draft note](/guides/draft-notebook) or [collecting a contact request and checking delivery](/guides/contact-form).
 
 ### Server handler and field-level validation
 
@@ -69,13 +71,17 @@ Bind the mutation to the form's `action` and read the last response with `useFor
 
 [Queue a job after a write](/jobs) to keep slow work out of the visitor's request. If the transaction rolls back, the job never runs.
 
+If staff need data from another service, [declare a connector role](/connectors#declare-a-role). A mutation or job can use `ctx.connectors.call(role, tool, args)`. Check `ok` before reading `data`. [Preview restrictions](/connector-accounts#access-writes-and-previews) depend on whose account the role uses.
+
 ## Custom HTTP routes and private file buckets
 
 Use an [HTTP route](/http-routes) for a custom URL and response. For uploads, declare a bucket with `files({ accept, maxBytes, access })` and store a reference with `f.file(bucket)`. [Attach a private PDF](/guides/private-attachments) and test the download with two accounts. For a file outside the app database, [keep an object across releases](/guides/private-attachments#keep-a-file-across-releases).
 
 ## Call actions from Workers
 
-When your Space also runs a [Worker](/functions), `env.SPACE.action(name, input)` (aliases: `env.SPACEPRESS` and `env.APP`) invokes a declared action over the Space's internal relay and forwards the visitor's session cookie:
+From a [Worker](/functions), use `env.SPACE.action(name, input)` to call an action in the same version. Pass the export name and the input object. The result includes the action's `data` wrapper.
+
+The Worker forwards the visitor's session cookie when present. Without visitor cookies, the relay can use a Space service identity. Require the appropriate access in the action and test signed-out requests before exposing a route. The example below calls the editor-only `finishTask` mutation.
 
 ```ts functions/api/finish-task.ts
 export async function POST(request: Request, { env }: { env: any }) {
@@ -110,7 +116,7 @@ export async function GET(_request: Request, { env }: { env: any }) {
 3. In a separate profile, sign in as another student with no bookings. Open the same URL. Expect zero.
 4. Sign out of the app while keeping access to the Space. Check that the request fails without returning a count.
 
-This Worker calls a SpacePress action against the preview's data. Direct Worker queries through [`env.DB`](/database) require a live version.
+This Worker calls an action against the preview's data. See [Space DB in live and preview versions](/database#how-a-space-gets-a-database) before switching to direct SQL.
 
 ## Resuming flows blocked on human approval
 
@@ -137,56 +143,16 @@ curl -X POST https://api.spacefast.com/v1/actions/resume \
 
 Only the signed-in owner of the requesting grant can approve ([`approveApproval`](/api/reference/agent/approveapproval)) or deny ([`denyApproval`](/api/reference/agent/denyapproval)) an approval request. See [Agent permissions](/agents/permissions) for the full approval lifecycle.
 
-## CLI, API, MCP, and SDK
+<a id="cli-api-mcp-and-sdk"></a>
 
-### Apply saved runtime changes
+<a id="apply-saved-runtime-changes"></a>
 
-#### CLI
+<a id="cli"></a>
 
-```bash
-sf apply --space quiet-harbor --wait
-```
+<a id="api"></a>
 
-Reference: [CLI reference: sf apply](/cli/reference/apply#sf-apply)
+<a id="mcp"></a>
 
-#### API
+<a id="js-sdk"></a>
 
-```bash
-curl -sS -X POST https://api.spacefast.com/v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/apply \
-  -H "Authorization: Bearer $SPACEFAST_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{}'
-```
-
-Reference: [API reference: POST /v1/spaces/{spaceId}/apply](/api/reference/spaces/applyspaceruntimechanges)
-
-#### MCP
-
-```json
-{
-  "tool": "applySpaceRuntimeChanges",
-  "arguments": {
-    "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c"
-  }
-}
-```
-
-Reference: [MCP server reference](/agents/mcp-server#available-tools) · [Tool schema: applySpaceRuntimeChanges](/api/reference/spaces/applyspaceruntimechanges)
-
-#### JS SDK
-
-```ts
-import { createSpacefastClient } from "@spacefast/sdk";
-
-const client = createSpacefastClient({
-  baseUrl: "https://api.spacefast.com",
-  apiKey: "<api-key>",
-});
-
-const result = await client.post("/v1/spaces/{spaceId}/apply", {
-  path: { spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c" },
-  body: {},
-});
-```
-
-Reference: [TypeScript SDK reference](/api/sdk) · [API operation: POST /v1/spaces/{spaceId}/apply](/api/reference/spaces/applyspaceruntimechanges)
+Publish the action with your [app version](/publish). To test an existing action in the visitor’s session, [call it from a Worker](#call-actions-from-workers). For settings saved on the Space, [apply runtime changes](/build#apply-saved-runtime-changes).

@@ -6,9 +6,9 @@ sidebar:
   label: WordPress and Content API
 ---
 
-Choose where editors will work. If they already publish on another WordPress site, [read its posts during a repository build](#build-from-an-external-wordpress-site). To give them an editor inside a Space, [add a collection](/collections) and follow the steps below.
+Use [Spacefast Collections](/collections) to let staff publish workshops inside the Space. Open the [editor](/editor) for a manual change or use the WordPress REST API for an integration. If staff already publish on a separate WordPress site, [read its posts during a repository build](#build-from-an-external-wordpress-site).
 
-Spacefast maintains WordPress core, the block editor, custom fields, background jobs, and redirects. The managed runtime excludes arbitrary PHP, uploaded themes, third-party plugin installation, file editing in `wp-admin`, and SSH. [Compare WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast) before moving an existing site.
+Spacefast manages SpacePress and WordPress, including the block editor, custom fields, background jobs, and redirects. Check [plugin, theme, PHP, and SSH restrictions](/wordpress-and-spacefast) before moving an existing site.
 
 ## Open SpacePress Admin and one-use sign-in links
 
@@ -150,16 +150,19 @@ const about = await wp.pages.bySlug("about");
 
 ### Rebuild when content changes
 
-The optional plugin on your external site can trigger a production build. Check the destination before connecting it.
+A static site reads WordPress during the build. Publishing, updating, or unpublishing a post changes the REST response, but visitors still see the last build until you publish a new version.
 
-1. Download [`spacefast-wordpress.zip`](https://github.com/spacefast/wordpress/releases/latest/download/spacefast-wordpress.zip) (requires WordPress 6.5 and PHP 8.1 or newer), install it, and activate it.
-2. Open **Settings → Spacefast**, expand **Use WordPress as a CMS for a repository site**, sign in to Spacefast, authorize a team, and pick the target Space.
+For an immediate refresh, open [**Builds**](https://my.spacefast.com/?to=/:team/:space/builds) on the connected Space and choose **Build Now**. A push to the production branch also starts a build when [publishing on push](/git#which-branch-publishes-what) is enabled.
 
-The plugin waits for 60 seconds of quiet after public content changes. Drafts and revisions do not trigger builds. Use the manual build action to skip the wait. Check **Tools → Site Health** if WP-Cron delivery stalls.
+For automatic updates, trigger your CI workflow when public content changes. Have it call [`createSpaceBuild`](/api/reference/builds/createspacebuild) with `input.kind` set to `"repository"` and the connected repository's `input.repositoryConnectionId`. Keep the API key in CI. [Trigger a preview build from WordPress](/guides/wordpress#trigger-a-preview-from-wordpress) with GitHub Actions.
+
+Include changes to media, menus, terms, or author profiles if the site reads them. Skip draft saves and revisions, and group a batch of edits into one build.
 
 ## CLI, API, and SDK
 
 ### Run an allowlisted WP-CLI command
+
+The Spacefast MCP server does not expose a general WP-CLI tool. Use one of the interfaces below. For an agent editing structured content, check the [MCP tool reference](/agents/mcp-tools) for the available content operations.
 
 #### CLI
 

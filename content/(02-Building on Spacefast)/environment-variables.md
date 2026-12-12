@@ -36,9 +36,9 @@ Pass the value as an argument or read it from stdin, never both and never neithe
 Passing a secret on the command line prints a warning naming the variable, because it lands in your shell history. Prefer `--value-from-stdin`.
 
 > [!NOTE]
-> **No republish needed for a Space variable**
+> **When runtime changes take effect**
 >
-> A version keeps the values it was sealed with, so a write never edits the running version. Setting or deleting a Space variable queues a new version with the new values, and that version replaces the live one when it is ready. A team variable change does not queue one; it reaches each Space at that Space's next publish.
+> A running version keeps its original values. On a live Space, setting or deleting a Space variable queues an update. If the runtime values changed, Spacefast creates a new version with those values. A team variable change reaches each Space at its next publish.
 
 ## Secret or plain
 
@@ -86,6 +86,16 @@ sf env set API_URL https://api.example.com --branch-value beta=https://beta.exam
 ```
 
 `--branch-value` takes `branch=value` and repeats. An empty branch or an empty value is a validation error.
+
+### Check the backend URL in a browser build
+
+A preview can still write to a live external service. For example, a [Next.js frontend using Convex](https://docs.convex.dev/quickstart/nextjs) connects to the deployment named by `NEXT_PUBLIC_CONVEX_URL`. Next [copies public values into the browser bundle](https://nextjs.org/docs/app/guides/environment-variables) during `next build`. Anyone can read them. Keep deploy keys private.
+
+1. Choose a [test deployment](https://docs.convex.dev/production/multiple-deployments) and supply its public URL when building the preview.
+2. Open the preview and check the connection in the browser's Network panel. Confirm the hostname before writing a test record.
+3. Build again with the production URL for launch. Changing a runtime variable or promoting the preview leaves the URL in the compiled JavaScript unchanged.
+
+For data managed by Spacefast, [check which database the version uses](/database) before testing a write.
 
 ### Runtime variables
 
@@ -171,6 +181,7 @@ Team variables live at [**Variables**](https://my.spacefast.com/?to=/:team/varia
 | [`deleteTeamVariable`](/api/reference/variables/deleteteamvariable) | `DELETE /v1/teams/{teamId}/variables/{name}` |
 
 Each mutation returns a nullable `operation` handle for the batched update operation. See [`sf env`](/cli/reference/env#sf-env) in the CLI reference for full command options.
+
 ## CLI, API, MCP, and SDK
 
 ### Set an environment variable
@@ -198,7 +209,7 @@ Reference: [API reference: PUT /v1/spaces/{spaceId}/variables/{name}](/api/refer
 
 ```json
 {
-  "tool": "setSpaceVariable",
+  "name": "setSpaceVariable",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "name": "API_ORIGIN",

@@ -109,7 +109,7 @@ Reference: [API reference: GET /v1/spaces/{spaceId}/rules](/api/reference/spaces
 
 ```json
 {
-  "tool": "listSpaceTrafficRules",
+  "name": "listSpaceTrafficRules",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c"
   }

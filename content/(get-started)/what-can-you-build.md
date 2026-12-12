@@ -17,7 +17,7 @@ These projects can stay static. Spacefast handles [access](/share), [HTTPS](/dom
 
 ## Give someone else the editor
 
-Use [SpacePress](/spacepress) to let editors update a story or change a workshop date without publishing new code.
+Use [Spacefast Collections](/collections) to let editors update a story or change a workshop date without publishing new code.
 
 | Project | Start with | Add when you need it |
 | --- | --- | --- |

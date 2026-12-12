@@ -73,7 +73,7 @@ sf promote ver_4b81f0c2d9a7431e8c6d05fa27b3e914 --channel live --no-wait --json
 
 `sf promote` accepts a version ID, a ref like `v14`, or a bare version number, and waits up to 900 s for the pointer to settle by default. Pass `--no-wait` to receive the operation handle immediately.
 
-Promoting a version numbered lower than the current live version is a rollback: by default, Spacefast refreshes rewrites and creates a new version from those files. Pass `--no-refresh-rewrites` (API: `refreshRewrites: false`) to serve the older version as saved, or use [`sf rollback`](/cli/reference/rollback#sf-rollback-version). See [Versions and the live channel](/versions) for version states and rollback details.
+Promoting a version numbered lower than the current live version works like [`sf rollback`](/cli/reference/rollback#sf-rollback-version). Spacefast can reuse the saved version when settings match. If a refresh is needed, it creates a new version with the old files and current rewrites. To serve the older version exactly as saved, pass `--no-refresh-rewrites` or set `refreshRewrites: false` in the API. See [Versions and the live channel](/versions).
 
 Over HTTP, call [`promoteSpaceVersion`](/api/reference/versions/promotespaceversion) (`POST /v1/spaces/{spaceId}/versions/{versionId}/promote`). Add `?async=1` to skip waiting.
 
@@ -130,7 +130,7 @@ Reference: [API reference: PATCH /v1/spaces/{spaceId}/channels/{name}](/api/refe
 
 ```json
 {
-  "tool": "updateSpaceChannel",
+  "name": "updateSpaceChannel",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "name": "live",

@@ -1,6 +1,6 @@
 ---
 title: HTTP routes
-description: Add a JSON endpoint to a SpacePress app or choose a JavaScript Worker for streaming and npm libraries.
+description: Return private bookings or a public schedule as JSON. Choose a Worker for streaming and compatible npm packages.
 sidebar:
   order: 3
 ---
@@ -9,13 +9,13 @@ Use an [action](/actions) when your app needs a typed read or write. Use an HTTP
 
 | Need | File | Execution |
 | --- | --- | --- |
-| Read app records as the current visitor | `sp/app/api/bookings/route.ts` | SpacePress |
+| Read app records as the current visitor | `sp/app/api/bookings/route.ts` | Server route with the [Space DB ORM](/database#query-from-code) |
 | Stream an AI response or use an npm dependency | `functions/api/chat.ts` | [Worker](/functions) |
-| Keep a Worker endpoint beside an existing SpacePress page | `sp/app/api/chat/route.ts` starting with `"use worker";` | Worker |
+| Keep a Worker endpoint beside an existing app page | `sp/app/api/chat/route.ts` starting with `"use worker";` | Worker |
 
 ## Return the visitor's bookings
 
-Use the [bookings table](/tables) and the built-in [app sign-in](/users). This handler answers `GET /api/bookings`. The access rule requires a signed-in visitor. The table limits the result to that visitor's own records.
+Use the [bookings table](/tables) and [Space Users](/users). This handler answers `GET /api/bookings`. The access rule requires a signed-in visitor. The table limits the result to that visitor's own records.
 
 ```ts sp/app/api/bookings/route.ts
 import type { RouteRequest, RouteCtx } from "spacepress";
@@ -38,7 +38,7 @@ The first parameter is the HTTP request. The second provides the server context.
 4. Open `/api/bookings` as a visitor who can open the Space but is signed out of the app. Check that the request requires sign-in and returns no booking data.
 5. [Create a booking for each of two students](/protect-pages#test-access-with-separate-accounts) in separate browser profiles. Open `/api/bookings` in both profiles. Match each response to the booking ID on that student's `/bookings` page. Neither response should contain the other student's booking ID.
 
-Worker routes run in a separate environment. Check access in the Worker or call a visitor-scoped [SpacePress action](/actions#call-actions-from-workers). Direct Worker SQL through `env.DB` only works on the live version.
+In a Worker route, check access in the Worker or [call an action](/actions#call-actions-from-workers) that checks the visitor. Direct SQL through [`env.DB`](/database#how-a-space-gets-a-database) skips the table's access rules and only works on the live version.
 
 ## Download the public schedule
 

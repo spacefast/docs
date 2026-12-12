@@ -6,7 +6,7 @@ sidebar:
   label: Versions and rollback
 ---
 
-A rollback puts the files from a retained, ready version back on `live` without running a build. By default, Spacefast applies your current rewrites and creates a new version from those files. Deleted or expired versions cannot be rollback targets.
+A rollback puts the files from a retained, ready version back on `live`. Spacefast uses those files without rerunning your project's build command. Deleted or expired versions cannot be rollback targets.
 
 A rollback leaves database records unchanged. If a booking disappeared, [recover the missing data](/guides/recover-data). For an article edit, [check drafts and revisions](/drafts). You can also [roll back a tag release](/tag-manager) or [restore an archived Space](/exports#archive-and-restore-spaces).
 
@@ -61,9 +61,9 @@ For staging workflows, preview publishes, and channel promotion history, see [Ch
 
 ## Promote and roll back
 
-Promoting points `live` at a ready version. A newer version goes live as saved. An older one is a rollback: by default it applies your current rewrites to that version's files, which makes a new version and puts that live. Pass `--no-refresh-rewrites` (API: `refreshRewrites: false`) to make the older version live exactly as saved. Either way, the previous version keeps its own URL.
+Promoting points `live` at a ready version. A newer version goes live as saved. Promoting an older version is a rollback.
 
-Rolling back is the same operation, pointed at an older version.
+By default, Spacefast checks whether the older version needs a refresh. It can reuse the saved version when settings match. If a refresh is needed, it creates a new version with the old files and current rewrites. To make the older version live exactly as saved, pass `--no-refresh-rewrites` or set `refreshRewrites: false` in the API. Either way, the previous version keeps its own URL.
 
 **CLI**
 
@@ -190,7 +190,7 @@ Reference: [API reference: GET /v1/spaces/{spaceId}/versions](/api/reference/ver
 
 ```json
 {
-  "tool": "listSpaceVersions",
+  "name": "listSpaceVersions",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "limit": 20
@@ -244,7 +244,7 @@ Reference: [API reference: POST /v1/spaces/{spaceId}/versions/{versionId}/promot
 
 ```json
 {
-  "tool": "promoteSpaceVersion",
+  "name": "promoteSpaceVersion",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c",
     "versionId": "ver_8c1d2e3f4a5b6c7d",

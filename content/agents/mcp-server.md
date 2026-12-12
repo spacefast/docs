@@ -1,46 +1,68 @@
 ---
 title: MCP server
-description: Connect an MCP client and check its permissions.
+description: Choose hosted or On-Device MCP, call a tool, and check what your agent can access.
 ---
 
-The hosted MCP server uses OAuth and accepts inline files or uploaded archives. The local server uses your CLI login or `SPACEFAST_TOKEN`, and with the standalone or Homebrew `sf` CLI on macOS or Linux it can publish files from your workspace by path.
+Use **hosted MCP** to work with a Space from a chat app. Choose **On-Device MCP** for a local project or a service your team connected to Spacefast. If you're already connected, [try a read-only call](#call-a-tool) or [look up a tool](/agents/mcp-tools).
 
-> [!NOTE]
-> **Already connected through a connector or plugin?**
->
-> You don't need this page. It's the technical reference for wiring up the MCP server by hand. See [Claude Desktop](/setup/claude-desktop), [Claude Code](/setup/claude-code), or [Agent setup](/setup) for guided setup instead.
+<a id="two-runtimes-one-tool-set"></a>
 
-## Two runtimes, one tool set
+## Choose a connection
 
-The same server ships in two runtimes. Both expose the eligible API operations by their OpenAPI operation IDs, alongside publishing, Apps, and continuation tools. The runtime also determines filesystem and connector access.
+Check the server URL or command in your client's MCP settings. A local command can still run tools on the hosted server.
 
-| | Hosted | Local |
-|---|---|---|
-| Transport | Streamable HTTP | stdio |
-| Endpoint or command | `https://mcp.spacefast.com` | `sf mcp`, or `npx -y spacefast mcp` |
-| Filesystem | None. `publish` takes inline `files` or a completed `uploadId` | Reads your workspace. With the standalone or Homebrew `sf` on macOS or Linux, `publish` takes a `path` or publishes the current workspace. Through `npx`, the npm package (Node.js), or on Windows, it takes inline `files` or an `uploadId` |
-| Auth | OAuth, per client | Your CLI login, or `SPACEFAST_TOKEN` |
-| Where it runs | Spacefast | Your machine |
+| Client setting | Where tools run | How you sign in | Use it for |
+| --- | --- | --- | --- |
+| `https://mcp.spacefast.com` | Hosted, over Streamable HTTP | Authorize the client with OAuth | A chat app or editor with MCP OAuth |
+| `sf mcp proxy` | Hosted, through a local stdio process | Your CLI login | An editor that speaks stdio or lacks MCP OAuth |
+| `sf mcp` or `npx -y spacefast mcp` | On your device, over stdio | Your CLI login or `SPACEFAST_TOKEN` | Linked projects, workspace files, and [team connectors](#connector-access) |
 
-The hosted endpoint also answers on `/mcp` and `/mcp/`. Only the `mcp.` hostname serves MCP; the path `/mcp` on the API host does not.
+All three accept inline `files` or a completed `uploadId` for [publishing](#publish). Only On-Device MCP can read a workspace path, and that needs the standalone or Homebrew `sf` on macOS or Linux. With `npx`, the npm package on Node.js, or Windows, send the files inline, upload them first, or run [`sf publish`](/cli/reference/publish) in a terminal.
 
-There is a third option, [`sf mcp proxy`](/cli/reference/mcp#sf-mcp-proxy), which speaks stdio to your editor and HTTPS to the hosted endpoint using your CLI login. It is what [`sf setup agent`](/cli/reference/setup#sf-setup-agent) writes by default. See [Any MCP client](/setup/any-mcp) and [Ways to connect](/connect).
+For [Claude Desktop](/setup/claude-desktop) or another chat app, [follow your client's setup guide](/setup). The hosted endpoint also answers on `/mcp` and `/mcp/` on the `mcp.` hostname. Use the MCP hostname even if you already call the REST API.
+
+### Configure an editor
+
+[`sf setup agent`](/cli/reference/setup#sf-setup-agent) installs skills and configures the hosted proxy by default. To set up MCP alone, [install the CLI](/cli#install) and pick **one** of these [`sf mcp install`](/cli/reference/mcp#sf-mcp-install) commands for [Claude Code](/setup/claude-code). Replace `claude-code` with your [client](/setup/any-mcp) when appropriate.
+
+| Connection | Command |
+| --- | --- |
+| Hosted through the CLI | `sf mcp install --agent claude-code` |
+| Hosted with the editor's OAuth flow | `sf mcp install --agent claude-code --remote --oauth` |
+| On-Device | `sf mcp install --agent claude-code --local` |
+
+For the proxy or On-Device setup, run [`sf login`](/cli/reference/login#sf-login) first to work with your team's Spaces. Reconnect your client after a change. If it asks for a command and arguments separately, set the command to `sf` and use `["mcp"]` for On-Device or `["mcp", "proxy"]` for the [hosted proxy](/cli/reference/mcp#sf-mcp-proxy). See [Ways to connect](/connect) for other options.
+
+### Limit what the connection can do
+
+| Goal | Hosted URL | On-Device command |
+| --- | --- | --- |
+| Read without making changes | `https://mcp.spacefast.com/?access=read` | `sf mcp --read-only` |
+| Limit permissions to Spaces and domains | `https://mcp.spacefast.com/?groups=spaces,domains` | `sf mcp --groups spaces,domains` |
+| Work on one Space by ID | `https://mcp.spacefast.com/?space=spc_example` | `sf mcp --space spc_example` |
+| Shorten the tool list for everyday tasks | `https://mcp.spacefast.com/?toolsets=core` | `sf mcp --toolsets core` |
+
+The [proxy](/cli/reference/mcp#sf-mcp-proxy) accepts the same flags as the On-Device examples. Replace `spc_example` with the Space ID from [`listSpaces`](/api/reference/spaces/listspaces). The Space restriction limits which Space the connection can use. It leaves the OAuth scopes unchanged.
+
+A toolset filters the tools a client can discover and call through that connection. It leaves the underlying permissions unchanged. For access control, use read-only mode or permission groups. Your team role and [approval rules](/agents/permissions) still apply.
 
 ## Authentication
 
 ### Hosted
 
-The hosted server is an OAuth 2.0 protected resource. It is never anonymous. A request with no token gets a `401` and a `WWW-Authenticate` challenge pointing at the resource metadata document. Your client walks the rest from there. Bearer and DPoP are both accepted; a DPoP-shaped request gets a DPoP challenge back.
+Hosted MCP requires OAuth to publish or access your account. A client that supports MCP Apps can show a sign-in prompt on the first publish. Other clients sign in when they connect. A `401` response includes a `WWW-Authenticate` challenge pointing at the resource metadata document. The server accepts Bearer and DPoP and returns a DPoP challenge to a DPoP request.
 
 The resource identifier is the MCP origin itself. A platform OAuth token not bound to the MCP resource is rejected here, even though it's a valid Spacefast token.
 
-By default a client asks for these scopes:
+The consent screen lists what your client requests. Common scopes include the following.
 
 | Scope | What it grants |
 |---|---|
 | `teams:read` | Read the teams the account belongs to |
 | `teams:create` | Create teams |
 | `teams:members.write` | Invite people to teams that the account can administer |
+| `account:read` | Read personal settings, notifications, and account history |
+| `account:write` | Update settings and notification state. Sensitive changes still need approval |
 | `spaces:read` | Read Spaces, versions, and build status |
 | `spaces:write` | Create and update Spaces and their settings |
 | `spaces:rename` | Rename Space slugs and managed addresses |
@@ -54,9 +76,9 @@ By default a client asks for these scopes:
 | `person-pages:read` | Read private pages other people shared with the account personally |
 | `offline_access` | Refresh access without another interactive sign-in |
 
-The default leaves out `spaces:delete` and `billing:purchase`. Add `spaces:delete` to the request, or approve it when an agent asks to delete a Space. Hosted MCP carries no connector scopes.
+The default grant leaves out `spaces:delete` and `billing:purchase`. A request to delete a Space needs the right scope or temporary approval for that Space. To list pages shared with you personally, request `person-pages:read`. Hosted MCP carries no connector scopes.
 
-Each tool declares the scopes it needs in `tools/list`, under `_meta["spacefast/requiredScopes"]`, so clients can read them before calling.
+Check `_meta["spacefast/requiredScopes"]` in `tools/list` for the tool's baseline scopes. An empty list can still require an account or permissions for the particular target. A tool appearing in the list does not guarantee that the current credential can run it.
 
 Read each operation's required scopes in its tool schema and the [API reference](/api/reference). `publish` requires `publish:write`; deployment and analytics reads require `spaces:read`. Domain inspection also needs the domain scopes declared by its tool.
 
@@ -66,9 +88,11 @@ The hosted server mints a delegation token for each authenticated request instea
 
 Hosted requests are rate limited to 600 per minute per credential and 300 per minute per IP. That limit is tracked separately from the general `/v1` REST API budget in [Rate limits](/api/rate-limits) and returns HTTP `429` with [`rate_limited`](/errors/rate_limited).
 
-### Local
+<a id="local"></a>
 
-The local server takes its credential from the process, never from client config. [`sf mcp`](/cli/reference/mcp#sf-mcp) resolves your CLI login and hands it to the in-process server. Standalone runs read `SPACEFAST_TOKEN`. Pass `--read-only` or `--groups` to narrow which tools the server exposes.
+### On-Device
+
+[`sf mcp`](/cli/reference/mcp#sf-mcp) resolves your CLI login. Standalone runs of `@spacefast/mcp` read `SPACEFAST_TOKEN`. Keep credentials in the process environment and out of shared editor settings and chat. If you publish while signed out, follow the [claim instructions](/agents/anonymous-and-claim).
 
 | Variable | Effect |
 |---|---|
@@ -78,21 +102,68 @@ The local server takes its credential from the process, never from client config
 
 ## Available tools
 
-The [Spacefast discovery card](https://api.spacefast.com/.well-known/mcp/server-card.json) publishes the hosted tool catalog. It is a Spacefast discovery artifact. Your connection's `tools/list` is the authority for the tools and input schemas available to that client.
+Start with the [MCP tool reference](/agents/mcp-tools). The [discovery card](https://api.spacefast.com/.well-known/mcp/server-card.json) describes the hosted catalog. Your client's `tools/list` gives the names and input schemas available on your connection.
 
 Use the API operation tool directly. For example, [`searchDocs`](/api/reference/docs/searchdocs) searches documentation, [`getDocsPage`](/api/reference/docs/getdocspage) reads an exact slug, [`listSpaces`](/api/reference/spaces/listspaces) finds Spaces, and [`promoteSpaceVersion`](/api/reference/versions/promotespaceversion) promotes a ready version. Hosts that support tool discovery can load operations on demand.
 
 Space Apps provide visual views through tools such as `show_space_deployments`, `show_space_domains`, and `show_space_analytics`. Use `show_domains` for the domain library. These views and the publish card remain available alongside operation tools.
 
-To review a deployed version, read the pinned target with [`getSpaceVisualPreview`](/api/reference/spaces/getspacevisualpreview), capture a screenshot with [`getSpaceVersionVisualScreenshot`](/api/reference/versions/getspaceversionvisualscreenshot), and read [version comments](/api/reference/versions/listspaceversioncomments). Live Space thumbnails and public `1200x630` page cards are exposed via [`getSpaceThumbnail`](/api/reference/spaces/getspacethumbnail) and [`getPageScreenshot`](/api/reference/spaces/getpagescreenshot).
+To review a deployed version, read the pinned target with [`getSpaceVisualPreview`](/api/reference/spaces/getspacevisualpreview), capture a screenshot with [`getSpaceVersionVisualScreenshot`](/api/reference/versions/getspaceversionvisualscreenshot), and read [version comments](/api/reference/versions/listspaceversioncomments). For live Space thumbnails and public `1200x630` page cards, use the HTTP endpoints [`getSpaceThumbnail`](/api/reference/spaces/getspacethumbnail) and [`getPageScreenshot`](/api/reference/spaces/getpagescreenshot).
 
 `publish` publishes files, `operation_status` checks an active publish, and `resume_execution` continues a saved execution after approval. `choose_space` asks you to pick a Space when the target is unclear, and `cli_login` signs the `sf` CLI in with this connection's access when you ask for it. Read each tool's schema before calling it.
 
 Results from the built-in tools are capped at 24,000 characters of text across the whole structured value, with an explicit truncation marker. Source-file views refuse results over 1 MiB with `source_result_too_large`.
 
+### Call a tool
+
+After your client connects, ask it to list the available tools. If you're building a client, send this JSON-RPC request over the connection.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
+```
+
+Find `searchDocs` in `result.tools` and read its `inputSchema`. If the response includes `nextCursor`, send it as `params.cursor` to read the next page. Use the exact tool name in `tools/call`.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "searchDocs",
+    "arguments": { "q": "custom domains", "limit": 3 }
+  }
+}
+```
+
+Check for a JSON-RPC `error` or `result.isError` before using the result. Pick a page slug from the matches and pass it to `getDocsPage`. The **MCP** tabs in these docs show the `params` object. For example, use the following to read the quickstart.
+
+```json
+{"name":"getDocsPage","arguments":{"slug":"quickstart"}}
+```
+
+Most operation tools use the API's `operationId` as the name. Put path and query fields directly in `arguments`. For a JSON request body, use `arguments.body`. Check the tool schema first. Tools such as [`publish`](#publish) accept their own inputs. [Try the same read with the CLI, API, MCP, or SDK](/reference#follow-one-operation-across-interfaces).
+
 ### Connector access
 
-Only On-Device MCP (`sf mcp`) exposes `search_connector_tools` through the CLI login. Hosted MCP and `sf mcp proxy` do not expose connectors. Hosted OAuth grants no connector scopes. See [Connectors](/connectors).
+Use On-Device MCP with a CLI login that has `connectors:read`. [`listConnectors`](/api/reference/connectors/listconnectors) lists team connectors. To find operations in the **connected service**, call `search_connector_tools`. Each provider's operations appear in the results of this tool. Hosted MCP and `sf mcp proxy` omit connector tools.
+
+Replace `examples` with your team slug. Keep the same team on subsequent calls. [Compare each step with the CLI, API, and SDK](/connectors#inspect-a-connected-tool).
+
+```json
+{
+  "name": "search_connector_tools",
+  "arguments": { "action": "search", "team": "examples", "query": "list issues" }
+}
+```
+
+1. Pick a result and confirm the account. Use `action: "describe"` with its exact `address` to read the input schema and policy.
+2. To run it, use `action: "execute"` with the same `address` and an `arguments` object matching that schema. Execution requires `connectors:execute` and follows [the team's policy](/connectors).
+3. If it pauses, give the person the `approvalUrl`. Follow the returned `resumePrompt` with the original `executionId`. The gateway also accepts `action: "resume"` with that ID and team to [check the pending run](/connectors#check-the-run) without repeating or approving it.
+
+### If a tool is missing
+
+Check the URL or command, selected Space, [permissions and toolsets](#limit-what-the-connection-can-do), and whether the client has finished sign-in. Reconnect after changing the setup. A read-only connection omits tools that can change data, including the connector gateway. If a listed operation requests more access, review the requested scopes and team before approving. [Dashboard-only decisions](/agents/permissions#what-always-needs-a-person) still require you.
 
 ### `publish`
 
@@ -112,9 +183,19 @@ Only On-Device MCP (`sf mcp`) exposes `search_connector_tools` through the CLI l
 | `description` | string, up to 2000 | Changelog for this version. It does not change the Space description |
 | `requestId` | string, 16 to 200 | Idempotency handle. Reuse the same value only when retrying a call that timed out |
 
-Send at most one of `path`, `files`, and `uploadId`. Hosted MCP needs one of `files` or `uploadId`.
+Send at most one of `path`, `files`, and `uploadId`. Hosted MCP needs one of `files` or `uploadId`. To publish a private one-page site on a team you manage, replace `examples` with the team slug and send these `publish` arguments on a hosted connection.
 
-Publish a local directory from On-Device MCP:
+```json
+{
+  "teamId": "examples",
+  "access": "private",
+  "files": [
+    { "path": "index.html", "content": "<h1>Workshop schedule</h1>" }
+  ]
+}
+```
+
+To publish the local `dist` directory to a linked Space with On-Device MCP, check the target with [`sf status`](/cli/reference/status#sf-status) first. Then send these `publish` arguments.
 
 ```json
 {
@@ -127,7 +208,9 @@ The result carries `status` of `publishing` or `published`, `liveUrl`, `immutabl
 
 Archives are recognized by extension: `.zip`, `.tar`, `.tgz`, `.tar.gz`.
 
-To publish a [SpacePress](/collections) app over MCP, send complete SpacePress source files inline (`spacepress.config.ts` or an app-only `spacefast.config.ts`, `sp/schema.ts`, `sp/actions.ts`, `sp/app/page.tsx`, and `public/` assets) to a team-owned Space, or pass a local project directory on On-Device MCP. Put separate Space serving settings in resolved `sf.jsonc` when using direct MCP publish; use `sf publish` or a source build when evaluating full TypeScript `spacefast.config.ts` settings or combined runtimes. When iterating on an existing app through a source workspace, check [`getApprovalPolicy`](/api/reference/agent/getapprovalpolicy) with `spaceId` if you need to inspect the Space's `code_and_deploy` policy (`allow`, `ask`, or `block`) before committing edits.
+To publish a [SpacePress](/spacepress) app to a team-owned Space, send the complete source inline or pass a local project directory on a supported On-Device installation. Include the app configuration, `sp/schema.ts` for [Spacefast Collections](/collections) and [Space DB](/database), any actions, pages, and public assets.
+
+Direct MCP publishing accepts an app-only `spacefast.config.ts` or a separate `spacepress.config.ts`. Supply any separate serving settings in a resolved `sf.jsonc`. Use `sf publish` or a source build to evaluate full TypeScript serving settings or combined runtimes. Before committing source edits, call [`getApprovalPolicy`](/api/reference/agent/getapprovalpolicy) with `spaceId` to check the Space's `code_and_deploy` policy (`allow`, `ask`, or `block`).
 
 ### `operation_status`
 
@@ -142,7 +225,7 @@ Send one of the two:
 { "operationId": "opr_7f2b8c1d4e5a6b7c" }
 ```
 
-Poll about every two seconds. Stop when `result.done` is true. Report success only when `result.status` is `succeeded`; the other terminal states are `failed` and `canceled`.
+Wait `result.retryAfter` seconds between requests. Stop when `result.done` is true. Report success only when `result.status` is `succeeded`. A job can also fail or be canceled. A `skipped` build never ran.
 
 ### Find documentation
 
@@ -152,9 +235,11 @@ For an error, open the problem document's `type` URL to read its matching error 
 
 ## Approvals
 
-An operation can pause before its API request is dispatched. Follow its approval link, review the exact action, and accept, decline, or cancel in the dashboard. Poll approval state over HTTP or MCP with [`getApproval`](/api/reference/agent/getapproval).
+An operation can pause before Spacefast sends the API request. Follow its approval link, review the exact action, and accept, decline, or cancel in the dashboard. A REST client can check the decision with [`getApproval`](/api/reference/agent/getapproval).
 
-A paused operation waits up to 24 hours for a decision. Keep the returned execution ID and call `resume_execution` (backed by [`resumeAction`](/api/reference/agent/resumeaction)) with that same `executionId`, using the fields its schema requests. Resume continues the saved operation, including after a server restart. Do not start a second operation to replace a pending approval or repeat a call whose dispatch outcome is uncertain.
+For a paused MCP call, follow its `resumePrompt` and call `resume_execution` with the original `executionId` when requested. Hosted MCP waits for a decision in Spacefast. An On-Device client can also ask for a decision or form input inline. Send an answer only after the person confirms it. For [connector calls](#connector-access), use the continuation tool named in the receipt.
+
+A paused operation waits up to 24 hours for a decision. Resume continues the saved operation, including after a server restart. See [`resumeAction`](/api/reference/agent/resumeaction) for the API equivalent. Do not repeat a pending call or one whose outcome is uncertain. If a publish is already running, use [`operation_status`](#operation_status).
 
 See [Agent permissions](/agents/permissions) for the actions that require a person and the scope of standing access.
 

@@ -1,12 +1,14 @@
 ---
 title: Building on Spacefast
-description: Choose static files, SpacePress, or Workers for each part of a project.
+description: Decide what belongs in your frontend, what needs a database, and when to use a Worker.
 sidebar:
   order: 1
   label: Choose how to build
 ---
 
-Keep a basic page in HTML if you or your agent can update it by publishing a file. Add server code for tasks such as checking a reservation or saving a message. A single Space can serve an HTML home page, a SpacePress account page, and a Worker API under the same domain.
+For a workshop site, the poster can be an HTML file. The schedule changes whenever a teacher moves a class. A reservation belongs to one student. Those three parts can share a domain and a [Space](/spaces).
+
+Spacefast provides a managed app runtime by default. Keep the frontend you have and choose the features each part needs.
 
 ## Choose a starting point
 
@@ -15,19 +17,29 @@ Keep a basic page in HTML if you or your agent can update it by publishing a fil
 | You publish a new page or replace images. | [Static files](/guides/recipes/html) or your [framework's build output](/guides/frameworks). |
 | A visitor opens a menu, filters a gallery, or runs a calculator. | Browser JavaScript alongside the HTML. |
 | A client needs a private link to the same page. | [Space access](/share). You can leave the page static. |
-| An editor needs to update copy without a code release. | A [collection](/collections) and a [page](/pages) that displays its content. |
-| A student signs in and sees their own bookings. | [App users](/users), a [table](/tables), and [access rules](/protect-pages). |
+| An editor needs to update copy without a code release. | [Spacefast Collections](/collections) and a [page](/pages) that displays the schedule. |
+| A student signs in and sees their own bookings. | [Space Users](/users), a [Space DB table](/tables), and [access rules](/protect-pages). |
 | A server request needs a JavaScript package or a streaming response. | A [Worker](/functions) on that path. |
+
+### Keep your frontend or start fresh?
+
+| Starting point | Pick this when | Check before you publish |
+| --- | --- | --- |
+| [HTML and an account page](/guides/static-and-spacepress) | Only one path needs sign-in. | A file at the same path can hide the new route. Try it signed out. |
+| [Astro and Collections](/guides/astro-content) | Editors change content while you control the design. | Build-time reads need a rebuild. Read at request time if a published edit must appear immediately. |
+| [Next.js](/guides/recipes/next) | An existing app uses server rendering or Route Handlers. | Publish from the project root. Exporting only static files leaves out the server. |
+| [A new booking app](/guides/workshop-booking) | You need editable workshops and private reservations together. | Check with two accounts. Neither student should see the other’s bookings. |
+| [Connectors and a private dashboard](/guides/private-dashboard) | A service you use already holds the data. | Limit which operations and accounts the dashboard can use. Test with a viewer account. |
 
 A static page can fetch live data. The file stays the same while the API response changes. Keep secrets and decisions about which records a visitor may read on the server.
 
 Already using a SpacePress layout? Write a basic Terms page in TSX to reuse its header and styles. Eligible fixed pages can prerender. To let editors change the text, read it from an editable record. A sentence written directly in TSX still needs a code change.
 
-## Build with SpacePress
+<a id="build-with-spacepress"></a>
 
-[SpacePress](/spacepress) is a TypeScript framework for pages, content, and app logic. Spacefast runs the compiled app on managed WordPress. [Compare the roles of WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast).
+## Build an app
 
-SpacePress is available by default. You can also publish static files and Workers on their own.
+Write pages and server actions in TypeScript. [Space DB](/database) provides a MySQL-compatible database and a built-in ORM. Spacefast manages [the framework and WordPress runtime](/wordpress-and-spacefast), including the editor. You can also publish static files and Workers on their own.
 
 ### New project
 
@@ -45,9 +57,11 @@ Open `sp/app/page.tsx` to see the page. Follow [the task app guide](/guides/reci
 
 Start in the source directory that you already publish. Use [the mixed project guide](/guides/static-and-spacepress) to add an account page alongside HTML. Keep the existing Space link and check the preview before promoting it.
 
-## SpacePress is managed on Spacefast
+<a id="spacepress-is-managed-on-spacefast"></a>
 
-Spacefast manages WordPress core, the runtime, and its built-in capabilities. [Check compatibility](/wordpress-and-spacefast) if you depend on a plugin, theme, or PHP code. For an older Zero project, [identify your migration path](/guides/zero-migration) before changing files.
+## Bringing an existing project?
+
+Spacefast runs a managed version of [SpacePress](/spacepress). [Check compatibility](/wordpress-and-spacefast) if you depend on a plugin, theme, or PHP code. For an older Zero project, [identify your migration path](/guides/zero-migration) before changing files.
 
 ## Capabilities
 
@@ -64,6 +78,8 @@ Spacefast manages WordPress core, the runtime, and its built-in capabilities. [C
 
 ### Apply saved runtime changes
 
+Use this after a settings change that requires a runtime update. The operation applies the saved settings to the Space. To send new source files or a changed schema, [publish a version](/publish).
+
 #### CLI
 
 ```bash
@@ -76,9 +92,7 @@ Reference: [CLI reference: sf apply](/cli/reference/apply#sf-apply)
 
 ```bash
 curl -sS -X POST https://api.spacefast.com/v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/apply \
-  -H "Authorization: Bearer $SPACEFAST_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{}'
+  -H "Authorization: Bearer $SPACEFAST_API_KEY"
 ```
 
 Reference: [API reference: POST /v1/spaces/{spaceId}/apply](/api/reference/spaces/applyspaceruntimechanges)
@@ -87,7 +101,7 @@ Reference: [API reference: POST /v1/spaces/{spaceId}/apply](/api/reference/space
 
 ```json
 {
-  "tool": "applySpaceRuntimeChanges",
+  "name": "applySpaceRuntimeChanges",
   "arguments": {
     "spaceId": "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c"
   }
@@ -108,7 +122,6 @@ const client = createSpacefastClient({
 
 const result = await client.post("/v1/spaces/{spaceId}/apply", {
   path: { spaceId: "spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c" },
-  body: {},
 });
 ```
 

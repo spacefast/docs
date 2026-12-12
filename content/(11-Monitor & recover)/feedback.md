@@ -176,7 +176,7 @@ Reference: [API reference: POST /v1/feedback](/api/reference/spaces/createfeedba
 
 ```json
 {
-  "tool": "createFeedback",
+  "name": "createFeedback",
   "arguments": {
     "body": {
       "category": "docs",

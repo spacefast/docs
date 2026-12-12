@@ -255,7 +255,7 @@ Reference: [API reference: POST /v1/domains/purchases](/api/reference/domains/pu
 
 ```json
 {
-  "tool": "purchaseDomain",
+  "name": "purchaseDomain",
   "arguments": {
     "body": {
       "teamId": "team_example",

@@ -12,7 +12,7 @@ An agent can get access in four ways, each approved in your browser:
 | Method | How it starts | What the agent ends up holding |
 |---|---|---|
 | Device login | The agent runs [`sf login`](/cli/reference/login#sf-login) and shows you a code | An API key, scoped to what you ticked, good for 30 days or 7 days idle |
-| API key | You mint one and paste it into the agent's config | A key with the permissions from the preset and your expiry |
+| API key | You create a key and store it in the agent's secret settings | A key with the permissions from the preset and your expiry |
 | Hosted MCP | The agent sends you to a consent screen | An OAuth token for the scopes and teams you allowed |
 | Handoff link | You mint a one-use link from the dashboard | An API key bound to one Space or one page |
 
@@ -105,9 +105,12 @@ A handoff link lives 15 minutes and can be redeemed once. A team can have 10 pen
 - **Stop All Agent Access** is the account-wide emergency stop. It revokes everything acting as you and cancels handoff links that were never redeemed. Team-owned automation is not yours alone, so it survives.
 
 Team owners and admins have the same control from the team's [**Agents**](https://my.spacefast.com/?to=/:team/agents) page, under **Who can act here**. **Remove from team** takes an agent's reach into that one team away and leaves the rest alone.
+
 ## CLI, API, and SDK
 
 ### Inspect an agent approval request
+
+Use the approval ID from a pending request. If your MCP client has a paused execution, [continue the saved call](/agents/mcp-server#approvals) using its execution ID. `getApproval` is an HTTP operation.
 
 #### CLI
 

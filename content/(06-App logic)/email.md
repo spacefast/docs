@@ -99,14 +99,14 @@ Keep reusable React Email templates under `emails/`. In the mutation, call `ctx.
 | `replyTo` | no | Defaults to `from` |
 | `headers` | no | Custom `Record<string, string>`; cannot override `From`, `To`, `Cc`, `Bcc`, `Reply-To`, `Content-Type`, or `Message-Id` |
 
-Preview versions hold outbound mail instead of delivering it to real inboxes. Live versions deliver normally once the primary domain's status is `ready`.
+By default, previews hold app mail. A successful response in a preview does not confirm delivery. Check for an existing `SPACEPRESS_PREVIEW_ALLOW_MAIL` override before submitting test data. For a delivery test, use an inbox you control and a live test Space whose primary domain is `ready`.
 
 ## Send email from Workers
 
 Workers do not expose a direct `env.EMAIL` binding. To send transactional email from a [Worker](/functions):
 
-- **Call an app action through `env.SPACE`:** Define a `ctx.mail.send()` action in your Space's app and invoke it from your Worker with `await env.SPACE.action("notify", payload)` (`env.APP` remains available as an alias).
-- **Call an external email API:** On a claimed Space, a Worker can send directly through any third-party email API using outbound `fetch()`.
+- [Call an app action](/actions#call-actions-from-workers) that uses `ctx.mail.send()`. For the editor-only example above, call `await env.SPACE.action("notify", payload)`.
+- On a claimed Space, [call a third-party email API](/functions#outbound-http) with `fetch()`. The app mail hold does not cover these requests. Use the provider's test mode or a test inbox in previews.
 
 Existing [Zero 0.8](/guides/zero-migration) apps continue calling `ctx.email.send()`; in local `sf dev`, calling `ctx.email` without a configured local email service returns [`zero_email_unavailable`](/errors/zero_email_unavailable).
 

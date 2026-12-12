@@ -147,6 +147,8 @@ Over HTTP, [`getSpaceClaimStatus`](/api/reference/publishing/getspaceclaimstatus
 
 ### Claim an anonymous Space
 
+Only the person claiming the Space should open the claim link. MCP returns that link after an anonymous publish. Use the dashboard, CLI, or API to claim it. Keep the Space key out of chat and shared project files.
+
 #### CLI
 
 ```bash

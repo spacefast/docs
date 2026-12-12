@@ -46,11 +46,11 @@ In `sp/app/contact/page.tsx`, replace the **Message** label and text area with t
 {sent.error && sent.error.fields.message && <p role="alert">{sent.error.fields.message}</p>}
 ```
 
-To avoid repeating the same alert, show the general error only when `sent.error && !sent.error.fields.message`. Check that each `name` matches the mutation's typed input. SpacePress sets the HTTP method and encoding for `<form action={sendContactMessage}>`.
+To avoid repeating the same alert, show the general error only when `sent.error && !sent.error.fields.message`. Check that each `name` matches the mutation's typed input. The form's `action={sendContactMessage}` sets the HTTP method and encoding.
 
 ## Test both outcomes
 
 1. Run `sf check` and open `/contact` in a [preview](/channels).
 2. Enter a name, a valid email address, and spaces for the message. Submit. The field error should appear and the other fields should keep their values. The mutation exits before creating a record.
-3. Enter a message and submit again. Check the success message. Preview email stays in the preview. [Check storage and real email delivery](/guides/contact-form) separately.
+3. Enter a message and submit again. Check the success message. Previews [hold app mail by default](/email#send-email-from-actions). [Check storage and real email delivery](/guides/contact-form) separately.
 4. Repeat with JavaScript disabled. The form posts and redirects back to the page. With JavaScript enabled, the form updates in place and disables submit buttons while the request runs.

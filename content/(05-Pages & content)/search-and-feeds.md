@@ -57,7 +57,7 @@ Export `metadata` on a page or layout to set a title, description, canonical URL
 
 ## Markdown for agents
 
-Append `.md` to a public SpacePress page URL, such as `/blog/hello.md`. You can also send `Accept: text/markdown`. For a WordPress REST item, add `?format=md`.
+Append `.md` to a public [app page](/pages) URL, such as `/blog/hello.md`. You can also send `Accept: text/markdown`. For a WordPress REST item, add `?format=md`.
 
 To find the Markdown URL from an HTML response, look for a `Link` header with `rel="alternate"` and `type="text/markdown"`. The HTML head also includes an alternate link. Try the [SpacePress documentation](https://spacepress.dev/docs/) or substitute a public app page.
 

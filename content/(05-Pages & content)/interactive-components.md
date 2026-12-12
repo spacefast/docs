@@ -1,6 +1,6 @@
 ---
 title: Interactive components
-description: Let a visitor change a seat count in the browser while SpacePress renders the rest of the page on the server.
+description: Add a seat counter to a server-rendered page and decide when to save the count.
 sidebar:
   order: 2
 ---
@@ -9,7 +9,7 @@ A visitor can use a seat counter without saving a reservation. Keep that count i
 
 ## Build a seat counter
 
-Inside a SpacePress project, put the component under `sp/components/`. The `"use client"` directive belongs at the start of the file. SpacePress compiles the supported React hooks to the WordPress Interactivity API.
+Put the component under `sp/components/` and start the file with `"use client"`. Keep the page in `sp/app/`, where code runs on the server. The [managed compiler](/spacepress) translates supported React hooks to the WordPress Interactivity API.
 
 ```tsx sp/components/Counter.tsx
 "use client";
