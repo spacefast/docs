@@ -26,7 +26,9 @@ Each policy rule pairs an address pattern with an action.
 | --- | --- | --- |
 | `approve` | **Runs freely** | Runs immediately |
 | `require_approval` | **Ask first** | Parks until a person approves or denies it |
-| `block` | **Blocked** | Fails with `connector_tool_blocked` |
+| `block` | **Blocked** | Refuses the call. Check the [error code](/connectors#states-and-errors) for the action and role. |
+
+On a Space, a blocked read or a blocked write through a `visitor` role returns `connection_forbidden`. A blocked write through a `team` or `personal` role returns `connector_tool_blocked`.
 
 Check the following rules when a tool behaves differently than expected.
 

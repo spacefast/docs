@@ -166,7 +166,7 @@ Role names are camelCase, start with a lowercase letter, and are up to 64 charac
 
 | Cache rule | Behavior |
 | --- | --- |
-| Cache key | Space, role, tool, and final pinned arguments (order-independent); cached `ok` answers include `cachedAt` |
+| Cache key | Space, role, connection ID, credential version, tool, and final pinned arguments (order-independent). Cached `ok` answers include `cachedAt`. |
 | Upstream budget | 60 upstream reads per role per rolling minute per Space; concurrent viewers wait on a cold key (`cache: "0"` disables sharing but still counts) |
 | Over budget | Serves the last cached value for up to an hour past its window, otherwise returns `connectors_unavailable` |
 

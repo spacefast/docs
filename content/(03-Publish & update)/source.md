@@ -15,7 +15,7 @@ Check or toggle whether a Space's repository allows independent forks of `main` 
 - `GET /v1/spaces/{spaceId}/source/availability` returns whether the current repository permits independent forks of `main`, its remix URL, and whether the Remix button is shown.
 - `PUT /v1/spaces/{spaceId}/source/availability` accepts `{"enabled":true}` to allow forks or `{"enabled":false}` to stop allowing them, plus an optional `remixButton` boolean.
 
-Obtain the owner's consent before enabling source sharing. This setting does not change Space access. Repository replacement and ownership transfer require new consent.
+Obtain the owner's consent before enabling source sharing. **Anyone can then fork `main`, even if they can't open the website.** Draft commits may also be accessible. Check the repository for private files first. Hiding the Remix button leaves sharing enabled. Replacing the repository or transferring ownership requires new consent.
 
 ## Edit the repository without a local clone
 

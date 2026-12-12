@@ -27,7 +27,7 @@ For a private schedule that reads a departing instructor's calendar, decide whic
 
 Use the Space's **Integrations** page to [bind the replacement account](/connectors#bind-an-account-and-site-serving). Team connections need site serving enabled. On public, link-shared, or password-protected Spaces, rebinding resets the separate public-serving permission. Review the audience before allowing it again.
 
-Open the schedule with a regular viewer account. Confirm that a known event appears from the intended calendar.
+Open the schedule as a regular viewer. Look for an event unique to the replacement calendar. If the [connector response](/connectors#declare-a-role) includes `cachedAt`, check that the timestamp is later than the switch. If it's older, wait for the role's cache window to pass and check again before removing the member.
 
 ## Remove the member and check access
 

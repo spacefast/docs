@@ -77,7 +77,7 @@ Map each Zero 0.8 feature to its replacement on a Space:
     sf publish --space YOUR_TEST_SPACE --target preview
     ```
 
-    Replace `YOUR_TEST_SPACE` with the test Space ID or slug. Verify the pages and access rules with sample data. [Preview databases](/database) are isolated. A preview write never populates the live database, and a Worker preview cannot query `env.DB`.
+    Replace `YOUR_TEST_SPACE` with the test Space ID or slug. Test SpacePress pages and access rules with sample data in the [isolated preview database](/database). Preview writes never populate live MySQL. A Worker preview cannot query `env.DB`, so leave those endpoints for the next step.
 
 5. **Move the data**
 
@@ -93,7 +93,9 @@ Map each Zero 0.8 feature to its replacement on a Space:
     sf db rows add TABLE --space YOUR_TEST_SPACE --data @../mapped-rows.json
     ```
 
-    Check row counts, ownership, and permissions with each test role. Before moving traffic, repeat the verified import with the required data on the intended destination. Keep the export for recovery.
+    On the **live URL of the test Space**, call each Worker endpoint that uses `env.DB`. Check the returned sample rows and verify that each test role can see only its own permitted records.
+
+    Check row counts, ownership, and permissions across the app. Before moving traffic, repeat the verified import with the required data on the intended destination. Keep the export for recovery.
 
 ## Move a `zero.config.ts` app with `sf migrate app`
 

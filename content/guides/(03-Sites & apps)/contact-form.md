@@ -12,7 +12,9 @@ A visitor writes to you at `/contact`. The [form starter](/guides/starters) save
 
 ## Add the form
 
-For a new test project, run the following commands. For an existing site, run only `sf add form` in the complete project folder. Check that no static file already serves `/contact`.
+For an existing site, run `sf add form --dry-run` in the complete project folder. Check that no static file serves `/contact`. If both `sp/contact.ts` and `sp/app/contact/page.tsx` show `would-create`, run `sf add form` there. If either shows `skipped`, use a separate test project and compare the starter files with yours before combining them.
+
+To create a separate test project, run these commands from outside the site folder.
 
 ```bash
 sf init contact-demo --template static

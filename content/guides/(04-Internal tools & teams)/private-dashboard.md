@@ -48,26 +48,39 @@ Save this as `index.html`. If your tool has a different name, change the last pa
 <title>Sales dashboard</title>
 <h1>Sales dashboard</h1>
 <p id="count" role="status">Loading deals…</p>
+<button id="retry" hidden>Check again</button>
 <script type="module">
   const output = document.querySelector("#count");
-  try {
-    const response = await fetch("/__spacefast/connectors/crm/list_deals");
-    const result = await response.json();
-    if (result.state !== "ok") {
-      output.textContent = result.message || "Check the connection.";
-    } else if (Array.isArray(result.data.results)) {
-      output.textContent = "Deals on this page: " + result.data.results.length;
-    } else {
-      output.textContent = "Check the tool's output format.";
+  const retry = document.querySelector("#retry");
+
+  async function loadDeals() {
+    retry.hidden = true;
+    output.textContent = "Loading deals…";
+    try {
+      const response = await fetch("/__spacefast/connectors/crm/list_deals");
+      const result = await response.json();
+      if (result.state === "running") {
+        output.textContent = "Still loading. Check again in a moment.";
+        retry.hidden = false;
+      } else if (result.state !== "ok") {
+        output.textContent = result.message || result.code || "Check the connection.";
+      } else if (Array.isArray(result.data?.results)) {
+        output.textContent = "Deals on this page: " + result.data.results.length;
+      } else {
+        output.textContent = "Check the tool's output format.";
+      }
+    } catch {
+      output.textContent = "Could not load deals.";
     }
-  } catch {
-    output.textContent = "Could not load deals.";
   }
+
+  retry.addEventListener("click", loadDeals);
+  await loadDeals();
 </script>
 </html>
 ```
 
-The number counts deals in one page of results. To report the total across all pages, use a total supplied by your CRM or follow its pagination.
+If the read is still running, wait a moment and select **Check again**. The number counts deals in one page of results. To report the total across all pages, use a total supplied by your CRM or follow its pagination.
 
 ## Publish and check who has access
 

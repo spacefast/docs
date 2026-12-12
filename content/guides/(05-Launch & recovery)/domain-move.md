@@ -21,7 +21,7 @@ Save a copy of the current DNS records. Keep the old site available until you've
 | `TXT` for SPF and DMARC, plus DKIM records | Keep the mail provider's values, including any DKIM aliases. |
 | Web addresses for `example.com` and `www.example.com` | Record the old values in case you need to restore them. |
 
-If mail goes to `example.com` itself, changing the website's address can redirect email too. Ask the mail provider for a separate mail destination before proceeding. Check with them if there's no `MX` record.
+If any `MX` record points to `example.com` or `www.example.com`, changing that web address can redirect mail too. Work with your provider to set up and test a separate mail destination before changing either address. Check with the provider if there's no `MX` record.
 
 ## Change the website records
 

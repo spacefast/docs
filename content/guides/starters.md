@@ -7,7 +7,7 @@ Use `sf init` for a new project and `sf add` for a feature in an existing one. B
 
 ## Create a project with `sf init`
 
-Choose a template when you want the same result on every machine. Without `--template`, the CLI selects `app` when the team has SpacePress enabled and `static` otherwise.
+Choose a template when you want the same result on every machine. Without `--template`, the CLI selects `static` if you pass `--space`. For a new Space, it selects `app` when the team has SpacePress enabled and `static` otherwise.
 
 ```bash
 sf init field-school --template app

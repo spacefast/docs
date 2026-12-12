@@ -36,6 +36,8 @@ The first parameter is the HTTP request. The second provides the server context.
 
 1. Run `sf check`. Give each path one handler. Look for an existing static file and check [routing order](/request-lifecycle) if the browser receives HTML instead of JSON.
 2. Run `sf publish --target preview --dry-run --json` and inspect the app and Worker entries under `data.build`.
-3. Publish a [preview](/channels) with `sf publish --target preview`. Open the route as a signed-in visitor. A new preview can return an empty array. Test again with separate accounts and records as described in [Protect pages and personal data](/protect-pages).
+3. Publish a [preview](/channels) with `sf publish --target preview`. Keep the same version URL for every check.
+4. Open `/api/bookings` as a visitor who can open the Space but is signed out of the app. Check that the request requires sign-in and returns no booking data.
+5. [Create a booking for each of two students](/protect-pages#test-access-with-separate-accounts) in separate browser profiles. Open `/api/bookings` in both profiles. Match each response to the booking ID on that student's `/bookings` page. Neither response should contain the other student's booking ID.
 
 Worker routes run in a separate environment. Check access in the Worker or call a visitor-scoped [SpacePress action](/actions#call-actions-from-workers). Direct Worker SQL through `env.DB` only works on the live version.

@@ -29,7 +29,11 @@ export const findWorkshops = query(
 );
 ```
 
-Run `sf check`. In a preview, publish one workshop and leave another with the same word in its title as a draft. Try the word as a signed-out visitor. Check that the published workshop appears and the draft stays hidden.
+1. Run `sf check`, then publish a [preview](/channels). In the [editor](/editor) for that version, publish **Night photography** and save **Night portraits** as a draft.
+2. Open the same preview in a signed-out browser. For a private preview, use a [viewer link](/share) that covers the API path.
+3. On the preview hostname, open `/wp-json/spacepress/v1/actions/findWorkshops?term=night`. Look in the JSON `data` array for the title and slug of **Night photography**. **Night portraits** should stay hidden.
+
+To put a search box on a page, follow the [workshop booking guide](/guides/workshop-booking#search-workshops-and-take-bookings).
 
 Use `.searchable()` to select text fields for search. Title and content stay searchable unless you exclude them with `.searchable(false)`. Restrict sensitive fields with [access rules](/tables) as well.
 

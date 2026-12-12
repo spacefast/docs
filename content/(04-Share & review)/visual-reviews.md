@@ -33,7 +33,7 @@ Two read endpoints capture public or authorized visual snapshots outside a revie
 
 | Code | Cause | Recovery |
 | --- | --- | --- |
-| [`visual_review_expired`](/errors/visual_review_expired) | The one-hour temporary review session expired | Read the submitted feedback and continue in [version comments](/comments) |
+| [`visual_review_expired`](/errors/visual_review_expired) | The one-hour temporary review session expired | Read any submitted feedback. Recreate unsent notes in [version comments](/comments). |
 | [`visual_review_forbidden`](/errors/visual_review_forbidden) | The caller cannot access the review or its version | Use the account that started the review and confirm Space access |
 | [`visual_review_submitted`](/errors/visual_review_submitted) | The review already received a different feedback batch | Read the existing submission and add follow-up notes in [version comments](/comments) |
 | [`visual_review_invalid_note`](/errors/visual_review_invalid_note) | Duplicate note ID or `captureStatus: "ready"` without an attached image | Use unique note IDs and match `captureStatus` to whether an image is present |
