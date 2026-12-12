@@ -9,6 +9,8 @@ Domains registered through Spacefast use Spacefast DNS from day one on nameserve
 
 ## What Spacefast manages in a zone
 
+Attaching a hostname with `sf domains add` configures routing to a Space. To manage DNS records, first add the domain to your team’s domain inventory and enable Spacefast DNS. Use the inventory domain ID or hostname with `sf domains dns`. The attachment ID belongs to the Space.
+
 A newly registered domain starts with only its required `SOA` and `NS` records and points nowhere.
 
 When you [connect the domain to a Space](/domains), Spacefast writes the routing records automatically, including the `www` twin. Those rows appear as managed in the DNS table, and Spacefast removes them when you unassign the domain. You cannot edit managed records directly ([`dns_record_managed`](/errors/dns_record_managed)), and Spacefast rejects new records that conflict with them ([`dns_record_conflicts_with_managed`](/errors/dns_record_conflicts_with_managed)).
@@ -105,30 +107,21 @@ When you attach a domain whose DNS lives at a Domain Connect-enabled provider, S
 >
 > Some DNS providers, such as Cloudflare, proxy new `A` records by default. Turn off proxy mode (DNS-only mode) on Spacefast routing records so Spacefast can verify DNS and issue HTTPS certificates.
 
-For providers that support asynchronous automatic DNS links, Spacefast can keep Space records updated without repeated approvals. List or disconnect active links from the CLI:
-
-```bash
-sf domains connect links --team my-team
-sf domains connect disconnect dcl_123
-```
-
-Disconnecting stops future automatic updates. Existing DNS records stay in place; revoke Spacefast's access at your DNS provider as well.
-
 ### Third-party templates on Spacefast DNS
 
 External services that publish templates in the Domain Connect registry (`github.com/Domain-Connect/Templates`) can apply templates to domains served by Spacefast DNS after you approve them on the consent page.
 
-Inspect and manage applied templates and ongoing service authorizations from the CLI:
+List the templates applied to your domain and the services you have authorized to make future changes.
 
 ```bash
-sf domains connect list example.com
-sf domains connect remove example.com dcti_123
-sf domains connect access example.com
-sf domains connect revoke example.com grt_123
+sf domains connect list ilovespacefast.com --team examples
+sf domains connect access ilovespacefast.com --team examples
 ```
 
-- `sf domains connect remove` deletes the applied template and every DNS record it still owns, including records edited after the template was applied.
-- `sf domains connect revoke` stops a service from applying templates in the future while leaving already-applied records intact.
+Choose the command that matches the change you want. Both ask for confirmation.
+
+- To stop future updates and keep the existing records, use the authorization ID from `access` with `sf domains connect revoke ilovespacefast.com <authorization> --team examples`.
+- To remove an applied template, use the applied template ID from `list` with `sf domains connect remove ilovespacefast.com <template> --team examples`. This deletes every DNS record the template still owns, including records edited after the template was applied.
 
 ## Nameservers and propagation
 

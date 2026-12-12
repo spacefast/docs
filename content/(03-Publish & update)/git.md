@@ -155,8 +155,13 @@ sf git inspect --space docs
 sf git sync --space docs --ref main
 sf git update --space docs --credential "$TOKEN"
 sf git disconnect --space docs
-sf git github installations --space docs
-sf git github repos <installation> --space docs
+```
+
+GitHub installations belong to a team. Replace `examples` with your team slug and set `INSTALLATION_ID` to an ID from the first command before listing repositories.
+
+```bash
+sf git github installations --team examples
+sf git github repos "$INSTALLATION_ID" --team examples
 ```
 
 `sf git update` takes `--clear-credential` to remove a stored token, and passing it together with `--credential` is a validation error. `sf git disconnect` confirms first. Disconnecting stops pushes from building the Space. What is already published stays live and your domains do not move. The repository itself is untouched.

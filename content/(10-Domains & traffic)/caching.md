@@ -70,7 +70,7 @@ import { defineConfig } from "spacefast/config";
 export default defineConfig({
   headers: [
     {
-      source: "/data/*.json",
+      source: "/data/catalog.json",
       headers: [{ key: "Cache-Control", value: "public, max-age=60" }],
     },
   ],

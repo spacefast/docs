@@ -113,7 +113,7 @@ sf env print
 sf env print --format dotenv
 sf wp option get blogname
 sf wp cache flush
-sf wp spacepress status
+sf runtime status
 sf wp --mode limited core version
 sf apply
 ```
@@ -123,7 +123,7 @@ sf apply
   - **Allowed:** `core version`, `option get`/`list`, `post`/`term`/`user` `get`/`list`, `plugin`/`theme` `list`/`status`, `rewrite list`/`flush`, `cache flush`, `transient get`/`delete`, `cron event list`/`run`, `site list`, and `spacepress *`.
   - **Refused (`wp_cli_command_not_allowed`):** Arbitrary execution (`eval`, `eval-file`, `shell`), direct database or config access (`db`, `config`), plugin, theme, or user writes (`plugin install`, `theme install`, `user create`), and unsafe global flags (`--exec`, `--require`, `--ssh`, `--http`, `--extra-php`, `--config`, `--path`).
   - **Recovery mode:** Pass `--mode limited` remotely to skip the site's themes and plugins when a broken app build blocks a normal run.
-  - **Remote output:** Remote runs return `output: null` because the runtime exposes no stdout channel.
+  - Remote runs report completion with `output: null`. Use `sf runtime status` to inspect the active version and runtime state. Run `sf fetch / --status` to check the HTTP response. To see the installed WordPress version locally, run `sf wp --no-json --local --path /path/to/wordpress core version` with a PHP installation that supports the site’s database.
 - **[`sf apply`](/cli/reference/apply#sf-apply):** Pushes saved Space and runtime changes onto the live runtime (`POST /v1/spaces/{spaceId}/apply`) and checks live apply state (`GET /v1/spaces/{spaceId}/apply-state` — `pending`, `applying`, `live`, or `failed`). Pass `--no-wait` to return immediately with the operation handle.
 
 ## Themes and `theme.json`

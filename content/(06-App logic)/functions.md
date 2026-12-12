@@ -178,16 +178,32 @@ The 24 MiB bundle limit includes compiled JavaScript, embedded modules, and the 
 
 ## Local development and logs
 
-Run `sf dev` to start a local server for `handler.ts` or `functions/` (or Wrangler when a Wrangler config is present), and run `sf check` to validate Worker routes offline before publishing:
+Run `sf dev` to try the handler locally. Stop the dev server before running the following checks, or open a second terminal at the project root.
 
 ```bash
 sf check
-sf dev
+sf publish --dry-run --json
+```
+
+For a direct publish, the dry run prepares the bundle and reports unsupported imports or syntax errors. If the project has a build command, the dry run shows the plan. Run `sf build` to validate the output and check that it includes the Worker entry or `functions/` routes.
+
+### Verify the published handler
+
+For the `functions/haiku/[topic].ts` example above, publish from the project directory. A direct publish returns `data.version.id`. A remote build returns `data.versionId`. This example uses `jq` to read either receipt and fetch the matching version.
+
+```bash
+version=$(sf publish --wait --json | jq -er '.data.version.id // .data.versionId') &&
+  sf fetch /haiku/winter --verify "$version" --output winter.json
+```
+
+Open `winter.json` and check for `{"topic":"winter"}`. Version verification confirms which version served the request. The body tells you whether the handler returned the expected result. To follow requests as they arrive, run this in another terminal.
+
+```bash
 sf logs runtime --follow
-sf logs runtime --handler checkout
 ```
 
 Everything your Worker logs appears in the runtime log stream with the handler name and request ID on each line. See [Logs](/logs) for filters, retention, and paging, and [`sf functions`](/cli/reference/functions#sf-functions) in the CLI reference.
+
 ## CLI, API, MCP, and SDK
 
 ### Inspect Space runtime status

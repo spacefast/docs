@@ -64,7 +64,7 @@ Once the project runs on Spacefast, you can move build, redirect, rewrite, and h
 import { defineConfig } from "spacefast/config";
 
 export default defineConfig({
-  headers: [{ source: "/assets/*", headers: { "X-Frame-Options": "DENY" } }],
+  headers: [{ source: "/assets/*", headers: [{ key: "X-Frame-Options", value: "DENY" }] }],
 });
 ```
 

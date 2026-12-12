@@ -66,6 +66,12 @@ Define your app in either `spacepress.config.ts` or the inline `app` block of `s
 
 `spacefast.config.ts` is an ES module whose default export is an object, a promise of an object, or a synchronous or async function returning an object.
 
+For example, keep your site title in `config/meta.ts` and import it from an async configuration function.
+
+```ts config/meta.ts
+export const siteTitle = "Example";
+```
+
 ```ts spacefast.config.ts
 import { defineConfig } from "spacefast/config";
 import { siteTitle } from "./config/meta";

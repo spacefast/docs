@@ -35,6 +35,12 @@ The `**` pattern maps nested directories to the document hierarchy. An `index.md
 
 Run `sf check`. To populate an empty Space with the files, set `seed: true` in the existing SpacePress config. Add a [page](/pages) to render the records. The file pattern controls which documents sync, while the page path controls the public URL.
 
+## Check local changes
+
+`sf sync` needs the native SpacePress compiler and a local site. Start `sf dev`, then run `sf sync --check` from another terminal at the project root. If the compiler cannot find the running site, stop before applying changes. A manually selected site with `--site` needs separate authentication.
+
+Exit code 2 means the check found pending changes. Review them before running `sf sync` to apply changes in both directions. The optional argument is a project directory. A conflict writes a draft under `.sp/conflicts/` and exits with code 5.
+
 ## Review a change on both sides
 
 Suppose the last shared version said **Meet at the museum at 9 am**. A Git commit moves the meeting to the library. An editor changes the time to 8 am. Keep both changes by comparing the common version with the file and the editor's text. The new sentence should read **Meet at the library at 8 am**.

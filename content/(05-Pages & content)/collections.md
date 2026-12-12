@@ -65,7 +65,7 @@ Import `f` from `spacepress`. Each field is required unless you mark it `.option
 
 Chain modifiers on a field, for example `f.text().max(120).optional()`.
 
-- **Validation and defaults:** `.optional()`, `.min(n)`, `.max(n)`, `.pattern(/.../)`, `.unique()`, `.default(v)`, `.defaultNow()`, `.$default(fn)`, `.$onUpdate(fn)`, `.validate((value, ctx) => ...)`
+- **Validation and defaults:** `.optional()`, `.min(n)`, `.max(n)`, `.pattern(/.../)`, `.unique()`, `.default(v)`, `.defaultNow()`, `.default(fn)`, `.onUpdate(fn)`, `.validate((value, ctx) => ...)`
 - **Search:** `.searchable()` (or `.searchable(false)` to exclude title, content, or specific text fields from search)
 - **Access and editor UI:** `.access({ read, create, update })` for per-field masks, `.ui({ label, help, placeholder, width })`, and `.showIf({ ... })` for conditional editor visibility
 - **Safe renames without data loss:** `.column("old_name")` keeps an existing physical SQL column, `storageName: "old_table"` keeps a table name, and `.alias("oldName")` keeps older API and filter names working during a rename
