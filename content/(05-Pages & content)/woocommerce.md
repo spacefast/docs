@@ -42,3 +42,23 @@ Keep decimal prices as strings. Preserve the product and category IDs when you e
 ## Customize the storefront
 
 The recipe imports `store`, `product`, `productCategory`, `productTag`, and `order` from `spacepress/commerce`. Change the product layout in TSX or use the generated cart client for a custom interface. Spacefast manages WooCommerce and the WordPress runtime. Check [supported extensions](/wordpress) before relying on a third-party plugin.
+
+## Show the cart count in React
+
+When you export `store()`, `spacepress build` generates `commerce.ts`, `cart-store.ts`, and `cart-react.ts` in `sp/_generated/client/`. In a React frontend, create the hooks once so the header and cart use the same store. This example assumes the component file sits next to the `sp/` directory.
+
+```tsx CartSummary.tsx
+import * as React from "react";
+import { createCartHooks } from "./sp/_generated/client/cart-react";
+
+const { useCart, useCartCount } = createCartHooks(React);
+
+export function CartSummary() {
+  const count = useCartCount();
+  const { error } = useCart();
+  if (error) return <p role="alert">Check your cart before continuing.</p>;
+  return <span>{count === undefined ? "Loading cart…" : `Items in cart: ${count}`}</span>;
+}
+```
+
+Add the sample mug in a test storefront. Check that the count changes when you update its quantity. The cart shows the new quantity immediately and rolls it back if WooCommerce refuses the change.

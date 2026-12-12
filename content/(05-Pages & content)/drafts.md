@@ -58,3 +58,13 @@ The staged API requires the item's `update` permission. Other callers receive `4
 By default, removing a collection item moves it to WordPress Trash. Tables mark removed rows with `deletedAt`, `deletedBy`, and `deletedGroup`. A normal list excludes them. Use `deleted: "only"` with restore or delete permission to find them.
 
 Call `restore(id)` on the model to recover a soft-deleted item and its dependent records in the same deletion group. Check for reused slugs or email addresses if a unique value conflicts. The default retention policy is `"forever"` unless you configure a shorter one. A purged item has no restore operation.
+
+Set `retention` in `defineConfig()` in `spacepress.config.ts` for the whole app, or set it on an individual collection or table. Check the policy before shortening it. A shorter window can permanently remove existing records or revisions.
+
+| Option | What it controls |
+| --- | --- |
+| `retention.deleted` | How long soft-deleted items stay recoverable. Use `"forever"` or a duration such as `"90d"`. |
+| `retention.revisions.keepLast` | How many recent revisions to keep for each item. |
+| `retention.revisions.maxAge` | How long to keep revisions, for example `"1y"`. |
+
+To keep all revisions, set `retention.revisions` to `"forever"`. These settings are separate from the [database backup window](/exports#database-backups-and-exports).

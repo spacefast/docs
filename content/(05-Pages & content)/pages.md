@@ -86,6 +86,22 @@ export default function WorkshopsLayout({ children }: LayoutProps) {
 
 Choose `template = "theme"` when an editor should control the header and footer in the [Site Editor](/wordpress#themes-and-themejson). SpacePress supplies the document shell. Use `metadata` for the title and description, import styles with `import "./app.css"`, and put public images under `public/`.
 
+## Choose a built-in component
+
+Import these components from `spacepress/app` in a server page or layout.
+
+| Task | Component |
+| --- | --- |
+| Navigate between app pages | `<Link>` |
+| Show an editor's blocks or a theme's header | `<Content>` for blocks, `<TemplatePart slug="header" />` for the theme's header |
+| Render trusted HTML | `<Html>` for markup, or a plain TSX expression for text |
+| Show [reader comments](/editor#moderate-comments-on-a-post) | `<Comments>` |
+| Search published items and page through a list | `<Search>` submits the query, `<SearchResults>` displays matches, and `<Pagination>` adds page links |
+| Refresh part of a page when its data changes | `<Live>` with a unique, fixed `id` |
+| Render the WordPress login form | `<LoginForm>`. For visitor accounts on Spacefast, use [Sign in with Spacefast](/users). |
+
+For a [form submission](/forms), import `useFormState` from the same package and call it with the action to read the result or show an error.
+
 ## Check the routes
 
 1. Run `sf check` in the project root and publish a [preview](/channels).

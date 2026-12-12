@@ -57,4 +57,13 @@ Export `metadata` on a page or layout to set a title, description, canonical URL
 
 Append `.md` to a public SpacePress page URL, such as `/blog/hello.md`. You can also send `Accept: text/markdown`. For a WordPress REST item, add `?format=md`.
 
+To find the Markdown URL from an HTML response, look for a `Link` header with `rel="alternate"` and `type="text/markdown"`. The HTML head also includes an alternate link. Try the [SpacePress documentation](https://spacepress.dev/docs/) or substitute a public app page.
+
+```bash
+curl -sS -D - -o /dev/null https://spacepress.dev/docs/
+curl -sS https://spacepress.dev/robots.txt
+```
+
+The example page advertises `https://spacepress.dev/docs.md`. The default `Content-Signal: search=yes, ai-input=yes, ai-train=no` appears in the response headers and in `robots.txt`. It tells crawlers how you want the content used. To restrict who can read a page, [set access rules](/protect-pages).
+
 Check `/llms.txt` for links to public content. Read rules and password protection still apply. Open a Markdown link after updating a post to confirm that it reflects the published text.
