@@ -27,7 +27,7 @@ Already using a SpacePress layout? Write a basic Terms page in TSX to reuse its 
 
 [SpacePress](/spacepress) is a TypeScript framework for pages, content, and app logic. Spacefast runs the compiled app on managed WordPress. [Compare the roles of WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast).
 
-**Private beta.** Check **Team settings → Labs → SpacePress**. A team owner or admin can request access. Wait for the status to show **On** before publishing an app. Static files and Workers work without SpacePress.
+SpacePress is available by default. You can also publish static files and Workers on their own.
 
 ### New project
 

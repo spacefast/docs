@@ -6,7 +6,7 @@ sidebar:
   label: Daily registration cutoff
 ---
 
-Start with [the booking site](/guides/workshop-booking) on a test Space with [SpacePress enabled](/labs). Staff can close registration for one workshop at `/staff`. Add a daily check for workshops they leave open.
+Start with [the booking site](/guides/workshop-booking) on a test Space. Staff can close registration for one workshop at `/staff`. Add a daily check for workshops they leave open.
 
 The school uses UTC dates. A workshop stays open through its scheduled day. The next run closes it. A scheduled job can run late. If you need a strict deadline, also check the date in `reserve` before accepting a booking.
 

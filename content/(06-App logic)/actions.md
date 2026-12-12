@@ -6,8 +6,6 @@ sidebar:
   label: Queries and actions
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Use a query for a read and a mutation for a change. For example, an editor needs a list of unfinished tasks and a way to mark one done. Put the access requirement on both operations, even when only editors can see the button.
 
 For a complete write, [save a draft note](/guides/draft-notebook) or [collect a contact request](/guides/contact-form).

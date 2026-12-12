@@ -8,7 +8,7 @@ sidebar:
 
 Put a [personal task list](/guides/recipes/spacepress-app) on a phone. Spacefast serves the React Native screens and the SpacePress backend. The QR code opens the app in **Expo Go**. This workflow doesn't produce an App Store or Google Play release.
 
-**Private beta.** Use a team with **Mobile Apps** and **SpacePress** enabled in [Labs](/labs). Start in the linked project for a published test Space. Check your [access rules](/protect-pages) before connecting the app.
+**Private beta.** Use a team with **Mobile Apps** enabled in [Labs](/labs). Start in the linked project for a published test Space. Check your [access rules](/protect-pages) before connecting the app.
 
 ## Prepare a first build
 

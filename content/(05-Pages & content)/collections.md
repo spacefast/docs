@@ -6,8 +6,6 @@ sidebar:
   label: Collections and fields
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Use a collection when someone needs to edit and publish content. A photography school could keep its home page in HTML and let staff manage a workshop catalog in the WordPress editor. Store the students' reservations in a [table](/tables).
 
 Build a [speaker directory](/guides/speaker-directory) for a working example of a taxonomy, searchable biographies, and pagination.

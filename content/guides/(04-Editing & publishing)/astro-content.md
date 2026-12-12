@@ -8,7 +8,7 @@ sidebar:
 
 A printed program should keep the lineup as it stood on press day. A lobby display should pick up later changes. Use the same public speakers for both pages and choose when Astro reads them.
 
-You need the [speaker directory](/guides/speaker-directory) on a test Space with [SpacePress enabled](/labs) and a separate [Astro project](/guides/recipes/astro). Use sample data on a site that already allows public reads. Keep private sites private.
+You need the [speaker directory](/guides/speaker-directory) on a test Space and a separate [Astro project](/guides/recipes/astro). Use sample data on a site that already allows public reads. Keep private sites private.
 
 ## Expose just the program fields
 

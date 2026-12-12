@@ -33,7 +33,7 @@ If a reviewer sees the wrong version or a missing image, [check the link and its
 
 If you already run WordPress, [build a static frontend from the public REST API](/guides/wordpress). You can keep your current editor and publish without SpacePress.
 
-To let editors publish inside a Space, [check your team's SpacePress access](/labs). Then [build a blog](/guides/recipes/spacepress-blog) or [let editors save notes as drafts](/guides/draft-notebook).
+To let editors publish inside a Space, [build a blog](/guides/recipes/spacepress-blog) or [let editors save notes as drafts](/guides/draft-notebook).
 
 | What should an editor be able to do? | Guide |
 | --- | --- |
@@ -44,7 +44,7 @@ To let editors publish inside a Space, [check your team's SpacePress access](/la
 
 ## Build your first full-stack Space
 
-Publishing the SpacePress projects below requires [private beta access](/labs). You can check the code locally first.
+Check each [SpacePress](/spacepress) project locally with `sf check`, then publish a [preview](/channels) to try it with test accounts.
 
 | Project | What you'll test |
 | --- | --- |

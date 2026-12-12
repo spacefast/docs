@@ -16,7 +16,7 @@ Deployed Zero apps keep serving. Before your next code change, check the project
 
 Zero 0.8 could already serve HTML alongside a database-backed app. Each version chose one server runtime, either a Zero capsule or Functions. Today a single version can include [static files, SpacePress pages, and Workers](/guides/static-and-spacepress).
 
-For example, keep a school homepage as HTML. Move the workshop schedule into an editable collection, port a reservation mutation to a server action, and run a JavaScript API in a Worker. [SpacePress](/spacepress) compiles the pages and actions for managed WordPress. Check [Labs access](/labs) before planning a SpacePress release.
+For example, keep a school homepage as HTML. Move the workshop schedule into an editable collection, port a reservation mutation to a server action, and run a JavaScript API in a Worker. [SpacePress](/spacepress) compiles the pages and actions for managed WordPress.
 
 | Project | Stage | What happens |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ sf dev
 
 The converter changes source files. Before you move any data, [save a recovery copy](/guides/recover-data) and compare the old app with the converted one.
 
-1. Choose a separate test Space with [SpacePress enabled](/labs). Replace `YOUR_TEST_SPACE` with its ID or slug and run `sf publish --space YOUR_TEST_SPACE --target preview` from your converted copy.
+1. Choose a separate test Space for the converted app. Replace `YOUR_TEST_SPACE` with its ID or slug and run `sf publish --space YOUR_TEST_SPACE --target preview` from your converted copy.
 2. On the preview URL, create sample records through SpacePress pages and actions. Check access as a signed-out visitor, an ordinary user, and an editor. If a flow uses a Worker that reads or writes `env.DB`, save the whole flow for the live test in step 4. Worker previews can't use that binding.
 3. Before you import data, confirm the **test Space** ID and promote the reviewed version there. Run `sf db tables --space YOUR_TEST_SPACE` to check the live MySQL schema. The preview uses a separate SQLite database, so its records stay behind.
 4. On the **live URL of the test Space**, rehearse your import with sample records. Create and read a record through each Worker flow that uses `env.DB`. Repeat the role checks there. Confirm that each user sees only the records they should.

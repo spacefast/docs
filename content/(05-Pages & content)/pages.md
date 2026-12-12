@@ -6,8 +6,6 @@ sidebar:
   label: Pages and layouts
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Keep a file like `about.html` when you update it by publishing a new version. Use a SpacePress page when the same URL needs to reflect an editor's changes, a visitor's account, or a shared app layout.
 
 ## List workshops at `/workshops`

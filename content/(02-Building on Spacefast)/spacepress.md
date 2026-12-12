@@ -10,8 +10,6 @@ Keep a landing page, portfolio, or event flyer in HTML. Add SpacePress when some
 
 SpacePress compiles TypeScript pages and server logic for WordPress. Spacefast builds and runs the app alongside your files. [Compare WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast) or [add an account page to a static site](/guides/static-and-spacepress).
 
-**Private beta.** Your team needs [SpacePress enabled in Labs](/labs) to publish. While you wait, you can [publish HTML](/guides/recipes/html) and [add a Worker](/functions).
-
 ## Follow a workshop through the app
 
 1. **Define the content.** A Workshop [collection](/collections) describes the title, date, and description. An editor creates a workshop and saves a draft.

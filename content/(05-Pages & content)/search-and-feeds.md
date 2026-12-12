@@ -6,8 +6,6 @@ sidebar:
   label: Search and feeds
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Check discovery as a signed-out visitor. A workshop that you can see as an editor might still be a draft.
 
 ## Search workshops

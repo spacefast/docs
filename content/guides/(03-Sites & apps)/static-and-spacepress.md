@@ -8,7 +8,7 @@ sidebar:
 
 Field School needs a sign-in page for students. Its home and About pages already work. Keep both files and add an account area at `/account` in the same Space.
 
-You need the [Spacefast CLI](/cli) for the local steps. A hosted preview needs a test Space on a team with **SpacePress** active in [Labs](/labs). You can check the project offline while waiting for access.
+Use the [Spacefast CLI](/cli) to check the project offline. For the hosted preview, choose a test Space where you can publish.
 
 ## Start with HTML
 

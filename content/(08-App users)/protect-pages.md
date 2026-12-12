@@ -6,8 +6,6 @@ sidebar:
   label: Protect personal data
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Use [Space sharing](/share) to decide who can open the site. Use [app sign-in](/users) to identify each visitor inside it. If a public school website has a private booking history, the public pages can stay open.
 
 ## Require sign-in for a route

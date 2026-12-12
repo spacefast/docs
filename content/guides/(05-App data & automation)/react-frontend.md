@@ -8,7 +8,7 @@ sidebar:
 
 Run a photo review with a laptop and a projector. A SpacePress page shows the current slide number. A separate React page can advance it. Both read the same record.
 
-Use a private test Space with [SpacePress enabled](/labs). **Anyone who can reach the app can advance the slide.** This example assumes a single presenter. Simultaneous clicks can land on the same number.
+Use a private test Space. **Anyone who can reach the app can advance the slide.** This example assumes a single presenter. Simultaneous clicks can land on the same number.
 
 ## Store the current slide
 

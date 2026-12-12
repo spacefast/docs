@@ -15,8 +15,6 @@ Use an [action](/actions) when your app needs a typed read or write. Use an HTTP
 
 ## Return the visitor's bookings
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Use the [bookings table](/tables) and the built-in [app sign-in](/users). This handler answers `GET /api/bookings`. The access rule requires a signed-in visitor. The table limits the result to that visitor's own records.
 
 ```ts sp/app/api/bookings/route.ts

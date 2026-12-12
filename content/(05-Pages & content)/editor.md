@@ -6,8 +6,6 @@ sidebar:
   label: Editor, media, and comments
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Give editors control over the parts of a page that change. A heading written directly in a TSX file changes when you publish code. A heading read from a [collection](/collections) changes when an editor publishes the record.
 
 [Build a landing page](/guides/editable-page) that lets an editor change text, replace a photo, and reorder sections.

@@ -8,7 +8,7 @@ sidebar:
 
 The app starter includes a Notes collection. Its form greets you without saving anything. Change the form to capture an idea for your next workshop and show the ID of the new draft.
 
-> **Private beta.** You can check the code locally with the [CLI](/cli). To try it on Spacefast, use a team with SpacePress turned on in [Labs](/labs) and an editor account in the app.
+Use the [CLI](/cli) to check the code locally. To save a draft on Spacefast, sign in to the app as an editor.
 
 ## Create the notebook
 

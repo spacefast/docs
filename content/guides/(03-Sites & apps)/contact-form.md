@@ -8,7 +8,7 @@ sidebar:
 
 A visitor writes to you at `/contact`. The [form starter](/guides/starters) saves the message in a table and queues an email. Check each outcome separately so you can tell a missing submission from a delivery problem.
 
-> **Private beta.** Publishing requires a signed-in [CLI](/cli) and a team with SpacePress access in [Labs](/labs). For email, use a custom domain you control.
+Sign in to the [Spacefast CLI](/cli) before publishing. For email delivery, use a custom domain you control.
 
 ## Add the form
 

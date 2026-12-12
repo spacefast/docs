@@ -10,7 +10,7 @@ Each provisioned Space gets a dedicated MySQL database. Spacefast manages the co
 
 ## How a Space gets a database
 
-Choose the interface that matches the work. [SpacePress](/spacepress) requires team access through [Labs](/labs). Workers can use SQL independently.
+Use [SpacePress](/spacepress) for collections and app records. A Worker can run SQL directly on the live database, even in a project without SpacePress.
 
 | What you need | Live version | Preview version |
 | --- | --- | --- |

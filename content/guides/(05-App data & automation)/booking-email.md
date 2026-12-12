@@ -8,7 +8,7 @@ sidebar:
 
 Start with [the workshop booking site](/guides/workshop-booking). Send a test confirmation to an inbox you control. The visitor can finish the booking while a [background job](/jobs) prepares the message.
 
-SpacePress requires [Labs access](/labs). For delivery, use a test Space on a plan with [transactional email](/email). Verify its primary custom domain first. Previews hold outgoing messages.
+For delivery, use a test Space on a plan with [transactional email](/email). Verify its primary custom domain first. Previews hold outgoing messages.
 
 ## Design the message
 

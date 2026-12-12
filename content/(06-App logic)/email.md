@@ -63,8 +63,6 @@ curl -X POST https://api.spacefast.com/v1/spaces/spc_xxxxxxxx/email/setup \
 
 ## Send email from actions
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Send email through the mutation's `ctx.mail`. A message queues with the current transaction. If a later check rolls back the transaction, the message stays unsent. After commit, delivery can retry independently. See [Collect contact requests](/guides/contact-form) for an example that saves a record before it sends.
 
 This editor-only mutation sends an update to a fixed address. Replace `team@example.com` with an inbox you control.

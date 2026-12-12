@@ -8,7 +8,7 @@ sidebar:
 
 Give students a desktop version of [My bookings](/protect-pages). The app bundles the screens and reads current records from the Space. A new booking can appear without a new installer. A new screen design needs a new package.
 
-**Private beta.** Use a test Space on a team with **Desktop Apps** and **SpacePress** active in [Labs](/labs). Start in the linked project with the backend already published. Confirm that [record permissions](/tables) keep each student's data separate.
+**Private beta.** Use a test Space on a team with **Desktop Apps** active in [Labs](/labs). Start in the linked project with the backend already published. Confirm that [record permissions](/tables) keep each student's data separate.
 
 ## Generate the screens
 

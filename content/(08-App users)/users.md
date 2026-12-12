@@ -27,7 +27,7 @@ For a private Space, grant the visitor access to the intended version first. Sig
 
 ## Sign in from SpacePress apps
 
-Publishing requires a team with [SpacePress active in Labs](/labs). In the source folder, preview the files the CLI will add.
+In the source folder, preview the files the CLI will add.
 
 ```bash
 sf add auth --dry-run

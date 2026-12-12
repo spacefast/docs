@@ -10,7 +10,7 @@ Field School needs to publish new photography workshops without a code change. K
 
 This example accepts everyone who books while registration is open. It doesn't count down a fixed number of seats or collect payments.
 
-> **Private beta.** You can check the project locally with the [CLI](/cli). To publish it, sign in with a team that has SpacePress turned on in [Labs](/labs). Use a test Space and test accounts.
+Check the project locally with the [CLI](/cli). Sign in before publishing and use a test Space with test accounts.
 
 ## Keep the homepage static
 

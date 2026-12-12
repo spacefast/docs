@@ -8,7 +8,7 @@ sidebar:
 
 Give conference visitors a short list they can search by name or biography. An editor can reuse a topic across the whole directory and rename it in one place.
 
-Start in a [SpacePress app](/build#new-project) with `/speakers` available. You need [SpacePress access](/labs) for the hosted preview.
+Start in a [SpacePress app](/build#new-project) with `/speakers` available.
 
 ## Attach topics to speakers
 

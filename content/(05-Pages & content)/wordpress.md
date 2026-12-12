@@ -8,8 +8,6 @@ sidebar:
 
 Choose where editors will work. If they already publish on another WordPress site, [read its posts during a repository build](#build-from-an-external-wordpress-site). To give them an editor inside a Space, [add a collection](/collections) and follow the steps below.
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Spacefast maintains WordPress core, the block editor, custom fields, background jobs, and redirects. The managed runtime excludes arbitrary PHP, uploaded themes, third-party plugin installation, file editing in `wp-admin`, and SSH. [Compare WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast) before moving an existing site.
 
 ## Open SpacePress Admin and one-use sign-in links

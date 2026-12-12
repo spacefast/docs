@@ -19,14 +19,14 @@ Give a deck, website, or app a web address. Choose who can open it and keep the 
 | An HTML file, ZIP, or folder | Drag it onto [drop.fast](https://drop.fast). [Drop](/publish#drop) needs no installation or account. |
 | A Git repository | [Connect GitHub or push to Spacefast](/git). Check the [build settings for your framework](/guides/frameworks). |
 | A website at another address | [Copy a website you own](/guides/migrate) and check the copy before changing domains. |
-| An idea for an app | [Choose how to build](/build). Check [team access](/labs) before starting a SpacePress app. |
+| An idea for an app | [Start a SpacePress project](/build#new-project) or [add accounts to HTML](/guides/static-and-spacepress). |
 | A Space I want to change | [Update the existing Space](/guides/update-a-space), [add a feature](/what-can-you-build), or [troubleshoot a problem](/troubleshooting). |
 
 <a id="with-your-ai"></a>
 
 ## Start with your AI
 
-Paste this into an assistant that can fetch URLs and make HTTP requests.
+**Paste this into an assistant that can fetch URLs and make HTTP requests.**
 
 > Fetch https://spacefast.com/setup.md and follow it.
 

@@ -6,8 +6,6 @@ sidebar:
   label: Drafts and revisions
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 For a new article, start with a draft. For an article that readers can already see, stage the change. To test code against separate data, publish a [Space preview](/channels).
 
 [Schedule a change to an article](/guides/edit-a-post) and test what happens if two editors save the same draft.

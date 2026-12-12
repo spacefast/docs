@@ -6,8 +6,6 @@ sidebar:
   label: Background jobs and hooks
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Use a hook to respond to a write. Queue a job when the caller can finish without waiting for the result. For example, staff can save a request and let a job send the notification.
 
 ## Queue a notification when a request arrives

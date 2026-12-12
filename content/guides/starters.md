@@ -7,7 +7,7 @@ Use `sf init` for a new project and `sf add` for a feature in an existing one. B
 
 ## Create a project with `sf init`
 
-Choose a template when you want the same result on every machine. Without `--template`, the CLI selects `static` if you pass `--space`. For a new Space, it selects `app` when the team has SpacePress enabled and `static` otherwise.
+Choose a template when you want the same result on every machine. Without `--template`, the CLI selects `static` if you pass `--space`. For a new Space, it selects `app` when it detects SpacePress for your team. Otherwise it falls back to `static`, including when you're signed out.
 
 ```bash
 sf init field-school --template app
@@ -18,8 +18,6 @@ sf check
 The app starter includes an editable Notes collection and a form that greets you. To save a note, [add a write action](/guides/draft-notebook).
 
 ### Templates
-
-SpacePress is in [private beta](/labs). Check access before publishing a template that includes it.
 
 | Template | Files you get | Next step |
 | --- | --- | --- |

@@ -6,8 +6,6 @@ sidebar:
   label: Schema changes
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 A release rollback restores code and files. It leaves the database at its current schema. Make each change compatible with both the current release and the next one.
 
 ## Add a field to existing bookings

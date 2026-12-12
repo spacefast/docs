@@ -6,8 +6,6 @@ sidebar:
   label: Tables and access rules
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Use a [collection](/collections) for the workshop description an editor publishes. Use a table for each student's booking. A database index can prevent a duplicate even if two requests arrive at the same time.
 
 ## Define the relationship

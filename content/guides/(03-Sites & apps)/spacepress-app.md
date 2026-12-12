@@ -8,7 +8,7 @@ sidebar:
 
 Give two people the same URL and each gets a separate to-do list. The server picks the owner of every task. Changing the ID in a form must never let someone finish another person's task.
 
-> **Private beta.** To publish this SpacePress project, sign in to the [CLI](/cli) with a team that has access in [Labs](/labs).
+Sign in to the [Spacefast CLI](/cli). To test who can see each task, use two accounts and separate browser profiles.
 
 <a id="1-scaffold-the-app-and-auth-routes"></a>
 

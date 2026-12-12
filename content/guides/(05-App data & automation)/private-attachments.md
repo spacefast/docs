@@ -8,7 +8,7 @@ sidebar:
 
 Give students a place to keep their field notes. Each student can upload PDF files and see only their own list. Use a SpacePress file bucket when a file belongs to an app record. For a file you manage by object ID, [test object storage](#keep-a-file-across-releases).
 
-Publishing the app requires [SpacePress in Labs](/labs). Start in a new test project with the [Spacefast CLI](/cli).
+Start in a new test project with the [Spacefast CLI](/cli).
 
 ```bash
 sf init field-notes --template static

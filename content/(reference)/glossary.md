@@ -11,7 +11,7 @@ A [Space](#space) holds your project. A [version](#version) captures the files y
 | --- | --- | --- |
 | **Spacefast** | Builds, publishes, and serves websites and apps. | [Start here](/) |
 | **Space** | Keeps your project’s versions, domains, data, and access settings together. | [Spaces](/spaces) |
-| **SpacePress** | Compiles TypeScript pages and server logic for managed WordPress. Publishing requires [private beta access](/labs). | [How SpacePress works](/spacepress) |
+| **SpacePress** | Compiles TypeScript pages and server logic for managed WordPress. | [How SpacePress works](/spacepress) |
 | **SpacePress Admin** | Lets editors manage content with the block editor at `/wp-admin/new/`. | [Editor](/editor) and [WordPress and Content API](/wordpress) |
 | **Spacefast CLI** (`sf`) | Publishes files and manages Spaces from your terminal. | [sf CLI](/cli) |
 | **Spacefast Builds** | Detects your framework and builds your project from source. | [Frameworks and builds](/guides/frameworks) |
@@ -97,7 +97,7 @@ The `sfc_` credential returned when publishing an unclaimed anonymous Space. It 
 
 ## SpacePress
 
-A full-stack TypeScript framework that compiles server code for WordPress. On Spacefast, publishing a SpacePress app requires [private beta access](/labs). See [how the pieces fit together](/wordpress-and-spacefast).
+A full-stack TypeScript framework that compiles server code for WordPress. See [how the pieces fit together](/wordpress-and-spacefast).
 
 ## Team
 

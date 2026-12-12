@@ -6,8 +6,6 @@ sidebar:
   label: Markdown and Git sync
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 Use sync when a team works on the same document in both Git and the [editor](/editor). If editors own all the copy, a regular [collection](/collections) needs no source files. If a separate WordPress site owns the content, use a [read-only build source](/wordpress#build-from-an-external-wordpress-site).
 
 ## Bind guides to Markdown files

@@ -8,7 +8,7 @@ sidebar:
 
 The field trip now starts at 8 am. Announce the change on Friday while readers can still check the current time. Stage an edit to the post that already has the right link.
 
-Use the [blog example](/guides/recipes/spacepress-blog) in a test Space with [SpacePress access](/labs). Start with a published post whose subtitle says **Meet at 9 am**. Work on one version throughout. [Staging an edit](/drafts) changes a record in that version's database.
+Use the [blog example](/guides/recipes/spacepress-blog) in a test Space. Start with a published post whose subtitle says **Meet at 9 am**. Work on one version throughout. [Staging an edit](/drafts) changes a record in that version's database.
 
 ## Check the current version
 

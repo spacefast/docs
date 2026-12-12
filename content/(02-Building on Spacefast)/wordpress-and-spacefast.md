@@ -17,7 +17,7 @@ For a brochure or a static frontend, [publish your files](/publish). You can use
 
 ## I want someone else to edit the site
 
-With [SpacePress enabled](/labs), define the content that editors can change and display it in a page. An editor can publish an article, replace a photo, or revise a headline without a Git commit. Try [building a blog](/guides/recipes/spacepress-blog).
+Use a [SpacePress collection](/collections) to define what editors can change. Read those fields on a [page](/pages). An editor can publish an article, replace a photo, or revise a headline without a Git commit. Try [building a blog](/guides/recipes/spacepress-blog).
 
 ## I already run WordPress
 

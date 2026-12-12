@@ -6,8 +6,6 @@ sidebar:
   label: Forms and validation
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 The [contact form starter](/guides/contact-form) gives you a working page and a server action. Use this example to customize its validation. The starter sends email, so [verify a sending domain](/email) before you test delivery. The guide also shows how to test storage alone.
 
 ## Generate a contact form

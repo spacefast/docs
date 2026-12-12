@@ -5,8 +5,6 @@ sidebar:
   order: 2
 ---
 
-> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
-
 A visitor can use a seat counter without saving a reservation. Keep that count in the browser. When the visitor books a seat, use a [server action](/actions) to check availability and save the booking.
 
 ## Build a seat counter

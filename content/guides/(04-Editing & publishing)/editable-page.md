@@ -12,7 +12,7 @@ Already have a component document with **Convert to blocks** in the editor? [Con
 
 ## Choose what editors can change
 
-Start in a [SpacePress app](/build#new-project). Publishing requires [SpacePress access](/labs). If you already serve `/visit`, use a test project so a static file or another route doesn't hide your work.
+Start in a [SpacePress app](/build#new-project). If you already serve `/visit`, use a test project so a static file or another route doesn't hide your work.
 
 Use a global for the school name so other pages can read it too. Each landing page has its own photo and ordered list of sections.
 

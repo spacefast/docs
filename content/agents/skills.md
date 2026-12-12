@@ -5,7 +5,11 @@ description: Give an assistant Spacefast and Design System skills.
 
 The Spacefast plugins and [`sf skills install`](/cli/reference/skills#sf-skills-install) install the base `spacefast` skill for publishing, inspection, and management. The format and tool choices depend on the client. Adding only an [MCP server](/agents/mcp-server) connection doesn't install the skill; run [`sf setup agent`](/cli/reference/setup#sf-setup-agent) to configure both.
 
-The plugins also include task skills for building a Space, editing a Space, sharing, custom domains, fixing a deployment, and saving and using a team's Design System. Browse the full generated [skill reference](/skills/) and [agent workflow recipes](/recipes/) shared with the Spacefast docs API and MCP server. Teams with SpacePress enabled also receive the `spacepress` skill automatically through agent setup and context endpoints, teaching agents the exact `spacepress` module names, `sf check` / `sf publish` workflow, and server-side access rules. For custom skills shared across your own team, see [Team Skills](/team-skills).
+The plugins also include task skills for building a Space, editing a Space, sharing, custom domains, fixing a deployment, and saving and using a team's Design System. Browse the full generated [skill reference](/skills/) and [agent workflow recipes](/recipes/) shared with the Spacefast docs API and MCP server.
+
+The `spacepress` skill covers module names, `sf check`, `sf publish`, and server-side access rules. Agents can read it from the team's [`getTeamAgentContext` response](/api/reference/teams/getteamagentcontext). If `skillsChanged` is false, reuse the cached skills.
+
+For custom skills shared across your team, see [Team Skills](/team-skills).
 
 ## The base `spacefast` skill
 

@@ -8,7 +8,7 @@ sidebar:
 
 An editor can publish a field report without touching Git. Your code decides how the report looks. WordPress stores the article, its drafts, and its revisions.
 
-> **Private beta.** Publishing requires SpacePress access in [Team settings → Labs](/labs). Use a signed-in [CLI](/cli) and a test Space.
+Sign in to the [Spacefast CLI](/cli) and use a test Space.
 
 <a id="1-scaffold-the-project"></a>
 

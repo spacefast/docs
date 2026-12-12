@@ -20,7 +20,7 @@ Run the Spacefast CLI in the project root. For a plain HTML folder, that's the d
 | `functions/` | Worker endpoints. For example, `functions/api/time.mjs` handles `/api/time`. |
 | `.spacefast/space.json` | Links the project to a Space. Keep local credentials and `.spacefast/state.json` private. |
 
-Start with [a template](/guides/starters) or [add an account page to existing HTML](/guides/static-and-spacepress). Check [Labs](/labs) before publishing SpacePress code.
+Start with [a template](/guides/starters) or [add an account page to existing HTML](/guides/static-and-spacepress).
 
 ## Check what will run
 
