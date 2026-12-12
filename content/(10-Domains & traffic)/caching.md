@@ -60,6 +60,8 @@ export default defineConfig({
 
 You can also add cache-bypass rules without publishing via [`sf rules add`](/cli/reference/rules#sf-rules-add) (`--kind cache-bypass`) or the dashboard's [**Traffic Rules**](https://my.spacefast.com/?to=/:team/:space/rules) page. See [Traffic Rules](/traffic-rules) for the full match grammar and limits.
 
+<a id="overriding-the-policy"></a>
+
 ### Override `Cache-Control` for browsers
 
 A matching `Cache-Control` rule in [`spacefast.config.ts`](/config-file#redirects-rewrites-headers-and-traffic-rules) (or an optional `_headers` file) is sent verbatim to browsers:

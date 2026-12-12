@@ -7,6 +7,8 @@ Use **hosted MCP** to work with a Space from a chat app. Choose **On-Device MCP*
 
 <a id="two-runtimes-one-tool-set"></a>
 
+To compare both catalogs without signing in, use the [offline MCP explorer](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/mcp-tool-explorer). It checks arguments against the published schemas without sending your call.
+
 ## Choose a connection
 
 Check the server URL or command in your client's MCP settings. A local command can still run tools on the hosted server.

@@ -413,6 +413,8 @@ const connectors = await client.get("/v1/connectors", {
 
 Reference: [TypeScript SDK reference](/api/sdk) · [API operation: GET /v1/connectors](/api/reference/connectors/listconnectors)
 
+For a working example of browser pairing and a restricted role, run the [live dashboard](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/live-dashboard) locally.
+
 ### Inspect a connected tool
 
 Suppose your team connected an issue tracker. Replace `cxn_example` with the connection ID for the account you intend to use. Check the address, input schema, safety, and policy effect. If the results include several accounts, confirm the account before running anything.

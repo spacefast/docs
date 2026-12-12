@@ -5,6 +5,17 @@ description: Detect the framework or override the build settings.
 
 Publish built output directly when you have it; Spacefast can build from source when you don't.
 
+## Try a working project
+
+Run the project from its own directory. Each README includes a local check. The paired examples show which behavior you gain by sending the backend with the frontend.
+
+| Framework | Serve files | Add a server |
+| --- | --- | --- |
+| Next.js | [Read essays without JavaScript](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/nextjs-static) | [Remember a visitor with a cookie](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/nextjs) or [record a vote in Space DB](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/nextjs-with-spacepress) |
+| Astro | [Generate a field guide](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/astro) or [import public WordPress posts at build time](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/astro-with-wordpress) | [Update the schedule from Spacefast Collections](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/astro-with-spacepress) without rebuilding |
+
+For the mixed projects, run `sf build` from the directory containing `sp/`. Uploading only the static output leaves out the server actions.
+
 ## Remote builds vs. prebuilt uploads
 
 **Publish the output.** You run the build, Spacefast takes the directory. This is the fast path and the recommended default. Your machine or your CI already has the toolchain warm, and failures show up where you can debug them. The publish itself is a file upload.

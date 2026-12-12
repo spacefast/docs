@@ -31,6 +31,8 @@ Spacefast provides a managed app runtime by default. Keep the frontend you have 
 | [A new booking app](/guides/workshop-booking) | You need editable workshops and private reservations together. | Check with two accounts. Neither student should see the other’s bookings. |
 | [Connectors and a private dashboard](/guides/private-dashboard) | A service you use already holds the data. | Limit which operations and accounts the dashboard can use. Test with a viewer account. |
 
+Try the [guestbook](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/spacepress-comments) to see a single form and server action. The [walking journal](https://github.com/spacefast/examples/tree/30e08015971d4a8948fdc17d68cd5a344f9e2726/spacepress-kitchen-sink) adds editor updates, reader reports and a JSON endpoint. [Compare frontend examples](/guides/frameworks#try-a-working-project) if you already use Next.js or Astro.
+
 A static page can fetch live data. The file stays the same while the API response changes. Keep secrets and decisions about which records a visitor may read on the server.
 
 Already using a SpacePress layout? Write a basic Terms page in TSX to reuse its header and styles. Eligible fixed pages can prerender. To let editors change the text, read it from an editable record. A sentence written directly in TSX still needs a code change.
