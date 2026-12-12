@@ -68,3 +68,14 @@ sf publish --target preview
 4. Use a test shipping address within the configured zone. With the starter's rules, one $18 mug falls below the $100 threshold. Check for the $9 standard rate. Leave checkout without placing an order.
 
 The preview uses a separate database. Before launch, review the products on the live store, choose your own destinations and payment methods, and check tax and shipping rules with your team.
+
+## Change a category and price in Markdown
+
+The starter binds `content/products/*.md` to products and `content/product-categories/*.md` to categories. Test the change on a separate preview.
+
+1. Save a copy of the current product and category in Git. Ask the editor whether the store has a newer description or price.
+2. In `content/product-categories/home.md`, change `name` to `Gifts`. Keep the existing `uid` and `slug`. In `content/products/ceramic-mug.md`, set `price: "20.00"`. Keep the reference under `categories`.
+3. If an editor also changed the description, compare the editor's text with the last shared file. Keep the new description alongside the price change. If you both changed the price, agree on the amount before publishing.
+4. Run `sf check` and publish a fresh preview. Open `/shop/home` and check for **Gifts**. Check the description and $20 price on the mug page. Add one mug to an empty cart and check the subtotal. Stop before ordering.
+
+A new preview has separate data. Before releasing the change, [check for intervening edits](/content-sync#review-a-change-on-both-sides). Confirm the intended price and description in WooCommerce and on the storefront. Publishing code alone doesn't guarantee that an existing product record changed.

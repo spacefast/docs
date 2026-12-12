@@ -35,9 +35,9 @@ Every feature currently available through [**Team settings → Labs**](https://m
 | [Design System](/design-system) | `agents.design_system` | Private Beta | Join the waitlist | Brand colors, typography, voice, and assets |
 | [Spacefast Stats](/stats) | `analytics.hud` | Private Beta | Join the waitlist | Live visitor insights (**Now** and **Trends**) and the on-Space Stats drawer |
 | [SpacePress](/spacepress) | `spacepress` | Private Beta | Join the waitlist | TypeScript framework for apps on managed WordPress |
-| Commerce | `sell` | Private Beta | Join the waitlist | Sell digital downloads and physical products through Stripe Connect (no standalone docs yet) |
-| Desktop Apps | `desktop.apps` | Private Beta | Join the waitlist | Package Spaces as macOS, Windows, and Linux apps (requires SpacePress; no standalone docs yet) |
-| Mobile Apps | `mobile.apps` | Private Beta | Join the waitlist | Package Spaces for iPhone and Android via Expo Go (requires SpacePress; no standalone docs yet) |
+| [Commerce](/guides/test-checkout) | `sell` | Private Beta | Join the waitlist | Sell digital downloads and physical products through Stripe Connect |
+| [Desktop Apps](/guides/desktop-app) | `desktop.apps` | Private Beta | Join the waitlist | Package Spaces as macOS, Windows, and Linux apps (requires SpacePress) |
+| [Mobile Apps](/guides/mobile-app) | `mobile.apps` | Private Beta | Join the waitlist | Package Spaces for iPhone and Android via Expo Go (requires SpacePress) |
 
 ## How joining works
 

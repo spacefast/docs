@@ -8,6 +8,8 @@ sidebar:
 
 Check these nine areas before sending production traffic to a Space.
 
+Spacefast manages [HTTPS and delivery](/infrastructure) and [automatic failover](/infrastructure/automated-failover). You still choose which version visitors see. Check [the public response and cache policy](/guides/route-checks), [rehearse a rollback](/guides/release-recovery), and locate [your data backups](/exports) before launch.
+
 ## Custom domain and HTTPS
 
 - Attach your custom domain and confirm its DNS records and TLS certificate are healthy with [`sf domains check`](/cli/reference/domains#sf-domains-check-domain) and [`sf domains diagnostics`](/cli/reference/domains#sf-domains-diagnostics-domain) (`sf domains diagnostics example.com --space my-space`). See [Custom domains](/domains), [DNS management](/domains/dns), and [TLS certificates](/domains/tls-certificates).
@@ -44,6 +46,7 @@ Check these nine areas before sending production traffic to a Space.
 
 - Confirm **Settings → Stats** (and [**Stats**](https://my.spacefast.com/?to=/:team/:space/stats), if your team has browser stats) reports traffic after launch. See [Stats](/stats).
 - When shipping analytics or marketing scripts through [Tag Manager](/tag-manager), validate the revision and test it with [`sf tags debug`](/cli/reference/tags#sf-tags-debug) before releasing to `production`.
+- [Test an analytics tag](/guides/campaign) with consent denied and granted. Record the previous revision before releasing a change.
 
 ## Logs and audit trail
 
@@ -52,5 +55,5 @@ Check these nine areas before sending production traffic to a Space.
 
 ## Backups and exports
 
-- Confirm your plan's automatic MySQL backup schedule and test a manual [`sf db export`](/cli/reference/db#sf-db-export-target) before major data changes. See [Backups, archives, and exports](/exports) and [Database](/database).
+- Confirm your [MySQL backup schedule](/exports#database-backups-and-exports). [Rehearse a recovery](/guides/recover-data) before a major data change.
 - Keep a clean recovery path for source code via Git or [`sf source archive`](/cli/reference/source#sf-source-archive).

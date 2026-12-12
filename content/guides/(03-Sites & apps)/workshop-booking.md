@@ -150,15 +150,32 @@ For a longer description, add the [workshop detail page](/pages#give-each-worksh
 
 ## Give staff a separate view
 
-Create `sp/app/staff/page.tsx`. Only editors and admins should see the whole list. Restrict the page before using `db.system` to read across students.
+An editor can close registration while checking the roster. Limit the [mutation](/actions) to editors as well as the page. The action accepts only the workshop ID and sets a fixed value.
+
+```ts sp/controls.ts
+import { mutation } from "spacepress";
+
+export const closeRegistration = mutation(
+  { access: "editor" },
+  async ({ db }, { id }: { id: number }) => {
+    await db.workshops.update(id, { open: false });
+    return { message: "Registration closed." };
+  },
+);
+```
+
+Only editors and admins should see the whole roster. The page checks the role before using `db.system` to read across students.
 
 ```tsx sp/app/staff/page.tsx
-import type { PageProps } from "spacepress/app";
+import { useFormState, type PageProps } from "spacepress/app";
+import { closeRegistration } from "../../controls";
 
 export const access = "editor";
 
 export default async function Staff({ db }: PageProps) {
   const rows = await db.system.bookings.list({ limit: 50 });
+  const events = await db.workshops.list({ where: { status: "published", open: true } });
+  const state = useFormState(closeRegistration);
   return (
     <main>
       <h1>Bookings</h1>
@@ -167,6 +184,15 @@ export default async function Staff({ db }: PageProps) {
           <li key={row.id}>Workshop {row.workshopId}, student {row.studentId}</li>
         ))}
       </ul>
+      <h2>Open workshops</h2>
+      {state.result && <p role="status">{state.result.message}</p>}
+      {state.error && <p role="alert">{state.error.message}</p>}
+      {events.map((event) => (
+        <form key={event.id} action={closeRegistration}>
+          <input type="hidden" name="id" value={event.id} />
+          <button>Close registration for {event.title}</button>
+        </form>
+      ))}
     </main>
   );
 }
@@ -191,7 +217,7 @@ Use the same preview for all the checks. Each preview has a separate SQLite data
 2. Publish the workshop in the editor. Open the homepage and follow **Find a workshop**. Search for **night**. You should see the title and date. Search for **portrait** and check for **No workshops found**. Clear the search.
 3. Sign in as a student and choose **Book a place**. Reload the page. You should still see **You booked this workshop**.
 4. Sign in as a different student in a separate browser profile. Check that the booking button is available and that `/staff` refuses access. Leave the schedule open.
-5. As the editor, turn off **Open** and publish the change. Submit the second student's old form. It should report **Registration is closed**.
+5. As the editor, open `/staff` and select **Close registration for Night photography**. Submit the second student's old form. It should report **Registration is closed**. Reload the schedule. Both students can still see the closed workshop.
 6. Open `/staff` as the editor. Only the first student's booking should appear.
 
-For a real class, [invite a reviewer](/guides/client-review) before launch. To add confirmation messages, [verify your sending domain](/email) and send only after a new booking succeeds.
+For a real class, [invite a reviewer](/guides/client-review) before launch. You can also [send a booking confirmation](/guides/booking-email), [close past workshops each day](/guides/registration-cutoff), or [offer the schedule as a download](/http-routes#download-the-public-schedule).

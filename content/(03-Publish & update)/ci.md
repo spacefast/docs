@@ -153,6 +153,12 @@ The fields a script usually checks:
 
 A publish whose files reproduce the live version byte for byte creates no version and reports the `noop_publish` diagnostic. That is a success, not a failure. The whole receipt is documented on [Publishing](/publish). To notify downstream systems automatically when a build or publish completes, configure [Webhooks](/api/webhooks).
 
+### Verify a GitHub Actions run
+
+Start on a test Space. Pin the Space and use the preview command above with a preview-only deploy token. Change one visible line before triggering the workflow. Match the receipt's version URL and reference to the **Versions** row on that Space. Check the new line there and confirm the live URL still shows the previous version.
+
+For a workflow authorized to publish live, check the [channel policy](/channels#promotion-policies). A successful build with **Manual** publishing can leave the new version ready for review. Match the live version ID in **Versions** to the receipt before announcing a release.
+
 ## Rate limits
 
 Publishing is capped per hour, both per person or API key and per account, with the numbers set by your plan. A pipeline that publishes on every push to a busy repository can reach them. A `429` carries `Retry-After` in seconds. See [Rate limits](/api/rate-limits).

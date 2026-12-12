@@ -10,6 +10,8 @@ Workers (also called Functions in `sf functions` and `runtime.kind: "functions"`
 
 Workers are available on every account.
 
+[Stream an AI response into an HTML page](/guides/streaming-ai) to see a Worker handle a request alongside static files.
+
 ## Where the code lives
 
 `sf publish` inspects your project tree and selects the first matching layout in this order:

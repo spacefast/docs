@@ -1,6 +1,6 @@
 ---
 title: Allowed email domains
-description: Let people with a verified company email address find and join your team without an invitation
+description: Let people join with a verified company email.
 sidebar:
   order: 4
   label: Allowed email domains

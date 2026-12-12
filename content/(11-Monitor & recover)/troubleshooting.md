@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Common failures by symptom, with the error code or state each one returns and the page that explains the fix
+description: Find the cause of a failure by symptom or error code.
 sidebar:
   order: 6
 ---

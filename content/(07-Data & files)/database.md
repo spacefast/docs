@@ -94,7 +94,7 @@ sf db console --show-secret
 
 ## Backups and database exports
 
-Spacefast takes automatic MySQL backups for every Space. Personal runs daily backups with a 7-day self-service restore window; Go runs hourly backups with 7-day restore; Pro and Enterprise run hourly backups with 30-day restore. See [Backups, archives, and exports](/exports) for full Space exports and restore details.
+Spacefast takes automatic MySQL backups for every Space. Check the [backup schedule and recovery window](/exports#database-backups-and-exports) for your plan. Enterprise terms are custom. If records disappear, [identify a recovery point](/guides/recover-data) before changing any data.
 
 For Spaces running an existing [Zero 0.8](/guides/zero-migration) capsule, `sf db export` walks every declared table in paginated 500-row batches through `GET /v1/spaces/{spaceId}/db/export` and writes one atomic JSON backup (`mode 0600`):
 

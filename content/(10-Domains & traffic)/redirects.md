@@ -1,6 +1,6 @@
 ---
 title: Redirects and rewrites
-description: Configure redirects, internal rewrites, upstream proxies, clean URLs, and SPA fallback in spacefast.config.ts
+description: Route old URLs and configure rewrites, proxies, and SPA fallback.
 sidebar:
   order: 1
   label: Redirects and rewrites

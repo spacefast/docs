@@ -21,13 +21,16 @@ Spacefast runs automatic MySQL backups for every Space on top of platform disast
 
 Spacefast keeps older backups; contact support to restore past the self-service window. See [Database](/database) and [Pricing](/pricing).
 
+[Rehearse a recovery](/guides/recover-data) before a migration. Back up the source, database, stored objects, and feedback separately.
+
 ### Export a Space database
 
-Export every declared table to one versioned JSON backup with [`sf db export`](/cli/reference/db#sf-db-export-target):
+For SpacePress and Worker projects, use the [SQL console](/database#open-the-sql-console) for an export or inspect individual records with `sf db rows list`. The table list alone contains no row data.
+
+For a [Zero 0.8 capsule](/guides/zero-migration) with a declared schema, export every table to one versioned JSON backup with [`sf db export`](/cli/reference/db#sf-db-export-target):
 
 ```bash
-sf db export my-space --output ./my-space-backup.json
-sf db export --port 4173
+sf db export my-space --output ../my-space-backup.json
 ```
 
 The CLI reads rows in paginated batches and replaces the destination file only after the export completes. Without `--output`, the CLI writes `spacefast-backup-<space>-<timestamp>.json`.

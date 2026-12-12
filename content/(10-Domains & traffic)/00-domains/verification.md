@@ -1,6 +1,6 @@
 ---
 title: Domain verification records
-description: Publish the exact TXT records needed to prove control of a Space hostname when another site already holds it.
+description: Prove control of a hostname with a DNS TXT record.
 sidebar:
   order: 6
 ---

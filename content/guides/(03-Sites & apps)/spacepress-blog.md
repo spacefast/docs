@@ -26,6 +26,7 @@ import { defineConfig, extend, f } from "spacepress";
 
 export const posts = extend("posts", {
   fields: { subtitle: f.text().max(200).optional() },
+  comments: { moderation: "first-time" },
 });
 
 export default defineConfig({ name: "field-notes" });
@@ -64,7 +65,7 @@ export default async function Blog({ db }: PageProps) {
 Create `sp/app/blog/[slug]/page.tsx`, including the brackets in the folder name. Return a missing page for an unknown or unpublished slug. The `Content` component renders the blocks the editor saved.
 
 ```tsx sp/app/blog/[slug]/page.tsx
-import { Content, notFound, type PageProps } from "spacepress/app";
+import { Comments, Content, notFound, type PageProps } from "spacepress/app";
 
 export default async function Article({ db, params }: PageProps<"blog/[slug]">) {
   const post = await db.posts.get({ slug: params.slug });
@@ -74,6 +75,7 @@ export default async function Article({ db, params }: PageProps<"blog/[slug]">) 
       <a href="/blog/">All posts</a>
       <h1>{post.title}</h1>
       <Content value={post.content} />
+      <Comments for={post} />
     </article>
   );
 }
@@ -88,9 +90,10 @@ sf publish --target preview
 
 Open `/blog/` on the version URL. Keep the editor and reader on this same version. Each preview uses a separate database.
 
-1. In the [WordPress editor](/editor), create a post called **Photographing a night sky**. Give it the slug `night-sky`, a subtitle, and a paragraph. Save a draft.
+1. In the [WordPress editor](/editor), create a post called **Photographing a night sky**. Give it the slug `night-sky`, a subtitle, and a paragraph. In the WordPress post editor, create the **Field reports** category and assign it to the article. Save a draft.
 2. As a reader, check that the title is absent from `/blog/` and that `/blog/night-sky/` doesn't show the draft.
 3. Publish the post in the editor. Reload `/blog/` and follow the title. Check that the article shows your paragraph.
-4. Open `/feed/` and find the title. Check `/wp-sitemap.xml` for the post sitemap. See [Search and feeds](/search-and-feeds) for public discovery settings.
+4. Check the category in WordPress. Open `/feed/` and find the title. Check `/wp-sitemap.xml` for the post sitemap. See [Search and feeds](/search-and-feeds) for public discovery settings.
+5. On the article, submit a comment as a first-time reader. Verify that another visitor can't see it until a moderator approves it in [Comments](/editor#moderate-comments-on-a-post). Keep design feedback in [Space comments](/comments).
 
-Use [drafts and revisions](/drafts) to review later edits. To maintain articles in a repository too, [set up Markdown sync](/content-sync). Keep real articles in the live collection. Promotion doesn't copy preview content into live MySQL.
+[Schedule a subtitle change](/guides/edit-a-post) to review later edits before they appear on the list. To maintain articles in a repository too, [set up Markdown sync](/content-sync). Keep real articles in the live collection. Promotion doesn't copy preview content into live MySQL.

@@ -1,6 +1,6 @@
 ---
 title: Plans and billing
-description: Change or cancel a plan, read it through the API, and what happens when a payment fails
+description: Manage plans and resolve failed payments.
 sidebar:
   order: 11
   label: Payments and invoices

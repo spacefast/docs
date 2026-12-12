@@ -1,6 +1,6 @@
 ---
 title: Domain registration
-description: Search for a domain, check live pricing, register at cost, manage owner details and privacy, and handle renewals
+description: Check prices, register a domain, and manage renewals.
 sidebar:
   order: 3
 ---

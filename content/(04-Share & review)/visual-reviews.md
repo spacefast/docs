@@ -1,6 +1,6 @@
 ---
 title: Visual reviews
-description: Inspect a deployed Space version, capture annotated screenshots, and collect feedback before promotion
+description: Annotate screenshots and review a specific version.
 sidebar:
   order: 3
   label: Screenshot reviews

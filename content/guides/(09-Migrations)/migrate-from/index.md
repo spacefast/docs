@@ -1,6 +1,6 @@
 ---
 title: Move from another platform
-description: Move a website to Spacefast from Netlify, Vercel, Cloudflare Pages, GitHub Pages, Glitch, Val Town, or here.now, or import any live website from its address
+description: Choose your source platform or start with a site URL.
 ---
 
 Most projects move with one publish. Spacefast builds the same source, reads the config files other platforms leave in a repository, and flags what it cannot convert. Pick the platform you are leaving.

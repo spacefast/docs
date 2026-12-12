@@ -41,3 +41,29 @@ The first parameter is the HTTP request. The second provides the server context.
 5. [Create a booking for each of two students](/protect-pages#test-access-with-separate-accounts) in separate browser profiles. Open `/api/bookings` in both profiles. Match each response to the booking ID on that student's `/bookings` page. Neither response should contain the other student's booking ID.
 
 Worker routes run in a separate environment. Check access in the Worker or call a visitor-scoped [SpacePress action](/actions#call-actions-from-workers). Direct Worker SQL through `env.DB` only works on the live version.
+
+## Download the public schedule
+
+Give the [workshop booking site](/guides/workshop-booking) a JSON download at `/api/schedule`. Keep bookings out of the query. A visitor can open this route directly, even if you leave the download link off the page.
+
+```ts sp/app/api/schedule/route.ts
+import type { RouteRequest, RouteCtx } from "spacepress";
+
+export const access = "anyone";
+
+export async function GET(_request: RouteRequest, { db }: RouteCtx) {
+  const rows = await db.workshops.list({
+    where: { status: "published" },
+    columns: { title: true, day: true, open: true },
+    orderBy: { day: "asc" },
+    limit: 100,
+  });
+  return Response.json(rows, {
+    headers: { "Content-Disposition": 'attachment; filename="schedule.json"' },
+  });
+}
+```
+
+Run `sf check` and publish a new preview. In that version, publish one workshop and leave another as a draft. Open `/api/schedule` as a signed-out visitor with access to the Space. Open the downloaded `schedule.json` and compare it with `/workshops`. Check the published title, date, and registration status. The draft and student records should be absent.
+
+The download covers up to 100 published workshops. For a longer schedule, [paginate the results](/tables#read-only-the-rows-and-fields-you-need).

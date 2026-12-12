@@ -1,6 +1,6 @@
 ---
 title: Move from GitHub Pages
-description: Connect the repository behind a GitHub Pages website and Spacefast builds it, with Jekyll detected from _config.yml
+description: Build a GitHub Pages or Jekyll repository.
 ---
 
 Connect the repository and Spacefast builds it on every push to the production branch. Jekyll is detected from its config file, and other generators are detected the same way.

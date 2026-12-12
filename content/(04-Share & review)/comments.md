@@ -217,6 +217,25 @@ The website calls [`getSpaceCommentsEmbedConfig`](/api/reference/spaces/getspace
 
 Allowing a website lets its visitors comment in this Space without an account. `sf comments settings set` asks for confirmation before it adds or removes an origin.
 
+### Check an external origin
+
+Use a test Space that already has a ready live version and collects comments. Replace `SPACE_ID` below with the Space ID. Run this in the browser on the allowed website, for example on `https://docs.example.com/intro`.
+
+```js
+const config = new URL("https://api.spacefast.com/v1/spaces/SPACE_ID/comments/embed-config");
+config.searchParams.set("pagePath", location.pathname);
+const response = await fetch(config, { credentials: "omit" });
+if (!response.ok) throw new Error("Check the origin and Comments settings");
+const { data } = await response.json();
+console.log(data.enabled, data.features.capture, data.features.attachments);
+```
+
+Expect `true false false`. The response supplies configuration for your site's Comments integration. This check alone doesn't draw a comment button.
+
+Use `data.manifest` in your integration. Request a [single-use ticket](/api/reference/spaces/createspacecommentsembedticket) for the same `pagePath` with the visitor's chosen name in `identity.name` and `identity.namedByUser` set to `true`. Keep the ticket and visitor token out of logs.
+
+Leave a test note on the external page. Look for its text in the Space's [Comments page](#use-the-comments-page). Open the same path on the Space itself and confirm that the external thread stays separate. If the config request fails, check the exact origin, including the port, and confirm the Space still collects comments.
+
 ## Limits
 
 | Limit | Value |

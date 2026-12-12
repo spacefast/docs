@@ -1,6 +1,6 @@
 ---
 title: Publishing
-description: What one sf publish does, which files it sends, how change-only uploads work, and what the receipt tells you
+description: Upload changed files and read the publish receipt.
 sidebar:
   order: 1
   label: Publishing and Drop
@@ -22,6 +22,8 @@ One publish is four steps.
 4. **Promote.** The `live` pointer moves to it.
 
 By default `sf publish` runs all four and prints a URL. A [preview or manual promotion policy](/channels) stops before the last step. `POST /v1/publish` collapses all four into one request and returns a receipt. The steps are separately addressable when you need them, which is how a resumed upload and a promote-later flow work.
+
+For a client that sends a file across multiple calls, [resume a chunked upload](/guides/resume-upload) and check the result without moving live.
 
 ## Publish
 

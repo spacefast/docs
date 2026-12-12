@@ -1,6 +1,6 @@
 ---
 title: Customization and error pages
-description: Theme Spacefast-drawn pages, set link preview metadata and analytics tags, and customize layouts and error pages
+description: Set branding, social previews, tags, and error pages.
 sidebar:
   order: 6
   label: Branding and error pages

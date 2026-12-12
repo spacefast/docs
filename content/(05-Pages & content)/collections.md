@@ -10,6 +10,8 @@ sidebar:
 
 Use a collection when someone needs to edit and publish content. A photography school could keep its home page in HTML and let staff manage a workshop catalog in the WordPress editor. Store the students' reservations in a [table](/tables).
 
+Build a [speaker directory](/guides/speaker-directory) for a working example of a taxonomy, searchable biographies, and pagination.
+
 ## Choose a storage kind
 
 Both the WordPress content and the application's tables live in the Space's database. Choose the builder by what you do with each record.

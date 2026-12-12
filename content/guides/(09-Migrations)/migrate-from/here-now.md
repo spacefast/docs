@@ -1,6 +1,6 @@
 ---
 title: Move from here.now
-description: Publish the same folder from the same agent. Connect Spacefast to your agent, ask it to publish, and choose who can open the result
+description: Publish the same folder with your agent and choose who can view it.
 ---
 
 If an agent published your project to here.now, the same agent can publish the same folder to Spacefast. Connect Spacefast to it once, then ask.

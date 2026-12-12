@@ -1,6 +1,6 @@
 ---
 title: Custom domains
-description: Connect a domain you own to a Space, verify DNS, provision HTTPS, and set the Space's primary live address
+description: Point a domain at a Space and verify DNS and HTTPS.
 sidebar:
   order: 2
   label: Connect a domain

@@ -46,6 +46,22 @@ sf connectors policies add cxn_example/deals.update --action require_approval
 
 Use a wildcard like `'*'` when you intend a team-wide default rather than testing one tool. On Enterprise plans, team owners and admins can also set a team-wide connector allowlist or blocklist.
 
+## Try one change with a reviewer
+
+Choose a sandbox account and a disposable test record. Replace `cxn_example/deals.update` with the address you checked above. Match the JSON fields to your tool's input schema. Use the same team throughout.
+
+1. Run `sf connectors policies explain cxn_example/deals.update`. Stop unless the result requires approval. A tool that runs freely can change the record immediately.
+2. Submit the proposed change once. Give each new test a unique idempotency key.
+
+```bash
+sf connectors run --tool cxn_example/deals.update \
+  --args '{"id":"TEST_DEAL","stage":"review"}' \
+  --idempotency-key field-school-review-01
+```
+
+3. Check that the run is waiting and that the provider still shows the old value. Ask the reviewer to compare the record ID and stage with the intended change.
+4. After the reviewer approves, run `sf connectors run inspect RUN_ID` with the original ID. Check the provider's history for one change. If the run is still processing, inspect it again. Resubmitting with a new key can create another change.
+
 ## Approve or deny a parked run
 
 A parked run returns an `approvalUrl` and appears in two dashboard views:

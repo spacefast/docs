@@ -1,6 +1,6 @@
 ---
 title: Activity and audit logs
-description: Inspect Space and team activity, filter setting changes, and export team audit logs as CSV
+description: Filter activity events and verify audit exports.
 sidebar:
   order: 4
   label: Activity and audit history
@@ -93,6 +93,8 @@ Files use UTF-8 with a byte order mark, guard spreadsheet formula prefixes, and 
 To prevent credentials inside links from leaking into downloaded files, `details` omits any field whose key ends in `url` as well as truncated `preview` blobs.
 
 Every complete export ends with a trailer row whose `event_code` is `export.complete` and whose `details` holds `{"events": <count>}`. Treat any CSV missing that final row as incomplete.
+
+[Check a downloaded CSV with Python](/guides/team-audit#verify-the-csv) to detect a missing trailer or an incorrect event count.
 
 ## Dashboard notifications
 

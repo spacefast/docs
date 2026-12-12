@@ -1,6 +1,6 @@
 ---
 title: Move from Val Town
-description: Move vals to Spacefast before Val Town closes. HTTP vals become Workers routes and scheduled vals become crons
+description: Move HTTP vals and check the new endpoints.
 ---
 
 Val Town closes on January 10, 2027, and code on Val Town becomes read-only on December 10, 2026 ([Val Town's announcement](https://blog.val.town/winding-down), checked 2026-11-14). Export your code first, then have your AI move it to Spacefast.

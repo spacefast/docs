@@ -1,6 +1,6 @@
 ---
 title: Transfer a Space
-description: Check who can move a Space, which domains can move with it, and when the receiving team needs to accept.
+description: Move a Space and eligible domains to another team.
 sidebar:
   order: 7
   label: Transfer ownership

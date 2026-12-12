@@ -1,6 +1,6 @@
 ---
 title: Agents
-description: Give your AI the skills, tools, and Spacefast infrastructure to build and ship better in one Space
+description: Connect an assistant to publish or update a Space.
 ---
 
 Connect your AI to publish a project, review a preview, or update an existing Space. Choose [setup instructions for your client](/setup) or use the prompt below.
@@ -42,6 +42,18 @@ Try a request with an observable result.
 - [Agent workflows](/recipes) describe tasks. For older Zero examples, use the [current app guide](/guides/recipes/spacepress-app) for new work.
 - [Skills](/skills) give your agent instructions it can reuse.
 - [Team Memories](/team-memories), [Team Skills](/team-skills), and [Design System](/design-system) share context across projects. These require [Labs access](/labs).
+
+## Give an agent a team brief
+
+[Apply saved brand and writing rules to a schedule](/guides/team-agent). Check that a fresh session reads the right team's standards before it changes the site.
+
+## Submit public work to Show & Tell
+
+Only submit work the owner approved for public discovery. Check the live URL in a signed-out window. If it asks for access, stop. A private review link doesn't qualify. Use the [Show & Tell workflow](/recipes/show-and-tell) with a connected agent.
+
+> Check that my Field School Space is public on its live URL. Show me the title and description for a Show & Tell submission before submitting. Leave the Space and its access settings unchanged.
+
+After you approve the listing, ask the agent to read your submission status and feedback before trying again. [Withdrawing a listing](/spaces#show--tell) leaves the website online.
 
 ## Coding agents, plugins, and MCP
 

@@ -75,3 +75,56 @@ Run `sf check` and test with [separate accounts](/protect-pages). Try booking th
 Inside a query or mutation, use `ctx.db.bookings.list({ limit: 20 })` for a page of records, `ctx.db.bookings.get(id)` for one, or `ctx.db.bookings.count()` for a total. Use `where` to narrow the results and `columns` to select fields. For longer lists, pass the cursor from `paginate` to the next call until it returns `null`.
 
 For new fields on existing rows, [plan a schema change](/schema-changes) before you publish.
+
+## Test a staff note on a related record
+
+Use a fresh copy of the examples above with [sign-in](/users) enabled. In `requestBooking`, add `staffNote: "Test note",` beside `studentId: member.id,` in the object passed to `create`. Use a fixed test value on the server. Keep it out of the form inputs.
+
+Add a page so a student and an editor can each book one workshop.
+
+```tsx sp/app/trial/page.tsx
+import { db } from "spacepress/server";
+import { requestBooking } from "../../submissions";
+
+export const access = "authenticated";
+
+export default async function Trial() {
+  const events = await db.workshops.list({ where: { status: "published", open: true } });
+  return (
+    <main>
+      {events.map((event) => (
+        <form key={event.id} action={requestBooking}>
+          <input type="hidden" name="workshopId" value={event.id} />
+          <button>Book {event.title}</button>
+        </form>
+      ))}
+      <a href="/api/field-check">Check my records</a>
+    </main>
+  );
+}
+```
+
+Read the bookings directly and through the reverse relation on the workshop. Both reads use the current visitor's permissions. Keep this diagnostic route on the test project.
+
+```ts sp/app/api/field-check/route.ts
+import type { RouteRequest, RouteCtx } from "spacepress";
+
+export const access = "authenticated";
+
+export async function GET(_request: RouteRequest, { db }: RouteCtx) {
+  const direct = await db.bookings.list({ limit: 10 });
+  const related = await db.workshops.list({
+    where: { status: "published" }, with: { bookings: true }, limit: 10,
+  });
+  return Response.json({ direct, related }, {
+    headers: { "Cache-Control": "private, no-store" },
+  });
+}
+```
+
+1. Run `sf check` and publish a [preview](/channels). As an editor, publish a workshop with **Open** turned on.
+2. In separate browser profiles, sign in as the editor and as a student. Open `/trial` in each and book the workshop once.
+3. Select **Check my records**. Each profile should see only its own booking under `direct` and in the workshop's `bookings` list under `related`.
+4. Check the editor response for **Test note** in both places. The student's response should omit `staffNote` in both places. Check the JSON even if the page never displays the value.
+
+The role check controls a field. It doesn't give the editor access to every student's row. For an editor-only roster, see [the staff view](/guides/workshop-booking#give-staff-a-separate-view).

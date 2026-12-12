@@ -12,6 +12,8 @@ Use a team connection for a shared dashboard and a visitor connection for a pers
 
 Start by [connecting a service](/connectors#connect-a-service) and [declaring a role](/connectors#declare-a-role). The role's `as` setting decides which account answers. The default is `team`.
 
+[Build a personal calendar](/guides/visitor-accounts) and compare the results in two browser profiles.
+
 ## Access, writes, and previews
 
 | `as` | Whose account | Who reads through it | Who writes through it |

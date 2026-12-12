@@ -27,6 +27,8 @@ Over HTTP, the matching read operations are:
 | [`listTeamExternalAccessTeamConnectors`](/api/reference/teams/listteamexternalaccessteamconnectors) | `GET /v1/teams/{teamId}/external-access/teams/{owningTeamId}/connectors` | Paginated active team-owned connectors for one team |
 | [`getTeamExternalAccessSpace`](/api/reference/teams/getteamexternalaccessspace) | `GET /v1/teams/{teamId}/external-access/{spaceId}` | Detailed metadata for one Space (up to 100 links, passwords, and people per section) |
 
+For a client review, [inventory external access and verify an audit export](/guides/team-audit) before changing any grants.
+
 ## Lock down Spaces
 
 From [**Security Review**](https://my.spacefast.com/?to=/:team/external-access), select one or more Spaces and choose **Lock Down** (or call [`lockDownTeamExternalAccess`](/api/reference/teams/lockdownteamexternalaccess), `POST /v1/teams/{teamId}/external-access/lock-down`).

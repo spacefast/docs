@@ -1,6 +1,6 @@
 ---
 title: Team Skills
-description: Turn on preset practices like SEO, accessibility, and spam protection for every agent on your team
+description: Enable shared practices for your team’s agents.
 sidebar:
   order: 3
 ---

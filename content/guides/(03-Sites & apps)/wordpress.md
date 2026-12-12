@@ -1,6 +1,6 @@
 ---
 title: Keep WordPress as the editor for a static site
-description: Open the editor, call the REST API, and sync content.
+description: Build static HTML from public WordPress posts and refresh it when an editor publishes.
 sidebar:
   order: 2
   label: Use external WordPress
@@ -60,4 +60,13 @@ Use `node build.mjs` as the build command and `dist` as the output directory. Th
 
 Build a [branch preview](/channels) and open the journal. Follow a link to the original post. If the list is empty, confirm that the source has published posts. A JSON error often means the requested URL returned a sign-in page or an HTML error.
 
-Change a published title on a test WordPress site. The generated HTML stays the same until another build reads the new title. Rebuild and compare the result. For automatic updates, see [rebuild when content changes](/wordpress#rebuild-when-content-changes).
+Change a published title on a test WordPress site. The generated HTML stays the same until another build reads the new title. Rebuild and compare the result.
+
+## Trigger a build from WordPress
+
+The [optional plugin](/wordpress#rebuild-when-content-changes) can start a production build on the selected Space. Test it with a dedicated frontend first.
+
+1. On the external WordPress site, install the plugin and connect the test Space under **Settings → Spacefast**.
+2. Edit a draft. Confirm the draft stays off the site.
+3. Publish a change to the title of a recent public post. Leave the site idle for at least a minute so the plugin can group edits.
+4. Check the target Space's [build logs](/logs#build-logs). Once the new version is live, reload the frontend. The title should match the post in WordPress. If no build starts, check WP-Cron under **Tools → Site Health**.

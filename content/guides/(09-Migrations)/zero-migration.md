@@ -31,6 +31,12 @@ For example, keep a school homepage as HTML. Move the workshop schedule into an 
 - **Version retirement after moving:** Once a Space publishes a newer app runtime, older Zero 0.8 version URLs return [`zero_legacy_retired`](/errors/zero_legacy_retired).
 - **Capsule connector roles are frozen:** A Zero 0.8 publish cannot add new connector roles inside `capsule({ connectors })`; declare new roles at the top level of `spacefast.config.ts` under `connectors`.
 
+### Check a live Zero integration
+
+If an existing integration depends on realtime updates, [read the retained events](/api/reference/runtime/listspaceruntimerealtimeevents) with `GET /v1/spaces/{spaceId}/runtime/realtime/events`. Match `mutationName` to a known change and note the affected tables and queries. Pass `nextAfterEventId` as `afterEventId` until the next cursor is null. An expired cursor returns `validation_error`. Start a fresh read and account for the missing history.
+
+These are invalidation notices. They tell you what to refresh. Use the database export for the actual rows, then [test updates in the new app](/guides/react-frontend).
+
 ## Capability mapping
 
 Map each Zero 0.8 feature to its replacement on a Space:

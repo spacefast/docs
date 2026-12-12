@@ -1,6 +1,6 @@
 ---
 title: Move from Netlify
-description: Publish a Netlify website on Spacefast. netlify.toml build settings, redirects, and headers carry across when Spacefast builds the project
+description: Bring Netlify build settings, redirects, and headers.
 ---
 
 Spacefast reads `netlify.toml` and any optional `_redirects` and `_headers` files you already have, so a static or prerendered Netlify website usually moves with one publish.

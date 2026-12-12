@@ -26,6 +26,10 @@ You can keep your site and use its public REST API as a [read-only build source]
 
 A [website copy](/guides/migrate) captures a public site. It does not transfer your private drafts, PHP code, plugin settings, or accounts.
 
+## I have an existing frontend
+
+Keep the frontend and choose when to read content. [Compare build-time and live Astro pages](/guides/astro-content) or [connect a React frontend](/guides/react-frontend) with the generated client. To let editors manage just one section, [make a landing page editable](/guides/editable-page).
+
 ## I need a particular plugin or theme
 
 Spacefast maintains WordPress core and the capabilities that ship with SpacePress, including the block editor and [WooCommerce](/woocommerce) when configured. Check these boundaries before moving a live site.
@@ -35,7 +39,7 @@ Spacefast maintains WordPress core and the capabilities that ship with SpacePres
 | Third-party WordPress plugins (`wp plugin install`, ZIP uploads) | **Unavailable.** Spacefast manages the built-in capabilities SpacePress needs (block editor, custom fields, background jobs, redirects, and WooCommerce when you declare `store()`). Installing, uploading, updating, or deleting plugins is disabled in `wp-admin`, over REST, and in `sf wp`. |
 | Arbitrary third-party WordPress themes or file editors | **Unavailable.** Theme installs, uploads, the Customizer, and the built-in PHP file editors are disabled. Style pages with TSX + CSS imports (`import "./app.css"`), a root `theme.json`, or edit headers and footers in the Site Editor using the managed block theme (`template = "theme"`). |
 | Arbitrary uploaded PHP, `.htaccess`, `.user.ini`, `php.ini`, or SSH/SFTP | **Unavailable.** Spacefast rejects `.htaccess` and `.user.ini` on publish and never executes arbitrary uploaded PHP. SpacePress compiles the server code you write in TypeScript. Use `sf wp` for allowlisted WordPress maintenance commands. |
-| Node.js or npm server packages inside `sp/` | **Use Workers instead.** Code under `sp/` compiles to PHP without a Node.js runtime. Put Node-compatible server logic, streaming AI routes, or npm libraries in [Workers](/functions) (`functions/` or `"use worker";` routes in `sp/app/`), and connect external SaaS APIs through [Connectors](/connectors). |
+| Node.js or npm server packages inside `sp/` | The compiler supports a subset of Node APIs and packages. Check the actual imports with `sf check`. Server pages run as PHP. Put code that needs a compatible JavaScript runtime, such as a [streaming AI route](/guides/streaming-ai), in [Workers](/functions) (`functions/` or `"use worker";` routes in `sp/app/`), and connect external SaaS APIs through [Connectors](/connectors). |
 | Manual `spacepress login`, `spacepress push`, or WordPress passwords | **Use the Spacefast CLI.** Validate offline with `sf check`, deploy with `sf publish` or Git, sign visitors in with `/__spacefast/sign-in` ([App users and sign-in](/users)), and open the editor with one-use admin links. |
 
 Built-in hardening defaults stay on automatically for every SpacePress app:

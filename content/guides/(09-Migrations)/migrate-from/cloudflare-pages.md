@@ -1,6 +1,6 @@
 ---
 title: Move from Cloudflare Pages
-description: Publish a Cloudflare Pages project on Spacefast. Carry over wrangler.toml, _redirects, and _headers, and move Pages Functions to Spacefast Functions
+description: Move Pages Functions, redirects, headers, and Wrangler settings.
 ---
 
 Your `_redirects` and `_headers` files publish with your pages as optional migration files, and Spacefast reads the build settings in `wrangler.toml`. A Pages Functions folder needs rewriting, because Spacefast Functions uses different file and handler conventions.

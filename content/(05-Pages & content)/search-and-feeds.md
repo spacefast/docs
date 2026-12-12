@@ -71,3 +71,12 @@ curl -sS https://spacepress.dev/robots.txt
 The example page advertises `https://spacepress.dev/docs.md`. The default `Content-Signal: search=yes, ai-input=yes, ai-train=no` appears in the response headers and in `robots.txt`. It tells crawlers how you want the content used. To restrict who can read a page, [set access rules](/protect-pages).
 
 Check `/llms.txt` for links to public content. Read rules and password protection still apply. Open a Markdown link after updating a post to confirm that it reflects the published text.
+
+## Check what a reader can discover
+
+Use the [blog example](/guides/recipes/spacepress-blog). Give a published post and a new draft distinct titles. On a test site that already allows public reads, use a browser signed out of the editor.
+
+1. Open the published article. Check the title, canonical link if configured, and the description in the HTML head.
+2. Follow the article from `/feed/`. Find its permalink in the post sitemap linked from `/wp-sitemap.xml`.
+3. Check `/llms.txt` and open the article's Markdown URL. Look for the published text.
+4. Search the same responses for the draft title and slug. Neither should appear. Check that the draft URL itself stays private, even with `.md` appended.

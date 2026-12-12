@@ -42,6 +42,8 @@ export const requests = table(
 
 Run `sf check`. In a test Space, create a request as an editor. Check that the request appears in the table. On a live test version with email configured, look for a notification with the same ID. Edit the subject. That update should leave the inbox unchanged because the hook runs only on creation.
 
+[Queue a booking confirmation](/guides/booking-email) to render HTML and plain text after a successful reservation. The guide also checks a failed save and a duplicate submission.
+
 ## Avoid duplicate work
 
 - `afterCreate` runs in the write transaction. If a hook throws, the write and the queued job roll back together.
@@ -53,4 +55,4 @@ Use `beforeCreate` or `beforeUpdate` to validate a change. Use `afterUpdate` for
 
 ## Choose a schedule
 
-Use `every: "1h"` on a recurring job, or register `cron("0 3 * * *", handler)` for a daily task at 03:00 UTC. Use a [scheduled HTTP request](/crons) when a Worker or app route already handles the task. Avoid scheduling the same operation both ways.
+Use `every: "1h"` on a recurring job, or register `cron("0 3 * * *", handler)` for a daily task at 03:00 UTC. Use a [scheduled HTTP request](/crons) when a Worker or app route already handles the task. Avoid scheduling the same operation both ways. [Close registration each day](/guides/registration-cutoff) and test the same task by hand as an editor.

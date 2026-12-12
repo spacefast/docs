@@ -48,6 +48,11 @@ A folder named `[slug]` matches one path segment. A visit to `/workshops/night-p
 import { db } from "spacepress/server";
 import { Content, notFound } from "spacepress/app";
 
+export async function metadata({ params }: { params: { slug: string } }) {
+  const item = await db.workshops.get({ slug: params.slug });
+  return { title: item?.title ?? "Workshop not found" };
+}
+
 export default async function Workshop({ params }: { params: { slug: string } }) {
   const item = await db.workshops.get({ slug: params.slug });
   if (!item) notFound();
@@ -106,8 +111,8 @@ For a [form submission](/forms), import `useFormState` from the same package and
 
 1. Run `sf check` in the project root and publish a [preview](/channels).
 2. In that preview, [create and publish a workshop](/editor) called **Night photography**.
-3. Open `/workshops` and follow the title. Check that the navigation returns you to the list.
-4. Open a made-up slug. Check that the missing page offers a route back.
+3. Open `/workshops` and check that the browser tab says **Workshops**. Follow the workshop link. Check that the tab title changes to the workshop title and the same navigation returns you to the list.
+4. Open a made-up slug. Check that the missing page offers a route back. To reuse the navigation for every section, move the layout to `sp/app/layout.tsx` if you have no root layout, or add the navigation to your existing one.
 
 [Protect a page](/protect-pages) with `access`. For a page with fixed content, you can use `export const prerender = true`. Keep pages that depend on the signed-in visitor dynamic.
 

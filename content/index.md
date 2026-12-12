@@ -59,6 +59,10 @@ Keep your home page as HTML. Add a workshop list an editor can change, let stude
 
 Spacefast manages HTTPS, edge delivery, and automatic failover. See [what Spacefast manages](/infrastructure) and the [launch checklist](/production-checklist).
 
+## Try a project
+
+[Make a page editable](/guides/editable-page), [build a private dashboard](/guides/private-dashboard), or [take workshop bookings](/guides/workshop-booking). For an existing app, [add a feature](/guides#add-a-feature-to-an-existing-app) or [try a desktop or mobile companion](/guides#labs).
+
 ## Reference and platforms
 
 [Follow a guide](/guides), [look up a command or API](/reference), or [check a term in the glossary](/glossary). To offer Spaces to your customers, start with [Spacefast for Platforms](/platforms).

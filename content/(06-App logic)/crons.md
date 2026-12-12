@@ -127,6 +127,20 @@ The run prints a receipt with the URL, status, duration, content type, byte coun
 
 Before the first publish, `sf crons list` reports no scheduled jobs. Add a `crons` block to your existing project configuration, either `spacefast.config.ts` or `sf.jsonc`, then publish. Do not create a second configuration file to add crons.
 
+## Test a scheduled Worker
+
+Use a linked test Space with a path the scheduler can reach. Keep the handler read-only so opening the same URL twice is safe. Add this file and keep just the daily `/api/digest` entry from the [schedule example](#declare-schedules).
+
+```js functions/api/digest.mjs
+export function GET() {
+  const day = new Date().toISOString().slice(0, 10);
+  console.log("Digest check", day);
+  return Response.json({ day }, { headers: { "Cache-Control": "no-store" } });
+}
+```
+
+Run `sf check` and publish to the test Space. Confirm the live schedule with `sf crons list`, then run `sf crons run /api/digest`. Look for status `200` and the UTC date in the receipt. Use `sf logs YOUR_TEST_SPACE runtime --source worker` to find the matching log. After the scheduled run, look for a second entry. If you see HTML or a redirect, check [routing](/request-lifecycle) and access before relying on the schedule.
+
 ## Failures
 
 The dashboard's [**Crons**](https://my.spacefast.com/?to=/:team/:space/crons) page and `sf crons list` both report recent failures per cron, plus failures that could not be attributed to one. A failure carries the time it occurred, an exit code when there is one, and a reason when the provider gave one. Some rows read only "no detail", which means the provider said only that it failed.

@@ -131,7 +131,7 @@ Test an unreleased revision on a live page without affecting other visitors by c
 sf tags debug --space my-space --revision tver_123 --url https://my-space.space.fast
 ```
 
-Preview sessions expire after 1 hour by default (set between `60 s` and `86,400 s` through the API) and serve with `Cache-Control: public, max-age=0, s-maxage=60, must-revalidate`. Revoke a session early with `sf tags debug --revoke-session <session-id>`.
+Preview sessions expire after 1 hour by default (set between `60 s` and `86,400 s` through the API) and serve with `Cache-Control: public, max-age=0, s-maxage=60, must-revalidate`. Revoke a session early with `sf tags debug --space my-space --revision tver_123 --revoke-session <session-id>`.
 
 ## Team-level tags and inheritance
 
@@ -141,6 +141,26 @@ Control inheritance for a Space through the API:
 
 - [`getSpaceTagInheritance`](/api/reference/tags/getspacetaginheritance): inspect whether the Space inherits team tags and which team tag IDs it overrides.
 - [`updateSpaceTagInheritance`](/api/reference/tags/updatespacetaginheritance): toggle `inherited` or disable specific inherited `tagId` entries with an optional `reason` while keeping the Space's local tag graph intact.
+
+### Share a tag across two test Spaces
+
+Use a test team with two Spaces. One needs the shared analytics property. The other already has its own property. Check [consent and preview behavior](/guides/campaign) before any release.
+
+1. [Apply a team draft](/api/reference/tags/applyteamtagconfig) with the template list from [declarative config](#declarative-config-with-sf-tags-apply) under `config`. Omit `submit` and `releaseEnvironment`. Check the [team revision graph](/api/reference/tags/getteamtagrevisiongraph) and copy the new tag ID.
+2. [Read inheritance](/api/reference/tags/getspacetaginheritance) on both Spaces. Confirm `inherited` is true and save each response. This setting applies to the Space across environments.
+3. On the Space with its own property, [update inheritance](/api/reference/tags/updatespacetaginheritance) to skip just the shared tag. Replace `TEAM_TAG_ID` with the ID from the graph. Preserve other entries in `overrides`.
+
+```json
+{
+  "inherited": true,
+  "overrides": [
+    { "tagId": "TEAM_TAG_ID", "disabled": true, "reason": "Uses a separate property" }
+  ]
+}
+```
+
+4. [Validate](/api/reference/tags/validateteamtagrevision) and [preview the team revision](/api/reference/tags/createteamtagpreviewsession). Check the intended tags and consent settings. [Submit](/api/reference/tags/submitteamtagrevision) the reviewed draft and have the reviewer [approve](/api/reference/tags/approveteamtagrevision) it.
+5. [Release to the team's preview environment](/api/reference/tags/releaseteamtagrevision). Run `sf tags --environment preview --space my-space` for each Space, replacing the slug. Only the first should include the new tag. Confirm the other still has its local analytics tag.
 
 ## Limits
 

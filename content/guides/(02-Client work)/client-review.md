@@ -8,6 +8,8 @@ sidebar:
 
 The pricing page is ready for review, but the designer is still editing the next draft. Give the client a link pinned to one version. A branch link follows the next push.
 
+To keep the same link as the draft changes, [share a preview branch](/guides/review-access). That guide also covers broken images and unexpected sign-in screens.
+
 ## Prepare a private review
 
 Use the [CLI](/cli) with a claimed Space where you can publish and manage access. [Comments](/comments#before-you-start) requires Go or higher. Personal teams that already had Comments keep access.

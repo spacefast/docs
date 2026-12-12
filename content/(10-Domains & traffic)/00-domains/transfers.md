@@ -1,6 +1,6 @@
 ---
 title: Domain transfers
-description: Transfer domain registrations into or out of Spacefast, check transfer status, and manage transfer locks
+description: Move a domain registration and check its transfer lock.
 sidebar:
   order: 4
 ---

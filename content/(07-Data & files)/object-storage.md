@@ -8,6 +8,8 @@ sidebar:
 
 Object storage holds files uploaded at runtime, separate from published version files. Each object has a 32-character hexadecimal id, and uploads are private unless marked public.
 
+[Upload a private attachment](/guides/private-attachments) to connect a PDF to its owner in a SpacePress app. For static images that ship with each release, use [version files](/publish).
+
 ## What it is
 
 Object storage holds files uploaded while your Space is running — such as visitor uploads, generated PDF files, or media — not the files you publish in a version. Version files live in [Publishing](/publish).
@@ -34,14 +36,17 @@ Always use the `url` field Spacefast returns rather than building an object path
 
 A [Worker](/functions) reaches runtime object storage through `env.STORAGE`.
 
-This route uploads a request file as a public object and returns its id and URL:
+Try this route on a private test Space. It stores a PDF as a private object. For a visitor-facing upload form, [check the owner](/guides/private-attachments) before accepting the file.
 
 ```ts functions/api/upload.ts
 export async function POST(request: Request, { env }: { env: any }) {
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return Response.json({ error: "Missing file" }, { status: 400 });
-  const object = await env.STORAGE.upload(file, { public: true });
+  if (file.type !== "application/pdf" || !file.size || file.size > 5 * 1024 * 1024) {
+    return Response.json({ error: "Choose a PDF up to 5 MiB." }, { status: 400 });
+  }
+  const object = await env.STORAGE.upload(file);
   return Response.json({ id: object.id, url: object.url }, { status: 201 });
 }
 ```
@@ -69,14 +74,12 @@ A successful upload returns `201`.
 
 ## Upload, list, download, and delete from the CLI
 
-Manage stored objects from the command line:
+Run these commands in a private folder outside your project so neither file ships with the next release. Replace `YOUR_TEST_SPACE` with the slug of your test Space and `OBJECT_ID` with the ID from the upload receipt.
 
 ```bash
-sf storage put receipt.pdf --content-type application/pdf
-sf storage list --limit 100
-sf storage list --cursor <cursor>
-sf storage download 0f3a2c19b74e4d0f8c6e5a2b1d9f4c73
-sf storage delete 0f3a2c19b74e4d0f8c6e5a2b1d9f4c73
+sf storage put receipt.pdf --content-type application/pdf --space YOUR_TEST_SPACE
+sf storage list --limit 100 --space YOUR_TEST_SPACE
+sf storage download OBJECT_ID --output receipt-copy.pdf --space YOUR_TEST_SPACE
 ```
 
 `sf storage` and `sf storage list` (alias `ls`) do the same thing. When there is another page, the output ends with a `Next cursor:` line to pass back through `--cursor`.
@@ -95,7 +98,15 @@ To upload directly:
 
 The per-file limit appears inline. Deleting prompts first because it removes the object for every visitor.
 
+## VideoPress
+
+The **VideoPress** dashboard preview shows how adaptive playback looks. The preview has no upload or activation control. Check availability on your Space before planning a video launch. A video in ordinary object storage follows the same size limit as any other object and gets no adaptive renditions.
+
+For a workshop recording already hosted by a video service, use its embed code in your page. Test playback as the intended viewer. A private Space does not control who can open the original video URL at the provider.
+
 ## Limits
+
+The runtime upload endpoint enforces 5 MiB per object (5 × 1,024 × 1,024 bytes), even when your plan lists a higher file allowance. A [published asset](/pricing) and a runtime upload use different limits.
 
 | Limit | Value |
 | --- | --- |

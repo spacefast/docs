@@ -41,4 +41,6 @@ For a smaller example of per-user records, [build a task list](/guides/recipes/s
 
 A [Worker](/functions) can add an API or stream responses from an AI service alongside an existing frontend. A [private dashboard](/guides/private-dashboard) can read an approved CRM connection through [Connectors](/connectors). Check the connection's permissions as well as who can open the dashboard.
 
+Give each instructor [a calendar with their own account](/guides/visitor-accounts). For a student portal, add [private attachments](/guides/private-attachments). If your team has [Labs access](/labs), you can also [sell a worksheet](/guides/test-checkout) or bring the app to [desktop](/guides/desktop-app) and [mobile](/guides/mobile-app).
+
 To offer each school its own Space inside your product, start with [Spacefast for Platforms](/platforms).

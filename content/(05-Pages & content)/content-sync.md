@@ -37,11 +37,47 @@ Run `sf check`. To populate an empty Space with the files, set `seed: true` in t
 
 ## Review a change on both sides
 
-Use the [Content sync API](/wordpress#content-sync-and-source-conversions) for documents bound to your Space.
+Suppose the last shared version said **Meet at the museum at 9 am**. A Git commit moves the meeting to the library. An editor changes the time to 8 am. Keep both changes by comparing the common version with the file and the editor's text. The new sentence should read **Meet at the library at 8 am**.
 
-1. Read the sync status. Find the document and check for a pending build or an open conflict.
-2. For a changed file, compare the source and editor versions with the stored common version. If the API returns prepared text, commit those exact bytes before acknowledging the write.
-3. For a conflict, read both current revisions and the common version. Combine the edits and submit the result with the revision IDs you reviewed. If either side changed again, read both versions before retrying.
-4. Check the build and sync status. Confirm that Git and the editor show the intended text, then open the version that serves it.
+For a SpacePress collection, preserve the document's `uid` and frontmatter. Check the [framework's sync workflow](https://spacepress.dev/docs/integrations/markdown-sync/) if you run a separate sync process. Seeding an empty database does not keep two copies in sync after someone edits a record.
 
-A source conversion can give editors control over a code-authored document while keeping the original in Git history. Check the resulting blocks and links before you publish.
+## Resolve a conflict in an existing managed document
+
+Use the [Content sync API](/wordpress#content-sync-and-source-conversions) only for an existing Space with managed Content and a binding to the file. The resolution queues a source commit and build that can update the live site. Use a test Space and review the complete document before submitting it.
+
+Use the [CLI](/cli) with `spaces:read` and `spaces:write`, Node.js, and `jq`. In a private working directory outside the project, set `SPACE_ID` to the test Space ID. The responses can include unpublished text.
+
+```bash
+sf api GET "/v1/spaces/$SPACE_ID/content/sync" | jq '.data[] | select(.state == "conflicted")'
+```
+
+Check the source path and set `BINDING_ID` to its `bindingId`. Save the [comparison](/api/reference/spaces/getspacecontentsourceconflict) and open the three versions.
+
+```bash
+sf api GET "/v1/spaces/$SPACE_ID/content/sync/$BINDING_ID" > comparison.json
+jq '.data | {baseText, sourceText, wordpressText}' comparison.json
+```
+
+Write the complete combined Markdown or HTML to `merged.txt`. Build the request from the exact revisions you reviewed. This keeps the server from replacing a newer edit.
+
+```bash
+OP=$(node -p '"op_" + crypto.randomUUID().replaceAll("-", "")')
+jq -e --arg op "$OP" --rawfile text merged.txt '.data | {
+  bindingId, operationId: $op, text: $text,
+  expectedBaseRevision: .baseRevision,
+  expectedWordpressDigest: .wordpressDigest,
+  expectedSourceRevision: .sourceRevision
+}' comparison.json > resolution.json
+```
+
+Review `resolution.json` before sending it. Keep the same request file and [idempotency key](/api/idempotency) when retrying the same operation.
+
+```bash
+sf api POST "/v1/spaces/$SPACE_ID/content/sync/resolve" --input @resolution.json --idempotency-key "$OP"
+```
+
+If [resolution](/api/reference/spaces/resolvespacecontentsourceconflict) reports a stale revision, read a fresh comparison. Review the new edit and generate a new request. For `queued`, check sync status again. Match the new commit to its build and check `deployment.live` before checking the live address. Confirm the location and time in Git, in the editor, and on the page.
+
+If your integration uses [reconciliation](/api/reference/spaces/reconcilespacecontentsync) and receives text to write back, commit those exact bytes before [acknowledging the write](/api/reference/spaces/acknowledgespacecontentsync). A clean receipt describes that change. Later edits can still be pending.
+
+To change who edits a code-authored document, [convert an eligible component into blocks](/guides/editable-page#convert-an-existing-component-document).

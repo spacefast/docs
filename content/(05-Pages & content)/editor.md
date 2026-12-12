@@ -10,6 +10,8 @@ sidebar:
 
 Give editors control over the parts of a page that change. A heading written directly in a TSX file changes when you publish code. A heading read from a [collection](/collections) changes when an editor publishes the record.
 
+[Build a landing page](/guides/editable-page) that lets an editor change text, replace a photo, and reorder sections.
+
 ## Publish a workshop
 
 1. Add the [workshops collection](/collections#define-collections-and-tables-in-typescript) and its [pages](/pages). Open the version you want to test.
@@ -21,18 +23,25 @@ For eligible documents, editors can work in the same draft and see each other's 
 
 ## Prepare a card image
 
-The workshop's `cover` field uses `f.media({ accept: "image" })`. Select an image from the WordPress Media Library and add alt text. To generate a wide crop that respects the focal point, add a named size to your existing app config.
+The workshop's `cover` field uses `f.media({ accept: "image" })`. Select an image from the WordPress Media Library and add alt text. For a portrait that appears on a listing and an article, add two named sizes to your existing app config.
 
 ```ts spacepress.config.ts
 import { defineConfig } from "spacepress";
 
 export default defineConfig({
   name: "field-school",
-  media: { sizes: { card: { width: 800, height: 450, fit: "cover" } } },
+  media: {
+    sizes: {
+      card: { width: 480, height: 480, fit: "cover" },
+      banner: { width: 1200, height: 480, fit: "cover" },
+    },
+  },
 });
 ```
 
-Use the `card` rendition for the listing and the original for the detail page. Check both crops on a narrow screen. For an attachment that only its owner can open, use [private storage](/object-storage) instead of a public media URL.
+Upload a new photo large enough for both crops. Set the focal point on the subject's face. In the [listing](/pages), include `with: { cover: true }` in the options passed to `db.workshops.list()`. Read `item.cover?.sizes.card?.url` for the square image. On the detail page, use `db.workshops.get({ slug: params.slug }, { with: { cover: true } })` and read `item.cover?.sizes.banner?.url`.
+
+Fall back to the original `cover.url` if a size is missing. Skip the image if the item has no cover. Check the square and wide images on a narrow screen. Confirm the face stays in both crops and the alt text describes the image. For an attachment that only its owner can open, use [private storage](/object-storage) instead of a public media URL.
 
 ## Moderate comments on a post
 

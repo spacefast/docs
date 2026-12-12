@@ -1,6 +1,6 @@
 ---
 title: Versions and the live channel
-description: Immutable versions, the live channel, promotion policies, and rollback to a retained ready version
+description: Inspect versions and roll back a release.
 sidebar:
   order: 6
   label: Versions and rollback

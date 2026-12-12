@@ -68,7 +68,7 @@ Bind the mutation to the form's `action` and read the last response with `useFor
 
 ## Custom HTTP routes and private file buckets
 
-Use an [HTTP route](/http-routes) for a custom URL and response. For uploads, declare a bucket with `files({ accept, maxBytes, access })` and store a reference with `f.file(bucket)`. See [object storage](/object-storage) for files that must survive a new version.
+Use an [HTTP route](/http-routes) for a custom URL and response. For uploads, declare a bucket with `files({ accept, maxBytes, access })` and store a reference with `f.file(bucket)`. [Attach a private PDF](/guides/private-attachments) and test the download with two accounts. For a file outside the app database, [keep an object across releases](/guides/private-attachments#keep-a-file-across-releases).
 
 ## Call actions from Workers
 
@@ -81,6 +81,33 @@ export async function POST(request: Request, { env }: { env: any }) {
   return Response.json(result);
 }
 ```
+
+### Check which visitor the Worker sees
+
+Add a read-only count to [the workshop booking site](/guides/workshop-booking). The table's row filter checks the student ID. The Worker never asks the browser to supply it.
+
+```ts sp/count.ts
+import { query } from "spacepress";
+
+export const myCount = query(
+  { access: "authenticated" },
+  async ({ db }) => ({ total: await db.bookings.count() }),
+);
+```
+
+```ts functions/api/my-count.ts
+export async function GET(_request: Request, { env }: { env: any }) {
+  const result = await env.SPACE.action("myCount", {});
+  return Response.json(result, { headers: { "Cache-Control": "private, no-store" } });
+}
+```
+
+1. Run `sf check` and `sf publish --target preview --dry-run --json`. Check for both `data.build.worker` and `data.build.spacepress` in the plan.
+2. Publish a preview. On that version, create one booking as a student. Open `/api/my-count` in the same browser. Expect `data.total` to equal 1.
+3. In a separate profile, sign in as another student with no bookings. Open the same URL. Expect zero.
+4. Sign out of the app while keeping access to the Space. Check that the request fails without returning a count.
+
+This Worker calls a SpacePress action against the preview's data. Direct Worker queries through [`env.DB`](/database) require a live version.
 
 ## Resuming flows blocked on human approval
 

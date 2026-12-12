@@ -17,6 +17,8 @@ Spacefast measures traffic from two independent sources:
 
 Use edge traffic stats to inspect HTTP requests, bandwidth, and busy paths. Use browser stats to watch live visitors and explore engagement, referrers, and scroll depth over time. The two sources count visits differently, so do not expect their totals to match.
 
+[Measure a campaign with consent](/guides/campaign) to check why a page load and its assets can produce several edge views.
+
 ## Edge traffic stats
 
 Open the Space and go to **Settings → Stats**. A segmented control labeled **Time period** switches between three windows.

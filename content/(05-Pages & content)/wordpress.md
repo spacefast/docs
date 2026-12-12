@@ -81,15 +81,17 @@ Every Space runtime also publishes built-in platform Abilities (`zero-wp-users` 
 
 ### Generated TypeScript client, React hooks, and Astro loaders
 
-When you build a SpacePress project, the compiler writes typed clients under `sp/_generated/client/` for external frontends and interactive islands:
+[Read a collection in Astro](/guides/astro-content) using a public query. Compare a static page with a page that runs the query on every request.
+
+To [connect a React frontend](/guides/react-frontend), run the SpacePress compiler locally. Look for the typed clients under `sp/_generated/client/`. Running `sf check` alone does not generate them.
 
 - **`sp/_generated/client/index.ts`:** Exports `createClient({ url })` for typed CRUD queries, pagination, live subscriptions, and server actions against `/wp-json`. On SpacePress-rendered pages, `createClient()` reads the site's REST root and nonce automatically; external callers authenticate with an application password, a SpacePress Identity bearer token, or a cookie nonce.
 - **`sp/_generated/client/react.ts`:** Exports `createHooks(React)` returning `useQuery()` and `useMutation()` (with optimistic updates and rollback) for React 18+ or Preact.
-- **`@spacepress/astro`:** Connects Astro 7+ frontends with `spLoader(kind, opts)` (build-time Content Layer loader), `spLiveLoader(kind, opts)` (on-demand loader with cache tags), and `spWebhook(opts)` (HMAC-verified `SpacePress-Signature` webhook handler that invalidates cache tags).
+- **Astro loaders.** The [framework reference](https://spacepress.dev/docs/integrations/astro-and-clients/) describes `spLoader` for builds and `spLiveLoader` for requests. The [Astro example](/guides/astro-content) uses `fetch` and the Spacefast adapter, so it works without a separate content loader.
 
 ## Content sync and source conversions
 
-For [documents bound to Git](/content-sync), the API compares edits with a common version and reports conflicts before either side overwrites the other.
+These operations apply to existing Spaces with managed Content documents linked to source files. [Compare both sides of a conflict](/content-sync#resolve-a-conflict-in-an-existing-managed-document) or [convert an eligible component into blocks](/guides/editable-page#convert-an-existing-component-document). For a new SpacePress app, [bind a collection to Markdown](/content-sync#bind-guides-to-markdown-files).
 
 | Operation | Route | What it does |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 ---
 title: Channels and previews
-description: Control how versions go live with the live channel, preview publishes, promotion policies, and promotion history
+description: Preview versions and decide when they go live.
 sidebar:
   order: 5
   label: Previews and promotion

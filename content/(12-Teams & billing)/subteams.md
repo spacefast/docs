@@ -1,6 +1,6 @@
 ---
 title: Subteams
-description: Split an Enterprise team into subteams, each with its own members and Spaces, on the parent's plan and seats
+description: Manage memberships and Spaces under one Enterprise plan.
 sidebar:
   order: 2
 ---
@@ -20,6 +20,10 @@ Subteams need an Enterprise parent team. On every other plan, subteam operations
 - **Leaving the parent leaves every subteam.** When someone leaves or is removed from the parent team, they also lose every subteam membership.
 
 Each subteam owns its Spaces. Access to them follows subteam membership and the member's subteam role. Teams, roles, and Space ownership work as described in [Teams and members](/teams).
+
+## Compare publishing activity
+
+[Read a weekly report](/guides/team-audit#count-publishing-work) for the parent and its subteams. It separates people publishing from the number of versions they produce.
 
 ## Create a subteam
 

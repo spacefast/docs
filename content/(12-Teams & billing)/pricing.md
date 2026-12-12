@@ -97,11 +97,11 @@ Set per [Space](/spaces). Every plan shares the same **24 MiB** uncompressed com
 | [Function run time](/functions) | 60 s | 60 s | 120 s | Custom | 300 s | Custom |
 | **Storage** |  |  |  |  |  |  |
 | [Disk](/infrastructure/server-specs-settings) | 1 GB | 10 GB | 25 GB | Up to 1 TB | 50 GB | Up to 1 TB |
-| [VideoPress storage](/object-storage) | 5 GB | 100 GB | 256 GB | Custom | 1 TB | Custom |
+| [VideoPress storage](/object-storage#videopress) (preview) | 5 GB | 100 GB | 256 GB | Custom | 1 TB | Custom |
 | [Version size](/versions) | 500 MB | 2 GB | 2 GB | Custom | 5 GB | Custom |
 | [File size](/limits) | 100 MB | 1 GB | 1 GB | Custom | 1 GB | Custom |
 | [Files per version](/versions) | 20,000 | 100,000 | 100,000 | Custom | 100,000 | Custom |
-| [Stored file size](/object-storage) | 100 MB | 1 GB | 1 GB | Custom | 1 GB | Custom |
+| [Stored file size](/object-storage#limits) (plan allowance) | 100 MB | 1 GB | 1 GB | Custom | 1 GB | Custom |
 | [Environment variables](/environment-variables) | 256, up to 16 KB each, 64 KB total | 256, up to 16 KB each, 64 KB total | 256, up to 16 KB each, 64 KB total | Custom | 256, up to 16 KB each, 64 KB total | Custom |
 | [Database backups](/database) | Daily, restore 7 days back | Hourly, restore 7 days back | Hourly, restore 30 days back | Custom | Hourly, restore 30 days back | Custom |
 | **Builds** |  |  |  |  |  |  |
@@ -127,11 +127,11 @@ Set per [Space](/spaces). Every plan shares the same **24 MiB** uncompressed com
 - **Workers bundle**: Uncompressed compiled Workers bundle limit on every plan, covering compiled JavaScript, embedded modules, and manifest.
 - **Function run time**: The longest one request can run, including time spent waiting on other services. Requests default to 30 s; raise it per route up to this limit.
 - **Disk**: The live Space's files and its MySQL database.
-- **VideoPress storage**: Ad-free 4K adaptive video. Streaming has no bandwidth limit and never counts toward your traffic. Each video can be up to 5 GB.
+- **VideoPress storage** lists plan allowances. Check [VideoPress availability](/object-storage#videopress) before uploading videos.
 - **Version size**: Maximum combined size of all files in one published version.
 - **File size**: Maximum size of a single published asset file in a version.
 - **Files per version**: Maximum number of files allowed in a single published version.
-- **Stored file size**: The largest single file your app can store, uploaded directly.
+- **Stored file size** is the plan allowance. The [runtime object endpoint](/object-storage#limits) currently accepts at most 5 MiB per upload, even on higher plans.
 - **Environment variables**: Space-scoped build and runtime variables, write-only secrets by default.
 - **Database backups**: Automatic MySQL backups. The days shown are how far back you can restore yourself; older backups aren't deleted, and support can restore them.
 - **Build timeout**: Maximum wall-clock duration for a single remote build before cancellation.
@@ -223,7 +223,7 @@ On a Go or Pro Space, Boost raises:
 | **Insights** |  |  |  |  |  |
 | [Edge traffic stats](/stats) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Spacefast Stats](/stats#browser-stats-spacefast-stats) (Beta) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [VideoPress](/object-storage) (Beta) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [VideoPress](/object-storage#videopress) | Preview | Preview | Preview | Preview | Preview |
 | [Runtime and edge logs](/logs) | Last 1 day | Last 3 days | Last 7 days | Custom | Custom |
 | [Build logs, kept with each version](/guides/frameworks#reading-logs) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Log drains](/logs) | — | — | — | ✓ | ✓ |
@@ -305,7 +305,7 @@ On a Go or Pro Space, Boost raises:
 - **Design systems**: Share brand colors, typography, voice, and assets so agents style every Space consistently.
 - **Edge traffic stats**: Script-free HTTP request, view, unique visitor, bandwidth, and top-path counters at the edge.
 - **Spacefast Stats**: Private Beta browser analytics with live Now view, 7/30/90-day Trends, and an on-Space Stats drawer.
-- **VideoPress**: Ad-free 4K adaptive video storage and streaming with no bandwidth metering.
+- **VideoPress** shows a preview of adaptive playback. Check the dashboard for availability.
 - **Runtime and edge logs**: Inspect HTTP access logs, edge firewall verdicts, and application runtime logs from dashboard, CLI, or API.
 - **Build logs, kept with each version**: Stream live build logs over CLI or SSE and retain logs alongside every published version.
 - **Log drains**: Forward edge and runtime logs continuously to your external observability pipeline.

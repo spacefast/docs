@@ -1,6 +1,6 @@
 ---
 title: Move from Glitch
-description: Publish a downloaded Glitch project on Spacefast. Static projects publish as they sit; Node servers rewrite as Workers routes
+description: Republish a Glitch export and move Node handlers to Workers.
 ---
 
 Glitch stopped serving projects on July 8, 2025, and offered code downloads through the end of 2025 ([Glitch's announcement](https://blog.glitch.com/post/changes-are-coming-to-glitch), checked 2026-11-14). If you kept the download, your AI can publish it on Spacefast.

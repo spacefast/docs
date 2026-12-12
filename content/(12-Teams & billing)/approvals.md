@@ -1,6 +1,6 @@
 ---
 title: Approvals and Emergency Pause
-description: Govern personal agent approvals, Team Reviews, standing rules, and Emergency Pause across teams and Spaces
+description: Review agent requests, set rules, and pause changes.
 sidebar:
   order: 8
 ---

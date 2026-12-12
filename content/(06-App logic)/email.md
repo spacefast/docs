@@ -87,6 +87,8 @@ export const notify = mutation(
 
 ### Render React Email templates
 
+[Send a booking confirmation](/guides/booking-email) to try a complete template and background job.
+
 Keep reusable React Email templates under `emails/`. In the mutation, call `ctx.mail.render(Template, props)` and pass the resulting `html` and `text` to `ctx.mail.send()`. Keep the recipient under server control so callers cannot send mail to arbitrary addresses.
 
 | Field | Required | Notes |

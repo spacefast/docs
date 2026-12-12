@@ -1,6 +1,6 @@
 ---
 title: TLS certificates
-description: Automatic HTTPS, Spacefast DNS setup, per-hostname certificate checks, and recovery from blocked issuance.
+description: Check HTTPS and troubleshoot certificate issuance.
 sidebar:
   order: 7
 ---

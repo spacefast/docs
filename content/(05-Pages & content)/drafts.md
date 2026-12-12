@@ -10,6 +10,8 @@ sidebar:
 
 For a new article, start with a draft. For an article that readers can already see, stage the change. To test code against separate data, publish a [Space preview](/channels).
 
+[Schedule a change to an article](/guides/edit-a-post) and test what happens if two editors save the same draft.
+
 ## Drafts and scheduled publishing
 
 [Collections](/collections) and WordPress posts include `status` and `publishedAt`. A table can opt into this lifecycle with `{ drafts: true }`.
@@ -44,14 +46,14 @@ Staged versions are **on by default** for `collection()` and `extend("posts", â€
 
 | Operation | REST endpoint | What it does |
 | --- | --- | --- |
-| Stage changes | `POST /<kind>/<id>/staged` | Validates and saves patched fields into the item's staged revision without running hooks or changing live output |
+| Stage changes | `PATCH /<kind>/<id>/staged` | Validates and saves patched fields into the item's staged revision without running hooks or changing live output |
 | Read staged version | `GET /<kind>/<id>/staged` | Returns the merged row as it will look once promoted, plus which fields are staged and who staged last |
 | Compare with live | `GET /<kind>/<id>/staged/compare` | Lists every staged field that differs from live through the caller's field masks |
-| Mint preview link | `POST /<kind>/<id>/staged/preview` | Returns a signed, expiring preview URL (`sp_preview` query token, 1 hour default, up to 24 hours) readable without signing in under anonymous field masks |
+| Mint preview link | `POST /<kind>/<id>/staged/preview` | Returns a signed API link and a page link when available. They expire after an hour by default, with a maximum of 24 hours. Readers see only fields available to anonymous visitors |
 | Promote or schedule | `POST /<kind>/<id>/staged/promote` | Applies the staged fields as a normal update (running hooks, validation, revisions, webhooks, and cache purges), or schedules a future promotion with `{ at: "<iso-timestamp>" }` (`{ at: null }` cancels) |
 | Discard | `DELETE /<kind>/<id>/staged` | Ends the staged version without touching live content, keeping the discarded snapshot in revision history |
 
-The staged API requires the item's `update` permission. Other callers receive `404`. Share signed preview links only with the intended reviewer.
+Use these paths under `/wp-json/spacepress/v1`. The staged API requires the item's `update` permission. Other callers receive `404`. Share signed preview links only with the intended reviewer.
 
 ## Soft deletes and retention policy
 

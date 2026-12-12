@@ -1,6 +1,6 @@
 ---
 title: Move from Vercel
-description: Publish a Vercel project on Spacefast. vercel.json settings, redirects, headers, and crons carry across; Vercel functions are flagged at publish
+description: Carry over Vercel settings and check which functions need changes.
 ---
 
 Spacefast reads `vercel.json`, converts its routing rules and crons, and runs supported Next.js versions with their server. Vercel functions are the part that needs moving by hand.

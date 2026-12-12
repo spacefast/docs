@@ -1,6 +1,6 @@
 ---
 title: Publish from Git
-description: Push to a Spacefast remote or connect GitHub, choose which branches build, and control which versions go live
+description: Build branches from GitHub or the Spacefast Git remote.
 sidebar:
   order: 2
   label: Publish from Git

@@ -16,6 +16,8 @@ Start with what you have. If you're working on an existing Space, [update it wit
 | A link you published without an account | [Claim the Space](/agents/anonymous-and-claim) |
 | A schedule behind a QR code | [Update the page and check the same link](/guides/update-a-space) |
 
+If a transfer stopped partway through, [resume the upload from your API client](/guides/resume-upload).
+
 ## Client work
 
 1. [Send a private proof gallery](/guides/proof-gallery). Check which folders your client can open.
@@ -23,9 +25,18 @@ Start with what you have. If you're working on an existing Space, [update it wit
 3. [Give your agent a screenshot to work from](/guides/screenshot-feedback). Compare the change on a new preview.
 4. [Hand the Space to your client](/guides/client-handoff). Check ownership and reconnect the services they need.
 
+If a reviewer sees the wrong version or a missing image, [check the link and its permissions](/guides/review-access).
+
 ## Sites and publishing
 
 Already use WordPress? [Keep your editor and build a static frontend](/guides/wordpress). To give an editor a publishing workflow inside the Space, [build a blog](/guides/recipes/spacepress-blog) or [save private notes as drafts](/guides/draft-notebook).
+
+| What should an editor be able to do? | Guide |
+| --- | --- |
+| Change the home page copy, photos, and section order | [Make a page editable](/guides/editable-page) |
+| Review and schedule an update to a published story | [Edit a post](/guides/edit-a-post) |
+| Sort speakers by topic and make the lineup searchable | [Build a directory](/guides/speaker-directory) |
+| Decide when an external site picks up an edit | [Read a collection in Astro](/guides/astro-content) |
 
 ## Build your first full-stack Space
 
@@ -39,9 +50,20 @@ Publishing the SpacePress projects below requires [private beta access](/labs). 
 | [Build a workshop booking site](/guides/workshop-booking) | Let editors manage the schedule and staff check reservations. |
 | [Start a WooCommerce shop](/guides/start-a-shop) | Check the product and checkout pages before taking payments. |
 
+## Add a feature to an existing app
+
+- [Upload a private PDF](/guides/private-attachments) and check who can download it.
+- [Connect a React frontend](/guides/react-frontend) and keep two screens in sync.
+- [Send a booking confirmation](/guides/booking-email) and [close registration each day](/guides/registration-cutoff).
+- [Stream a reply from an AI model](/guides/streaming-ai) with a Worker beside static HTML.
+
 ## Internal tools and teams
 
-[Build a private CRM dashboard](/guides/private-dashboard) with a read-only connection. Connectors are in public beta on Go and higher. [Prepare for a teammate leaving](/guides/team-offboarding) to keep access and publishing working.
+Choose whose account to use. [Build a private CRM dashboard](/guides/private-dashboard) with a shared read-only connection, or [let each visitor connect a calendar](/guides/visitor-accounts). Connectors are in public beta on Go and higher.
+
+- [Set up a team agent](/guides/team-agent) to apply your brand and conventions.
+- [Review access and export an audit log](/guides/team-audit).
+- [Prepare for a teammate leaving](/guides/team-offboarding) to keep publishing and integrations working.
 
 Building a product for other teams? [Create a customer Space in a test tenant](/platforms/partner-api).
 
@@ -50,7 +72,17 @@ Building a product for other teams? [Create a customer Space in a test tenant](/
 - [Move a domain without interrupting email](/guides/domain-move).
 - [Plan for a busy month](/guides/launch-budget) and check what a budget would pause.
 - [Find out why a push never went live](/guides/git-troubleshooting).
-- [Restore an earlier version](/versions) or [recover data](/exports).
+- [Check campaign analytics and consent](/guides/campaign).
+- [Trace a redirect, stale file, or slow page](/guides/route-checks).
+- [Rehearse a release and rollback](/guides/release-recovery) or [recover missing data](/guides/recover-data).
+
+## Labs
+
+Check [your team's access](/labs) for each private beta before you start.
+
+- [Test a digital download](/guides/test-checkout) with Spacefast Commerce.
+- [Package a desktop app](/guides/desktop-app) for Mac, Windows, or Linux.
+- [Open a mobile app](/guides/mobile-app) on an iPhone or Android phone with Expo Go.
 
 ## Starters
 

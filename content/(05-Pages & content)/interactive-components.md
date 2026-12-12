@@ -42,6 +42,8 @@ export default function Estimate() {
 
 Run `sf check`. Open `/seats` on a [preview](/channels). Choose **Add a seat** twice. The count should change from 1 to 3 without navigation. A fresh page load starts at 1 again.
 
+[Connect a live counter to a React frontend](/guides/react-frontend) when two screens need to show the same number after a change.
+
 ## Choose where updates belong
 
 - Use local state for a counter, filter, or open menu. On a static HTML page, browser JavaScript can do the same work.
