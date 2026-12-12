@@ -1,6 +1,6 @@
 ---
 title: llms.txt preamble
-description: Agent guidance placed at the top of dist/llms.txt through agents.llmsTxt.details. The underscore keeps it out of the site; verify-prose still lints it.
+description: How to read the docs, connect an agent, and find machine-readable references.
 ---
 
 Spacefast is the build companion and infrastructure for people and AI agents. One Space combines static files, full-stack SpacePress apps (collections, SQL tables, ORM queries, server actions, jobs, TSX pages, WooCommerce, and WordPress REST and Abilities), MySQL, Workers, object storage, transactional email, crons, connectors, custom domains, and sharing. Everything is configured in `spacefast.config.ts` and driven through the CLI, REST API, SDK, MCP, or Poppy. Plan upgrades, downgrades, cancellations, and billing-portal edits require a person in the dashboard, while plan-code redemption, team credit redemption, and held-purchase confirmation expose bearer-authenticated API routes.
