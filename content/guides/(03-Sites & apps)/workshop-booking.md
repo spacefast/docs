@@ -146,6 +146,8 @@ export default async function Workshops({ db, user, search }: PageProps) {
 }
 ```
 
+The schedule checks up to 100 bookings for the signed-in student. If a student has more, the page can show a booking button for a workshop they've already booked. Paginate their bookings before using this example for a larger history.
+
 For a longer description, add the [workshop detail page](/pages#give-each-workshop-a-detail-page). The schema already supplies the slug and content fields. Keep the booking form on the schedule.
 
 ## Give staff a separate view
@@ -209,7 +211,7 @@ sf check
 sf publish --target preview --dry-run --json
 ```
 
-Look for both `data.build.static` and `data.build.spacepress` in the plan. To test on Spacefast, run `sf publish --target preview`. Give each tester [viewer access to that version](/share). On the version URL, use the built-in [Sign in with Spacefast](/users) link.
+Look for both `data.build.static` and `data.build.spacepress` in the plan. Choose an existing test Space. Replace `YOUR_TEST_SPACE` with its ID or slug and run `sf publish --space YOUR_TEST_SPACE --target preview`. Give each tester [viewer access to that version](/share). On the version URL, use the built-in [Sign in with Spacefast](/users) link.
 
 Use the same preview for all the checks. Each preview has a separate SQLite database. The live site uses MySQL, so preview bookings stay in the preview.
 

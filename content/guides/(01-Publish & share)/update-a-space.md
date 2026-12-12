@@ -33,6 +33,23 @@ Open the Space that owns the address. Record its live version on **Versions**. F
 
 For a [Git project](/git), edit the source and follow your usual production branch workflow. For an agent, give it the Space address and the exact change. Ask it to confirm the destination before publishing.
 
+## Update from a terminal
+
+For a CLI project, rebuild the whole site. Check that `dist/schedule/index.html` contains Room B and that `dist/` also contains the other pages and assets. The default CLI upload replaces the file set.
+
+Replace `YOUR_SPACE` with the existing Space ID or slug. Run these commands from the project root.
+
+```bash
+sf publish ./dist --prebuilt --space YOUR_SPACE --target preview --dry-run
+sf publish ./dist --prebuilt --space YOUR_SPACE --target preview
+```
+
+Open `/schedule/` on the returned version URL. Confirm Room B appears and the other pages still work. A preview leaves the poster unchanged until you promote it, even with automatic publishing. Replace `v12` with the version you reviewed.
+
+```bash
+sf promote v12 --space YOUR_SPACE
+```
+
 ## Check the printed code again
 
 Open **Versions**. With **Manual** publishing, a ready version waits for you to review it and select **Make live**. Check the version number before confirming.

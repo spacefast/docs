@@ -30,13 +30,15 @@ For a client that sends a file across multiple calls, [resume a chunked upload](
 **CLI**
 
 ```bash
-sf publish ./dist
+sf publish ./dist --prebuilt
 ```
 
-With no argument it publishes the current directory, building it first if it detects a project. `--message` records a changelog entry on the version. `--target preview` creates a ready version without moving `live`.
+Run this from the project root. `--prebuilt` skips the build and keeps the Space link outside `dist/`. Without that flag, a plain folder can hold its own `.spacefast/` directory. If you already published from that folder, [confirm the destination](/guides/update-a-space) before changing commands.
+
+With no argument, `sf publish` publishes the current directory, building it first if it detects a project. `--message` records a changelog entry on the version. `--target preview` creates a ready version without moving `live`.
 
 ```bash
-sf publish ./dist --message "Fix pricing table"
+sf publish ./dist --prebuilt --message "Fix pricing table"
 sf publish --target preview --json
 ```
 

@@ -6,7 +6,9 @@ sidebar:
   label: Versions and rollback
 ---
 
-A rollback points `live` back at a retained, ready version and doesn't rebuild it. By default it applies your current rewrites, which makes a new version from that version's files. Deleted or expired versions cannot be rollback targets.
+A rollback puts the files from a retained, ready version back on `live` without running a build. By default, Spacefast applies your current rewrites and creates a new version from those files. Deleted or expired versions cannot be rollback targets.
+
+A rollback leaves database records unchanged. If a booking disappeared, [recover the missing data](/guides/recover-data). For an article edit, [check drafts and revisions](/drafts). You can also [roll back a tag release](/tag-manager) or [restore an archived Space](/exports#archive-and-restore-spaces).
 
 [Try updating the schedule behind a QR code](/guides/update-a-space) and check which URL follows each release.
 

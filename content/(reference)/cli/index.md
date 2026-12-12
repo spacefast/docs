@@ -40,7 +40,7 @@ Sign in through your browser, verify your identity, and publish a directory:
 ```bash
 sf login
 sf whoami
-sf publish ./dist
+sf publish ./dist --prebuilt
 ```
 
 `sf login` prints a verification code and link to stderr, opens your browser when on a local desktop session, and polls until you approve. Only the approving device needs a browser, so `sf login` works over SSH and inside containers. The confirmation receipt prints to stdout.

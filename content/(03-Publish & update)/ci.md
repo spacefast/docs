@@ -75,7 +75,7 @@ jobs:
         env:
           SPACEFAST_TOKEN: ${{ secrets.SPACEFAST_TOKEN }}
         run: |
-          sf publish ./dist --json > receipt.json
+          sf publish ./dist --prebuilt --json > receipt.json
           echo "Live: $(jq -r '.data.space.liveUrl' receipt.json)"
 ```
 
@@ -91,7 +91,7 @@ publish:
     - npm ci
     - npm run build
     - npm install -g spacefast
-    - sf publish ./dist --json > receipt.json
+    - sf publish ./dist --prebuilt --json > receipt.json
     - echo "Live: $(jq -r '.data.space.liveUrl' receipt.json)"
 ```
 
@@ -131,7 +131,7 @@ Every value shows up on the version, so version history says which commit and wh
         env:
           SPACEFAST_TOKEN: ${{ secrets.SPACEFAST_TOKEN }}
         run: |
-          sf publish ./dist --target preview --json > receipt.json
+          sf publish ./dist --prebuilt --target preview --json > receipt.json
           echo "Preview: $(jq -r '.data.version.immutableUrl' receipt.json)"
 ```
 

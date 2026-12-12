@@ -9,7 +9,9 @@ For an existing Space, [check the target before you publish](/guides/update-a-sp
 
 ## Before you start
 
-You need a folder of built static files. Any framework's output directory works (`dist`, `out`, `build`, `public`). If you only have source, [`sf publish`](/cli/reference/publish#sf-publish-dir) can build it for you; see [Frameworks and builds](/guides/frameworks).
+For the npm commands, install Node.js 22.19 or newer. This example starts with an unlinked project named `my-space` and a built site in `my-space/dist/`. Replace those names with your project and output folder. Other common output folders include `out`, `build`, and `public`.
+
+If you only have source, [`sf publish`](/cli/reference/publish#sf-publish-dir) can build it for you. Check the [build settings for your framework](/guides/frameworks).
 
 Don't want to install anything? Open [drop.fast](https://drop.fast) and drag a folder, a `.zip`, or a single `index.html` onto the window. No account needed to start. See [Drop](/publish#drop) or [Publish from Git](/git) (`push.fast`) for the browser and Git workflows.
 
@@ -21,7 +23,7 @@ For interactive terminal setup, run [`npx -y spacefast setup`](/cli/reference/se
     npm install -g spacefast
     ```
 
-    The npm package needs Node.js 22.19 or newer. On macOS or Linux you can use Homebrew instead (`brew install spacefast/tap/spacefast`). Standalone binaries are also available. Check the install:
+    On macOS or Linux you can use Homebrew instead (`brew install spacefast/tap/spacefast`). Standalone binaries are also available. Check the install:
 
     ```bash
     sf --version
@@ -35,16 +37,16 @@ For interactive terminal setup, run [`npx -y spacefast setup`](/cli/reference/se
 
     [`sf login`](/cli/reference/login#sf-login) prints a code and opens your browser. Approve the request there. The CLI receives an API key that lasts 30 days and expires after 7 days without use. Confirm with [`sf whoami`](/cli/reference/whoami#sf-whoami).
 
-    You can skip this step and publish anonymously. The claim link printed after the publish lets you attach the Space to your account later. An unclaimed Space serves for {{anonymous-ttlSeconds}} after creation or the latest publish that changes files, capped at {{anonymous-publishAbsoluteCapSeconds}} from creation.
+    You can skip this step and publish anonymously. Keep the claim link private. Anyone with it can claim your Space. An unclaimed Space serves for {{anonymous-ttlSeconds}} after creation or the latest publish that changes files, capped at {{anonymous-publishAbsoluteCapSeconds}} from creation.
 
 3. **Publish**
 
     ```bash
     cd my-space
-    sf publish ./dist
+    sf publish ./dist --prebuilt
     ```
 
-    The CLI creates a Space, uploads the folder, and prints the URLs:
+    `--prebuilt` uploads the files you already built and keeps the Space link in the project root. The CLI creates a Space and prints the URLs. For example, your first publish might look like this.
 
     ```text
     Published: https://quiet-harbor.space.fast
@@ -58,13 +60,17 @@ For interactive terminal setup, run [`npx -y spacefast setup`](/cli/reference/se
       Duration      3.2s
     ```
 
-    The link between this folder and the Space is saved in `.spacefast/space.json`. Commit that file so the next `sf publish` from any machine updates the same Space.
+    Open the **Live URL** in a signed-out window. If this is a private team Space, expect an access screen. To share it with a reviewer, create a [viewer link](/share) and test that link separately.
+
+    Commit `.spacefast/space.json` so a teammate publishing from another machine updates the same Space. Keep `.spacefast/state.json` out of Git. It can contain the key to an anonymous Space.
 
 4. **Publish again, then roll back**
 
     If you skipped sign-in, run [`sf spaces claim`](/cli/reference/spaces#sf-spaces-claim) in this directory first. It asks you to sign in and attach the Space to a team. [`sf versions list`](/cli/reference/versions#sf-versions-list-space) and rollback by version number need a claimed Space.
 
-    Change a file and run [`sf publish`](/cli/reference/publish#sf-publish-dir) (`sf publish ./dist`) again. Only changed files upload. You get `v2`, and `live` now points at it. The version URL for a retained `v1` still serves the old build.
+    Change a file in `dist/` and run [`sf publish ./dist --prebuilt`](/cli/reference/publish#sf-publish-dir) again. Only changed files upload. Open the new version URL and check your edit. The retained `v1` URL still serves the old build.
+
+    With automatic promotion, `live` now points to `v2`. With [manual promotion](/channels), review `v2` and run `sf promote v2` to put it live. Check the live address before you try a rollback.
 
     ```bash
     sf versions list

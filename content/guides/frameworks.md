@@ -11,7 +11,7 @@ Publish built output directly when you have it; Spacefast can build from source 
 
 ```bash
 npm run build
-sf publish ./dist
+sf publish ./dist --prebuilt
 ```
 
 **Let Spacefast build.** You hand over source. Spacefast installs dependencies, runs the build in a sandbox, and publishes the output as a version. Use it when you only have source code, or when building from a connected repository.

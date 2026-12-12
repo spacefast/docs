@@ -7,6 +7,10 @@ sidebar:
 
 Give a deck, website, or app a web address. Choose who can open it and keep the link when you make changes. Your project, its versions, and its settings live together in a [Space](/spaces).
 
+<a id="start-in-seconds"></a>
+
+<a id="from-git-or-a-browser"></a>
+
 ## What are you starting with?
 
 | I have | First step |
@@ -17,6 +21,8 @@ Give a deck, website, or app a web address. Choose who can open it and keep the 
 | A website at another address | [Copy a website you own](/guides/migrate) and check the copy before changing domains. |
 | An idea for an app | [Choose how to build](/build). Check [team access](/labs) before starting a SpacePress app. |
 | A Space I want to change | [Update the existing Space](/guides/update-a-space), [add a feature](/what-can-you-build), or [troubleshoot a problem](/troubleshooting). |
+
+<a id="with-your-ai"></a>
 
 ## Start with your AI
 
@@ -30,6 +36,8 @@ Then describe a result you can check.
 
 [Choose your AI tool](/setup) for client instructions. [Browse examples](https://spacefast.com/recipes/) for projects to adapt.
 
+<a id="from-your-terminal"></a>
+
 ## Start in a terminal
 
 In your project directory, run the setup wizard.
@@ -38,15 +46,29 @@ In your project directory, run the setup wizard.
 npx spacefast setup
 ```
 
-It offers to install the CLI and agent tools, then asks before publishing. To publish an existing output folder directly, follow the [quickstart](/quickstart).
+It offers to install the CLI and agent tools, then asks before publishing. If you already have a built site in `dist/`, you can publish it directly with Node.js 22.19 or newer.
+
+```bash
+npx -y spacefast publish ./dist
+```
+
+If you're signed out and the folder has no linked Space, you get a temporary Space. Save the private [claim link](/agents/anonymous-and-claim) before rebuilding. A plain folder can store its link in `dist/.spacefast/`.
+
+Planning regular updates? Start with the [quickstart](/quickstart) to keep the link in your project root.
+
+<a id="how-one-space-works"></a>
 
 ## Who can open the result?
 
-**Live** identifies the version at your main address. **Access** determines who can see it. Team Spaces start private unless your team changed the default. [Create a viewer link](/share) and test it while signed out. If you published anonymously, keep the claim link private and [claim the Space](/agents/anonymous-and-claim) before it expires.
+**Live** identifies the version at your main address. **Access** determines who can see it. Team Spaces start private unless your team changed the default. [Create a viewer link](/share) and test it while signed out.
+
+<a id="start-building"></a>
 
 ## Build on the same Space
 
 Keep your home page as HTML. Add a workshop list an editor can change, let students sign in, or accept reservations. [See how static files and SpacePress work together](/guides/static-and-spacepress).
+
+<a id="deploy-route-and-operate"></a>
 
 | Task | Where to go |
 | --- | --- |

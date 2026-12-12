@@ -8,6 +8,8 @@ sidebar:
 
 Moving a Space changes the team that owns it. The published version keeps serving, but access and integrations can change immediately. If a client is taking over, [prepare the handoff](/guides/client-handoff) first.
 
+To change where a website runs, [point its domain at a Space](/guides/domain-move). You can also [transfer the domain registration](/domains/transfers) or [export a repository to GitHub](/source#connect-an-empty-github-repository) separately.
+
 ## Who can move a Space
 
 An owner or admin of the sending team can start a transfer. A team member can also use the [dashboard](/teams#move-a-space-to-another-team) to move a Space they created if all these conditions hold.

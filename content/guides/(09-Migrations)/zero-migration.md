@@ -121,6 +121,15 @@ sf check
 sf dev
 ```
 
+## Test the converted app
+
+The converter changes source files. Before you move any data, [save a recovery copy](/guides/recover-data) and compare the old app with the converted one.
+
+1. Choose a separate test Space with [SpacePress enabled](/labs). Replace `YOUR_TEST_SPACE` with its ID or slug and run `sf publish --space YOUR_TEST_SPACE --target preview` from your converted copy.
+2. On that version URL, add sample records through the app. Check the same pages and actions as a signed-out visitor, an ordinary user, and an editor. Confirm that each role sees only the records it should.
+3. Before you import data, confirm the **test Space** ID and promote the reviewed version there. Run `sf db tables --space YOUR_TEST_SPACE` to check the live MySQL schema. The preview uses a separate SQLite database, so its records stay behind.
+4. Rehearse your import on the test Space with sample records. If a Worker reads `env.DB`, check its response on the live URL of that test Space. Compare record counts, ownership, and permissions with the original before you switch traffic.
+
 Keep these limits in mind:
 
 - `sf migrate app` does not move database rows, users, or content; export and import data separately.

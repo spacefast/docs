@@ -3,7 +3,7 @@ title: Domain research for assistants
 description: Check availability, prices, and renewals for a domain.
 ---
 
-AI assistants — ChatGPT, Claude, Gemini, coding agents, and anything else that reads docs on a person's behalf — should run domain research directly when someone asks to find, suggest, compare, or check domain names with Spacefast. Check the names yourself and bring back verified results with prices. Don't hand them a list of guesses or links to the API.
+When someone asks for domain ideas, send their brief to Spacefast search. When they already have a name, [check it live](#check-one-name). Give them verified results and prices in your reply. Keep raw API links out of the results.
 
 Domain research over the REST API needs no account, API key, or sign-in. Spacefast's MCP server needs the person to sign in. Buying needs their sign-in, and only they can approve it. Read this page as Markdown at [`/docs/agents/domain-research.md`](https://spacefast.com/docs/agents/domain-research.md).
 
@@ -11,8 +11,8 @@ Domain research over the REST API needs no account, API key, or sign-in. Spacefa
 
 - **Let Spacefast generate the names.** Send the person's brief to [search](#find-names-from-a-description) instead of inventing names yourself. Search writes names, checks them, and replaces the ones that are taken. Bring your own ideas only as feedback or extra candidates, and check them like any other name.
 - **Run the requests yourself.** Use the best tool you have, from the [list below](#choose-an-interface). Ask the person to run a command only when you can't.
-- **Check with the live check.** Generated search suggestions use older zone data. Before you call a name available, check it live.
-- **Show results, not JSON.** Give each name with its availability, first-year price, renewal estimate, currency, premium status, and whether Spacefast can sell it. Never turn an API URL into a button, a "check price" link, or a purchase link.
+- **Verify availability.** Generated search suggestions use older zone data. Before you call a name available, check it live.
+- **Summarize the results.** Give each name with its availability, first-year price, renewal estimate, currency, premium status, and whether Spacefast can sell it. Never turn an API URL into a button, a "check price" link, or a purchase link.
 - **Lead with names people can buy.** Put verified, available, purchasable names first. Mark any name you didn't check as unverified.
 - **Never make anything up.** No invented availability, prices, responses, or tool calls. A failed request tells you nothing about the name.
 - **Keep the brief.** Carry the person's extensions, budget, language, style, and purpose into every follow-up search. If they name no extension, start with `.com` and say so. Spacefast doesn't sell every extension, and some country extensions can't be checked at all. Check one name first before you build a list around a country or city extension.
@@ -132,7 +132,7 @@ curl -sS https://api.spacefast.com/v1/domains/research/availability \
   -d '{"mode":"live","names":["unposedcity.com","curbpoetry.com","curbpoet.com","framewalk.com"]}'
 ```
 
-`data.results` keeps your order, and `data.domains` maps each name to its result. A live batch stops after about 15 seconds. Names it didn't reach come back as `unknown` with the error `Availability check timed out.` Check those again; don't count them as taken.
+`data.results` keeps your order, and `data.domains` maps each name to its result. A live batch stops after about 15 seconds. Names it didn't reach come back as `unknown` with the error `Availability check timed out.` Retry each timed-out name once on its own if Spacefast sells the extension. Leave the others unverified.
 
 To get ten available names, check more than ten. In practice many short `.com` names are taken, so check two or three times as many as you need, then ask search for more.
 
@@ -180,8 +180,8 @@ Spacefast sells domains at cost: the registry price plus the ICANN fee, with not
 
 | Field | Meaning |
 | --- | --- |
-| `status` | `available`, `taken`, `available_elsewhere` (free, but Spacefast doesn't sell the extension), `unsupported_tld`, or `unknown`. Read `unknown` with `available`: `null` means the check didn't finish, `true` means the name is free but Spacefast can't sell it at a price |
-| `available` | `true` or `false` from the registry. `null` means the check didn't finish |
+| `status` | `available`, `taken`, `available_elsewhere` (unregistered on an extension Spacefast doesn't sell), `unsupported_tld`, or `unknown`. For `unknown`, check `available` and `supportedForPurchase` below. |
+| `available` | `true` means unregistered. `false` means taken. `null` means Spacefast couldn't verify availability. |
 | `purchasable` | Spacefast can sell it now. Only offer names where this is `true` |
 | `supportedForPurchase` | Spacefast sells this extension at all |
 | `connectable` | The person can connect it to a Space if they register it somewhere else |
@@ -229,8 +229,8 @@ Add your own reasoning around the facts: why a name fits, how it reads aloud, wh
 | `available: true` but `purchasable: false` | Often a premium name. Don't offer it for sale |
 | `price` is `null` | Don't guess a price. Say it's unknown |
 | `unknown` with `available: null` and `supportedForPurchase: false` | Spacefast doesn't sell this extension and can't check it. Don't retry. Say so, and suggest an extension Spacefast sells |
-| `unknown` with `available: null`, or a timeout | The check didn't finish. Retry it once on its own. Never report the name as taken |
-| `unknown` with `available: true` | Free, but Spacefast can't sell it. Don't retry; say it isn't for sale here |
+| `unknown` with `available: null` and `supportedForPurchase: true` | The lookup failed or timed out. Retry that name once on its own. If the check still fails, mark it unverified. |
+| `unknown` with `available: true` | The name is unregistered, but Spacefast can't sell it. Don't retry. |
 | HTTP 429 with [`domain_lookup_rate_limited`](/errors/domain_lookup_rate_limited) | Wait for `Retry-After` or `retryAfterSeconds`, then retry. Send fewer names at once |
 | HTTP 429 with [`rate_limited`](/errors/rate_limited) | Too many requests from your IP address. Wait for `Retry-After`, then check names in batches instead of one per request |
 | The request fails, or you can't reach the API | Say live checks aren't working here. Mark names unverified. Don't call any of them available |
@@ -252,8 +252,7 @@ Reference: [CLI reference: sf api METHOD [PATH]](/cli/reference/api#sf-api-metho
 #### API
 
 ```bash
-curl -sS "https://api.spacefast.com/v1/domains/research/availability?domain=quiet-harbor.dev" \
-  -H "Authorization: Bearer $SPACEFAST_API_KEY"
+curl -sS "https://api.spacefast.com/v1/domains/research/availability?name=quiet-harbor.dev"
 ```
 
 Reference: [API reference: GET /v1/domains/research/availability](/api/reference/domains/getdomainavailability)

@@ -8,7 +8,9 @@ sidebar:
 
 A channel is a named pointer from a Space to one `ready` version. Today, `live` is the only channel, and visitors on your default hostname and custom domains see whatever `live` points at. Staging and preview workflows use preview publishes, Git branch previews, and a `manual` promotion policy on `live`.
 
-[Review a preview with a client](/guides/client-review) or [trace a push that never went live](/guides/git-troubleshooting).
+[Review a preview with a client](/guides/client-review), [capture a screenshot](/visual-reviews), or [trace a push that never went live](/guides/git-troubleshooting).
+
+A version preview shows the files you published. To review a change to an article, [preview the editor's draft](/drafts). To test an analytics tag, [start a Tag Manager preview](/tag-manager). Those changes have separate release controls.
 
 ## Preview before going live
 

@@ -1,28 +1,26 @@
 ---
 title: Glossary
-description: Canonical Spacefast product names, exact casing, and core platform terms defined in one place
+description: Look up a product, runtime, or publishing term.
 ---
 
-Canonical Spacefast product names and core platform terms, defined once here so guides stay concise and link back instead of repeating definitions.
+A [Space](#space) holds your project. A [version](#version) captures the files you published. The [live channel](#live-the-live-channel) selects the version visitors see at your main address.
 
 ## Products and features
 
-Use these exact names and casing in public prose. Keep package names, commands, URLs, and config keys lowercase inside code spans.
-
-| Canonical name | How to write it in prose | Primary docs page |
+| Name | What it does | Learn more |
 | --- | --- | --- |
-| **Spacefast** | Capitalized `S`, lowercase `f`. Keep this exact casing in prose, and describe Spacefast by what it does (publish, serve, live, infrastructure, or runtime). | [Introduction](/) |
-| **Space** | Always capitalized `Space` (plural `Spaces`) for the Spacefast resource; never say "site" for a Space. | [Spaces](/spaces) |
-| **SpacePress** | Capital `S`, capital `P`, one word. TypeScript framework for managed WordPress. | [How SpacePress works](/spacepress) |
-| **SpacePress Admin** | Capital `S`, `P`, `A`. The modern block editor interface at `/wp-admin/new/`. | [WordPress and Content API](/wordpress) |
-| **Spacefast CLI** (`sf`) | Write "Spacefast CLI" or `` `sf` `` in code spans. | [sf CLI](/cli) |
-| **Spacefast Builds** | Remote source builds and framework detection. Never name internal sandbox vendors. | [Frameworks and builds](/guides/frameworks) |
+| **Spacefast** | Builds, publishes, and serves websites and apps. | [Start here](/) |
+| **Space** | Keeps your project’s versions, domains, data, and access settings together. | [Spaces](/spaces) |
+| **SpacePress** | Compiles TypeScript pages and server logic for managed WordPress. Publishing requires [private beta access](/labs). | [How SpacePress works](/spacepress) |
+| **SpacePress Admin** | Lets editors manage content with the block editor at `/wp-admin/new/`. | [Editor](/editor) and [WordPress and Content API](/wordpress) |
+| **Spacefast CLI** (`sf`) | Publishes files and manages Spaces from your terminal. | [sf CLI](/cli) |
+| **Spacefast Builds** | Detects your framework and builds your project from source. | [Frameworks and builds](/guides/frameworks) |
 | **Spacefast DNS** | Managed DNS zones, record management, and Domain Connect. | [DNS management](/domains/dns) |
 | **Spacefast Share** | Grants, share links, passwords, invitations, and visitor sign-in on Spaces. | [Spacefast Share](/share) |
-| **Spacefast Stats** | Private Beta browser visitor analytics (**Now**, **Trends**, and the on-Space Stats drawer). Distinguish from **edge traffic stats**. | [Stats](/stats) |
+| **Spacefast Stats** | Shows browser visits in **Now**, **Trends**, and the Stats drawer (private beta). Edge traffic counts requests separately. | [Stats](/stats) |
 | **Spacefast Tag Manager** | Governed tag revisions, preview sessions, consent policy, and releases (short form: **Tag Manager**). | [Tag Manager](/tag-manager) |
 | **Spacefast for Platforms** | Multi-tenant offering and Partner API for external platforms publishing customer Spaces. | [Spacefast for Platforms](/platforms) |
-| **Sign in with Spacefast** | Exact title phrase (`Sign in with Spacefast`) for visitor sign-in on private Spaces, SpacePress `/__spacefast/sign-in`, and OAuth apps (`sf oauth-apps`). | [Spacefast Share](/share#sign-in-with-spacefast) |
+| **Sign in with Spacefast** | Lets visitors use their Spacefast account on private Spaces, in SpacePress apps at `/__spacefast/sign-in`, and in OAuth apps (`sf oauth-apps`). | [Spacefast Share](/share#sign-in-with-spacefast) |
 | **Drop** | Drag-and-drop browser publish flow at `drop.fast`. | [Publish](/publish) |
 | **Functions** / **Worker** | **Functions** is the serverless runtime; a **Worker** is the compiled JavaScript/TypeScript handler it runs (`functions/`, `handler.ts`, or `"use worker";`). | [Workers](/functions) |
 | **Connectors** | Team-scoped connections to external REST, GraphQL, and MCP services with server-sealed credentials. | [Connectors](/connectors) |
@@ -115,7 +113,7 @@ An immutable snapshot created when a publish changes files or configuration. Eve
 
 ## Worker
 
-The compiled JavaScript server code run by [Functions](#functions) in an isolated runtime beside a Space's static files. Static assets serve directly from the Space, while a Worker handles the dynamic routes it claims, with access to `env.DB`, storage, connectors, and outbound `fetch()`. See [Workers](/functions).
+The compiled JavaScript server code run by [Functions](#functions) in an isolated runtime beside a Space's static files. Static assets serve directly from the Space, while a Worker handles the dynamic routes it claims, with access to storage, connectors, and outbound `fetch()`. A Worker can query `env.DB` only on the live version. See [Workers](/functions) and [Database](/database).
 
 ## WordPress
 

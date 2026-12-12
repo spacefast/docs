@@ -5,7 +5,9 @@ sidebar:
   label: Browse guides
 ---
 
-Start with what you have. If you're working on an existing Space, [update it without changing its address](/guides/update-a-space). If you're starting from a conversation, [turn an AI-made deck into a private link](/guides/private-deck).
+[Publish a deck from a chat](/guides/private-deck), [update a Space without changing its address](/guides/update-a-space), or [keep a static home page and add sign-in](/guides/static-and-spacepress). To see how content, accounts, and data fit together, [build a workshop booking site](/guides/workshop-booking).
+
+Already have a project? Go to [frameworks](#frameworks), [migrations](#migrate), or [launch and recovery](#launch-and-recovery).
 
 ## Publish and share
 
@@ -29,11 +31,13 @@ If a reviewer sees the wrong version or a missing image, [check the link and its
 
 ## Sites and publishing
 
-Already use WordPress? [Keep your editor and build a static frontend](/guides/wordpress). To give an editor a publishing workflow inside the Space, [build a blog](/guides/recipes/spacepress-blog) or [save private notes as drafts](/guides/draft-notebook).
+If you already run WordPress, [build a static frontend from the public REST API](/guides/wordpress). You can keep your current editor and publish without SpacePress.
+
+To let editors publish inside a Space, [check your team's SpacePress access](/labs). Then [build a blog](/guides/recipes/spacepress-blog) or [let editors save notes as drafts](/guides/draft-notebook).
 
 | What should an editor be able to do? | Guide |
 | --- | --- |
-| Change the home page copy, photos, and section order | [Make a page editable](/guides/editable-page) |
+| Change a landing page's copy, photos, and section order | [Make a page editable](/guides/editable-page) |
 | Review and schedule an update to a published story | [Edit a post](/guides/edit-a-post) |
 | Sort speakers by topic and make the lineup searchable | [Build a directory](/guides/speaker-directory) |
 | Decide when an external site picks up an edit | [Read a collection in Astro](/guides/astro-content) |

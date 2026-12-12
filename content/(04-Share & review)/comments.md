@@ -10,6 +10,8 @@ Comments put feedback threads on the page they are about. A reviewer pins a thre
 
 [Collect feedback on one client preview](/guides/client-review) or [turn a screenshot into an agent edit](/guides/screenshot-feedback).
 
+For a screenshot with pins and boxes, [start a visual review](/visual-reviews). For replies from readers on a blog post, [moderate comments in SpacePress Admin](/editor#moderate-comments-on-a-post).
+
 ## Before you start
 
 - Collecting new comments is included on **Go** and higher plans (see [Pricing and limits](/pricing)); other plans return `403` `collab_plan_required`. Personal teams that already used Comments before the move to Go keep them. On **Personal** without Comments (or when Comments are turned off), existing threads stay readable and exportable in the dashboard, and team owners and admins can still moderate them.

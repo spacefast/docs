@@ -39,7 +39,7 @@ Try a request with an observable result.
 
 [Review the preview](/guides/screenshot-feedback) before you approve a release. For a first project, [publish a deck](/guides/private-deck). For an existing codebase, [choose how to build](/build) and check [agent permissions](/agents/permissions).
 
-- [Agent workflows](/recipes) describe tasks. For older Zero examples, use the [current app guide](/guides/recipes/spacepress-app) for new work.
+- [Agent workflows](/recipes) describe tasks. If a recipe calls for a Zero capsule, stop. For a static site that needs an editor, [make a page editable](/guides/editable-page) or [add a blog with SpacePress](/guides/recipes/spacepress-blog). For an existing Zero app, [check the migration path](/guides/zero-migration).
 - [Skills](/skills) give your agent instructions it can reuse.
 - [Team Memories](/team-memories), [Team Skills](/team-skills), and [Design System](/design-system) share context across projects. These require [Labs access](/labs).
 
@@ -176,4 +176,4 @@ Anonymous publishes, claim links, expiry timers, and keeping agent access after 
 
 **[Domain research](/agents/domain-research)**
 
-How assistants check domain availability and prices with no account.
+Send the project brief to Spacefast search, then check availability and prices live. Research needs no account.

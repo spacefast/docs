@@ -16,10 +16,14 @@ A school can publish a workshop schedule that anyone can read and let students s
 | --- | --- |
 | Let one client review a private version | [A Space viewer link](/share) |
 | Give each student a personal booking history | App sign-in and [record access rules](/protect-pages) |
+| Manage my own dashboard login | [Your Spacefast account](/authentication) |
+| Authenticate a script that publishes files | [API keys and tokens](/api-keys) |
 | Let employees sign in to the dashboard with a company account | [Team member SSO](/member-sign-in) |
 | Let an assistant publish changes | [Agent permissions](/agents/permissions) |
 
 For a private Space, grant the visitor access to the intended version first. Signing in to an app alone doesn't grant access to the Space.
+
+<a id="enable-app-sign-in"></a>
 
 ## Sign in from SpacePress apps
 
@@ -43,4 +47,26 @@ After sign-in, a query or mutation receives the visitor through `ctx.user` in it
 
 Test with two accounts in separate browser profiles on the same preview. Create a record as one student. Open the list as the other student and confirm the record is absent. Check the [server-side rules](/protect-pages) too. Hiding a link alone leaves the underlying record accessible.
 
-See [the task app](/guides/recipes/spacepress-app) for a complete read and write example. If your integration still calls the [legacy Zero user endpoints](/upgrading), review the [migration guide](/guides/zero-migration) before changing providers.
+See [the task app](/guides/recipes/spacepress-app) for a complete read and write example.
+
+<a id="use-your-own-google-app"></a>
+
+<a id="manage-accounts-and-sessions"></a>
+
+<a id="manage-users-through-the-cli-or-api"></a>
+
+<a id="cli-api-and-sdk"></a>
+
+<a id="list-app-user-accounts-on-a-space"></a>
+
+<a id="cli"></a>
+
+<a id="api"></a>
+
+<a id="js-sdk"></a>
+
+## Move account management from Zero
+
+If you bookmarked the old **Users** settings, Google provider setup, or session controls, check which runtime your Space uses. The [legacy Zero user operations](/upgrading#replace-deprecated-operations) have no direct replacements in the current public API.
+
+Before you [migrate a Zero app](/guides/zero-migration), test sign-in with an existing user on a copy of the app. Check that the signed-in user can still open their records and can't read another person's data. A matching email address alone doesn't establish ownership.

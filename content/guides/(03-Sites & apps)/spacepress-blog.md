@@ -10,6 +10,8 @@ An editor can publish a field report without touching Git. Your code decides how
 
 > **Private beta.** Publishing requires SpacePress access in [Team settings → Labs](/labs). Use a signed-in [CLI](/cli) and a test Space.
 
+<a id="1-scaffold-the-project"></a>
+
 ## Add a subtitle to WordPress posts
 
 Start with a config file and an empty project. If you already have a SpacePress site, keep your config and add the `posts` export to your existing schema.
@@ -18,6 +20,8 @@ Start with a config file and an empty project. If you already have a SpacePress 
 sf init field-notes --template static
 cd field-notes
 ```
+
+<a id="2-declare-the-posts-collection-in-spschemats"></a>
 
 Create `spacepress.config.ts`. WordPress posts already have a title, slug, and body. Extend them with one optional field.
 
@@ -31,6 +35,8 @@ export const posts = extend("posts", {
 
 export default defineConfig({ name: "field-notes" });
 ```
+
+<a id="3-add-tsx-pages-under-spapp"></a>
 
 ## List published articles
 
@@ -81,6 +87,8 @@ export default async function Article({ db, params }: PageProps<"blog/[slug]">) 
 }
 ```
 
+<a id="4-validate-and-publish"></a>
+
 ## Check a draft and a published article
 
 ```bash
@@ -95,5 +103,9 @@ Open `/blog/` on the version URL. Keep the editor and reader on this same versio
 3. Publish the post in the editor. Reload `/blog/` and follow the title. Check that the article shows your paragraph.
 4. Check the category in WordPress. Open `/feed/` and find the title. Check `/wp-sitemap.xml` for the post sitemap. See [Search and feeds](/search-and-feeds) for public discovery settings.
 5. On the article, submit a comment as a first-time reader. Verify that another visitor can't see it until a moderator approves it in [Comments](/editor#moderate-comments-on-a-post). Keep design feedback in [Space comments](/comments).
+
+<a id="what-ships-automatically"></a>
+
+On a public site, [check the feed, sitemap, and Markdown version of a post](/search-and-feeds#check-what-a-reader-can-discover). Make sure the draft stays out of each one.
 
 [Schedule a subtitle change](/guides/edit-a-post) to review later edits before they appear on the list. To maintain articles in a repository too, [set up Markdown sync](/content-sync). Keep real articles in the live collection. Promotion doesn't copy preview content into live MySQL.

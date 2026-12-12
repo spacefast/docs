@@ -16,7 +16,7 @@ Use an authenticated [WordPress REST client](/wordpress#call-your-spaces-wordpre
 
 1. Call `GET /posts/42`. Confirm the title and subtitle. Keep the current `data._rev` token.
 2. Call `GET /posts/42/staged` to check for an existing edit. If another editor has staged changes, review those changes together before continuing. Use a fresh test post for this exercise.
-3. Open the public article in another browser profile. Leave that tab on the normal article URL.
+3. Open `/blog/` as a reader in another browser profile. Find the post and check for **Meet at 9 am** under the title. The example shows subtitles on the list.
 
 ## Stage the new time
 
@@ -44,7 +44,7 @@ Read `GET /posts/42/staged` again. Check `data.row.subtitle` and copy the staged
 }
 ```
 
-Check `promoteAt` on the staged version. Before the scheduled time, check the normal list again. After the scheduled change runs, confirm the new subtitle appears at the same address. To cancel a pending schedule, send the same request with the latest staged token and `"at": null`.
+Check `promoteAt` on the staged version. Before the scheduled time, reload `/blog/` and check for **Meet at 9 am**. After the scheduled change runs, reload that list and check for **Meet at 8 am**. To cancel a pending schedule, send the same request with the latest staged token and `"at": null`.
 
 ## Test two editors on a draft
 

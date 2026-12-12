@@ -3,7 +3,6 @@ title: WordPress, SpacePress, and Spacefast
 description: Decide where editors work and where your application runs.
 sidebar:
   order: 3
-  label: WordPress and Spacefast
 ---
 
 An editor changes the date of a workshop in WordPress. A SpacePress page reads the date and displays it beside a reservation form. Spacefast serves that page at your domain.

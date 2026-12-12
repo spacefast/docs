@@ -10,6 +10,8 @@ Give two people the same URL and each gets a separate to-do list. The server pic
 
 > **Private beta.** To publish this SpacePress project, sign in to the [CLI](/cli) with a team that has access in [Labs](/labs).
 
+<a id="1-scaffold-the-app-and-auth-routes"></a>
+
 ## Start with sign-in
 
 ```bash
@@ -19,6 +21,8 @@ sf add auth
 ```
 
 Keep the generated login and account pages. Replace the starter's notes collection, greeting action, and homepage with the files below. For an existing app, add the table and actions alongside your own code and choose a free [page route](/pages).
+
+<a id="2-declare-a-sql-table-in-spschemats"></a>
 
 ## Limit each account to its own rows
 
@@ -45,6 +49,8 @@ export const tasks = table(
 
 export default defineConfig({ name: "my-tasks" });
 ```
+
+<a id="3-add-typed-server-actions-in-sptasksts"></a>
 
 ## Add and finish tasks
 
@@ -114,6 +120,8 @@ export default async function Tasks({ db }: PageProps) {
 }
 ```
 
+<a id="4-validate-and-publish"></a>
+
 ## Check that tasks stay private
 
 ```bash
@@ -129,5 +137,7 @@ Use the generated [sign-in page](/users). Give both testers [access to the previ
 4. In the first profile, finish **Order film**. Reload both pages. The second person's task should still be open.
 
 Each SpacePress preview version uses its own SQLite database. Publishing the app to live uses MySQL and leaves the test tasks behind.
+
+<a id="next-steps"></a>
 
 See [Protect pages and personal data](/protect-pages) for access rules. To share selected records with staff, try the [workshop booking site](/guides/workshop-booking).

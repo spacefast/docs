@@ -6,7 +6,9 @@ sidebar:
   label: How SpacePress works
 ---
 
-SpacePress turns TypeScript into an application that runs on WordPress. Write a page in TSX, define the fields an editor can change, and decide which records each visitor can read. Spacefast compiles and runs the application when you publish.
+Keep a landing page, portfolio, or event flyer in HTML. Add SpacePress when someone needs to edit content, sign in, or save data. For a workshop site, the home page can stay static while an editor updates the schedule and students book places.
+
+SpacePress compiles TypeScript pages and server logic for WordPress. Spacefast builds and runs the app alongside your files. [Compare WordPress, SpacePress, and Spacefast](/wordpress-and-spacefast) or [add an account page to a static site](/guides/static-and-spacepress).
 
 **Private beta.** Your team needs [SpacePress enabled in Labs](/labs) to publish. While you wait, you can [publish HTML](/guides/recipes/html) and [add a Worker](/functions).
 
@@ -28,8 +30,11 @@ SpacePress turns TypeScript into an application that runs on WordPress. Write a 
 | Server pages, queries, actions, and jobs in `sp/` | SpacePress compiles the server code to PHP for the managed WordPress runtime. |
 | A component marked `"use client"` | The visitor gets initial HTML and browser code for the interaction. |
 | A JavaScript endpoint in `functions/` | A Worker runs the handler. Use this for compatible npm packages and streaming. |
+| `sp/app/api/chat/route.ts` starting with `"use worker";` | A Worker runs this [HTTP route](/http-routes) alongside your SpacePress pages. |
 
 Keep a URL in one place. A matching HTML file can hide an app page. [Follow a request](/request-lifecycle) to see how routing rules and files interact.
+
+Coming from Zero? A Zero 0.8 version used either a capsule or a Worker. A single version can now serve HTML, SpacePress pages, and Workers together. [Identify your Zero project and plan the migration](/guides/zero-migration).
 
 ## Code, content, and data
 

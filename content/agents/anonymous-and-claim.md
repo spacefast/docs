@@ -11,8 +11,10 @@ For a complete example, [publish a deck and share the viewer link](/guides/priva
 
 ## Publish with no login
 
+Run this from your project root with a built site in `dist/`. Using `--prebuilt` keeps the claim state in the project root when you rebuild `dist/`.
+
 ```bash
-sf publish ./dist
+sf publish ./dist --prebuilt
 ```
 
 If you are not signed in, [`sf publish`](/cli/reference/publish#sf-publish-dir) publishes anyway (or call [`createPublish`](/api/reference/publishing/createpublish) over HTTP with no credential). The server creates a Space owned only by a secret it returns and prints a live URL you can open immediately.

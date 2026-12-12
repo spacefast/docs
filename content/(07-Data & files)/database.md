@@ -25,9 +25,13 @@ Promoting a version uses the live database. Preview records stay in the preview.
 
 ## Query from code
 
+<a id="visitor-scoped-spacepress-queries-spacepressserverdb"></a>
+
 ### Visitor-scoped SpacePress queries
 
 In a [page](/pages), import `db` from `"spacepress/server"` or use the page's `db` prop. A [query or mutation](/actions) receives `ctx.db`. These reads respect access rules for the current visitor. For example, `ctx.db.bookings.list({ limit: 20 })` returns up to 20 bookings that visitor can read.
+
+<a id="trusted-typed-orm-db"></a>
 
 ### Trusted operations
 
