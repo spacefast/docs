@@ -1,11 +1,13 @@
 ---
 title: Publish without an account
-description: Publish a folder with no login, get a live URL and a space key, and move the Space into a team later without changing its hostname
+description: Publish without signing in and keep your Space.
 ---
 
 Keep the space key or claim link from an anonymous publish. Losing the publishing folder is recoverable if you saved either; losing every copy of the key leaves you unable to claim the Space before it expires.
 
 Connect your AI tool to your Spacefast account first (see [Agents](/agents)) to save published Spaces straight to your team with no claim step or expiry timer.
+
+For a complete example, [publish a deck and share the viewer link](/guides/private-deck).
 
 ## Publish with no login
 

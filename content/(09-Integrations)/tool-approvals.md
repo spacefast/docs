@@ -1,0 +1,58 @@
+---
+title: Tool policies and approvals
+description: Check a connector rule without running the tool and find the result of a call waiting on a person.
+sidebar:
+  order: 3
+  label: Tool approvals
+---
+
+> **Public beta** Connectors require a Go, Pro, or Enterprise plan.
+
+A team might let a dashboard read deals freely but require a person to review a proposed update. Check the exact tool address first. Approval to [serve data to a Space](/connector-accounts) and approval to run a tool are separate decisions.
+
+## Policy rules and approvals
+
+Each policy rule pairs an address pattern with an action.
+
+| Pattern | Matches |
+| --- | --- |
+| `*` | Every tool |
+| `<connector>/*` | Every tool on every account of one connector |
+| `<connector>/<tool>` | One tool on every account of one connector |
+| `<connectionId>/*` | Every tool of one account |
+| `<connectionId>/<tool>` | One tool on one account |
+
+| Action | Dashboard label | When a call matches |
+| --- | --- | --- |
+| `approve` | **Runs freely** | Runs immediately |
+| `require_approval` | **Ask first** | Parks until a person approves or denies it |
+| `block` | **Blocked** | Fails with `connector_tool_blocked` |
+
+Check the following rules when a tool behaves differently than expected.
+
+- **Most specific pattern wins.** Spacefast evaluates rules by specificity, not creation order.
+- **Team rules are a floor.** A **Personal** rule can tighten a **Team** rule, never loosen it.
+- **Unmatched tools use the source's default.** A tool can also ask for approval itself.
+- **Pattern and owner are fixed.** Delete the rule and add a new one to change either. Deleting a block hands its tools back to the next matching rule.
+
+Manage rules under [**Policies**](https://my.spacefast.com/?to=/:team/connectors/policies). An API key can add **Team** rules only. Replace the sample connection ID and tool with an address from your connector. The first command checks the rule without calling the tool. Use the second only if you intend to change the policy.
+
+```bash
+sf connectors policies explain cxn_example/deals.update
+sf connectors policies add cxn_example/deals.update --action require_approval
+```
+
+Use a wildcard like `'*'` when you intend a team-wide default rather than testing one tool. On Enterprise plans, team owners and admins can also set a team-wide connector allowlist or blocklist.
+
+## Approve or deny a parked run
+
+A parked run returns an `approvalUrl` and appears in two dashboard views:
+
+- [**Approvals**](https://my.spacefast.com/approvals), under **Connector calls awaiting approval**.
+- [**Runs**](https://my.spacefast.com/?to=/:team/connectors/runs), filtered to **Waiting on you**. Click **Review** to inspect the matched rule, arguments, and deadline before approving, or click **Deny** on the row.
+
+**Approve** runs the call once. **Deny** fails it with `connector_approval_declined`. A parked run expires after 15 minutes.
+
+Approvals require a signed-in person. A CLI login or API key trying to approve fails with `human_approval_required`. Read the settled outcome with `sf connectors run inspect <runId>`. Approving in the dashboard executes the call and settles the run, so `sf connectors run resume <runId>` applies only while the run still awaits a decision (a settled run returns `connector_run_not_resumable`). Pass `--deny-unattended` on `sf connectors run` to fail immediately with `connector_approval_required` instead of parking.
+
+Run `sf connectors policies explain` again after changing a rule. If the result is still blocked, check more specific patterns and the team policy. See [agent approvals](/approvals) for decisions that apply outside connector calls.

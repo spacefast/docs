@@ -32,7 +32,7 @@ Each row gives the current migration for a legacy operation. A row with two verb
 | `GET /v1/spaces/{spaceId}/usage` (`getSpaceUsage`) | Call `GET /v1/teams/{teamId}/usage?spaceId={spaceId}` (`getUsage`) and update the response parser. The legacy route sunsets on February 15, 2027. |
 | `GET /v1/spaces/{spaceId}/data-sources` (`listSpaceDataSources`) | Existing Spaces can still read saved sources. For new WordPress connections, set the `WORDPRESS_URL` Space variable. |
 
-The following Zero app-user operations carry a deprecation marker. The public contract lists no replacement route for these operations. Keep existing Zero calls scoped to the app and plan user migration separately when moving to SpacePress. See [app users](/users) and [migrate from Zero](/guides/zero-migration).
+Check older scripts for these Zero app-user operations. The current public API omits them and lists no direct replacements. Plan how existing users will [sign in](/users) and regain access to their records when you [migrate from Zero](/guides/zero-migration).
 
 | Legacy operation | Operation ID |
 | --- | --- |
@@ -91,7 +91,7 @@ Handle unknown response fields and enum values. Read successful JSON from `data`
 | Customer JWT handles customer administration | Use a tenant API key for customer management. Send a JSON body for lifecycle calls, even when it is `{}`. |
 | Daily Space usage receipt | Filter `GET /v1/usage` by `spaceId` or `principalId`. Read hourly records, deduplicate by `usageRecordId`, and apply signed quantities and corrections without losing integer precision. |
 
-The Partner snapshot marks the same Space usage, data source, Space approval policy, and Zero app-user operations as deprecated. For usage, switch to `GET /v1/usage?spaceId={spaceId}` (`listUsage`). Use the same Space approval policy paths shown above. Use a Space variable for new WordPress connections and plan Zero app-user migration separately. See [Partner authentication](/platforms/partner-api) and [customer management](/platforms/partner-api/customers).
+The Partner API also deprecates the old Space usage, data source, and Space approval policy operations. For usage, switch to `GET /v1/usage?spaceId={spaceId}` (`listUsage`). Use the same Space approval policy paths shown above. Use a Space variable for new WordPress connections and plan Zero app-user migration separately. See [Partner authentication](/platforms/partner-api) and [customer management](/platforms/partner-api/customers).
 
 ## Spacefast CLI
 
@@ -102,7 +102,7 @@ The Partner snapshot marks the same Space usage, data source, Space approval pol
 | `sf deployments` | Use `sf versions list`, `sf versions inspect`, `sf versions promote`, or `sf rollback`. |
 | Pass a secret as a positional argument to `sf env set` | Omit the value and pass `--value-from-stdin`. New variables default to write-only. |
 | `sf migrate URL` for a public site | Use the explicit `sf migrate site URL` form or keep the shorthand. Use `sf migrate app` for local app source. |
-| `sf zero`, `sf wp`, or `sf users` scripts | Check the current CLI command list. Use `sf check`, `sf dev`, `sf build`, and `sf db` for the supported project tasks. The app-user API has its own deprecation markers. |
+| `sf zero`, `sf wp`, or `sf users` scripts | Check the current CLI command list. Use `sf check`, `sf dev`, `sf build`, and `sf db` for the supported project tasks. See [WordPress commands](/wordpress) for supported uses of `sf wp` and [app sign-in](/users) for accounts. |
 | `sf access show`, `sf access grant`, and `sf access logout-all` | Use `sf share show`, `sf share grant`, and `sf access sessions revoke`. |
 | `sf share add EMAIL` or `sf password set` | Use `sf share people invite EMAIL` or `sf share password create`. |
 | One machine credential for viewing and publishing | Use `sf share token` for visitor access and `sf deploy-tokens` for automation that publishes. |
@@ -149,7 +149,7 @@ export default defineConfig({
 });
 ```
 
-Remove `runtime.database` and `runtime.fetch` if present. Functions receive `env.DB`. Outbound access depends on whether the Space has been claimed.
+Remove `runtime.database` and `runtime.fetch` if present. Worker code can query `env.DB` on live versions only. Outbound access depends on whether the Space has been claimed.
 
 Keep the rest of your settings and the existing `.spacefast/space.json` link. Run `sf check` before removing the old config. TypeScript config takes precedence if both files exist. For raw uploads, send JSON-compatible config. To ship evaluated TypeScript config with a prebuilt archive, run:
 

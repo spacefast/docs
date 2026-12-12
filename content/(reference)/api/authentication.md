@@ -1,6 +1,6 @@
 ---
 title: API authentication
-description: Every credential the Spacefast API accepts, where each one is created, what it can reach, and which routes refuse it
+description: Choose a credential for an API request.
 ---
 
 The API takes one header, but a valid token can still get a 403 on some routes.

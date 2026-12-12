@@ -1,0 +1,120 @@
+---
+title: Migrate a Zero app
+description: Port a capsule or convert a zero.config.ts project.
+sidebar:
+  order: 2
+---
+
+Deployed Zero apps keep serving. Before your next code change, check the project files. A Zero 0.8 capsule needs a manual port. A `zero.config.ts` project has a source converter. Neither path moves your records for you.
+
+| In your source | Start here |
+| --- | --- |
+| `runtime.kind` is `zero` with server and client entries | [Port the capsule](#move-a-zero-08-app-to-spacefastconfigts). |
+| `zero.config.ts` | [Preview the source conversion](#move-a-zeroconfigts-app-with-sf-migrate-app). |
+
+## What changed
+
+Zero 0.8 could already serve HTML alongside a database-backed app. Each version chose one server runtime, either a Zero capsule or Functions. Today a single version can include [static files, SpacePress pages, and Workers](/guides/static-and-spacepress).
+
+For example, keep a school homepage as HTML. Move the workshop schedule into an editable collection, port a reservation mutation to a server action, and run a JavaScript API in a Worker. [SpacePress](/spacepress) compiles the pages and actions for managed WordPress. Check [Labs access](/labs) before planning a SpacePress release.
+
+| Project | Stage | What happens |
+| --- | --- | --- |
+| Zero 0.8 (`runtime.kind: "zero"`) | Closed to new Spaces | Spaces that have never run a Zero 0.8 app, and remixes of 0.8 Spaces, are refused with [`lane_deprecated`](/errors/lane_deprecated) |
+| Zero 0.8 (`runtime.kind: "zero"`) | Closed to new versions | New Zero 0.8 versions are refused with [`zero_upgrade_required`](/errors/zero_upgrade_required) |
+| `zero.config.ts` apps | Closed to new Spaces and versions | New Spaces are refused with [`zero_config_unavailable`](/errors/zero_config_unavailable); new versions are refused with [`lane_deprecated`](/errors/lane_deprecated) |
+
+### What keeps working
+
+- **Live serving continues:** Deployed Zero 0.8 and `zero.config.ts` apps keep serving visitors without interruption.
+- **Settings and rollbacks keep working:** Promoting ready versions, rolling back, and changing Space settings or environment variables carry the saved app forward and remain allowed.
+- **Version retirement after moving:** Once a Space publishes a newer app runtime, older Zero 0.8 version URLs return [`zero_legacy_retired`](/errors/zero_legacy_retired).
+- **Capsule connector roles are frozen:** A Zero 0.8 publish cannot add new connector roles inside `capsule({ connectors })`; declare new roles at the top level of `spacefast.config.ts` under `connectors`.
+
+## Capability mapping
+
+Map each Zero 0.8 feature to its replacement on a Space:
+
+| Zero 0.8 feature | Replacement | Guide |
+| --- | --- | --- |
+| `schema` (`table(...)`) | `collection()` or `table()` in `sp/schema.ts`, or direct SQL via `env.DB` | [Collections and CMS](/collections), [Database](/database) |
+| `queries`, `mutations`, `actions` | `query()` and `mutation()` in `sp/`, or `functions/` routes | [Actions and forms](/actions), [Workers](/functions) |
+| `endpoints` | `functions/` file router, root `handler.ts`, or a [SpacePress HTTP route](/http-routes) | [Workers](/functions) |
+| `ctx.db` | `db` in app code, or `env.DB` (D1 API) in Workers | [Database](/database) |
+| `ctx.env` | `env` in Workers, managed with `sf env` and `.env.server` | [Environment variables](/environment-variables) |
+| `ctx.email` | `mail.send()` in app actions | [Transactional email](/email) |
+| `@spacefast/zero/client` `storage` | `env.STORAGE` in Workers, `sf storage`, and the Storage API | [Object storage](/object-storage) |
+| `capsule({ connectors })` | Top-level `connectors` in `spacefast.config.ts` | [Connectors](/connectors) |
+
+## Move a Zero 0.8 app to `spacefast.config.ts`
+
+`sf migrate app` does not convert Zero 0.8 `capsule()` projects automatically (it converts `zero.config.ts` and `content.managed` projects). Move a Zero 0.8 app step by step:
+
+1. **Export your Zero 0.8 database**
+
+    Save a JSON backup outside the published project. Keep the backup private and check that it contains the expected tables before changing the Space. See [Database](/database) and [Backups, archives, and exports](/exports).
+
+    ```bash
+    sf db export --output ../zero-backup.json
+    ```
+
+2. **Switch to spacefast.config.ts**
+
+    Create `spacefast.config.ts` using `defineConfig` from `spacefast/config` (or start clean in a new directory with `sf init`). Remove the `runtime: { kind: "zero", ... }` block and migrate any `crons`, `redirects`, `rewrites`, `headers`, `templates`, and `connectors` into `spacefast.config.ts`.
+
+    If an older `sf.jsonc` still has a top-level `functions` key, remove it or publishing fails with [`config_functions_key_removed`](/errors/config_functions_key_removed). Place Worker overrides under `runtime: { kind: "functions" }` or let `sf publish` detect `functions/` or `handler.ts` automatically.
+
+3. **Port data models and handlers**
+
+    Define [collections](/collections) and [tables](/tables) in `sp/schema.ts`. Port reads and writes to [queries and mutations](/actions). Move custom HTTP endpoints to app routes or Workers.
+
+4. **Validate and publish**
+
+    Run `sf check` and test locally with `sf dev`. Use a separate test Space for the first hosted check. Publishing a newer app runtime on the original Space retires the old Zero 0.8 version URLs.
+
+    ```bash
+    sf check
+    sf publish --space YOUR_TEST_SPACE --target preview
+    ```
+
+    Replace `YOUR_TEST_SPACE` with the test Space ID or slug. Verify the pages and access rules with sample data. [Preview databases](/database) are isolated. A preview write never populates the live database, and a Worker preview cannot query `env.DB`.
+
+5. **Move the data**
+
+    The database CLI targets live MySQL. A preview alone does not install the new schema there. First promote the reviewed version on the dedicated test Space. Confirm the test Space ID and inspect its tables.
+
+    ```bash
+    sf db tables --space YOUR_TEST_SPACE
+    ```
+
+    Map a few sample rows to the new schema in `../mapped-rows.json`. Replace `TABLE` with the destination table printed above. Keep the target explicit so a local link to the original Space cannot redirect the write.
+
+    ```bash
+    sf db rows add TABLE --space YOUR_TEST_SPACE --data @../mapped-rows.json
+    ```
+
+    Check row counts, ownership, and permissions with each test role. Before moving traffic, repeat the verified import with the required data on the intended destination. Keep the export for recovery.
+
+## Move a `zero.config.ts` app with `sf migrate app`
+
+If your project uses `zero.config.ts`, `sf migrate app --from zero` converts it in place by rewriting `zero` and `typedpress` module imports as text without executing your code. It verifies that the migrated project compiles before writing anything, and removes `zero.config.ts` after writing `spacepress.config.ts`.
+
+Work in a copy of the project. If you have a legacy `tp/` directory, move its files to `sp/` first. Preview the changes, then review the proposed files before applying them.
+
+```bash
+sf migrate app --from zero --dry-run
+```
+
+Check the target directory and file list. To apply the conversion in that copy, run the following commands.
+
+```bash
+sf migrate app --from zero
+sf check
+sf dev
+```
+
+Keep these limits in mind:
+
+- `sf migrate app` does not move database rows, users, or content; export and import data separately.
+- `sf migrate app` keeps existing files unless you pass `--force`.
+- `sf migrate site <url>` captures a public website into a static Space; it does not migrate a local app. See [`sf migrate app`](/cli/reference/migrate#sf-migrate-app-input).

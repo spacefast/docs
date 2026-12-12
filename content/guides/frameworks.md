@@ -1,6 +1,6 @@
 ---
 title: Frameworks and builds
-description: Publish your framework's output directly, or hand Spacefast the source and let it install, build, and publish the result
+description: Detect the framework or override the build settings.
 ---
 
 Publish built output directly when you have it; Spacefast can build from source when you don't.

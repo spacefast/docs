@@ -13,7 +13,7 @@ Use these exact names and casing in public prose. Keep package names, commands, 
 | --- | --- | --- |
 | **Spacefast** | Capitalized `S`, lowercase `f`. Keep this exact casing in prose, and describe Spacefast by what it does (publish, serve, live, infrastructure, or runtime). | [Introduction](/) |
 | **Space** | Always capitalized `Space` (plural `Spaces`) for the Spacefast resource; never say "site" for a Space. | [Spaces](/spaces) |
-| **SpacePress** | Capital `S`, capital `P`, one word. Managed application server on Spacefast (no custom origin code, plugins, or themes outside SpacePress). | [Build on a Space](/build) |
+| **SpacePress** | Capital `S`, capital `P`, one word. TypeScript framework for managed WordPress. | [How SpacePress works](/spacepress) |
 | **SpacePress Admin** | Capital `S`, `P`, `A`. The modern block editor interface at `/wp-admin/new/`. | [WordPress and Content API](/wordpress) |
 | **Spacefast CLI** (`sf`) | Write "Spacefast CLI" or `` `sf` `` in code spans. | [sf CLI](/cli) |
 | **Spacefast Builds** | Remote source builds and framework detection. Never name internal sandbox vendors. | [Frameworks and builds](/guides/frameworks) |
@@ -35,7 +35,7 @@ Use these exact names and casing in public prose. Keep package names, commands, 
 | **Design System** | Labs feature storing team colors, typography, layout, voice, and brand assets for agents. | [Design System](/design-system) |
 | **Poppy** | Personal Agent Protocol (`Poppy 1.0`) for agent OAuth, discovery (`/.well-known/poppy.json`), and scoped browser sessions. | [Poppy](/agents/poppy) |
 | **Partner API** | The `partner` OpenAPI surface used by platform integrators to provision and manage customer Spaces. | [Partner API](/platforms/partner-api) |
-| **Zero** | Earlier transactional app runtime replaced by SpacePress for new apps. Deployed Zero 0.8 Spaces keep serving. | [Migrating from Zero 0.8](/guides/zero-migration) |
+| **Zero** | Earlier transactional app runtime replaced by SpacePress for new apps. Deployed Zero 0.8 Spaces keep serving. | [Migrate a Zero app](/guides/zero-migration) |
 
 ## Ability
 
@@ -43,7 +43,7 @@ A named, schema-backed WordPress operation that a Space's runtime publishes for 
 
 ## Action
 
-A server-side `query()` or `mutation()` handler in `sp/` (or declared under `app.actions` in `spacefast.config.ts`) that runs on your Space's backend with typed validation, access rules, and optional rate limits. See [Actions, queries, and jobs](/actions).
+A server-side `query()` or `mutation()` handler in `sp/` that runs on your Space's backend with typed validation, access rules, and optional rate limits. See [Actions, queries, and jobs](/actions).
 
 ## Build
 
@@ -51,7 +51,7 @@ The step that turns project source code into publishable output. You can build l
 
 ## Capsule
 
-The compiled server bundle of a legacy Zero 0.8 application. `sf publish` compiles Zero TypeScript server code into a capsule that installs onto the Space alongside its database. See [Migrating from Zero 0.8](/guides/zero-migration).
+The compiled server bundle of a legacy Zero 0.8 application. Older releases compiled the server code into a capsule that ran alongside the database. See [Migrate a Zero app](/guides/zero-migration).
 
 ## Channel
 
@@ -63,7 +63,7 @@ Attaching an anonymous Space (published without an account) to a Spacefast accou
 
 ## Collection
 
-A structured content type declared with `collection()` under `sp/` (or `app.collections` in `spacefast.config.ts`), backed by managed WordPress with typed fields, drafts, revisions, staged versions, comments, and access rules. See [Collections and CMS](/collections).
+A structured content type declared with `collection()` under `sp/`, backed by managed WordPress with typed fields, drafts, revisions, staged versions, comments, and access rules. See [Collections and CMS](/collections).
 
 ## Deploy token
 
@@ -99,7 +99,7 @@ The `sfc_` credential returned when publishing an unclaimed anonymous Space. It 
 
 ## SpacePress
 
-The managed full-stack TypeScript app framework built into every Space. SpacePress compiles collections, SQL tables, typed ORM queries, server actions, background jobs, TSX pages, `"use client"` interactive islands, Markdown sync, and WooCommerce stores onto Spacefast's managed application server with no Node.js server in production. See [Build on a Space](/build) and [Collections and CMS](/collections).
+A full-stack TypeScript framework that compiles server code for WordPress. On Spacefast, publishing a SpacePress app requires [private beta access](/labs). See [how the pieces fit together](/wordpress-and-spacefast).
 
 ## Team
 
@@ -117,6 +117,10 @@ An immutable snapshot created when a publish changes files or configuration. Eve
 
 The compiled JavaScript server code run by [Functions](#functions) in an isolated runtime beside a Space's static files. Static assets serve directly from the Space, while a Worker handles the dynamic routes it claims, with access to `env.DB`, storage, connectors, and outbound `fetch()`. See [Workers](/functions).
 
+## WordPress
+
+The application runtime and editorial tools behind [SpacePress](/spacepress). You can also use an [external WordPress site](/guides/wordpress) as a read-only source for a static build.
+
 ## Zero
 
-The earlier transactional app runtime that compiles TypeScript tables, queries, mutations, actions, and HTTP endpoints into a [capsule](#capsule) paired with a MySQL database. New apps use [SpacePress](#spacepress) or [Functions](#functions). See [Migrating from Zero 0.8](/guides/zero-migration).
+The earlier transactional app runtime that compiles TypeScript tables, queries, mutations, actions, and HTTP endpoints into a [capsule](#capsule) paired with a MySQL database. New apps use [SpacePress](#spacepress) or [Functions](#functions). See [Migrate a Zero app](/guides/zero-migration).

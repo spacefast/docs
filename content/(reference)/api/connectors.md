@@ -1,6 +1,6 @@
 ---
 title: Connectors API
-description: API scopes, team query selection, connection scoping, and error codes for /v1/connectors endpoints
+description: Connect a service and grant access to specific tools.
 ---
 
 > **Go+** Included on Go, Pro, and Enterprise plans. Personal teams receive `feature_unavailable`.

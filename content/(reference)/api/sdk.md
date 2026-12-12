@@ -1,6 +1,6 @@
 ---
 title: TypeScript SDK
-description: Install @spacefast/sdk, construct a client, call any operation by path with full type inference, and handle errors and retries
+description: Install the client and make a typed API call.
 ---
 
 `@spacefast/sdk` is a typed client generated from the same OpenAPI document that produces [the reference](/api/reference), so every call in the API gets path params, query params, request body, and response body checked at compile time.

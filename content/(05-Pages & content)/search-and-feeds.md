@@ -1,0 +1,60 @@
+---
+title: Search, feeds, and discovery
+description: Help readers find published content through search, feeds, sitemaps, and Markdown.
+sidebar:
+  order: 7
+  label: Search and feeds
+---
+
+> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
+
+Check discovery as a signed-out visitor. A workshop that you can see as an editor might still be a draft.
+
+## Search workshops
+
+Add this query alongside the [workshops collection](/collections). The query searches fields the visitor can read and returns only the title and slug.
+
+```ts sp/find.ts
+import { query } from "spacepress";
+
+export const findWorkshops = query(
+  { access: "anyone" },
+  async (ctx, input: { term: string }) => {
+    return ctx.db.workshops.list({
+      search: input.term,
+      columns: { title: true, slug: true },
+      limit: 10,
+    });
+  },
+);
+```
+
+Run `sf check`. In a preview, publish one workshop and leave another with the same word in its title as a draft. Try the word as a signed-out visitor. Check that the published workshop appears and the draft stays hidden.
+
+Use `.searchable()` to select text fields for search. Title and content stay searchable unless you exclude them with `.searchable(false)`. Restrict sensitive fields with [access rules](/tables) as well.
+
+## RSS and Atom feeds
+
+WordPress supplies these feeds for posts and comments.
+
+| Feed | Path |
+| --- | --- |
+| Site posts (RSS 2.0) | `/feed/` |
+| Site posts (Atom) | `/feed/atom/` |
+| Site comments | `/comments/feed/` |
+| Post comments (when comments are enabled) | `<post-url>/feed/` |
+| Category, tag, or taxonomy term | `/category/<slug>/feed/`, `/tag/<slug>/feed/` |
+
+Open `/feed/` and check the title and permalink of a published post. If you need a separate feed for a custom collection, create an [HTTP route](/http-routes) such as `sp/app/feed.json/route.ts`. Limit the response to public, published fields. Check the feed again after staging an edit. Readers should still see the public version.
+
+## Sitemaps and metadata
+
+Check `/wp-sitemap.xml` for the sitemap index. Follow the links to your public [pages](/pages) and content. Leave drafts, private pages, and password-protected posts out of the index. Setting `frontend: false` disables sitemaps.
+
+Export `metadata` on a page or layout to set a title, description, canonical URL, and social image. Use `robots: { index: false }` to exclude a public page from indexing. [Require sign-in](/protect-pages) to keep content private.
+
+## Markdown for agents
+
+Append `.md` to a public SpacePress page URL, such as `/blog/hello.md`. You can also send `Accept: text/markdown`. For a WordPress REST item, add `?format=md`.
+
+Check `/llms.txt` for links to public content. Read rules and password protection still apply. Open a Markdown link after updating a post to confirm that it reflects the published text.

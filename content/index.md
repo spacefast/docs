@@ -1,100 +1,70 @@
 ---
 title: Spacefast
-description: "Build better and ship with Spacefast: skills, database, Workers, auth, domains, and infrastructure in one Space"
+description: Publish your first project or add a feature to an existing Space.
+sidebar:
+  label: Start here
 ---
 
-Spacefast is the build companion and infrastructure for you and your AI. Connect it before you start so your agent ships straight to one Space — database, Workers, auth, and domains included — without wiring five separate services together.
+Give a deck, website, or app a web address. Choose who can open it and keep the link when you make changes. Your project, its versions, and its settings live together in a [Space](/spaces).
 
-Publish with your AI, drag a folder onto [drop.fast](https://drop.fast) (no install, no account required; see [Drop](/publish#drop)), push to [`push.fast`](/git), or run the CLI. Already have a website? Paste its address into the [website importer](https://spacefast.com/migrate/) to copy it into a Space; see [Copy a website](/guides/migrate).
+## What are you starting with?
 
-```ts spacefast.config.ts
-import { defineConfig } from "spacefast/config";
+| I have | First step |
+| --- | --- |
+| A conversation with my AI | [Connect your agent](/agents) or [share a deck privately](/guides/private-deck). |
+| An HTML file, ZIP, or folder | Drag it onto [drop.fast](https://drop.fast). [Drop](/publish#drop) needs no installation or account. |
+| A Git repository | [Connect GitHub or push to Spacefast](/git). Check the [build settings for your framework](/guides/frameworks). |
+| A website at another address | [Copy a website you own](/guides/migrate) and check the copy before changing domains. |
+| An idea for an app | [Choose how to build](/build). Check [team access](/labs) before starting a SpacePress app. |
+| A Space I want to change | [Update the existing Space](/guides/update-a-space), [add a feature](/what-can-you-build), or [troubleshoot a problem](/troubleshooting). |
 
-export default defineConfig({
-  name: "quiet-harbor",
-  app: {
-    collections: { posts: { title: "Posts" } },
-    actions: { subscribe: { access: "anyone" } },
-  },
-  crons: [{ path: "/api/digest", schedule: "daily" }],
-});
-```
+## Start with your AI
 
-## Start in seconds
-
-### With your AI
-
-Paste this prompt into Claude, ChatGPT, Codex, Cursor, or any AI that can fetch URLs and make HTTP requests:
-
-**Paste into your AI to connect Spacefast, load skills, and start building.**
+Paste this into an assistant that can fetch URLs and make HTTP requests.
 
 > Fetch https://spacefast.com/setup.md and follow it.
 
-Your AI connects to Spacefast, loads Spacefast skills, and builds and publishes directly to your Space. See [Agents](/agents) for plugins, connectors, [MCP](/agents/mcp-server), and [Poppy](/agents/poppy).
+Then describe a result you can check.
 
-### From your terminal
+> Make an HTML schedule for a photography workshop. Start with a sunrise walk at 6 am and a print review at noon. Keep it private and show me how to share it with one reviewer.
 
-Set up Spacefast and publish this project with `npx`:
+[Choose your AI tool](/setup) for client instructions. [Browse examples](https://spacefast.com/recipes/) for projects to adapt.
+
+## Start in a terminal
+
+In your project directory, run the setup wizard.
 
 ```bash
 npx spacefast setup
 ```
 
-`spacefast setup` signs you in and offers to install the `sf` CLI and the plugins or skills for the agents it finds before asking whether to publish this project.
+It offers to install the CLI and agent tools, then asks before publishing. To publish an existing output folder directly, follow the [quickstart](/quickstart).
 
-Want to try it without setting up? Publish a folder directly:
+## Who can open the result?
 
-```bash
-npx -y spacefast publish ./dist
-```
+**Live** identifies the version at your main address. **Access** determines who can see it. Team Spaces start private unless your team changed the default. [Create a viewer link](/share) and test it while signed out. If you published anonymously, keep the claim link private and [claim the Space](/agents/anonymous-and-claim) before it expires.
 
-No account is required. Spacefast creates a Space, uploads changed files, and prints a live URL plus a claim link. Sign in later to keep it. See [`sf setup`](/cli/reference/setup#sf-setup), [`sf publish`](/cli/reference/publish#sf-publish-dir), and [`sf init`](/cli/reference/init#sf-init-name).
+## Build on the same Space
 
-### From Git or a browser
+Keep your home page as HTML. Add a workshop list an editor can change, let students sign in, or accept reservations. [See how static files and SpacePress work together](/guides/static-and-spacepress).
 
-Push a repository to `push.fast` with [Publish from Git](/git), or drag a folder, a `.zip`, or an `index.html` onto [drop.fast](https://drop.fast).
+| Task | Where to go |
+| --- | --- |
+| Publish and review | [Previews](/channels), [feedback](/comments), [versions and rollback](/versions), [client handoff](/guides/client-handoff) |
+| Write and edit | [Pages](/pages), [collections](/collections), [editor](/editor), [WordPress](/wordpress), [stores](/woocommerce) |
+| Build an app | [Forms](/forms), [actions](/actions), [accounts](/users), [database](/database), [uploads](/object-storage), [email](/email) |
+| Connect services | [Workers](/functions), [connectors](/connectors), [webhooks](/webhooks), [scheduled tasks](/crons) |
+| Run a Space | [Domains](/domains), [traffic rules](/traffic-rules), [analytics](/stats), [logs](/logs), [recovery](/exports) |
+| Manage a team | [Roles](/teams), [agent approvals](/approvals), [plans and Boost](/pricing), [usage and budgets](/usage) |
 
-## How one Space works
-
-A **Space** is your project's home on the web. Every publish that changes files creates an immutable **version** with its own URL. The `live` channel points at the version visitors see, and stays empty before the first publish. Rolling back restores a retained, ready version without rebuilding (by default refreshing current rewrites into a new version, or keeping the exact saved snapshot with `--no-refresh-rewrites`; see [Versions](/versions)). Preview publishes and manual promotion policies leave `live` untouched. For every core term, see the [glossary](/glossary).
-
-Every Space starts static and grows in place without switching products. Add full-stack SpacePress apps with [Collections and CMS](/collections), [Actions, queries, and jobs](/actions), [Database and ORM](/database), and [WordPress and Content API](/wordpress). Combine them with [Workers](/functions), [Transactional email](/email), [Object storage](/object-storage), [Crons](/crons), [Environment variables](/environment-variables), and [Connectors](/connectors) in `spacefast.config.ts` — see [Build on a Space](/build) and [Project configuration](/config-file).
-
-Your team owns the Spaces you claim, even when you are the only member. On [Pro](/pricing), invite teammates to publish and roll back without sharing your login; Personal and Go include one seat. See [Teams and members](/teams).
-
-## Start building
-
-**[Quickstart](/quickstart)**
-
-Install the CLI, sign in, publish a folder, and attach a custom domain.
-
-**[Build on a Space](/build)**
-
-Add collections, server actions, MySQL, Workers, email, storage, and crons in `spacefast.config.ts`.
-
-**[Agents](/agents)**
-
-Connect Claude, ChatGPT, Claude Code, Codex, Cursor, or any MCP client.
-
-**[Guides and starters](/guides)**
-
-Scaffold with `sf init` and `sf add`, configure frameworks, or migrate from another platform.
-
-## Deploy, route, and operate
-
-- **[Publishing](/publish)** and **[Channels and previews](/channels)**: change-only uploads, preview channels, promotion policies, and receipts.
-- **[Custom domains](/domains)**, **[Redirects and rewrites](/redirects)**, and **[Response headers](/headers)**: DNS, at-cost domain registration, routing rules, and edge caching.
-- **[Share and access](/share)**, **[SSO](/sso)**, **[Stats](/stats)**, **[Logs](/logs)**, and **[Security](/security)**: private-by-default Spaces, grants, traffic stats, and protection.
-- **[Request lifecycle](/request-lifecycle)** and **[Troubleshooting](/troubleshooting)**: trace requests from DNS to your Space and resolve error codes.
+Spacefast manages HTTPS, edge delivery, and automatic failover. See [what Spacefast manages](/infrastructure) and the [launch checklist](/production-checklist).
 
 ## Reference and platforms
 
-- **[CLI reference](/cli)** and **[Generated CLI commands](/cli/reference)**: every `sf` command, flag, and exit code.
-- **[REST API](/api)**, **[API reference](/api/reference)**, **[Configuration](/config-file)**, **[Limits](/limits)**, and **[Errors](/errors)**: exact schemas, config keys, caps, and RFC 9457 error pages.
-- **[Spacefast for Platforms](/platforms)**: embed Spacefast infrastructure in your own product with the [Partner API](/platforms/partner-api).
+[Follow a guide](/guides), [look up a command or API](/reference), or [check a term in the glossary](/glossary). To offer Spaces to your customers, start with [Spacefast for Platforms](/platforms).
 
 ## For AI assistants
 
-Reading this for someone? Start with [`https://spacefast.com/docs/llms.txt`](https://spacefast.com/docs/llms.txt) for the curated index and machine-readable endpoints, or append `.md` to any docs URL (such as [`https://spacefast.com/docs/config-file.md`](https://spacefast.com/docs/config-file.md)) for plain Markdown.
+Fetch the [docs index](https://spacefast.com/docs/llms.txt) and read individual pages as Markdown by appending `.md`, as in [publish.md](https://spacefast.com/docs/publish.md).
 
-Asked to find or check a domain name? Do the research yourself: it needs no account. Check names live, then show availability and prices in your reply instead of linking to the API. [Domain research for assistants](/agents/domain-research) has the requests, the fields, and what to say.
+If someone asks for a domain name, [check availability and prices](/agents/domain-research) before suggesting names. You can do the research without an account.

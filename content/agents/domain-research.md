@@ -1,6 +1,6 @@
 ---
 title: Domain research for assistants
-description: How an AI assistant finds domain names, checks availability and price itself, and shows verified results in the conversation, with no account
+description: Check availability, prices, and renewals for a domain.
 ---
 
 AI assistants — ChatGPT, Claude, Gemini, coding agents, and anything else that reads docs on a person's behalf — should run domain research directly when someone asks to find, suggest, compare, or check domain names with Spacefast. Check the names yourself and bring back verified results with prices. Don't hand them a list of guesses or links to the API.

@@ -1,9 +1,11 @@
 ---
 title: Spaces
-description: What a Space is, the slug rules the API enforces, who owns it, and what a rename, archive, or delete does to its URLs
+description: Choose a name and understand ownership, addresses, and versions.
 ---
 
 A Space is your project's home on Spacefast: one stable hostname that holds your files, immutable versions, database, Workers, and settings. Every publish creates a version inside it, and the Space decides which version visitors see.
+
+[See what you can build](/what-can-you-build) or [choose which parts need server code](/build).
 
 ## What a Space is
 
@@ -53,7 +55,7 @@ The owner depends on how the Space was created:
 - **A space key.** A Space published without an account is owned by its `sfc_` key until someone claims it. See [Publish without an account](/agents/anonymous-and-claim).
 - **An external principal.** A customer in a [Partner API integration](/platforms/partner-api/customers) can own Spaces without a self-serve team.
 
-To move a Space to another team, run `sf spaces transfer <team> --space docs`, or open [**Space settings → General → Transfer this space → Transfer space…**](https://my.spacefast.com/?to=/:team/:space/settings). If you are an owner or admin of both teams, the move is instant. The Space keeps serving at its current address. Otherwise the target team has 7 days to accept, and nothing changes until they do. Roles and membership are on [Teams](/teams).
+To move one Space, open [**Space settings → General**](https://my.spacefast.com/?to=/:team/:space/settings) and select **Move Space…**. [Check the transfer conditions](/space-transfers) first. Some moves happen immediately. To give someone control of the whole team, [transfer team ownership](/teams#change-a-role-or-remove-someone).
 
 <a id="access-when-you-create-one"></a>
 

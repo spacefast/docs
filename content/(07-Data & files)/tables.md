@@ -1,0 +1,77 @@
+---
+title: Tables, queries, and access rules
+description: Relate a booking to a workshop, filter reads by student, and protect fields that only staff can see.
+sidebar:
+  order: 2
+  label: Tables and access rules
+---
+
+> **Private beta** To publish a SpacePress app, your team needs SpacePress turned on in [Labs](/labs). A team owner or admin can join the waitlist.
+
+Use a [collection](/collections) for the workshop description an editor publishes. Use a table for each student's booking. A database index can prevent a duplicate even if two requests arrive at the same time.
+
+## Define the relationship
+
+Start with the [workshops example](/collections#define-collections-and-tables-in-typescript) in `sp/schema.ts`. If you already built the [booking site](/guides/workshop-booking), keep its table and compare the rules below. Each export name must be unique.
+
+```ts sp/bookings.ts
+import { f, table } from "spacepress";
+import { workshops } from "./schema";
+
+export const bookings = table(
+  {
+    studentId: f.integer(),
+    workshopId: f.ref(workshops),
+    staffNote: f.text().optional().access({ read: "editor" }),
+  },
+  {
+    access: {
+      read: ({ user }) => user ? { studentId: user.id } : false,
+      create: false,
+      update: false,
+      delete: false,
+    },
+  },
+).index(["workshopId", "studentId"], { unique: true });
+```
+
+- `f.ref(workshops)` links each booking to an existing workshop.
+- The unique index covers the pair of workshop and student IDs. Different students can book the same workshop.
+- The read filter selects the current student's rows. Signed-out requests get no rows. The field rule adds a separate requirement for `staffNote`. Editors still need access to the row itself.
+- Direct writes are disabled. The [server action](#create-a-booking-for-the-signed-in-student) checks the request and sets the student ID itself.
+
+## Create a booking for the signed-in student
+
+Use a [mutation](/actions) to check registration at the time of the request. This example accepts one booking per student and open workshop. It has no seat limit.
+
+```ts sp/submissions.ts
+import { mutation } from "spacepress";
+import { HttpError } from "spacepress/server";
+
+export const requestBooking = mutation(
+  { access: "authenticated", rateLimit: "5/min" },
+  async (ctx, input: { workshopId: number }) => {
+    const member = ctx.user;
+    if (!member) throw new HttpError(401, "sign_in", "Sign in first.");
+    const workshop = await ctx.db.workshops.get(input.workshopId);
+    if (!workshop || workshop.status !== "published" || !workshop.open) {
+      throw new HttpError(404, "not_found", "Workshop unavailable.");
+    }
+    const row = await ctx.db.system.bookings.create({
+      studentId: member.id,
+      workshopId: workshop.id,
+    });
+    return { id: row.id };
+  },
+);
+```
+
+The workshop lookup runs as the visitor. The call to `ctx.db.system` bypasses record permissions, so use it only after the checks. The browser supplies a workshop ID. It cannot pick the student or add a staff note.
+
+Run `sf check` and test with [separate accounts](/protect-pages). Try booking the same workshop twice and check that only one row exists. A unique constraint can reject a concurrent submission. For a form that also handles an existing reservation, see [Build a workshop booking site](/guides/workshop-booking).
+
+## Read only the rows and fields you need
+
+Inside a query or mutation, use `ctx.db.bookings.list({ limit: 20 })` for a page of records, `ctx.db.bookings.get(id)` for one, or `ctx.db.bookings.count()` for a total. Use `where` to narrow the results and `columns` to select fields. For longer lists, pass the cursor from `paginate` to the next call until it returns `null`.
+
+For new fields on existing rows, [plan a schema change](/schema-changes) before you publish.

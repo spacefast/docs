@@ -3,36 +3,33 @@ title: Starters and templates
 description: Scaffold a new Spacefast project with sf init or add starter source files with sf add
 ---
 
-`sf init` creates a new Spacefast project with `spacefast.config.ts` and a SpacePress app starter by default. `sf add` writes editable source files for a contact form, a WooCommerce shop, sign-in, or an AI Worker route into an existing project. Neither command locks you into a generator: every file becomes yours to edit.
+Use `sf init` for a new project and `sf add` for a feature in an existing one. Both write files you can edit. A plain [HTML folder](/guides/recipes/html) needs neither command.
 
 ## Create a project with `sf init`
 
-Run `sf init` with a directory name to create a new folder, or omit the name to initialize the current directory.
+Choose a template when you want the same result on every machine. Without `--template`, the CLI selects `app` when the team has SpacePress enabled and `static` otherwise.
 
 ```bash
-sf init my-space
+sf init field-school --template app
+cd field-school
+sf check
 ```
 
-Without `--template`, `sf init` scaffolds the default `app` starter: `spacefast.config.ts`, a starter collection, a server action in `sp/actions.ts`, and a starter page in `sp/app/page.tsx`.
+The app starter includes an editable Notes collection and a form that greets you. To save a note, [add a write action](/guides/draft-notebook).
 
 ### Templates
 
-Pass `--template` to pick a starter:
+SpacePress is in [private beta](/labs). Check access before publishing a template that includes it.
 
-| Template | What `sf init` writes | Next step |
+| Template | Files you get | Next step |
 | --- | --- | --- |
-| `app` (default) | `spacefast.config.ts`, a starter `notes` collection, `sp/actions.ts`, and `sp/app/page.tsx` | `sf check`, then `sf publish` |
-| `static` | Only `spacefast.config.ts`, with commented config examples | `sf dev`, then `sf publish` |
-| `next` | A Next.js 16 + React 19 starter (`package.json`, `next.config.mjs`, `tsconfig.json`, `app/layout.tsx`, `app/page.tsx`) alongside `spacefast.config.ts` | `npm install && sf dev` |
-| `astro` | An Astro starter (`package.json`, `astro.config.mjs`, `src/pages/index.astro`) alongside `spacefast.config.ts` | `npm install && sf dev` |
+| `static` | Only `spacefast.config.ts` | Add `index.html` or use the files you have. |
+| `app` | Both config files, a collection, `sp/actions.ts`, and `sp/app/page.tsx` | [Build a task list](/guides/recipes/spacepress-app). |
+| `shop` | A product, listing and detail pages, and checkout | [Set up a shop](/guides/start-a-shop). |
+| `next` | Next.js and SpacePress side by side | Run `npm install` and `sf dev`. |
+| `astro` | Astro and SpacePress side by side | Run `npm install` and `sf dev`. |
 
-Create a framework starter or a config-only static project by naming the template:
-
-```bash
-sf init my-next-app --template next
-sf init my-astro-app --template astro
-sf init --template static --space docs
-```
+Already have a framework? [Publish the existing project](/guides/frameworks) without adding a SpacePress starter.
 
 ### Flags and safety checks
 
@@ -44,7 +41,7 @@ sf init my-space --dry-run --json
 
 | Flag | What it does |
 | --- | --- |
-| `--template=<option>` | Starter to scaffold (`app`, `static`, `next`, or `astro`). Defaults to `app` unless you pass `--space` |
+| `--template=<option>` | Choose `app`, `static`, `next`, `astro`, or `shop` |
 | `--space=<space>` | Link the directory to an existing Space in `.spacefast/space.json`. Works only with `--template static`; passing `--space` without `--template` selects `static` |
 | `-T`, `--team=<team>` | Team context when resolving `--space` |
 | `--dry-run` | Print the target directory, template, and file list without writing |
@@ -69,9 +66,9 @@ Pass a second argument to target another directory, or omit it to write into the
 
 | Recipe | Files written | What it gives you |
 | --- | --- | --- |
-| `form` | `sp/contact.ts`, `sp/app/contact/page.tsx` | A contact form at `/contact` backed by a `contactMessages` table, a rate-limited server mutation (`5/min`), and transactional email via `mail.send()`. Change the `to:` address in `sp/contact.ts` before publishing |
-| `shop` | `sp/shop.ts`, `sp/app/checkout/page.md`, `content/products/ceramic-mug.md`, `content/product-categories/home.md` | A native WooCommerce `store()` with products, categories, shipping zones, orders, and a `/checkout` block page. Update currency, country, and shipping in `sp/shop.ts` before publishing |
-| `auth` | `sp/app/login.tsx`, `sp/app/account/page.tsx` | A sign-in page using [Sign in with Spacefast](/share) alongside WordPress `<LoginForm />`, plus a protected `/account` page that redirects signed-out visitors |
+| `form` | `sp/contact.ts`, `sp/app/contact/page.tsx` | A contact form at `/contact` backed by a `contactMessages` table, a rate-limited server mutation (`5/min`), and transactional email via `mail.send()`. [Set the recipient and verify your sending domain](/guides/contact-form) |
+| `shop` | `sp/shop.ts`, `sp/app/shop/[...path]/page.tsx`, `sp/app/products/[slug]/page.tsx`, `sp/app/checkout/page.md`, `content/products/ceramic-mug.md`, `content/product-categories/home.md` | A native WooCommerce `store()` with products, categories, shipping zones, orders, and a `/checkout` block page. Update currency, country, and shipping in `sp/shop.ts` before publishing |
+| `auth` | `sp/app/login.tsx`, `sp/app/account/page.tsx` | A sign-in page using [Sign in with Spacefast](/users) alongside WordPress `<LoginForm />`, plus a protected `/account` page that redirects signed-out visitors |
 | `ai-route` | `functions/api/chat.ts` | A streaming `POST /api/chat` [Worker](/functions) route using the AI SDK (`ai` and `@ai-sdk/openai`) |
 
 `form`, `shop`, and `auth` also create a minimal `spacepress.config.ts` when your project does not declare an app yet. Preview a recipe or add an AI route with its JSON receipt:
@@ -98,7 +95,7 @@ printf %s "$OPENAI_API_KEY" | sf env set OPENAI_API_KEY --value-from-stdin
 | `--force` | Overwrite files that already exist instead of keeping them |
 | `--json` | Return a structured receipt with `recipe`, `directory`, `status` (`done`, `no-op`, or `planned`), `files`, `setup`, and `next` |
 
-If every file in a recipe already exists and you omit `--force`, `sf add` reports `no-op` and changes nothing. It checks the whole target tree before writing and refuses symbolic links, missing directories, and Zero projects you have not migrated yet. Migrate Zero projects first with [`sf migrate app --from zero`](/guides/zero-migration).
+If every file in a recipe already exists and you omit `--force`, `sf add` reports `no-op` and changes nothing. It checks the whole target tree before writing and refuses symbolic links, missing directories, and Zero projects you have not migrated yet. Check [which Zero migration applies](/guides/zero-migration) before adding a recipe.
 
 See [`sf add`](/cli/reference/add#sf-add-recipe-directory) for the full command specification.
 
