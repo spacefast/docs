@@ -6,7 +6,7 @@ sidebar:
   label: Troubleshoot review access
 ---
 
-A designer needs the latest pricing draft each morning. The client needs to approve a specific price. Give the designer a branch link and send the client a [link pinned to a version](/guides/client-review).
+A designer needs the latest pricing draft each morning. The client needs to approve a specific price. Give the designer a branch link and send the client a [link pinned to the reviewed build](#pin-the-reviewed-build).
 
 ## Follow a preview branch
 
@@ -22,7 +22,25 @@ sf share link create --space my-space --name "Pricing draft" \
 1. Open the link in a private window. Confirm the page says **Autumn rates**.
 2. Change the heading to **Winter rates** on `proposal`. Push the commit and check its build under **Versions**.
 3. Open the original link in a fresh private window. It should show **Winter rates**. Check that the live site hasn't changed.
-4. For final approval, [share that version](/guides/client-review) and record its ID. Later branch pushes won't change the approved version.
+
+## Pin the reviewed build
+
+Replace `REVIEWED_COMMIT` with the full 40-character commit SHA for the **Winter rates** build.
+
+```bash
+sf versions list --space my-space --commit REVIEWED_COMMIT --json
+```
+
+In `data.versions`, match the ready version to the build you reviewed. If the commit was built more than once, match `buildId` to the reviewed build and open its fixed version URL to confirm the price. Record the version's `id` and use it in place of `ver_EXAMPLE`. Publishing your local folder could create a different version.
+
+```bash
+sf share link create --space my-space --name "Pricing approval" \
+  --target version:ver_EXAMPLE --landing /pricing --role viewer --expires 7d
+```
+
+Test this link in a private window. It opens the whole reviewed version at `/pricing`. [Restrict its paths](/guides/proof-gallery) before sending it if the client should see only part of the site. After the next branch build, the designer's link should follow the new draft while the client's still shows **Winter rates**.
+
+If the client needs to leave comments, [prepare a private review](/guides/client-review#prepare-a-private-review) using this same version ID.
 
 ## Limit a contractor to the pricing section
 

@@ -31,7 +31,7 @@ Run `sf check`. Publish the query on the test Space with the sample records. Ope
 
 ## Build a static program
 
-In the Astro project, save this file. Replace `school.example.com` with the public hostname you just checked. Astro runs the frontmatter at build time and escapes the names when it renders the list.
+In the Astro project, save this file. Replace `school.example.com` with the public hostname you just checked. Astro runs the frontmatter at build time. The `fetch` call uses `GET` because `program` is a read-only [query](/actions). Astro escapes the names when it renders the list.
 
 ```astro src/pages/program.astro
 ---

@@ -65,15 +65,15 @@ The browser uploads the file first, then calls `attach` with the returned ID. A 
 
 ```tsx sp/components/Upload.tsx
 "use client";
-import { useState } from "react";
+import { type ChangeEvent, useState } from "react";
 import { uploadFile, useMutation } from "spacepress/react";
 import { api } from "../_generated/api";
 
 export function Upload() {
   const [message, setMessage] = useState("");
   const attach = useMutation(api.attach);
-  const pick = async (event: Event) => {
-    const file = (event.target as HTMLInputElement).files?.[0];
+  const pick = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
     if (!file) return;
     setMessage("Uploading…");
     try {

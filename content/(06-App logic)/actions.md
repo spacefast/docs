@@ -40,7 +40,12 @@ export const finishTask = mutation(
 
 Run `sf check`. In a [preview](/channels), create a task as an editor. Call `openTasks`, pass the task's ID to `finishTask`, then call `openTasks` again. The completed task should disappear. Check that a visitor without the editor role cannot call either operation.
 
-An action is available at `POST /wp-json/spacepress/v1/actions/<name>`. Use the same export name when calling it through [WordPress Abilities](/wordpress) or a Worker. A failed mutation rolls back its transaction.
+Call `/wp-json/spacepress/v1/actions/<name>` with the action's export name. A successful response puts the result in `data`.
+
+- **Queries** accept `GET` or `POST`. For example, the [workshop search](/search-and-feeds#search-workshops) accepts `GET /wp-json/spacepress/v1/actions/findWorkshops?term=night` or a `POST` to the same path with the JSON body `{"term":"night"}`.
+- **Mutations** require `POST`. To finish task 42, send `{"id":42}` as JSON to `/wp-json/spacepress/v1/actions/finishTask`. A failed mutation rolls back its transaction.
+
+A [Worker](#call-actions-from-workers) uses the export name too. [WordPress Abilities](/wordpress#platform-and-app-abilities) have their own route and method rules.
 
 | Option | Use |
 | --- | --- |

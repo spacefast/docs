@@ -31,7 +31,7 @@ export const findWorkshops = query(
 
 1. Run `sf check`, then publish a [preview](/channels). In the [editor](/editor) for that version, publish **Night photography** and save **Night portraits** as a draft.
 2. Open the same preview in a signed-out browser. For a private preview, use a [viewer link](/share) that covers the API path.
-3. On the preview hostname, open `/wp-json/spacepress/v1/actions/findWorkshops?term=night`. Look in the JSON `data` array for the title and slug of **Night photography**. **Night portraits** should stay hidden.
+3. On the preview hostname, open `/wp-json/spacepress/v1/actions/findWorkshops?term=night`. The browser sends a `GET` request with `night` as the [query](/actions) input `term`. Look in the JSON `data` array for the title and slug of **Night photography**. **Night portraits** should stay hidden.
 
 To put a search box on a page, follow the [workshop booking guide](/guides/workshop-booking#search-workshops-and-take-bookings).
 

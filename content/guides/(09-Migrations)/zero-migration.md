@@ -58,10 +58,10 @@ Map each Zero 0.8 feature to its replacement on a Space:
 
 1. **Export your Zero 0.8 database**
 
-    Save a JSON backup outside the published project. Keep the backup private and check that it contains the expected tables before changing the Space. See [Database](/database) and [Backups, archives, and exports](/exports).
+    Replace `SOURCE_SPACE` with the original Space ID. Save a JSON backup outside the published project. Keep the backup private and check that it contains the expected tables before changing the Space. See [Database](/database) and [Backups, archives, and exports](/exports).
 
     ```bash
-    sf db export --output ../zero-backup.json
+    sf db export --space SOURCE_SPACE --output ../zero-backup.json
     ```
 
 2. **Switch to spacefast.config.ts**
@@ -85,7 +85,7 @@ Map each Zero 0.8 feature to its replacement on a Space:
 
     Replace `YOUR_TEST_SPACE` with the test Space ID or slug. Test SpacePress pages and access rules with sample data in the [isolated preview database](/database). Preview writes never populate live MySQL. A Worker preview cannot query `env.DB`, so leave those endpoints for the next step.
 
-5. **Move the data**
+5. **Rehearse the import**
 
     The database CLI targets live MySQL. A preview alone does not install the new schema there. First promote the reviewed version on the dedicated test Space. Confirm the test Space ID and inspect its tables.
 
@@ -101,7 +101,7 @@ Map each Zero 0.8 feature to its replacement on a Space:
 
     On the **live URL of the test Space**, call each Worker endpoint that uses `env.DB`. Check the returned sample rows and verify that each test role can see only its own permitted records.
 
-    Check row counts, ownership, and permissions across the app. Before moving traffic, repeat the verified import with the required data on the intended destination. Keep the export for recovery.
+    Check row counts, ownership, and permissions across the app. Follow [the final transfer steps](#transfer-the-final-data-and-switch-traffic) before you move traffic. The original app may have accepted new writes since the first export.
 
 ## Move a `zero.config.ts` app with `sf migrate app`
 
@@ -126,12 +126,22 @@ sf dev
 The converter changes source files. Before you move any data, [save a recovery copy](/guides/recover-data) and compare the old app with the converted one.
 
 1. Choose a separate test Space with [SpacePress enabled](/labs). Replace `YOUR_TEST_SPACE` with its ID or slug and run `sf publish --space YOUR_TEST_SPACE --target preview` from your converted copy.
-2. On that version URL, add sample records through the app. Check the same pages and actions as a signed-out visitor, an ordinary user, and an editor. Confirm that each role sees only the records it should.
+2. On the preview URL, create sample records through SpacePress pages and actions. Check access as a signed-out visitor, an ordinary user, and an editor. If a flow uses a Worker that reads or writes `env.DB`, save the whole flow for the live test in step 4. Worker previews can't use that binding.
 3. Before you import data, confirm the **test Space** ID and promote the reviewed version there. Run `sf db tables --space YOUR_TEST_SPACE` to check the live MySQL schema. The preview uses a separate SQLite database, so its records stay behind.
-4. Rehearse your import on the test Space with sample records. If a Worker reads `env.DB`, check its response on the live URL of that test Space. Compare record counts, ownership, and permissions with the original before you switch traffic.
+4. On the **live URL of the test Space**, rehearse your import with sample records. Create and read a record through each Worker flow that uses `env.DB`. Repeat the role checks there. Confirm that each user sees only the records they should.
 
 Keep these limits in mind:
 
 - `sf migrate app` does not move database rows, users, or content; export and import data separately.
 - `sf migrate app` keeps existing files unless you pass `--force`.
 - `sf migrate site <url>` captures a public website into a static Space; it does not migrate a local app. See [`sf migrate app`](/cli/reference/migrate#sf-migrate-app-input).
+
+## Transfer the final data and switch traffic
+
+For either migration path, keep the original app serving reads while you prepare a separate destination. Keep the destination closed to public writes until you finish these checks.
+
+1. Pause writes to the original app, including editor changes, scheduled tasks, webhooks, and uploads. Let in-flight writes finish. If you can't stop all writers, keep traffic on the original app until you have a tested way to capture and replay every later change.
+2. Take a fresh [export of the source data](/guides/recover-data#preserve-what-still-works) under a new filename. For a Zero 0.8 capsule, repeat `sf db export --space SOURCE_SPACE --output ../zero-final.json`. Include the files and account mappings your app needs. Keep the first backup separately.
+3. Import the final export into the destination using the mapping you tested. Keep rehearsal rows out of this import. Compare counts and record IDs for each table, using your ID mapping if keys changed. Check ownership, linked records, and file hashes. Compare the contents of changed rows, including the last booking or edit accepted before the pause.
+4. Test reads as each role. If any check fails, keep traffic on the original app. If you resume writes there, repeat the final export and comparison before trying again.
+5. Switch traffic only after the checks pass. Keep writes paused on the old app. Enable writes on the destination and confirm a new record can be saved and read there.

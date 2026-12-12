@@ -8,7 +8,7 @@ sidebar:
 
 Add a writing exercise to a private workshop site. The browser sends a prompt to `/api/chat`. A [Worker](/functions) calls the model with a server-side key and streams plain text back. You can keep the site static.
 
-Use a linked, private test Space. A successful model request can incur provider charges. Check who can open the endpoint before setting a key. Keep it private until you have a plan for authorization and spending limits.
+Start with a new, private test Space linked to this project. A successful model request can incur provider charges. Check who can open the endpoint before setting a key. Keep it private until you have a plan for authorization and spending limits.
 
 ## Add the route
 
@@ -67,7 +67,9 @@ Save this as `exercise.html` beside your home page. The button starts one reques
 
 ## Try a private preview
 
-Set `OPENAI_API_KEY` as a write-only [Space variable](/environment-variables). If the key is already in your shell environment, the following command passes it through standard input. Replace `YOUR_TEST_SPACE` with the Space ID or slug.
+Confirm that you control the live code on the private test Space. On a Space with a live version, `sf env set` queues a new version with the key. It replaces the live version when ready. The preview command below doesn't limit the key to the preview.
+
+Set `OPENAI_API_KEY` as a write-only [Space variable](/environment-variables). If the key is already in your shell environment, the following command passes it through standard input. Replace `YOUR_TEST_SPACE` with the test Space ID or slug.
 
 ```bash
 printf %s "$OPENAI_API_KEY" | sf env set OPENAI_API_KEY --secret --value-from-stdin --space YOUR_TEST_SPACE

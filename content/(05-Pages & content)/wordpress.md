@@ -64,8 +64,8 @@ curl -X POST "https://api.spacefast.com/v1/spaces/$SPACE_ID/zero/token" \
 Send the returned bearer token only to the returned `endpoint`, and keep it out of logs and chat. The Space re-checks the machine credential's Grant on every request. With a valid token, you can call:
 
 - **Core and collection REST endpoints:** `/wp-json/wp/v2/...`
-- **SpacePress queries and mutations:** `POST /wp-json/spacepress/v1/actions/<name>`
-- **WordPress Abilities:** `POST /wp-json/wp-abilities/v1/abilities/<name>/run`
+- **[SpacePress actions](/actions)** use `/wp-json/spacepress/v1/actions/<name>`. Queries accept `GET` or `POST`. Mutations require `POST`.
+- **[WordPress Abilities](#platform-and-app-abilities)** use `/wp-json/wp-abilities/v1/abilities/<name>/run`. The method depends on the Ability.
 
 ### Read private media attachments
 
@@ -75,7 +75,9 @@ Fetch private WordPress media bytes through [`getSpaceContentMedia`](/api/refere
 
 ### Platform and app Abilities
 
-SpacePress compiles your exported `query()`, `mutation()`, collection, table, and global operations into WordPress Abilities invoked at `POST /wp-json/wp-abilities/v1/abilities/<name>/run` on the Space host.
+SpacePress compiles your exported `query()`, `mutation()`, collection, table, and global operations into WordPress Abilities. Use the full Ability name on the Space host, such as `GET /wp-json/wp-abilities/v1/abilities/test-directory/find-workshops/run` for the `findWorkshops` query in an app named `test-directory`.
+
+Check the Ability's annotations. Read-only Abilities require `GET`. An Ability marked both destructive and idempotent requires `DELETE`. Use `POST` for the rest.
 
 Every Space runtime also publishes built-in platform Abilities (`zero-wp-users` and `zero-storage`). Inspect their schemas and required WordPress capabilities with [`listSpaceZeroAbilities`](/api/reference/spaces/listspacezeroabilities) (`GET /v1/spaces/{spaceId}/zero/abilities`), and read the live compiled content model revision with [`getSpaceZeroContentModel`](/api/reference/spaces/getspacezerocontentmodel) (`GET /v1/spaces/{spaceId}/zero/content-model`). Both endpoints keep the `/zero/` path segment for API compatibility.
 

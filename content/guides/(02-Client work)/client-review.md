@@ -16,7 +16,7 @@ Use the [CLI](/cli) with a claimed Space where you can publish and manage access
 
 1. In **Space settings → General**, turn on **Page Enhancements**.
 2. Open **Comments** and check **Where people can comment**. For a new review with no live discussion, choose **Previews only**. If the Space already uses **Everywhere**, leave that setting in place.
-3. From the complete project folder, publish a [preview](/channels#preview-before-going-live). Replace `my-space` with the client's Space slug.
+3. If you already [reviewed a branch build](/guides/review-access#pin-the-reviewed-build), keep its version ID and [send the review link](#send-the-review-link). Otherwise, publish a [preview](/channels#preview-before-going-live) from the complete project folder. Replace `my-space` with the client's Space slug.
 
 ```bash
 sf publish --space my-space --target preview --json

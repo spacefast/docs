@@ -24,10 +24,19 @@ async function closePast(db: SystemDb) {
     orderBy: { day: "asc" },
     limit: 100,
   });
+  let closed = 0;
   for (const row of rows) {
-    await db.workshops.update(row.id, { open: false });
+    const current = await db.workshops.get({
+      id: row.id,
+      day: row.day,
+      status: "published",
+      open: true,
+    });
+    if (!current) continue;
+    await db.workshops.update(current.id, { open: false });
+    closed += 1;
   }
-  return { closed: rows.length };
+  return { closed };
 }
 
 export const cutoff = cron("0 3 * * *", async ({ db }) => {
@@ -40,7 +49,9 @@ export const closeNow = mutation(
 );
 ```
 
-The query leaves today's workshops, future dates, drafts, and closed workshops alone. Each run processes at most 100 records. For a larger backlog, run the manual check again until it reports zero changes.
+The first query selects up to 100 open, published workshops dated before today. Before each update, the job checks that the workshop still has the same date, is published, and is open. It counts only the updates it makes.
+
+The check and update are separate calls. If an editor moves a workshop between those calls, the job can still close it. Check registration after rescheduling and reopen it if needed. For a larger backlog, repeat the manual check and confirm that no past workshops remain open.
 
 ## Try it without waiting overnight
 

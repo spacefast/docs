@@ -29,14 +29,33 @@ For a migration, do this before you switch traffic. Save exports outside your pr
 ```bash
 sf db tables --space YOUR_SPACE --json
 sf source archive --space YOUR_SPACE --ref main --output ../source.tar.gz
-sf storage list --space YOUR_SPACE --limit 100
 sf comments export --space YOUR_SPACE --format json > ../review.json
 ```
 
 - **Code.** Use the actual source branch. Check that the archive contains a known page and its config. For a project without a repository, keep your original source files.
 - **Database.** The table list is an inventory. For MySQL, open the [SQL console](/database#open-the-sql-console) and use phpMyAdmin's **Export** for the relevant tables. Check the selected database and include structure and data. For an older Zero capsule with declared tables, use [the JSON export](/exports#export-a-space-database).
-- **Objects.** Follow each cursor until the list ends. Use `sf storage download OBJECT_ID --space YOUR_SPACE --output ../sample.pdf` for a sample PDF. Compare its SHA-256 with the stored digest. An inventory alone cannot recover a lost file.
+- **Objects.** [Save each required file](#back-up-stored-files) alongside its metadata. A list of object IDs alone can't restore a lost upload.
 - **Feedback.** Open the comments export and look for a known thread and version. Keep [team activity](/activity#export-activity-as-csv) separately.
+
+## Back up stored files
+
+Use a fresh private directory outside the project. Storage listings can contain private download URLs. Save the first page of [object metadata](/object-storage) there.
+
+```bash
+mkdir -m 700 ../objects
+sf storage list --space YOUR_SPACE --limit 100 --json > ../objects/page-1.json
+```
+
+If the page returns a `nextCursor`, run the list command again with `--cursor NEXT_CURSOR`. Replace `NEXT_CURSOR` with that value and change the output filename to `page-2.json`. Continue with a new filename for each page until `hasMore` is false.
+
+Download **every object needed for recovery**. For each one, replace both occurrences of `OBJECT_ID` with the object's `id`. Using the ID as the filename keeps two uploads named `receipt.pdf` separate.
+
+```bash
+sf storage download OBJECT_ID --space YOUR_SPACE --output ../objects/OBJECT_ID
+shasum -a 256 ../objects/OBJECT_ID
+```
+
+Compare each result with the same object's `sha256` in the saved listing. On Linux you can also use `sha256sum`. Keep the metadata so you can match the file to its record and restore the correct visibility. Before switching traffic, check that every required ID has a verified file. If one is missing or the digest differs, stop and resolve the discrepancy with the source still available.
 
 ## Recover a MySQL backup
 
