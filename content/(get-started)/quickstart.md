@@ -117,7 +117,7 @@ Push to `push.fast` or connect GitHub and let Spacefast build.
 
 **[Build with Spacefast](/build)**
 
-Add Spacefast Collections, Space DB, Space Users, Workers, email, and scheduled tasks.
+Add Spacefast Collections, Space DB, [visitor sign-in](/users), Workers, email, and scheduled tasks.
 
 **[Run in CI](/ci)**
 

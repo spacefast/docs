@@ -67,7 +67,7 @@ Planning regular updates? Start with the [quickstart](/quickstart) to keep the l
 
 ## Build on the same Space
 
-A school can keep its home page in HTML and let an editor change the schedule with [Spacefast Collections](/collections). Students sign in with [Space Users](/users). The app saves reservations in [Space DB](/database) and shows each student their own bookings.
+A school can keep its home page in HTML and let an editor change the schedule with [Spacefast Collections](/collections). Students use [Sign in with Spacefast](/users). The app saves reservations in [Space DB](/database) and shows each student their own bookings.
 
 [Build the booking app](/guides/workshop-booking) or [compare ways to build](/build) if you already have a frontend.
 

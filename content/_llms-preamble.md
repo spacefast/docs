@@ -7,7 +7,7 @@ A Space holds a project's files, versions, access rules, and services. Read a pa
 
 ## Build and update
 
-- Inspect the existing project first. Keep its frontend. For a new app, use Spacefast Collections for editable content, Space Users for sign-in and Space DB for records. Use a Worker for streaming or a JavaScript endpoint. See [building options](https://spacefast.com/docs/build.md) and [mixed projects](https://spacefast.com/docs/guides/static-and-spacepress.md).
+- Inspect the existing project first. Keep its frontend. For a new app, use Spacefast Collections for editable content, Sign in with Spacefast for visitors and Space DB for records. Use a Worker for streaming or a JavaScript endpoint. See [building options](https://spacefast.com/docs/build.md) and [mixed projects](https://spacefast.com/docs/guides/static-and-spacepress.md).
 - For a new managed app, run `sf init --template app` in an empty directory. Use `sf check` and `sf publish --target preview`. App previews use isolated SQLite. Workers can only query `env.DB` on live versions. Skip any recipe that starts a new Zero capsule. For editable posts, [add a blog](https://spacefast.com/docs/guides/recipes/spacepress-blog.md). Use [migration guidance](https://spacefast.com/docs/guides/zero-migration.md) for old Zero projects.
 - Reuse the linked Space on updates. Set `createNew: true` only for a separate Space. Keep keys, claim links, upload tokens, and `.spacefast/state.json` private. Check the audience. A live URL can require sign-in.
 - Send an `Idempotency-Key` on POST mutations. Poll returned operation handles to completion. When approval pauses a call, wait and resume the saved execution. Never repeat the mutation to bypass approval.

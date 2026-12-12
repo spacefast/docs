@@ -6,7 +6,7 @@ sidebar:
   label: Protect personal data
 ---
 
-Keep the workshop schedule public and require [Space Users](/users) sign-in for `/bookings`. Add a [row filter](/tables#define-the-relationship) so a signed-in student can see only their own reservations, even when another route reads the same table.
+Keep the workshop schedule public and require [Sign in with Spacefast](/users) for `/bookings`. Add a [row filter](/tables#define-the-relationship) so a signed-in student can see only their own reservations, even when another route reads the same table.
 
 ## Require sign-in for a route
 

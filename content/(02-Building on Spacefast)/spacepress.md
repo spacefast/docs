@@ -14,7 +14,7 @@ The compiler turns server code into PHP. Static files and browser scripts can li
 
 1. **Define the content.** A Workshop collection in [Spacefast Collections](/collections) describes the title, date, and description. An editor creates a workshop and saves a draft.
 2. **Display it.** A [page](/pages) reads the published workshops and returns HTML. Add a [client component](/interactive-components) for browser interactions such as filtering the list.
-3. **Take a reservation.** A [server action](/actions) identifies the student through [Space Users](/users) and checks the form before writing a booking to a [Space DB table](/tables). Editors can change the description independently of the reservations.
+3. **Take a reservation.** A [server action](/actions) reads the [signed-in student](/users) from `ctx.user` and checks the form before writing a booking to a [Space DB table](/tables). Editors can change the description independently of the reservations.
 4. **Control what each person sees.** Use [record access rules](/protect-pages) so a student can read their own bookings. A staff view can use a separate permission.
 5. **Follow up.** Use a [job](/jobs) for work that can happen after the reservation succeeds, such as a confirmation message.
 

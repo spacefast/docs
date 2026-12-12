@@ -6,7 +6,7 @@ sidebar:
   label: Space Users
 ---
 
-With Space Users, visitors can sign in to your app without joining your team. On the [workshop booking site](/guides/workshop-booking), anyone can read the schedule. Students choose **Sign in with Spacefast** to book a workshop and see their own reservations.
+Space Users are the people who sign in to your app. They can use **Sign in with Spacefast** without joining your team. On the [workshop booking site](/guides/workshop-booking), anyone can read the schedule. Students choose **Sign in with Spacefast** to book a workshop and see their own reservations.
 
 Use [sharing](/share) to decide who can open the Space. Inside the app, [protect pages and records](/protect-pages) to control what each person can read or change.
 
@@ -15,7 +15,7 @@ Use [sharing](/share) to decide who can open the Space. Inside the app, [protect
 | Goal | Use |
 | --- | --- |
 | Let one client review a private version | [A Space viewer link](/share) |
-| Give each student a personal booking history | Space Users and [record access rules](/protect-pages) |
+| Give each student a personal booking history | Sign in with Spacefast and [record access rules](/protect-pages) |
 | Give staff a roster of all bookings | An [editor-only view](/guides/workshop-booking#give-staff-a-separate-view) |
 | Show instructors events from their own calendars | A [visitor connection](/guides/visitor-accounts) to the calendar provider |
 | Manage my own dashboard login | [Your Spacefast account](/authentication) |
@@ -69,6 +69,6 @@ See [the task app](/guides/recipes/spacepress-app) for a complete read and write
 
 ## Move account management from Zero
 
-Old dashboard **Users** bookmarks open **Share**. The [legacy Zero user operations](/upgrading#replace-deprecated-operations) for accounts, Google provider settings, and sessions have no direct replacements in the current public API.
+The former Space Users account service (`content.users`) is retired. New apps use `sf add auth` and the signed-in visitor’s `ctx.user`. Old dashboard **Users** bookmarks open **Share**. The [legacy Zero user operations](/upgrading#replace-deprecated-operations) for accounts, Google provider settings, and sessions have no direct replacements in the current public API.
 
 Before you [migrate a Zero app](/guides/zero-migration), test sign-in with an existing user on a copy of the app. Check that the signed-in user can still open their records and can't read another person's data. A matching email address alone doesn't establish ownership.

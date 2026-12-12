@@ -6,7 +6,7 @@ sidebar:
   label: Queries and actions
 ---
 
-Use a query to [search the workshop catalog](/search-and-feeds#search-workshops). Use a mutation to [reserve a place](/tables#create-a-booking-for-the-signed-in-student). Each server action can check the signed-in visitor through [Space Users](/users) and read records through the [Space DB ORM](/database#query-from-code).
+Use a query to [search the workshop catalog](/search-and-feeds#search-workshops). Use a mutation to [reserve a place](/tables#create-a-booking-for-the-signed-in-student). Each server action can check the signed-in visitor through [`ctx.user`](/users) and read records through the [Space DB ORM](/database#query-from-code).
 
 Use an [HTTP route](/http-routes) for a specific URL or response format, a [Worker](/functions) for a streaming response, or a [job](/jobs) for work that can wait until the booking succeeds.
 

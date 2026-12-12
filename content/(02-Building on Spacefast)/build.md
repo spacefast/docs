@@ -18,7 +18,7 @@ Spacefast provides a managed app runtime by default. Keep the frontend you have 
 | A visitor opens a menu, filters a gallery, or runs a calculator. | Browser JavaScript alongside the HTML. |
 | A client needs a private link to the same page. | [Space access](/share). You can leave the page static. |
 | An editor needs to update copy without a code release. | [Spacefast Collections](/collections) and a [page](/pages) that displays the schedule. |
-| A student signs in and sees their own bookings. | [Space Users](/users), a [Space DB table](/tables), and [access rules](/protect-pages). |
+| A student signs in and sees their own bookings. | [Sign in with Spacefast](/users) for Space Users, a [Space DB table](/tables), and [access rules](/protect-pages). |
 | A server request needs a JavaScript package or a streaming response. | A [Worker](/functions) on that path. |
 
 ### Keep your frontend or start fresh?

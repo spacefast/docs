@@ -8,7 +8,7 @@ sidebar:
 
 Space DB is a managed, MySQL-compatible database for your live Space. Its built-in object-relational mapper (ORM) turns your TypeScript schema into methods like `db.workshops.list()` and applies the visitor's access rules.
 
-On the [workshop booking site](/guides/workshop-booking), editors publish dates in [Spacefast Collections](/collections). A [table](/tables) in the same database links each reservation to a workshop and a student signed in with [Space Users](/users).
+On the [workshop booking site](/guides/workshop-booking), editors publish dates in [Spacefast Collections](/collections). A [table](/tables) in the same database links each reservation to a workshop and a [signed-in student](/users).
 
 ## How a Space gets a database
 
@@ -163,7 +163,7 @@ List the tables in a provisioned Space. This reads the **live** database, even i
 #### CLI
 
 ```bash
-sf db tables --space quiet-harbor
+sf db tables --space quiet-harbor --json
 ```
 
 Reference: [CLI reference: sf db tables [SPACE]](/cli/reference/db#sf-db-tables-space)
