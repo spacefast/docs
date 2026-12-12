@@ -1,9 +1,11 @@
 ---
 title: sf CLI
-description: Install sf, authenticate, and use the shared contract for global flags, JSON receipts, exit codes, and Space resolution
+description: Install the CLI and check flags, output, and exit codes.
 ---
 
 `sf` publishes folders and projects to Spacefast and manages versions, domains, access, data, teams, and agent tooling. Every command shares the same global flags, `--json` receipt format, and exit-code table. For every command's full arguments and flags, see the [CLI command reference](/cli/reference).
+
+Looking for the [API](/api/reference), [SDK](/api/sdk), or [project configuration](/config-file)? [Browse all references](/reference).
 
 Use the [upgrade guide](/upgrading) to update commands, configuration, and automation from earlier releases.
 

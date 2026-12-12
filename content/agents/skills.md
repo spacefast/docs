@@ -1,6 +1,6 @@
 ---
 title: Skills
-description: The base Spacefast skill and the task skills for saving and using a team's Design System
+description: Give an assistant Spacefast and Design System skills.
 ---
 
 The Spacefast plugins and [`sf skills install`](/cli/reference/skills#sf-skills-install) install the base `spacefast` skill for publishing, inspection, and management. The format and tool choices depend on the client. Adding only an [MCP server](/agents/mcp-server) connection doesn't install the skill; run [`sf setup agent`](/cli/reference/setup#sf-setup-agent) to configure both.

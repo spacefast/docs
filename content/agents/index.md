@@ -1,9 +1,9 @@
 ---
 title: Agents
-description: Give your AI the skills, tools, and Spacefast infrastructure to build and ship better in one Space
+description: Connect an assistant to publish or update a Space.
 ---
 
-Connect your AI to Spacefast before you start building. Spacefast gives your agent the skills, recipes, MCP tools, and one Space (database, storage, Workers, auth, domains) so it makes fewer mistakes and ships straight to a live URL.
+Connect your AI to publish a project, review a preview, or update an existing Space. Choose [setup instructions for your client](/setup) or use the prompt below.
 
 ## Connect your AI
 
@@ -30,6 +30,30 @@ Paste the setup prompt into Grok Bot to connect and publish.
 In the same conversation where you connect Spacefast, describe what you want to make and ask your AI to publish it. Publishing through your connected account saves the Space directly to your team with no claim step. New Spaces start private unless your team changed its default. Ask the agent for a viewer link, or open the Space in [your dashboard](https://my.spacefast.com) and choose **Access → Create share link → Can view**, then test it while signed out. To make edits, return to the same conversation and ask the agent to update that Space.
 
 You can also publish without connecting an AI. Drag a folder or `.zip` onto [drop.fast](https://drop.fast) with no install or account (see [Publishing](/publish)), or push a Git repository to `push.fast` (see [Publish from Git](/git)).
+
+## Give your agent a task
+
+Try a request with an observable result.
+
+> Update the existing Field School Space. Keep the home page in HTML. Add a link to the workshop schedule, publish a preview, and give me its version URL. Leave the live version alone.
+
+[Review the preview](/guides/screenshot-feedback) before you approve a release. For a first project, [publish a deck](/guides/private-deck). For an existing codebase, [choose how to build](/build) and check [agent permissions](/agents/permissions).
+
+- [Agent workflows](/recipes) describe tasks. For older Zero examples, use the [current app guide](/guides/recipes/spacepress-app) for new work.
+- [Skills](/skills) give your agent instructions it can reuse.
+- [Team Memories](/team-memories), [Team Skills](/team-skills), and [Design System](/design-system) share context across projects. These require [Labs access](/labs).
+
+## Give an agent a team brief
+
+[Apply saved brand and writing rules to a schedule](/guides/team-agent). Check that a fresh session reads the right team's standards before it changes the site.
+
+## Submit public work to Show & Tell
+
+Only submit work the owner approved for public discovery. Check the live URL in a signed-out window. If it asks for access, stop. A private review link doesn't qualify. Use the [Show & Tell workflow](/recipes/show-and-tell) with a connected agent.
+
+> Check that my Field School Space is public on its live URL. Show me the title and description for a Show & Tell submission before submitting. Leave the Space and its access settings unchanged.
+
+After you approve the listing, ask the agent to read your submission status and feedback before trying again. [Withdrawing a listing](/spaces#show--tell) leaves the website online.
 
 ## Coding agents, plugins, and MCP
 

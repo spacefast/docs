@@ -5,6 +5,8 @@ description: Install the sf CLI, sign in, publish a folder, and put it on your o
 
 You can publish a folder of static files and get a live `space.fast` URL in one command, then point your own domain at it. Existing Spaces on `view.fast` keep their URLs. See [URLs and hostnames](/urls).
 
+For an existing Space, [check the target before you publish](/guides/update-a-space). To add an account page to a static project, [keep your HTML and add an account page](/guides/static-and-spacepress).
+
 ## Before you start
 
 You need a folder of built static files. Any framework's output directory works (`dist`, `out`, `build`, `public`). If you only have source, [`sf publish`](/cli/reference/publish#sf-publish-dir) can build it for you; see [Frameworks and builds](/guides/frameworks).

@@ -1,6 +1,6 @@
 ---
 title: What agents are allowed to do
-description: How an agent gets access to your Spacefast account, what it can never do without you, and how approvals, handoffs, and revocation work
+description: Choose what an agent can do and revoke access.
 ---
 
 You approve an agent's scopes and teams, with your team role as the ceiling. Revoking its connection removes that access; the account-wide stop does not revoke team-owned automation.

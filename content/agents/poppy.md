@@ -1,6 +1,6 @@
 ---
 title: Poppy
-description: Personal Agent Protocol 1.0 discovery, session headers, browser handoff, excluded tasks, and feedback on Spacefast
+description: Use Personal Agent Protocol sessions and browser handoffs.
 ---
 
 Spacefast implements Personal Agent Protocol (Poppy) `1.0`. Personal agents can discover Spacefast's API and MCP interfaces, sign session-bound requests, hand off to a scoped dashboard browser session, and report task-coverage gaps.

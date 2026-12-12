@@ -1,6 +1,6 @@
 ---
 title: Versioning and deprecations
-description: How Spacefast versions the REST API under /v1, tracks OpenAPI contract snapshots, and signals deprecated operations with standard HTTP headers
+description: Track compatible changes and retired API behavior.
 ---
 
 The Spacefast API versions routes in the URL path under `/v1`, and the OpenAPI specification stamps each published contract snapshot in `info.version`. Spacefast marks deprecated operations in the specification and sends standard `Deprecation`, `Sunset`, and `Link` headers on live responses.

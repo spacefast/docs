@@ -1,6 +1,6 @@
 ---
 title: MCP server
-description: Connect to the Spacefast MCP server over hosted HTTP or local stdio, and use API operation tools, publishing, Apps, and saved approvals
+description: Connect an MCP client and check its permissions.
 ---
 
 The hosted MCP server uses OAuth and accepts inline files or uploaded archives. The local server uses your CLI login or `SPACEFAST_TOKEN`, and with the standalone or Homebrew `sf` CLI on macOS or Linux it can publish files from your workspace by path.
