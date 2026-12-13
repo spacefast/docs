@@ -1,6 +1,6 @@
 ---
 title: Spacefast for Platforms
-description: Sell Spacefast infrastructure under your own brand. You keep the customer, the pricing, and the relationship.
+description: Offer Spaces under your own brand.
 ---
 
 Spacefast for Platforms is for platforms, domain registrars, agencies, and organizations that run Spaces at scale. You put Spacefast infrastructure inside your own product. Customers see your brand, your prices, and your dashboard, and you don't run any servers.
@@ -12,6 +12,18 @@ Spacefast runs on the same infrastructure as WordPress.com and Pressable. The [P
 Tell us what you want to sell and who you sell it to. We'll set up your partner account.
 
 Book a founder chat
+
+If you are building one project for a client, [share a preview](/guides/client-review) and [transfer the Space](/guides/client-handoff) when the work is finished.
+
+## Build the customer journey
+
+1. [Configure a test tenant](/platforms/partner-api/configuration) with your branding and plans.
+2. [Map each customer](/platforms/partner-api/customers) to an external ID your system owns.
+3. [Issue scoped credentials](/platforms/partner-api/tokens). Verify that one customer cannot read another customer’s Space.
+4. Use the [Partner API](/platforms/partner-api) to provision and manage a Space from your product. Point any test webhooks to a safe receiver. Test events can reach real endpoints.
+5. [Prepare for live customers](/platforms/partner-api/go-live). Verify the live configuration, domains and token issuers. Treat test data as separate.
+
+Use the [partner operation reference](/platforms/api/reference) for exact request formats and responses.
 
 ## Who it's for
 

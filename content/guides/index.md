@@ -1,13 +1,22 @@
 ---
-title: Guides
-description: Follow a project through publishing, review, launch, or recovery.
-sidebar:
-  label: Browse guides
+title: Find a guide
+description: Choose a project and check the result.
 ---
 
-[Publish a deck from a chat](/guides/private-deck), [update a Space without changing its address](/guides/update-a-space), or [keep a static home page and add sign-in](/guides/static-and-spacepress). To see how content, accounts, and data fit together, [build a workshop booking site](/guides/workshop-booking).
+Choose a task below. Each walkthrough includes a prompt you can copy and a way to check the result. Give your agent the project or Space you want it to work on. Review the proposed changes before publishing.
 
-Already have a project? Go to [frameworks](#frameworks), [migrations](#migrate), or [launch and recovery](#launch-and-recovery).
+**Ask your agent to pick a guide.**
+
+> I want to add bookings to my workshop site. Look at the current project, find the relevant Spacefast guides and tell me what I can keep. Link to the first step, list the decisions you need from me and explain how we’ll test privacy. Leave the project unchanged.
+
+**Try building a workshop site in one Space.**
+
+1. [Publish a schedule](/guides/recipes/html) or bring your [existing frontend](/guides/frameworks). Check the link on a phone.
+2. [Add a contact form](/guides/contact-form). Check that only admins can read messages.
+3. [Give instructors an editor](/guides/editable-page). Reorder the directions and check that the address stays the same.
+4. [Take bookings](/guides/workshop-booking). Try a duplicate booking and sign in as a second student.
+
+Already have a project? Jump to [frameworks](#frameworks), [migrations](#migrate), or [launch and recovery](#launch-and-recovery).
 
 ## Publish and share
 
@@ -17,6 +26,8 @@ Already have a project? Go to [frameworks](#frameworks), [migrations](#migrate),
 | Files on your computer | [Publish a folder of plain HTML](/guides/recipes/html) |
 | A link you published without an account | [Claim the Space](/agents/anonymous-and-claim) |
 | A schedule behind a QR code | [Update the page and check the same link](/guides/update-a-space) |
+
+[Start from a repository or example](/guides/start-from-code) for an independent copy. [Switch agents](/guides/switch-agents) to keep working on the same Space.
 
 If a transfer stopped partway through, [resume the upload from your API client](/guides/resume-upload).
 
@@ -44,7 +55,7 @@ To let editors publish inside a Space, [build a blog](/guides/recipes/spacepress
 
 ## Build your first full-stack Space
 
-Check each [SpacePress](/spacepress) project locally with `sf check`, then publish a [preview](/channels) to try it with test accounts.
+Spacefast manages [SpacePress](/spacepress) for the pages, accounts, data and files in these projects. Run `sf check` locally, then publish a [preview](/channels) to try it with test accounts.
 
 | Project | What you'll test |
 | --- | --- |
@@ -55,6 +66,8 @@ Check each [SpacePress](/spacepress) project locally with `sf check`, then publi
 
 ## Add a feature to an existing app
 
+- [Add a managed booking page to Next.js](/guides/next-managed) and keep the existing homepage.
+- [Call a workshop search from a Worker](/guides/worker-actions) and verify drafts stay private.
 - [Upload a private PDF](/guides/private-attachments) and check who can download it.
 - [Connect a React frontend](/guides/react-frontend) and keep two screens in sync.
 - [Send a booking confirmation](/guides/booking-email) and [close registration each day](/guides/registration-cutoff).
@@ -72,6 +85,9 @@ Building a product for other teams? [Create a customer Space in a test tenant](/
 
 ## Launch and recovery
 
+- [Check what preview data can change](/guides/preview-data) and [rehearse a migration](/guides/recovery-drill).
+- [Trace one request](/guides/trace-request) or [find the source of a duplicate consent banner](/guides/consent-check).
+- [Identify the caller of an IP-restricted API](/guides/network-access).
 - [Move a domain without interrupting email](/guides/domain-move).
 - [Plan for a busy month](/guides/launch-budget) and check what a budget would pause.
 - [Find out why a push never went live](/guides/git-troubleshooting).
@@ -92,7 +108,7 @@ Check [your team's access](/labs) for each private beta before you start.
 
 ## Frameworks
 
-[Check framework detection and build settings](/guides/frameworks) before connecting a repository.
+Run [Next.js](/guides/recipes/next), [Astro](/guides/recipes/astro) or [Nuxt](/guides/recipes/nuxt) independently. [Check framework detection and build settings](/guides/frameworks) before connecting a repository.
 
 ## Recipes
 
@@ -100,6 +116,6 @@ Check [your team's access](/labs) for each private beta before you start.
 
 ## Migrate
 
-[Copy a public website](/guides/migrate), [move from another platform](/guides/migrate-from), or [migrate a Zero app](/guides/zero-migration).
+[Copy a public website](/guides/migrate) or [move from another platform](/guides/migrate-from).
 
 [Cloudflare Pages](/guides/migrate-from/cloudflare-pages) · [GitHub Pages](/guides/migrate-from/github-pages) · [Glitch](/guides/migrate-from/glitch) · [here.now](/guides/migrate-from/here-now) · [Netlify](/guides/migrate-from/netlify) · [Val Town](/guides/migrate-from/val-town) · [Vercel](/guides/migrate-from/vercel)

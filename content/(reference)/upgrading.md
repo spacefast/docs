@@ -1,6 +1,6 @@
 ---
 title: Upgrade guide
-description: Update Spacefast API clients, CLI scripts, projects, and MCP connections against the current public contracts.
+description: Update clients and migrate existing projects.
 ---
 
 Upgrade `sf`, then check scripts that parse its receipts or rely on default Space access. Regenerate API clients from the current OpenAPI documents and refresh the tool list in each MCP client.
@@ -32,7 +32,7 @@ Each row gives the current migration for a legacy operation. A row with two verb
 | `GET /v1/spaces/{spaceId}/usage` (`getSpaceUsage`) | Call `GET /v1/teams/{teamId}/usage?spaceId={spaceId}` (`getUsage`) and update the response parser. The legacy route sunsets on February 15, 2027. |
 | `GET /v1/spaces/{spaceId}/data-sources` (`listSpaceDataSources`) | Existing Spaces can still read saved sources. For new WordPress connections, set the `WORDPRESS_URL` Space variable. |
 
-Check older scripts for these Zero app-user operations. The current public API omits them and lists no direct replacements. Plan how existing users will [sign in](/users) and regain access to their records when you [migrate from Zero](/guides/zero-migration).
+Check older scripts for these retired app user operations. The current public API omits them and lists no direct replacements. Plan how existing users will [sign in](/users) and regain access to their records when you [migrate an older app](/guides/zero-migration).
 
 | Legacy operation | Operation ID |
 | --- | --- |
@@ -91,7 +91,7 @@ Handle unknown response fields and enum values. Read successful JSON from `data`
 | Customer JWT handles customer administration | Use a tenant API key for customer management. Send a JSON body for lifecycle calls, even when it is `{}`. |
 | Daily Space usage receipt | Filter `GET /v1/usage` by `spaceId` or `principalId`. Read hourly records, deduplicate by `usageRecordId`, and apply signed quantities and corrections without losing integer precision. |
 
-The Partner API also deprecates the old Space usage, data source, and Space approval policy operations. For usage, switch to `GET /v1/usage?spaceId={spaceId}` (`listUsage`). Use the same Space approval policy paths shown above. Use a Space variable for new WordPress connections and plan Zero app-user migration separately. See [Partner authentication](/platforms/partner-api) and [customer management](/platforms/partner-api/customers).
+The Partner API also deprecates the old Space usage, data source, and Space approval policy operations. For usage, switch to `GET /v1/usage?spaceId={spaceId}` (`listUsage`). Use the same Space approval policy paths shown above. Use a Space variable for new WordPress connections and plan the migration of older app accounts separately. See [Partner authentication](/platforms/partner-api) and [customer management](/platforms/partner-api/customers).
 
 ## Spacefast CLI
 
@@ -149,7 +149,7 @@ export default defineConfig({
 });
 ```
 
-Remove `runtime.database` and `runtime.fetch` if present. Worker code can query `env.DB` on live versions only. Outbound access depends on whether the Space has been claimed.
+Remove `runtime.database` and `runtime.fetch` if present. Use [queries and mutations from Workers](/guides/worker-actions). Existing direct `env.DB` calls work on live versions only. Outbound access depends on whether the Space has been claimed.
 
 Keep the rest of your settings and the existing `.spacefast/space.json` link. Run `sf check` before removing the old config. TypeScript config takes precedence if both files exist. For raw uploads, send JSON-compatible config. To ship evaluated TypeScript config with a prebuilt archive, run:
 
@@ -160,21 +160,23 @@ sf publish .spacefast/build-output.tgz --prebuilt
 
 Remote builds detect their own settings unless you set them explicitly. Set `fallback: false` or publish with `--spa false` to turn off SPA fallback detection. See [project configuration](/config-file) and [publishing](/publish).
 
-### Move a Zero or TypedPress app to SpacePress
+<a id="move-a-zero-or-typedpress-app-to-spacepress"></a>
+
+### Move an older app to managed SpacePress
 
 | Before | After |
 | --- | --- |
 | Local `content.managed` source | Preview with `sf migrate app --from content.managed --dry-run`, then run `sf migrate app --from content.managed`. The command writes a SpacePress posts collection. |
-| A published Zero 0.8 Space | Follow the [Zero migration](/guides/zero-migration) to back up data and import the rows you need. Test on a preview or new Space before moving your domain. |
-| `zero.config.ts` | Preview with `sf migrate app --from zero --dry-run`, then run `sf migrate app --from zero`. The command converts source and checks compilation. Move data and users separately. |
+| A published capsule | Follow the [migration guide](/guides/zero-migration) to back up data and import the rows you need. Test on a preview or new Space before moving your domain. |
+| `zero.config.ts` | Follow the [source conversion steps](/guides/zero-migration#move-a-zeroconfigts-app-with-sf-migrate-app). Move data and users separately. |
 | `typedpress.config.ts` and `tp/` | Use `spacepress.config.ts` and `sp/`. Move files out of `tp/` before running the app migration. |
 | App definitions in two config files | Keep app definitions in either the standalone `spacepress.config.ts` or the `app` block of `spacefast.config.ts`. |
-| Connector roles declared in the Zero capsule | Declare roles under `connectors` in project config. Use the `personal` role kind in place of `owner`. |
+| Connector roles declared in a capsule | Declare roles under `connectors` in project config. Use the `personal` role kind in place of `owner`. |
 | Old context document endpoints | Read `GET /wp/v2/pages?slug=context&context=edit` and save with `POST /wp/v2/pages/{id}`. |
 
 Both app migration commands convert source files. Export and import content, rows, and users separately.
 
-For a legacy Zero 0.8 Space, an API response with `zero_upgrade_required` blocks new Zero 0.8 versions. An existing published version keeps serving.
+If the API returns [`zero_upgrade_required`](/errors/zero_upgrade_required), the existing version keeps serving. Migrate the app before publishing another version.
 
 For Wrangler projects, check the asset directory and Worker entry point together. With `assets.directory` configured, publish packages those assets and compiles `main` from the Wrangler project root. For server-rendered Next.js, check paths covered by `redirects()` and `rewrites()` in `next.config`. Those requests now reach the Worker. Use the current [framework instructions](/guides/frameworks) for Astro, Vite, and other framework build output.
 

@@ -1,6 +1,6 @@
 ---
 title: Webhooks
-description: Register an HTTPS endpoint, filter the event taxonomy, verify the HMAC signature, and handle retries and redelivery
+description: Verify and process webhook deliveries.
 ---
 
 Spacefast sends a signed JSON `POST` to your endpoint when something happens in your team. Register an endpoint, verify signatures through a secret rotation, and find out when Spacefast stops retrying a delivery.
