@@ -68,7 +68,7 @@ Map each Zero 0.8 feature to its replacement on a Space:
 | `ctx.db` | `db` in app code, [named queries and mutations](/guides/worker-actions) in Workers | [Database](/database) |
 | `ctx.env` | `env` in Workers, managed with `sf env` and `.env.server` | [Environment variables](/environment-variables) |
 | `ctx.email` | `ctx.mail.send()` in app actions | [Transactional email](/email) |
-| `@spacefast/zero/client` `storage` | `env.STORAGE` in Workers, `sf storage`, and the Storage API | [Object storage](/object-storage) |
+| `@spacefast/zero/client` `storage` | SpacePress object storage through `createSpaceServer(request, env).storage.objects` in Workers, `sf storage` or the API | [Object storage](/object-storage) |
 | `capsule({ connectors })` | Top-level `connectors` in `spacefast.config.ts` | [Connectors](/connectors) |
 
 ## Move a Zero 0.8 app to `spacefast.config.ts`

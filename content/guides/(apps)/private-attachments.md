@@ -138,9 +138,9 @@ export default async function Notes() {
 
 ## Keep a file across releases
 
-Use [object storage](/object-storage) for a file you want to keep across releases, such as a workshop handout. The Spacefast CLI returns an object ID that stays the same when you publish a new version. For a student’s private attachment, keep using the file ID from the SpacePress bucket and the owner checks above.
+Use [SpacePress object storage](/object-storage) for a file you want to keep across releases, such as a workshop handout. The Spacefast CLI returns an object ID that stays the same when you publish a new version. For a student’s private attachment, keep using the file ID from the SpacePress bucket and the owner checks above.
 
-Sign in to the CLI and replace `TEST_SPACE` with the ID of a test Space you control. Keep the sample PDF and your downloads outside the project folder.
+Sign in to the CLI and replace `TEST_SPACE` with the ID of a test Space you control with SpacePress on the live version. Keep the sample PDF and your downloads outside the project folder.
 
 ```bash
 sf storage put ../sample.pdf --content-type application/pdf --space TEST_SPACE
