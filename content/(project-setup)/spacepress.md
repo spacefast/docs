@@ -43,4 +43,4 @@ Run [`sf check`](/cli/reference/check) from the project root. The [Spacefast CLI
 
 Fix any errors and run `sf check` again. If your project generates a separate output directory, run `sf build` too. Review the files and routes with `sf publish --target preview --dry-run` before uploading anything.
 
-If a server package needs JavaScript APIs the compiler doesn’t support, move that code into a [Worker](/functions) and [call an app action](/guides/worker-actions). [Check the local services and publish plan](/local-development#check-what-will-run) before publishing.
+If a package needs JavaScript APIs that SpacePress doesn’t support, run it in a compatible [Worker](/functions). The Worker can [call an app action](/guides/worker-actions) to read or update data. [Check the local services and publish plan](/local-development#check-what-will-run) before publishing.
