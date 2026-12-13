@@ -52,7 +52,7 @@ If your starter already has a separate `spacepress.config.ts`, keep its app sett
 
 ### JSONC fallback (`sf.jsonc`)
 
-`sf.jsonc` and the other JSON filenames accept JSON with comments and are capped at 256 KiB. Set `$schema` to `https://spacefast.com/schemas/sf.json`. Spacefast reads it as the format marker; for editor completion today, write `spacefast.config.ts`, whose `defineConfig` types cover every key:
+`sf.jsonc` and the other JSON filenames accept JSON with comments and are capped at 256 KiB. Set `$schema` to `https://spacefast.com/schemas/sf.json`. Spacefast reads it as the format marker. For editor completion, use the [JSON Schema](https://spacefast.com/schemas/sf.schema.json) or `defineConfig` in `spacefast.config.ts`.
 
 ```jsonc sf.jsonc
 {
@@ -135,7 +135,7 @@ Every top-level key accepted by `spacefast.config.ts` and `sf.jsonc`:
 
 | Key | Type | What it does | Guide |
 | --- | --- | --- | --- |
-| `$schema` | string | JSON Schema pointer (`https://spacefast.com/schemas/sf.json`) for JSONC editors | [JSONC fallback](#jsonc-fallback-sfjsonc) |
+| `$schema` | string | JSON config format marker (`https://spacefast.com/schemas/sf.json`) | [JSONC fallback](#jsonc-fallback-sfjsonc) |
 | `space` | string | Target Space slug or `spc_` ID (legacy; prefer `.spacefast/space.json`) | [Spaces](/spaces) |
 | `name` | string | Display name for the Space (1 to 255 chars; blocks API renames while set) | [Spaces](/spaces) |
 | `compatibilityDate` | `YYYY-MM-DD` | Behavior date this version freezes under; defaults to publish date | [Versions](/versions) |
@@ -247,4 +247,4 @@ Parser caps enforced on every plan (plans may lower some runtime allowances, nev
 
 ### Strict `version: 1` shape
 
-Adding `"version": 1` selects a stricter contract described at `https://spacefast.com/schemas/sf.v1.json` (used by `sf routing inspect`). In `version: 1`, flat serving keys move under `serve` (`serve.index`, `serve.spaFallback`, `serve.cleanUrls`, `serve.directoryListing`) and `meta` becomes `metadata`. The flat shape documented above is what `sf init` writes and what the finalizer consumes by default.
+Adding `"version": 1` selects the stricter config format used by `sf routing inspect`. In `version: 1`, flat serving keys move under `serve` (`serve.index`, `serve.spaFallback`, `serve.cleanUrls`, `serve.directoryListing`) and `meta` becomes `metadata`. The flat shape documented above is what `sf init` writes and what the finalizer consumes by default.

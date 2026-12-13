@@ -281,9 +281,7 @@ Same routing conventions as the Astro integration, plus a check that the build c
 
 ### `@spacefast/next-adapter`
 
-Wired for you. When `sf publish` runs `next build` on Next 16.4.5 and later 16.4 releases, it points Next at the bundled adapter through `NEXT_ADAPTER_PATH`, so there is nothing to add to `next.config`. The adapter opts the build into immutable static assets and writes down what Next produced for the classifier to read.
-
-Server-rendered builds also work on Next 15.5.29 and later 15.5 releases without the adapter, matching the releases OpenNext 1.20.17 supports. Older releases have known security vulnerabilities, so Spacefast refuses to build them. See the [Next.js recipe](/guides/recipes/next) for the full table and static export fallback.
+Check the [supported Next.js versions](/guides/recipes/next#supported-next-versions) for your CLI. On supported Next.js 16 releases, `sf publish` sets `NEXT_ADAPTER_PATH` when it runs `next build`. Leave `next.config` unchanged. The bundled adapter enables immutable static assets and records the build output. Supported Next.js 15 releases build without the adapter.
 
 ## Next steps
 

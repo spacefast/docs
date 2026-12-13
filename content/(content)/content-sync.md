@@ -31,11 +31,13 @@ export const guides = collection(
 
 The `**` pattern maps nested directories to the document hierarchy. An `index.md` file represents the folder item. For example, `content/guides/museum.md` gets its slug from the filename. Leave `slug` out of the front matter. Keep the same `uid` when moving or renaming the file.
 
-Run `sf check`. To include the files as initial data, set `seed: true` in `spacepress.config.ts`. CLI 0.17.0 rejects `app.seed` in `spacefast.config.ts`. Check the [editor](/editor) for the records before assuming a local site has imported them. Add a [page](/pages) to give the records a public URL.
+To import these files into an empty database, set `seed: true` in the existing `app` block of `spacefast.config.ts` with Spacefast CLI 0.18.0. If your project uses `spacepress.config.ts`, set `seed: true` directly in its `defineConfig()` instead. CLI 0.17.0 requires the separate config for seeding. [Declare the app in one place](/config-file#coexistence-with-spacepressconfigts).
+
+Run `sf check`, then start `sf dev` and check for the records in the [editor](/editor). Add a [page](/pages) to give the records a public URL.
 
 ## Check local changes
 
-Start `sf dev` and wait for WordPress Studio to start. Open a second terminal at the project root. Studio needs its own credential, even on your computer. Signing in with `sf login` only signs you in to Spacefast.
+With `sf dev` running, wait for WordPress Studio to start. Open a second terminal at the project root. Studio needs its own credential, even on your computer. Signing in with `sf login` only signs you in to Spacefast.
 
 Set **one** environment variable in the second terminal. Use `SP_APP_PASSWORD` for a WordPress application password in the form `username:application-password`, or `SP_TOKEN` for a bearer token issued for that site. Keep credentials out of Git.
 

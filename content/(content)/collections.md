@@ -12,7 +12,7 @@ On the [workshop booking site](/guides/workshop-booking), the homepage stays in 
 
 ## Choose a storage kind
 
-Collections and tables share the [database](/database) and its built-in ORM. Spacefast manages [SpacePress](/spacepress), the framework behind the `spacepress` imports and `sp/` files below.
+Collections and tables share the [database](/database) and its built-in ORM. Spacefast manages [SpacePress](/spacepress), the runtime behind the `spacepress` imports and `sp/` files below.
 
 | Builder | Backed by | Best for |
 | --- | --- | --- |

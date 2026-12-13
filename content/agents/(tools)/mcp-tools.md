@@ -24,11 +24,11 @@ Send these parameters to `tools/call` to list up to five Spaces accessible throu
 }
 ```
 
-For a connected service, [find the account and describe its operation](/connectors#inspect-a-connected-tool) with `search_connector_tools` before executing it. For a paused operation, [resume the saved execution](/agents/mcp-server#approvals).
+With On-Device MCP and a CLI login, [find the account and describe its operation](/connectors#inspect-a-connected-tool) with `search_connector_tools` before executing it. Hosted MCP and `sf mcp proxy` omit this tool. For a paused operation, [resume the saved execution](/agents/mcp-server#approvals).
 
 ## Find a tool
 
-This directory covers the default client in `@spacefast/mcp 0.17.0`. Links open the HTTP operation for fields and responses. Pass MCP arguments by name. A dash means the schema has no unconditional top-level requirement. A tool can still require one of several inputs, such as files or an upload ID for `publish`.
+This directory is a snapshot of the default client in `@spacefast/mcp 0.17.0`. If the list differs, follow `tools/list` for your connection. Links open the HTTP operation for fields and responses. Pass MCP arguments by name. A dash means the schema has no unconditional top-level requirement. A tool can still require one of several inputs, such as files or an upload ID for `publish`.
 
 ### Access
 

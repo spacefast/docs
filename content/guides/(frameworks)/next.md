@@ -25,18 +25,19 @@ Run Next.js on its own or add managed features to the same Space. Keep the proje
 
 Spacefast detects the `next` dependency and runs `next build` by default. Projects with `nextra` use the Nextra preset with the same build and output settings.
 
-On Next 16.4.5 and later 16.4 releases, the CLI sets `NEXT_ADAPTER_PATH` to load the bundled `@spacefast/next-adapter`. No `next.config` changes are needed for the adapter. It enables immutable static assets and records the build output in `.spacefast/next-build.json`.
+On supported Next.js 16 releases, the CLI sets `NEXT_ADAPTER_PATH` to load the bundled `@spacefast/next-adapter`. No `next.config` changes are needed for the adapter. It enables immutable static assets and records the build output in `.spacefast/next-build.json`.
 
 ## Supported Next versions
 
-Run `sf --version` to check your CLI. These ranges apply to automatic builds with Spacefast CLI 0.17.0.
+Run `sf --version` to check which automatic builds your Spacefast CLI supports. Each supported release can produce a server build or a static export.
 
-| Next.js | Server-rendered build | `output: "export"` |
+| Next.js | CLI 0.17.0 | CLI 0.18.0 |
 | --- | --- | --- |
-| 16.4.5 and later 16.4 releases | Yes, through the bundled adapter | Yes |
-| 15.5.29 and later 15.5 releases | Yes | Yes |
+| 16.5.1 and later 16.5 releases | No | Bundled adapter |
+| 16.4.5 and later 16.4 releases | Bundled adapter | Bundled adapter |
+| 15.5.29 and later 15.5 releases | Supported without the adapter | Supported without the adapter |
 
-Spacefast supports the same stable releases as OpenNext 1.20.17. The minimum versions follow Next.js [security advisories](https://github.com/vercel/next.js/security/advisories). Automatic builds exclude canary and other prerelease versions.
+Check the [package history](/changelog/packages) for released CLI versions. The minimum versions follow Next.js [security advisories](https://github.com/vercel/next.js/security/advisories). Automatic builds exclude canary and other prerelease versions.
 
 ## Output directory
 
@@ -88,15 +89,15 @@ sf init field-school --template next
 cd field-school
 ```
 
-With CLI 0.17.0, remove the generated `build` property from `spacefast.config.ts`. Keep the rest of the config. The explicit build command disables automatic OpenNext packaging. Pin a supported Next.js release and install the TypeScript dependencies the starter needs.
+If the starter pins a supported Next.js release, includes TypeScript dependencies and leaves the build command on automatic, run `npm install` and `sf dev --dry-run --json`.
+
+For the **CLI 0.17.0 starter**, remove the generated `build` property from `spacefast.config.ts`. Keep the rest of the config. The explicit build command disables automatic OpenNext packaging. Pin a supported Next.js release and install the missing TypeScript dependencies.
 
 ```bash
 npm install --save-prefix="~" next@~16.4.5
 npm install --save-dev typescript@^5.9.3 @types/node@22 @types/react@19 @types/react-dom@19
 sf dev --dry-run --json
 ```
-
-If the starter already pins Next.js to the 16.4 line and includes those development dependencies, run `npm install` and `sf dev --dry-run --json` instead.
 
 Look for `next` and `spacepress` under `data.services`. Run `sf dev` to start both. Open the Next URL and edit `app/page.tsx` to change the homepage.
 
@@ -114,6 +115,6 @@ next_version_unsupported
 
 For an older release, the error names the version to upgrade to. Install a supported release and publish again. If the project can run entirely as [exported files](#output-directory), you can build those files yourself and publish the prebuilt directory.
 
-On Next 16.4, if a custom build command runs `next build` in a way that loses the environment the CLI set, the adapter never runs. The publish then stops with `build_failed`, saying `.spacefast/next-build.json` was not written. Let the CLI invoke the build, or pass its environment through your wrapper.
+If a custom Next.js 16 build command drops `NEXT_ADAPTER_PATH`, the adapter never runs. The publish then stops with `build_failed`, saying `.spacefast/next-build.json` was not written. Let the CLI invoke the build, or pass its environment through your wrapper.
 
 See [Frameworks and builds](/guides/frameworks) for full detection rules and build overrides.

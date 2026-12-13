@@ -9,7 +9,7 @@ A visitor can use a seat counter without saving a reservation. Keep that count i
 
 ## Build a seat counter
 
-Put the component under `sp/components/` and start the file with `"use client"`. Keep the page in `sp/app/`, where code runs on the server. The [managed compiler](/spacepress) translates supported React hooks to the WordPress Interactivity API.
+Keep the [page](/pages) in `sp/app/` so the server renders the initial content. Put just the counter under `sp/components/` and start the file with `"use client"`. The router mounts the component when the visitor opens the page.
 
 ```tsx sp/components/Counter.tsx
 "use client";
@@ -44,6 +44,15 @@ Run `sf check`. Open `/seats` on a [preview](/channels). Choose **Add a seat** t
 
 ## Choose where updates belong
 
-- Use local state for a counter, filter, or open menu. On a static HTML page, browser JavaScript can do the same work.
-- Use [a form](/forms) for a submission that should work before JavaScript loads.
+- Use [`Link` and a URL](/pages#link-to-an-open-panel) for a view a visitor can bookmark.
+- Bind [a form](/forms) to a server mutation for a submission that should work before JavaScript loads. Wrap changing results in [`Live`](/pages#choose-a-built-in-component).
+- Use local state for a counter or menu. For shared updates in a client component, use `useLive` and `useMutation` from `spacepress/react`.
 - Use a [generated client](/wordpress#generated-typescript-client-react-hooks-and-astro-loaders) for live queries in a separate frontend. Check permissions on the server even when the interface hides an action.
+
+## Use a full React component
+
+When you need a React 19 hook such as `useActionState`, import it from `react` in a `"use client"` component. This turns the component into a React island. You can also opt in explicitly with `export const islandRuntime = "react";`. Keep your existing app config. If needed, install React and React DOM with `pnpm add react@19 react-dom@19`.
+
+Check `sf --version` first. With Spacefast CLI 0.18.0, `sf dev` and `sf publish` build the browser scripts automatically on macOS and Linux. The first build needs npm access or a local compiler. On Windows, use WSL or a compatible native compiler for a fresh build. `sf dev --skip-build` reuses existing scripts, so rebuild after changing client code.
+
+Run `sf check` for source diagnostics, then try the interaction in a preview. Test a direct visit, navigation from another page and the browser’s **Back** button.

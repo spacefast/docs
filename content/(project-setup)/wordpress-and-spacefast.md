@@ -11,8 +11,8 @@ An editor changes the date of a workshop in WordPress. The workshop page reads t
 | Name | What it does | What you work with |
 | --- | --- | --- |
 | **Spacefast** | Publishes and runs your project, keeps versions, and controls access. | A [Space](/spaces), the dashboard, Git, CLI, or an agent |
-| **SpacePress** | Turns your TypeScript into pages, data models, actions, and jobs. | [Source files](/local-development) and the [framework](/spacepress) |
-| **WordPress** | Runs the compiled application and supplies publishing tools. | The [block editor](/editor), media, revisions, admin screens, and [REST API](/wordpress) |
+| **SpacePress** | Runs your app’s pages, queries, actions and jobs. | [TypeScript files](/local-development) in `sp/` and the [managed runtime](/spacepress) |
+| **WordPress** | Stores editorial content and supplies publishing tools. | The [block editor](/editor), media, revisions, admin screens, and [REST API](/wordpress) |
 
 For a brochure or a static frontend, [publish your files](/publish). You can use custom domains, sharing, and previews without installing WordPress or writing SpacePress code.
 

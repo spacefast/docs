@@ -90,12 +90,7 @@ A Spacefast cron is a scheduled `GET` against a path on your own Space, like a V
 
 ## Next.js
 
-| Next.js | What runs |
-| --- | --- |
-| 16.4.5 and later 16.4 releases | Server-rendered builds, through the adapter `sf publish` wires in for you |
-| 15.5.29 and later 15.5 releases | Server-rendered builds |
-
-Older releases have known security vulnerabilities, so they are refused before anything builds, with the version to upgrade to (matching OpenNext 1.20.17). The [Next.js recipe](/guides/recipes/next) has the details and the static export fallback.
+Run `sf --version` and check the [supported Next.js versions](/guides/recipes/next#supported-next-versions) before migrating. For server rendering, publish from the project root and let the CLI select the adapter. If every route can render at build time, you can also publish a [static export](/guides/recipes/next#output-directory).
 
 ## What does not carry over
 

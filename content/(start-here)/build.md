@@ -6,11 +6,11 @@ sidebar:
   label: Choose how to build
 ---
 
-Start with what the project needs to do. A [Next.js, Astro or Nuxt project](/guides/frameworks) can run on its own. If you already have one, keep it. For a new full-stack app with accounts, editable records or private uploads, start with [SpacePress](/spacepress).
+For a new full-stack app, start with [server-rendered pages](/pages) and [forms](/forms). Spacefast manages [SpacePress](/spacepress), the runtime for your pages and server actions. Add [interactive components](/interactive-components) where you need browser state.
 
 For a workshop site, keep the poster in HTML, let instructors edit the schedule and give each student a private list of reservations. All three can share a domain and a [Space](/spaces).
 
-Spacefast manages [SpacePress](/spacepress) for app features such as editable content, accounts, records and files. You’ll see its name in imports, generated types and runtime diagnostics.
+Already have a [Next.js, Astro or Nuxt project](/guides/frameworks)? Keep it. You can run it on its own or add managed features one at a time.
 
 ## Choose a starting point
 
@@ -47,7 +47,7 @@ Already using a SpacePress layout? Write a basic Terms page in TSX to reuse its 
 
 ## Build an app
 
-Write pages and server actions in TypeScript. Use the built-in ORM to work with the [database](/database). Spacefast manages [the framework and WordPress runtime](/wordpress-and-spacefast), including the editor. You can also publish static files and Workers on their own.
+Write pages and server actions in TypeScript. Use the built-in ORM to work with the [database](/database). Editors can publish content in [SpacePress Admin](/editor). You can also publish static files and Workers on their own.
 
 ### New project
 

@@ -16,7 +16,7 @@ A matching static page usually answers first. Check for `workshops.html`, `works
 
 ```tsx sp/app/workshops/page.tsx
 import { db } from "spacepress/server";
-import { Link } from "spacepress/app";
+import { Link, Live } from "spacepress/app";
 
 export const metadata = { title: "Workshops" };
 
@@ -25,18 +25,22 @@ export default async function Workshops() {
   return (
     <main>
       <h1>Workshops</h1>
-      {list.length === 0 && <p>No workshops yet.</p>}
-      <ul>{list.map((item) => (
-        <li key={item.id}>
-          <Link href={`/workshops/${item.slug}`}>{item.title}</Link>
-        </li>
-      ))}</ul>
+      <Live id="workshops">
+        {list.length === 0 && <p>No workshops yet.</p>}
+        <ul>{list.map((item) => (
+          <li key={item.id}>
+            <Link href={`/workshops/${item.slug}`}>{item.title}</Link>
+          </li>
+        ))}</ul>
+      </Live>
     </main>
   );
 }
 ```
 
 The list shows the first 20 workshops the visitor can read, sorted by title. If a new preview says **No workshops yet**, [create a workshop in that version](/editor#publish-a-workshop). A preview starts with [its own data](/database#how-a-space-gets-a-database).
+
+`Live` refreshes the list when its data changes, using the current visitor’s permissions. Give each region a unique, literal `id`. Keep [form inputs](/forms) outside the region so a refresh preserves unsaved text.
 
 ## Give each workshop a detail page
 
@@ -73,14 +77,14 @@ Use `[...path]` for multiple segments. A folder like `(marketing)` groups files 
 Place a layout in the directory that owns the section. The following navigation wraps both the list and each detail page. The `blank` template keeps that navigation when a WordPress block theme supplies its own header and footer.
 
 ```tsx sp/app/workshops/layout.tsx
-import type { LayoutProps } from "spacepress/app";
+import { Link, type LayoutProps } from "spacepress/app";
 
 export const template = "blank";
 
 export default function WorkshopsLayout({ children }: LayoutProps) {
   return (
     <>
-      <nav><a href="/">Home</a> · <a href="/workshops">Workshops</a></nav>
+      <nav><a href="/">Home</a> · <Link href="/workshops">Workshops</Link></nav>
       {children}
     </>
   );
@@ -88,6 +92,12 @@ export default function WorkshopsLayout({ children }: LayoutProps) {
 ```
 
 Choose `template = "theme"` when an editor should control the header and footer in the [Site Editor](/wordpress#themes-and-themejson). The runtime supplies the document shell. Use `metadata` for the title and description, import styles with `import "./app.css"`, and put public images under `public/`.
+
+## Link to an open panel
+
+To share a workshop list with its filters open, use `<Link href="/workshops/?panel=filters">Show filters</Link>`. On the list page, import `f` from `spacepress` and the `PageProps` type from `spacepress/app`. Declare `export const search = { panel: f.text().optional() }` and read it in `Workshops({ search: params }: PageProps<typeof search>)`.
+
+Render the filter panel when `params.panel === "filters"`. Keep draft text out of the URL. Open the link, try the same address in a new tab, then press **Back** in the original tab to check that the panel closes.
 
 ## Choose a built-in component
 
