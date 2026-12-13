@@ -10,7 +10,11 @@ You’ll publish a short workshop announcement in a new, team-owned Space. Use a
 
 ## Start from a chat
 
-Use [a connected agent](/setup) if you prefer to work from a prompt.
+If you’re connecting an agent for the first time, [choose your client](/setup). Try a read before you publish.
+
+> {{agent-setup-prompt}}
+
+Check the team and the Spaces in the reply. If your agent can access only one Space, ask it to read that Space. Then give it a separate publishing request.
 
 **Give your agent this task.**
 
@@ -131,7 +135,7 @@ Invite members, choose roles, and set access for new Spaces.
 
 **[Let your agent publish](/agents)**
 
-Install the Spacefast plugin for Claude Code, Cursor, or Codex.
+Choose the setup instructions for your chat app or editor.
 
 **[Publish from Git](/git)**
 

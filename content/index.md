@@ -18,7 +18,9 @@ sidebar:
     plans: Plans and availability
 ---
 
-Spacefast gives you and your agent a place to build, publish and run a website or app. Start with a request like “Let people ask about my photo walks.” Your agent gets [skills](/agents/skills), editable [starters](/guides/starters) and libraries that work with services already in your project.
+{{product-summary}}
+
+Start with a request like “Let people ask about my photo walks.” Your agent gets [skills](/agents/skills), editable [starters](/guides/starters) and libraries that work with services already in your project.
 
 For a [contact form](/guides/contact-form), that saves you both the work of choosing a database, wiring up email and writing validation from scratch. You decide which questions to ask, who can read the replies and when to go live.
 
@@ -68,7 +70,9 @@ If your team has [saved guidance](/agents/context), the agent can start with you
 
 **Paste this into an assistant that can fetch URLs and make HTTP requests.**
 
-> Fetch https://spacefast.com/setup.md and follow it.
+> {{agent-setup-prompt}}
+
+Check the team or Space in the reply before you ask for a change.
 
 **Then describe a result you can check.**
 

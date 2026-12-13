@@ -18,13 +18,13 @@ For example, the website skill asks the agent to find out whether data should be
 
 ## Connect your AI
 
-Paste this prompt into Claude, ChatGPT, Grok Bot, Muse, or any AI that can fetch URLs and make HTTP requests. No terminal is needed.
+Use a chat app that can fetch URLs and make HTTP requests. You can connect without a terminal.
 
 **Paste into your AI to connect Spacefast.**
 
-> Fetch https://spacefast.com/setup.md and follow it.
+> {{agent-setup-prompt}}
 
-The setup guide helps your agent choose a connection. With a linked account it can use your team’s Spaces. An assistant with HTTP access can also [publish files without an account](/agents/anonymous-and-claim).
+Check the team in the reply. If the connection covers only one Space, ask the agent to read that Space. Opening the setup guide alone doesn’t confirm access. With a linked account it can use your team’s Spaces. An assistant with HTTP access can also [publish files without an account](/agents/anonymous-and-claim).
 
 **[Claude](/setup/claude-app)**
 
@@ -36,7 +36,7 @@ Connect the official Spacefast plugin and mention `@Spacefast` in chat.
 
 For other clients, follow the [setup instructions](/setup) for your chat app or coding tool.
 
-In the same conversation where you connect Spacefast, describe what you want to make and ask your AI to publish it. Publishing through your connected account saves the Space directly to your team with no claim step. New Spaces start private unless your team changed its default. Ask the agent for a viewer link, or open the Space in [your dashboard](https://my.spacefast.com) and choose **Access → Create share link → Can view**, then test it while signed out. To make edits, ask the agent to update that Space. You can also [continue with a different agent](/guides/switch-agents).
+When you want to publish, ask for that separately in the same conversation. Publishing through your connected account saves the Space directly to your team with no claim step. New Spaces start private unless your team changed its default. Ask the agent for a viewer link, or open the Space in [your dashboard](https://my.spacefast.com) and choose **Access → Create share link → Can view**, then test it while signed out. To make edits, ask the agent to update that Space. You can also [continue with a different agent](/guides/switch-agents).
 
 You can also publish without connecting an AI. Drag a folder or `.zip` onto [drop.fast](https://drop.fast) with no install or account (see [Publishing](/publish)), or push a Git repository to `push.fast` (see [Publish from Git](/git)).
 
@@ -84,7 +84,7 @@ Recommended. Installs MCP config, Spacefast skills, and hooks through your clien
 
 **Setup wizard**
 
-Run `npx spacefast setup` to sign in, configure detected agents, and publish your project.
+Run `npx spacefast setup` to sign in and configure detected agents. The wizard asks whether to publish.
 
 **Direct MCP**
 
@@ -109,7 +109,7 @@ Nothing assumes the `sf` CLI is already installed. In Claude, adding the Spacefa
 
 ### Terminal setup (`npx spacefast setup`)
 
-Run the zero-install setup wizard to sign in, configure detected agents, and publish the current directory:
+Run the setup wizard to sign in and choose your tools. Skip publishing if you only want to connect.
 
 ```bash
 npx -y spacefast setup
@@ -173,9 +173,9 @@ Plugin with hosted MCP, Spacefast skills, and advisory hooks.
 
 Plugin or `config.toml` setup for Codex on your computer or in the cloud.
 
-**[Cursor](/setup/cursor)**
+**[Grok Build (formerly Cursor)](/setup/cursor)**
 
-Plugin with skills and a rule, or a one-click deeplink.
+Choose the editor plugin or setup link. Grok Bot is a separate chat client.
 
 **[Claude Desktop](/setup/claude-desktop)**
 

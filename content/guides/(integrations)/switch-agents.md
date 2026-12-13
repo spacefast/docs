@@ -32,3 +32,11 @@ If your agent uses the API, start with [resolveResource](/api/reference/spaces/r
 Select the Space and the review thread before sending the prompt above. If you have only built files, wait for the owner to supply the editable source.
 
 Review the diff. If you authorize a preview, open it as a reviewer and follow the booking link. Confirm that only the label changed and the destination still works. Return the preview link to the reviewer. The next agent needs the project and decision history, so include the outstanding question in your handoff.
+
+## Add a field to an existing form
+
+For a [workshop contact form](/guides/contact-form), hand the second agent the same project and a test record it can inspect as an admin. Use sample data and keep outbound email off.
+
+> Find the existing form and its submission handler. Add an optional workshop date. Keep the frontend, existing messages, admin-only reads and delivery settings. Show me the diff and the tests. Don’t publish or send mail.
+
+Open the earlier message as an admin. Submit another message with a date, then one without it. Check all three as an admin and verify that another visitor can’t read any of them. Confirm the original workshop page still works.

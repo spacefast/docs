@@ -19,6 +19,7 @@ Check your installed version and use `sf map --json` for its exact arguments. Fo
 | A size or usage limit | [Technical limits](/limits), [plan allowances](/pricing), [usage budgets](/usage) |
 | A tool for my assistant | [MCP tools](/agents/mcp-tools), [hosted and On-Device setup](/agents/mcp-server), [skills](/skills), [agent workflows](/recipes) |
 | A tool from a connected service | [Inspect a connected tool](/connectors#inspect-a-connected-tool), [Connectors API](/api/connectors), [On-Device MCP](/agents/mcp-server#connector-access) |
+| Product updates | [Spacefast changelog](https://spacefast.com/changelog/) |
 | Changes in a package release | [Package changelogs](/changelog) and [upgrade guidance](/upgrading) |
 | A customer operation in my product | [Partner API](/platforms/api/reference) |
 

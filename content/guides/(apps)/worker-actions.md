@@ -1,8 +1,8 @@
 ---
-title: Call a query from a Worker
-description: Search published workshops from JavaScript.
+title: Search workshops and confirm a booking from a Worker
+description: Call a public query and protect a booking change.
 sidebar:
-  label: Queries in a Worker
+  label: Queries and writes in a Worker
   order: 7
 ---
 
@@ -35,8 +35,6 @@ export async function GET(request: Request, { env }: RouteContext) {
 
 `env.SPACE.action` calls an exported query or mutation by name. The lower-level `env.SPACE.query` helper takes a URL path. The operation runs against the managed app for that version. A Worker call alone does not establish that a visitor has signed in.
 
-For a write, use a mutation behind a form or a protected write handler. Check the signed-in user and their permission inside the mutation. Keep writes out of GET requests.
-
 ## Verify the results
 
 1. Run `sf check` and inspect `sf publish --target preview --dry-run --json`. Check the project root and route. With permission, run `sf publish --target preview`.
@@ -44,4 +42,53 @@ For a write, use a mutation behind a form or a protected write handler. Check th
 3. Open `/api/workshop-search?term=night` on the same preview hostname. Use a [viewer link](/share) that covers the route if needed. Expect the title and slug for **Night photography**. Check that the draft and private fields are absent.
 4. Repeat as an editor who can see the draft. The public search should still omit it. Request the endpoint without a term and check for HTTP 400.
 
-To make an operation discoverable to an authorized client, see [Abilities](/abilities). To return private records from an app route, see [the student's bookings](/http-routes#return-the-visitors-bookings).
+## Confirm a booking
+
+In the [runnable Field School project](https://github.com/spacefast/examples/tree/2350cd4768115c62cae24ad8720357856321ed75/spacepress-workshop), an editor invites a student to a workshop. Only that student can confirm the booking. The table lets each student read their own invitations and blocks direct edits. The mutation checks the student and the registration window before it updates one field.
+
+```ts sp/actions.ts
+import { mutation } from "spacepress";
+import { HttpError } from "spacepress/server";
+
+export const confirmBooking = mutation(
+  { access: "authenticated" },
+  async ({ db, user }, { bookingId }: { bookingId: number }) => {
+    if (!user) throw new HttpError(401, "sign_in", "Sign in first.");
+    const booking = await db.bookings.get(bookingId);
+    if (!booking || booking.studentId !== user.id) {
+      throw new HttpError(404, "not_found", "Booking not found.");
+    }
+    const workshop = await db.workshops.get(booking.workshopId);
+    if (!workshop || workshop.status !== "published" || !workshop.open) {
+      throw new HttpError(409, "closed", "Registration is closed.");
+    }
+    if (!booking.confirmed) {
+      await db.system.bookings.update(booking.id, { confirmed: true });
+    }
+    return { confirmed: true };
+  },
+);
+```
+
+The [POST handler](https://github.com/spacefast/examples/blob/2350cd4768115c62cae24ad8720357856321ed75/spacepress-workshop/sp/app/api/confirm-booking/route.ts) checks the request origin, JSON content type and booking ID. This example uses WordPress sign-in. The handler rejects requests without a login cookie before calling the app because a [Worker without visitor cookies can act as a service](/actions#check-which-visitor-the-worker-sees). The app verifies the session. A cookie alone grants no permission.
+
+```ts
+const { data } = await env.SPACE.action("confirmBooking", { bookingId: input.bookingId });
+return Response.json(data);
+```
+
+Send the booking ID in the body of a POST request to `/api/confirm-booking`. Never accept a student ID from the caller.
+
+## Test the write locally
+
+Follow the [local permission test](https://github.com/spacefast/examples/tree/2350cd4768115c62cae24ad8720357856321ed75/spacepress-workshop#run-the-permission-test-locally). CLI 0.17.0 builds Worker routes but can't serve them with `sf dev`. The test runs the compiled Worker against a disposable WordPress site. It supplies the user locally, so check the real sign-in flow separately on an authorized preview.
+
+| Attempt | Expected result |
+| --- | --- |
+| Sign out or use an expired session | 401, no change |
+| Confirm another student's booking | 404, the same as a missing booking |
+| Edit the row directly as its owner | 403, no change |
+| Confirm after registration closes | 409, no change |
+| Confirm your own open invitation | 200, `confirmed` is true on the next read |
+
+Check the saved row after every denial. Repeat the test [through the Ability](/abilities#confirm-a-booking) with a different invitation.

@@ -22,7 +22,7 @@ Every install method ships a skill named `spacefast`: a `SKILL.md` and a `refere
 |---|---|
 | Claude Code plugin | `skills/spacefast/` and the task skills |
 | Codex plugin | The same skills in the Codex variant |
-| Cursor plugin | The same skills, plus a `rules/spacefast.mdc` rule |
+| Grok Build (formerly Cursor) plugin | The same skills, plus a `rules/spacefast.mdc` rule |
 | `sf skills install` | `spacefast/SKILL.md` and `references.md` in the client's skills directory |
 
 The plugins carry the MCP variant, which routes work to the typed tools. The copy bundled with the CLI carries the curl and HTTP API variant instead, for agents that have no MCP connection at all.
@@ -56,15 +56,15 @@ Publish an existing website, app, report, or other artifact to Spacefast and ver
 
 The Codex variant uses the same trigger and tool routing.
 
-**Cursor**
+**Grok Build (formerly Cursor)**
 
-The Cursor skills use the same triggers. The `rules/spacefast.mdc` rule carries a broader one.
+The editor skills use the same triggers. The `rules/spacefast.mdc` rule carries a broader one.
 
 ```text
 Build and publish websites, edit existing Spaces, manage sharing and domains, and apply saved team standards with Spacefast. Use the installed task skill for the requested workflow.
 ```
 
-Cursor's rule sets `alwaysApply: false`, so it loads on a match instead of on every request.
+The rule sets `alwaysApply: false`, so it loads on a match instead of on every request.
 
 **Other**
 

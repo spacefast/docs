@@ -28,6 +28,16 @@ Try the search for a word that appears in a published workshop and a draft. Chec
 
 A [Worker can call the query directly](/guides/worker-actions). Check access in the operation even when the Worker is the only caller you expect.
 
+## Confirm a booking
+
+Try the [Field School permission test](/guides/worker-actions#test-the-write-locally). In that project, read `/wp-json/wp-abilities/v1/abilities/field-school/confirm-booking` and check that the input schema requires `bookingId`. With a test account, send a POST request to the same path with `/run` appended. Replace `7` with an open invitation’s ID.
+
+```json
+{ "input": { "bookingId": 7 } }
+```
+
+Try it signed out (401) and as a different student (404). Read the booking as its owner and check that it’s still unconfirmed. Now run the Ability as the owner. Expect `{"confirmed":true}` and read the row again to verify the change.
+
 ## What to expose
 
 Give an operation a name that describes the outcome, such as `reserve`. Derive the student from the session. Limit the response to what that caller needs. Set `agents: false` on a server function to leave it out of agent discovery. Keep access checks in place for every caller.

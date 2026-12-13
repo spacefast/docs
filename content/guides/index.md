@@ -80,7 +80,7 @@ Spacefast manages [SpacePress](/spacepress) for the pages, accounts, data and fi
 ## Add a feature to an existing app
 
 - [Add a managed booking page to Next.js](/guides/next-managed) and keep the existing homepage.
-- [Call a workshop search from a Worker](/guides/worker-actions) and verify drafts stay private.
+- [Search workshops and confirm a booking from a Worker](/guides/worker-actions). Check who can change the booking.
 - [Upload a private PDF](/guides/private-attachments) and check who can download it.
 - [Connect a React frontend](/guides/react-frontend) and keep two screens in sync.
 - [Send a booking confirmation](/guides/booking-email) and [close registration each day](/guides/registration-cutoff).

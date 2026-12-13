@@ -215,7 +215,7 @@ On a Go or Pro Space, Boost raises:
 | [Live comment updates](/comments) | — | ✓ | ✓ | ✓ | ✓ |
 | [Custom access page without Spacefast branding](/customization) | — | — | — | — | ✓ |
 | **Agents** |  |  |  |  |  |
-| [Spacefast skills for Claude, Codex and Cursor](/agents/skills) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Spacefast skills for chat apps and editors](/agents/skills) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Approval policies and Emergency Pause](/approvals) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Custom team skills](/team-skills) (Beta) | — | ✓ | ✓ | ✓ | ✓ |
 | [Team memories](/team-memories) (Beta) | — | ✓ | ✓ | ✓ | ✓ |
@@ -298,7 +298,7 @@ On a Go or Pro Space, Boost raises:
 - **Show & Tell: share public Spaces for discovery**: Submit public Spaces to Spacefast's community showcase for review and discovery.
 - **Live comment updates**: Real-time thread updates, emoji reactions, and unread indicators across open reviewers.
 - **Custom access page without Spacefast branding**: Serve your own branded sign-in and access gate on Enterprise Spaces.
-- **Spacefast skills for Claude, Codex and Cursor**: Official plugins, MCP servers, Poppy discovery, and bundled skills via sf setup agent.
+- **Spacefast skills for chat apps and editors**: Official plugins, MCP servers, Poppy discovery, and bundled skills via sf setup agent.
 - **Approval policies and Emergency Pause**: Unified approval inbox, Team Reviews, standing rules, and one-click Emergency Pause for agent actions.
 - **Custom team skills**: Enable reusable team practices such as SEO and accessibility for every connected agent.
 - **Team memories**: Store lasting team facts and preferences that connected agents load automatically.
