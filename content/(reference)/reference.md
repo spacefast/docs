@@ -19,8 +19,9 @@ Check your installed version and use `sf map --json` for its exact arguments. Fo
 | A size or usage limit | [Technical limits](/limits), [plan allowances](/pricing), [usage budgets](/usage) |
 | A tool for my assistant | [MCP tools](/agents/mcp-tools), [hosted and On-Device setup](/agents/mcp-server), [skills](/skills), [agent workflows](/recipes) |
 | A tool from a connected service | [Inspect a connected tool](/connectors#inspect-a-connected-tool), [Connectors API](/api/connectors), [On-Device MCP](/agents/mcp-server#connector-access) |
+| Changes to an API endpoint | [API history](/changelog/api) and [endpoint histories](/changelog/api/endpoints) |
 | Product updates | [Spacefast changelog](https://spacefast.com/changelog/) |
-| Changes in a package release | [Package changelogs](/changelog) and [upgrade guidance](/upgrading) |
+| Changes in a package release | [Package changelogs](/changelog/packages) and [upgrade guidance](/upgrading) |
 | A customer operation in my product | [Partner API](/platforms/api/reference) |
 
 For a traffic report, start with [Requests and bandwidth](/requests). Follow its link to `getSpaceAnalytics` for the HTTP schema. Use the same operation in an authorized MCP client when available. Choose the [authentication method](/api/authentication) that matches the caller.
@@ -86,4 +87,4 @@ Check the team and slug, then copy the `spc_` ID of the Space you want. Use it t
 
 To publish a folder from your terminal, look up [`sf publish`](/cli/reference/publish). To implement publishing in your own client, start with [the HTTP publish contract](https://spacefast.com/publish-spec.json). Check [long-running operations](/api/long-running-operations) before treating an accepted request as complete.
 
-For changes since your last release, see the [package changelogs](/changelog) and [upgrade guide](/upgrading).
+For changes since your last release, see the [package changelogs](/changelog/packages) and [upgrade guide](/upgrading).

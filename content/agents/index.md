@@ -92,12 +92,7 @@ Point any MCP client at `https://mcp.spacefast.com` (hosted OAuth) or `npx -y sp
 
 ### Spacefast plugin (recommended)
 
-Claude Code, Codex, and Factory Droid each take the same plugin repository:
-
-```bash
-claude plugin marketplace add spacefast/plugins
-claude plugin install spacefast@spacefast
-```
+For local projects, follow the [Claude Code setup guide](/setup/claude-code) and choose the On-Device plugin. Start a new session after installing it so Claude Code can load the tools and skills.
 
 Or use the universal installer for `claude-code`, `codex`, `cursor`, `vscode`, `github-copilot`, `grok`, and `kimi`:
 

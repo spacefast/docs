@@ -95,7 +95,7 @@ Choose `template = "theme"` when an editor should control the header and footer 
 
 ## Link to an open panel
 
-To share a workshop list with its filters open, use `<Link href="/workshops/?panel=filters">Show filters</Link>`. On the list page, import `f` from `spacepress` and the `PageProps` type from `spacepress/app`. Declare `export const search = { panel: f.text().optional() }` and read it in `Workshops({ search: params }: PageProps<typeof search>)`.
+To share a workshop list with its filters open, use `<Link href="/workshops?panel=filters">Show filters</Link>`. On the list page, import `f` from `spacepress` and the `PageProps` type from `spacepress/app`. Declare `export const search = { panel: f.text().optional() }` and read it in `Workshops({ search: params }: PageProps<"workshops", typeof search>)`.
 
 Render the filter panel when `params.panel === "filters"`. Keep draft text out of the URL. Open the link, try the same address in a new tab, then press **Back** in the original tab to check that the panel closes.
 
