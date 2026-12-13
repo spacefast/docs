@@ -39,7 +39,7 @@ Every app feature is optional. Pick an [editable starter](/guides/starters), bri
 ### Publish and review changes
 
 - **[CLI](/cli), [MCP](/agents/mcp-server) and [API](/api)** — Publish from your terminal, ask your agent to make a change or automate a release.
-- **[Git and automated builds](/git)** — Push to Spacefast or connect GitHub. Choose which branches build automatically and set [build commands](/build-settings).
+- **[Git and automated builds](/git)** — Push to Spacefast to [build your project](/build-settings) automatically. With GitHub, choose a production branch and turn automatic builds on or off separately for production and previews.
 - **[Versions and rollback](/versions)** — Each ready version has a fixed URL. Restore files from an earlier version without changing [database records](/database).
 - **[Previews](/channels)** — Test changes while visitors keep using the live version. Promote the version you reviewed when it’s ready.
 - **[Sharing and feedback](/share)** — Give a reviewer access to one version and let them [pin comments](/comments) to the page.
