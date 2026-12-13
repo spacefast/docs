@@ -20,9 +20,9 @@ sidebar:
 
 {{product-summary}}
 
-Every [Space](/spaces) comes with our managed version of [SpacePress](/spacepress) built in. You and your agent can turn a workshop schedule into a [booking app](/guides/workshop-booking) without setting up a separate CMS or database. Instructors edit the schedule in [SpacePress Admin](/editor). Students [sign in](/users) to see their own reservations.
+A [Space](/spaces) keeps your code, data, settings and version history together. Every Space comes with our managed version of [SpacePress](/spacepress) built in. You can add sign-in, a database or a CMS without setting up separate services.
 
-Every app feature is optional. Pick an [editable starter](/guides/starters), bring a [Next.js or Astro project](/guides/frameworks) or start with one HTML page. Add features as you need them and keep the same address.
+Every app feature is optional. Pick an [editable starter](/guides/starters), bring a [Next.js or Astro project](/guides/frameworks) or publish one HTML page. Add features as you need them and keep the same address.
 
 <a id="deploy-route-and-operate"></a>
 
@@ -32,14 +32,20 @@ Every app feature is optional. Pick an [editable starter](/guides/starters), bri
 
 {{product-features}}
 
-- **[Pages](/pages) and [actions](/actions)** — Show available workshops, validate a form and save a booking on the server.
+- **[Pages](/pages) and [actions](/actions)** — Render pages, validate form submissions and save changes on the server.
 - **[Workers](/functions) and [jobs](/jobs)** — Run JavaScript on a route or queue work to finish after a request.
 - **Integrations** — Call external services with [Connectors](/connectors) (public beta), send [webhooks](/webhooks) and [schedule requests](/crons).
+
+### Develop and check your work
+
+- **[Local development](/local-development)** — Run `sf dev` to try changes on your computer before you publish.
+- **[Code checks](/spacepress#check-your-code)** — SpacePress includes a linter and type checker for app code and a formatter for the PHP it generates.
+- **[Project checks and secret scanning](/cli/reference/check)** — Run `sf check` offline. It validates settings and routes and scans publishable files for possible secrets.
 
 ### Publish and review changes
 
 - **[CLI](/cli), [MCP](/agents/mcp-server) and [API](/api)** — Publish from your terminal, ask your agent to make a change or automate a release.
-- **[Git and automated builds](/git)** — Push to Spacefast to [build your project](/build-settings) automatically. With GitHub, choose a production branch and turn automatic builds on or off separately for production and previews.
+- **[Git and automated builds](/git)** — Push to Spacefast to [build your project](/build-settings) automatically. With GitHub, choose the production branch and control automatic builds for production and previews separately.
 - **[Versions and rollback](/versions)** — Each ready version has a fixed URL. Restore files from an earlier version without changing [database records](/database).
 - **[Previews](/channels)** — Test changes while visitors keep using the live version. Promote the version you reviewed when it’s ready.
 - **[Sharing and feedback](/share)** — Give a reviewer access to one version and let them [pin comments](/comments) to the page.
@@ -52,6 +58,14 @@ Every app feature is optional. Pick an [editable starter](/guides/starters), bri
 - **[Backups and exports](/exports)** — Recover earlier records from a database backup. Export your source and [uploaded files](/object-storage) separately.
 - **[Teams](/teams)** — Assign roles, set [agent approvals](/approvals) and track [usage and budgets](/usage) on your [plan](/pricing).
 
+<a id="try-a-project"></a>
+
+## What can you build?
+
+- **[A booking app](/guides/workshop-booking)** — Staff publish available dates. Customers sign in to reserve a spot and see their own reservations.
+- **[A private team dashboard](/guides/private-dashboard)** — Show your sales team the number of open deals using a read-only CRM connection.
+- **[An editable site](/guides/editable-page)** — Give editors control of text, photos and section order while you keep the layout in code.
+
 <a id="start-in-seconds"></a>
 
 <a id="from-git-or-a-browser"></a>
@@ -60,31 +74,16 @@ Every app feature is optional. Pick an [editable starter](/guides/starters), bri
 
 | I have | First step |
 | --- | --- |
-| An idea for an app | [Start an app](/build#new-project) or [add accounts to HTML](/guides/static-and-spacepress). |
-| A conversation with my AI | [Connect your agent](/agents) or [share a deck privately](/guides/private-deck). |
-| An HTML file, ZIP, or folder | Drag it onto [drop.fast](https://drop.fast). [Drop](/publish#drop) needs no installation or account. |
-| Hours, directions, and a list of services | [Make a simple site](/guides/recipes/html). Add a [contact form](/guides/contact-form) if you need inquiries. |
-| An existing frontend | Run [Next.js](/guides/recipes/next), [Astro](/guides/recipes/astro) or [another framework](/guides/frameworks) on its own. Add managed features when you need them. |
-| A Git repository | [Connect GitHub or push to Spacefast](/git). Check the [build settings for your framework](/guides/frameworks). |
-| A website at another address | [Copy a website you own](/guides/migrate) and check the copy before changing domains. |
-| A Space I want to change | [Update the existing Space](/guides/update-a-space), [add a feature](/what-can-you-build), or [troubleshoot a problem](/troubleshooting). |
-
-## Ask for a contact form
-
-Say you run photography workshops. You already have a page with the dates. Now you want people to ask about a class.
-
-**Ask your agent to add the form.**
-
-> Add a contact form to my workshop page. Keep the existing design. Ask which walk the visitor is interested in. Only admins should see messages. Show me how you checked that in a private preview. Leave the live site unchanged.
-
-The [form starter](/guides/contact-form) gives your agent editable fields, validation, a limit on repeat submissions and a table that only admins can read. Spacefast manages [file storage](/object-storage) and [email](/email), so your agent can skip choosing providers and wiring them together.
-
-Your agent can now ask **“Which inbox should receive the questions?”** Give it the school inbox. Check that the question appears for an admin and stays private from other visitors. To test delivery, you’ll also need a [verified sending domain](/email).
+| An idea | [Choose a starter](/guides/starters) or [connect your agent](/agents). |
+| An HTML file, ZIP or folder | Drag it onto [drop.fast](https://drop.fast). [Drop](/publish#drop) needs no installation or account. |
+| An existing app or site | [Check your framework settings](/guides/frameworks) or [copy a site you own](/guides/migrate). |
+| A Git repository | [Connect GitHub or push to Spacefast](/git). |
+| A Space I want to change | [Update the existing Space](/guides/update-a-space) or [add a feature](/what-can-you-build). |
 
 ## What your agent can use
 
 - **[Skills](/agents/skills)** give the agent steps for common tasks, from building a page to checking that a change works.
-- **[Libraries and generated types](/actions)** tell it which fields a booking needs and how to check who’s signed in.
+- **[Libraries and generated types](/actions)** show it which fields your app accepts and which actions it can call.
 - **[The CLI](/cli)** can show which files a starter would add (`sf add form --dry-run`) and check a project (`sf check`). In chat, [connected tools](/agents) can inspect your Space and publish a preview with your permission.
 - **[Starters](/guides/starters)** give your agent working code it can adapt, from a [form](/forms) to a [managed app](/build).
 
@@ -100,9 +99,11 @@ If your team has [saved guidance](/agents/context), the agent can start with you
 
 Check the team or Space in the reply before you ask for a change.
 
-**Then describe a result you can check.**
+<a id="ask-for-a-contact-form"></a>
 
-> Make an HTML schedule for a photography workshop. Start with a sunrise walk at 6 am and a print review at noon. Keep it private and show me how to share it with one reviewer.
+**Then describe a change and how you’ll check it.** For example, try the [contact form starter](/guides/contact-form).
+
+> Add a contact form to my existing site. Keep the design and let only admins read submissions. Test as an admin and a visitor. Show me the results. Ask before publishing.
 
 [Choose your AI tool](/setup) for client instructions. [Browse examples](https://spacefast.com/recipes/) for projects to adapt.
 
@@ -136,19 +137,7 @@ Planning regular updates? Start with the [quickstart](/quickstart) to keep the l
 
 ## Build on the same Space
 
-A student who used the form last week wants to book a workshop today. The link on the flyer should keep working.
-
-**Ask for the next change in the same project.**
-
-> Let instructors update the schedule, and let students book a place. Each student should see only their own bookings.
-
-Keep the page and its address. Give instructors an [editable schedule](/collections). Add [sign-in](/users) and a [booking rule](/guides/workshop-booking) that prevents duplicate reservations. The example accepts bookings until an instructor closes registration. If seats are limited, ask your agent to enforce capacity and test two students trying to book the last place. [Review the result](/comments) or [continue with another agent](/guides/switch-agents).
-
-Before going live, review [what Spacefast manages](/infrastructure) and the [launch checklist](/production-checklist). If you’re building for someone else, [hand the project over to your client](/guides/client-handoff).
-
-## Try a project
-
-[Make a page editable](/guides/editable-page), [build a private dashboard](/guides/private-dashboard), or [add accounts to HTML](/guides/static-and-spacepress). For an existing app, [add a feature](/guides#add-a-feature-to-an-existing-app) or [try a desktop or mobile companion](/guides#labs).
+[Update the linked project](/guides/update-a-space) to keep its address and version history. [Review a preview](/comments), check [who can open it](/share) and follow the [launch checklist](/production-checklist). You can [switch agents](/guides/switch-agents) or [hand the project over to a client](/guides/client-handoff) later.
 
 ## Reference and platforms
 
