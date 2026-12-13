@@ -1,6 +1,6 @@
 ---
 title: What is Spacefast?
-description: Try changes in a private preview, then publish the version you reviewed.
+description: A platform for full-stack apps and sites with a built-in database, CMS and automated Git builds.
 sidebar:
   groups:
     start-here: Start here
