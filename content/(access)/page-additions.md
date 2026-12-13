@@ -3,10 +3,12 @@ title: What Spacefast adds to a page
 description: Identify a banner, review tool or tracker.
 sidebar:
   label: Page additions
-  order: 5
+  order: 8
 ---
 
 A published page can combine your own HTML with features supplied by Spacefast. The Space Bar gives authorized people access to tools on the page. Other additions can include comments, visitor measurement, a consent notice, a Remix button and custom code.
+
+Use the [built-in review controls](/live-review) to point out a change. If the panel needs to sit inside your app, [connect your own interface](/collaboration).
 
 ## Check the effective settings
 

@@ -188,6 +188,8 @@ Check [what the audience can read and write](/connector-accounts#access-writes-a
 
 ### Call from a page
 
+The same page client can [show who’s reviewing the page](/collaboration). Connector watches refresh data on a schedule. The collaboration store receives live room updates.
+
 Install `@spacefast/client` for typed calls. `sf dev` and `sf publish` generate `spacefast.generated.ts` next to your config file automatically (or run `sf client`, passing `--out` to place it elsewhere). When roles are declared, `sf publish` stops if regeneration fails so you never ship stale types; `sf dev` warns and continues.
 
 ```bash

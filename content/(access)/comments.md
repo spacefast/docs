@@ -7,6 +7,8 @@ sidebar:
 
 Comments put feedback threads on the page they are about. A reviewer pins a thread to an element, a whole page, or a file. You answer from the page, the dashboard, the CLI, or the API.
 
+[Review the page together](/live-review) with live cursors and chat, or [build a custom review panel](/collaboration) with the browser SDK.
+
 [Collect feedback on one client preview](/guides/client-review) or [turn a screenshot into an agent edit](/guides/screenshot-feedback).
 
 For a screenshot with pins and boxes, [start a visual review](/visual-reviews). For replies from readers on a blog post, [moderate comments in SpacePress Admin](/editor#moderate-comments-on-a-post).

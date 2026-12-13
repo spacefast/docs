@@ -2,7 +2,7 @@
 title: Visual reviews
 description: Annotate screenshots and review a specific version.
 sidebar:
-  order: 3
+  order: 6
 ---
 
 Review a ready version before promoting it to `live`. Use the version ID to keep the review on the same deployment even if someone publishes again.

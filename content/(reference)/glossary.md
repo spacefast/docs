@@ -17,6 +17,8 @@ A [Space](#space) holds your project. A [version](#version) captures the files y
 | **Spacefast Builds** | Detects your framework and builds your project from source. | [Frameworks and builds](/guides/frameworks) |
 | **Spacefast DNS** | Managed DNS zones, record management, and Domain Connect. | [DNS management](/domains/dns) |
 | **Spacefast Share** | Grants, share links, passwords, invitations, and visitor sign-in on Spaces. | [Spacefast Share](/share) |
+| **Space Bar** | Shows review controls, including who’s on the page and where they’re pointing. | [Live review](/live-review) |
+| **Collaboration SDK** | Connects a custom interface on a Space to the page’s review room. | [Build a review panel](/collaboration) |
 | **Spacefast Stats** | Measures browser visits, referrers and engagement in **Stats → Visitors** (private beta). | [Spacefast Stats](/stats) |
 | **Requests and bandwidth** | Counts edge traffic including assets, bots and errors. `sf analytics` reads this report. | [Requests and bandwidth](/requests) |
 | **Edge Logs** | Shows individual requests, response status, cache outcome and timing. | [Edge Logs](/logs#edge-request-logs) |

@@ -2,7 +2,7 @@
 title: Customization and error pages
 description: Set branding, social previews, tags, and error pages.
 sidebar:
-  order: 4
+  order: 7
   label: Customize a Space
 ---
 
