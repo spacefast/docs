@@ -1,6 +1,6 @@
 ---
 title: Configure your partner account
-description: Publish branding, signing keys, subscriptions, plans, and custom domains through a system Space
+description: Declare tenant branding, plans, keys, events, and domains.
 ---
 
 A tenant's designated system Space owns its partner configuration. The live version's `system` block in project configuration (`spacefast.config.ts` or `sf.jsonc`) is the desired configuration. Publishing or rolling back that Space reconciles the declaration into your account.

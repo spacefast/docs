@@ -1,6 +1,6 @@
 ---
 title: Errors
-description: RFC 9457 problem documents, the stable error code, pointer semantics, and every code the Spacefast API can return
+description: Handle problem details and validation errors.
 ---
 
 Every failure from this API is an RFC 9457 problem document with a stable `code`, letting you branch on that code, point a user at the exact bad field, and decide whether to retry.

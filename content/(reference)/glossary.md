@@ -1,30 +1,34 @@
 ---
 title: Glossary
-description: Canonical Spacefast product names, exact casing, and core platform terms defined in one place
+description: Look up a product, runtime, or publishing term.
 ---
 
-Canonical Spacefast product names and core platform terms, defined once here so guides stay concise and link back instead of repeating definitions.
+A [Space](#space) holds your project. A [version](#version) captures the files you published. The [live channel](#live-the-live-channel) selects the version visitors see at your main address.
 
 ## Products and features
 
-Use these exact names and casing in public prose. Keep package names, commands, URLs, and config keys lowercase inside code spans.
-
-| Canonical name | How to write it in prose | Primary docs page |
+| Name | What it does | Learn more |
 | --- | --- | --- |
-| **Spacefast** | Capitalized `S`, lowercase `f`. Keep this exact casing in prose, and describe Spacefast by what it does (publish, serve, live, infrastructure, or runtime). | [Introduction](/) |
-| **Space** | Always capitalized `Space` (plural `Spaces`) for the Spacefast resource; never say "site" for a Space. | [Spaces](/spaces) |
-| **SpacePress** | Capital `S`, capital `P`, one word. Managed application server on Spacefast (no custom origin code, plugins, or themes outside SpacePress). | [Build on a Space](/build) |
-| **SpacePress Admin** | Capital `S`, `P`, `A`. The modern block editor interface at `/wp-admin/new/`. | [WordPress and Content API](/wordpress) |
-| **Spacefast CLI** (`sf`) | Write "Spacefast CLI" or `` `sf` `` in code spans. | [sf CLI](/cli) |
-| **Spacefast Builds** | Remote source builds and framework detection. Never name internal sandbox vendors. | [Frameworks and builds](/guides/frameworks) |
+| **Spacefast** | Gives you and your agent skills, editable starters, libraries and managed services to build and run websites and apps. | [Start here](/) |
+| **Space** | Keeps your project’s versions, domains, data, and access settings together. | [Spaces](/spaces) |
+| **SpacePress** | The app framework Spacefast manages for pages, collections, accounts, data and files. | [How SpacePress works](/spacepress) |
+| **SpacePress Admin** | Lets editors manage content with the block editor at `/wp-admin/new/`. | [Editor](/editor) and [WordPress and Content API](/wordpress) |
+| **Spacefast CLI** (`sf`) | Helps you and your agent find starters, check code, publish previews and manage Spaces. | [sf CLI](/cli) |
+| **Spacefast Builds** | Detects your framework and builds your project from source. | [Frameworks and builds](/guides/frameworks) |
 | **Spacefast DNS** | Managed DNS zones, record management, and Domain Connect. | [DNS management](/domains/dns) |
 | **Spacefast Share** | Grants, share links, passwords, invitations, and visitor sign-in on Spaces. | [Spacefast Share](/share) |
-| **Spacefast Stats** | Private Beta browser visitor analytics (**Now**, **Trends**, and the on-Space Stats drawer). Distinguish from **edge traffic stats**. | [Stats](/stats) |
+| **Spacefast Stats** | Measures browser visits, referrers and engagement in **Stats → Visitors** (private beta). | [Spacefast Stats](/stats) |
+| **Requests and bandwidth** | Counts edge traffic including assets, bots and errors. `sf analytics` reads this report. | [Requests and bandwidth](/requests) |
+| **Edge Logs** | Shows individual requests, response status, cache outcome and timing. | [Edge Logs](/logs#edge-request-logs) |
+| **App users** | People who sign in to the app you built. They can have accounts without joining your team. | [App users](/users) |
+| **Collections** | Records that editors can draft, review and publish. | [Collections](/collections) |
+| **Database** | Stores the app's records and relationships across releases. | [Database](/database) |
+| **Files** | Holds uploads in buckets with access rules. | [Files and uploads](/object-storage) |
 | **Spacefast Tag Manager** | Governed tag revisions, preview sessions, consent policy, and releases (short form: **Tag Manager**). | [Tag Manager](/tag-manager) |
 | **Spacefast for Platforms** | Multi-tenant offering and Partner API for external platforms publishing customer Spaces. | [Spacefast for Platforms](/platforms) |
-| **Sign in with Spacefast** | Exact title phrase (`Sign in with Spacefast`) for visitor sign-in on private Spaces, SpacePress `/__spacefast/sign-in`, and OAuth apps (`sf oauth-apps`). | [Spacefast Share](/share#sign-in-with-spacefast) |
+| **Sign in with Spacefast** | Lets visitors use their Spacefast account on private Spaces, in SpacePress apps at `/__spacefast/sign-in`, and in OAuth apps (`sf oauth-apps`). | [Spacefast Share](/share#sign-in-with-spacefast) |
 | **Drop** | Drag-and-drop browser publish flow at `drop.fast`. | [Publish](/publish) |
-| **Functions** / **Worker** | **Functions** is the serverless runtime; a **Worker** is the compiled JavaScript/TypeScript handler it runs (`functions/`, `handler.ts`, or `"use worker";`). | [Workers](/functions) |
+| **Workers** | Run server-side JavaScript for selected routes, streaming or framework rendering. Configuration calls this runtime `functions`. | [Workers](/functions) |
 | **Connectors** | Team-scoped connections to external REST, GraphQL, and MCP services with server-sealed credentials. | [Connectors](/connectors) |
 | **Traffic Rules** | Edge firewall and cache-bypass rules declared in `spacefast.config.ts` or Space settings. | [Traffic Rules and firewall](/traffic-rules) |
 | **Page Enhancements** | Platform-injected UI and tooling on rendered HTML pages (Tag Manager, browser stats, Remix pill, Space bar, and Comments). | [Customization](/customization) |
@@ -35,23 +39,18 @@ Use these exact names and casing in public prose. Keep package names, commands, 
 | **Design System** | Labs feature storing team colors, typography, layout, voice, and brand assets for agents. | [Design System](/design-system) |
 | **Poppy** | Personal Agent Protocol (`Poppy 1.0`) for agent OAuth, discovery (`/.well-known/poppy.json`), and scoped browser sessions. | [Poppy](/agents/poppy) |
 | **Partner API** | The `partner` OpenAPI surface used by platform integrators to provision and manage customer Spaces. | [Partner API](/platforms/partner-api) |
-| **Zero** | Earlier transactional app runtime replaced by SpacePress for new apps. Deployed Zero 0.8 Spaces keep serving. | [Migrating from Zero 0.8](/guides/zero-migration) |
 
 ## Ability
 
-A named, schema-backed WordPress operation that a Space's runtime publishes for clients, agents, and scripts to discover and call at `/wp-json/wp-abilities/v1/abilities/<name>/run`. Platform Abilities ship with every Space, and SpacePress exports your app's queries, mutations, and collections as Abilities. See [WordPress and Content API](/wordpress).
+A named, schema-backed WordPress operation that a Space's runtime publishes for clients, agents, and scripts to discover and call at `/wp-json/wp-abilities/v1/abilities/<name>/run`. Platform Abilities ship with every Space, and SpacePress exports your app's queries, mutations, and collections as Abilities. See [Abilities](/abilities) and the [WordPress and Content API](/wordpress).
 
 ## Action
 
-A server-side `query()` or `mutation()` handler in `sp/` (or declared under `app.actions` in `spacefast.config.ts`) that runs on your Space's backend with typed validation, access rules, and optional rate limits. See [Actions, queries, and jobs](/actions).
+A named operation in `sp/`. A query reads records. A mutation changes them. A [Worker](/guides/worker-actions) can call either with `env.SPACE.action`. Keep validation and access rules in the operation. See [Actions, queries, and jobs](/actions).
 
 ## Build
 
 The step that turns project source code into publishable output. You can build locally with `sf build` or let Spacefast Builds compile remotely from a connected Git repository. See [Frameworks and builds](/guides/frameworks).
-
-## Capsule
-
-The compiled server bundle of a legacy Zero 0.8 application. `sf publish` compiles Zero TypeScript server code into a capsule that installs onto the Space alongside its database. See [Migrating from Zero 0.8](/guides/zero-migration).
 
 ## Channel
 
@@ -63,7 +62,7 @@ Attaching an anonymous Space (published without an account) to a Spacefast accou
 
 ## Collection
 
-A structured content type declared with `collection()` under `sp/` (or `app.collections` in `spacefast.config.ts`), backed by managed WordPress with typed fields, drafts, revisions, staged versions, comments, and access rules. See [Collections and CMS](/collections).
+A structured content type declared with `collection()` under `sp/`, backed by managed WordPress with typed fields, drafts, revisions, staged versions, comments, and access rules. See [Collections and CMS](/collections).
 
 ## Deploy token
 
@@ -83,7 +82,7 @@ One rule in a Space's access list naming an audience (`public`, `team`, a named 
 
 ## Live (the live channel)
 
-The production [channel](#channel) that selects the version served at a Space's live URL and custom domains. Promoting or rolling back repoints `live` at a retained, ready version without rebuilding. Moving `live` to an older version applies your current rewrites by default, which creates a new version from that version's files. Preview publishes and manual promotion policies leave `live` unchanged. See [Versions](/versions).
+The production [channel](#channel) that selects the version served at a Space's live URL and custom domains. Promoting or rolling back points `live` at a ready version. A rollback can reuse the saved version or create a new one if the older files need current settings applied. Preview publishes and manual promotion policies leave `live` unchanged. See [Versions](/versions#promote-and-roll-back).
 
 ## Poppy
 
@@ -91,7 +90,7 @@ The Personal Agent Protocol (`Poppy 1.0`) supported by Spacefast so personal age
 
 ## Space
 
-A container for versions, domains, data, and access settings, served at its own hostname. A Space can exist before anything is published. Custom domains belong to a team and are assigned to a Space. See [Spaces](/spaces).
+The project you and your agent work on. A Space keeps versions, domains, data and access settings together at its own address. A Space can exist before anything is published. Custom domains belong to a team and are assigned to a Space. See [Spaces](/spaces).
 
 ## Space key
 
@@ -99,7 +98,7 @@ The `sfc_` credential returned when publishing an unclaimed anonymous Space. It 
 
 ## SpacePress
 
-The managed full-stack TypeScript app framework built into every Space. SpacePress compiles collections, SQL tables, typed ORM queries, server actions, background jobs, TSX pages, `"use client"` interactive islands, Markdown sync, and WooCommerce stores onto Spacefast's managed application server with no Node.js server in production. See [Build on a Space](/build) and [Collections and CMS](/collections).
+The TypeScript framework Spacefast manages for your app. It compiles server code for WordPress. You can use it for the entire project or just the parts that need its features. See [how the pieces fit together](/wordpress-and-spacefast).
 
 ## Team
 
@@ -115,8 +114,16 @@ An immutable snapshot created when a publish changes files or configuration. Eve
 
 ## Worker
 
-The compiled JavaScript server code run by [Functions](#functions) in an isolated runtime beside a Space's static files. Static assets serve directly from the Space, while a Worker handles the dynamic routes it claims, with access to `env.DB`, storage, connectors, and outbound `fetch()`. See [Workers](/functions).
+The compiled JavaScript server code run by [Functions](#functions) in an isolated runtime beside a Space's static files. Static assets serve directly from the Space, while a Worker handles the dynamic routes it claims, with access to storage, connectors, and outbound `fetch()`. A Worker can [call a query or mutation](/guides/worker-actions) in the managed app. See [Workers](/functions) and [Database](/database).
 
-## Zero
+## WordPress
 
-The earlier transactional app runtime that compiles TypeScript tables, queries, mutations, actions, and HTTP endpoints into a [capsule](#capsule) paired with a MySQL database. New apps use [SpacePress](#spacepress) or [Functions](#functions). See [Migrating from Zero 0.8](/guides/zero-migration).
+The application runtime and editorial tools behind [SpacePress](/spacepress). You can also use an [external WordPress site](/guides/wordpress) as a read-only source for a static build.
+
+<a id="capsule"></a>
+
+<a id="zero"></a>
+
+## Older projects
+
+If an older project contains a capsule or a separate runtime configuration, [check its migration path](/guides/zero-migration) before making changes.

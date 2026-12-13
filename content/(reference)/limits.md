@@ -1,6 +1,6 @@
 ---
 title: Platform limits
-description: Every enforced Spacefast platform cap, anonymous limit, retention window, and rate limit with the error code returned when crossed
+description: Check file, build, and runtime limits.
 ---
 
 Platform limits apply identically across every plan, while plan allowances scale per team and per Space on [Pricing and limits](/pricing).

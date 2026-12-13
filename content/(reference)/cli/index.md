@@ -1,9 +1,11 @@
 ---
 title: sf CLI
-description: Install sf, authenticate, and use the shared contract for global flags, JSON receipts, exit codes, and Space resolution
+description: Install the CLI and check flags, output, and exit codes.
 ---
 
 `sf` publishes folders and projects to Spacefast and manages versions, domains, access, data, teams, and agent tooling. Every command shares the same global flags, `--json` receipt format, and exit-code table. For every command's full arguments and flags, see the [CLI command reference](/cli/reference).
+
+Looking for the [API](/api/reference), [MCP tools](/agents/mcp-tools), [SDK](/api/sdk), or [project configuration](/config-file)? [Compare one command across interfaces](/reference#follow-one-operation-across-interfaces).
 
 Use the [upgrade guide](/upgrading) to update commands, configuration, and automation from earlier releases.
 
@@ -38,7 +40,7 @@ Sign in through your browser, verify your identity, and publish a directory:
 ```bash
 sf login
 sf whoami
-sf publish ./dist
+sf publish ./dist --prebuilt
 ```
 
 `sf login` prints a verification code and link to stderr, opens your browser when on a local desktop session, and polls until you approve. Only the approving device needs a browser, so `sf login` works over SSH and inside containers. The confirmation receipt prints to stdout.
@@ -293,7 +295,7 @@ Singular topic names work as aliases for plural ones (for example, `sf space lis
 | [`sf source list`](/cli/reference/source#sf-source-list-space) | Browse, search, diff, branch, merge, commit, and tag managed source |
 | [`sf source availability`](/cli/reference/source#sf-source-availability) | Control public main-branch remixing for a Space's source |
 | [`sf functions`](/cli/reference/functions#sf-functions) | Inspect Workers routes and runtime configuration |
-| [`sf runtime status`](/cli/reference/runtime#sf-runtime-status-space) | Show live version runtime metadata (Worker or capsule) |
+| [`sf runtime status`](/cli/reference/runtime#sf-runtime-status-space) | Show runtime metadata for the live version |
 | [`sf crons list`](/cli/reference/crons#sf-crons-list-space) | List scheduled jobs declared by the live version |
 | [`sf crons run`](/cli/reference/crons#sf-crons-run-target) | Trigger a declared cron path on demand |
 | [`sf env print`](/cli/reference/env#sf-env-print) and [`sf wp`](/cli/reference/wp#sf-wp) | Inspect the Space environment and run remote WP-CLI |
@@ -310,7 +312,7 @@ Singular topic names work as aliases for plural ones (for example, `sf space lis
 | Command | What it does |
 | --- | --- |
 | [`sf db tables`](/cli/reference/db#sf-db-tables-space) | List tables on a provisioned Space |
-| [`sf db`](/cli/reference/db#sf-db-target) | Inspect the declared schema and migration state of a legacy Zero Space |
+| [`sf db`](/cli/reference/db#sf-db-target) | Inspect the declared schema and migration state of a legacy app |
 | [`sf db rows`](/cli/reference/db#sf-db-rows) | Read rows and edit them in writable tables |
 | [`sf db dump`](/cli/reference/db#sf-db-dump-target) | Dump table rows |
 | [`sf db export`](/cli/reference/db#sf-db-export-target) | Export declared tables to a versioned JSON backup |
@@ -367,6 +369,8 @@ Grants are additive, so a Space with no Grants is private. Edit Grants declared 
 `sf teams accept`, `sf teams members remove`, `sf teams invitations resend`, and `sf teams invitations cancel` require a dashboard browser session and return `403 authorization_level_not_allowed` with CLI credentials. `sf api-keys create` prints the one-time secret in human output and masks it under `--json`, so run without `--json` when copying a new key.
 
 ### Agents
+
+For an editor, [choose how to connect](/agents/mcp-server#choose-a-connection) before installing MCP. The default [`sf setup agent`](/cli/reference/setup#sf-setup-agent) configures the hosted proxy. Use `sf setup agent --agent claude-code --local` for On-Device MCP with Claude Code, including [team connectors](/agents/mcp-server#connector-access). Reconnect the editor and [try a read-only call](/agents/mcp-server#call-a-tool).
 
 | Command | What it does |
 | --- | --- |

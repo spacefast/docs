@@ -1,6 +1,6 @@
 ---
 title: API authentication
-description: Every credential the Spacefast API accepts, where each one is created, what it can reach, and which routes refuse it
+description: Choose a credential for an API request.
 ---
 
 The API takes one header, but a valid token can still get a 403 on some routes.
@@ -19,7 +19,7 @@ The server decides what a token is from its prefix before any verifier runs.
 | --- | --- | --- |
 | `sfa_` | Platform API key | [`POST /v1/api-keys`](/api/reference/account/createapikey), [`sf api-keys`](/cli/reference/api-keys#sf-api-keys), or the dashboard |
 | `sfc_` | Space key for an unclaimed anonymous Space | Returned by an anonymous [`POST /v1/publish`](/api/reference/publishing/createpublish) |
-| `sfm_` | Space machine credential | `POST /v1/spaces/{spaceId}/machine-credentials` |
+| `sfm_` | Space machine credential | [Create a Share entry](/api/reference/spaces/createspaceshareentry) with `"audience": "token"` |
 | signed partner JWT | Customer credential for one external principal | Your verified customer session and active partner issuer |
 | no prefix | Signed-in session or OAuth access token | Dashboard sign-in, [`sf login`](/cli/reference/login#sf-login), or the OAuth token endpoint |
 
@@ -103,11 +103,18 @@ Unclaimed Spaces expire. The default window is {{anonymous-ttlSeconds}} from cre
 
 ## Space machine credentials
 
-An `sfm_` credential is `sfm_` plus a 43-character opaque token, minted for one Space so a machine can reach it without a team-wide key. `POST /v1/spaces/{spaceId}/machine-credentials` takes a `name`, the `resources` and `capabilities` the credential may use, and a `target`, then returns `{ credential, token }`.
+Use an `sfm_` token to give a service access to one Space. [Create a Share entry](/api/reference/spaces/createspaceshareentry) with `POST /v1/spaces/{spaceId}/share/entries`. Set `"audience": "token"` and choose the [role and paths](/share) the service needs.
 
-The token is returned once, on create and on rotate. API requests accept it only in the `Authorization` header; requests to the Space itself send it as `X-SF-Authorization: Bearer sfm_…`, because the Space passes `Authorization` through to your own application. Afterwards listings show a hint of the form `sfm_…<last 4>`. Rotate with `POST .../machine-credentials/{credentialId}/rotate`, which invalidates the previous token and keeps the grant. Revoke with `DELETE .../machine-credentials/{credentialId}`.
+Save `data.entry.id` for later changes and store `data.token` in your secret manager. You see the token only when you create or rotate it. Keep it out of URLs.
 
-Creating, rotating, and revoking a machine credential all need an API key or a session. A machine credential cannot mint another one.
+| Destination | Request header |
+| --- | --- |
+| Spacefast API | `Authorization: Bearer <token>` |
+| The Space itself | `X-SF-Authorization: Bearer <token>`. The Space passes `Authorization` to your app. |
+
+[Rotate the token](/api/reference/spaces/rotatespacesharesecret) with `POST /v1/spaces/{spaceId}/share/entries/{entryId}/rotate`. Send an empty JSON object (`{}`) as the request body. The previous token stops working. To end access, [remove the entry](/api/reference/spaces/removespaceshareentry) with `DELETE /v1/spaces/{spaceId}/share/entries/{entryId}`.
+
+To create, rotate, or remove a token, use a credential that can manage access to the Space.
 
 ## Sessions and OAuth
 

@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: Configure a Space with spacefast.config.ts or sf.jsonc, see file precedence and coexistence rules, and look up every top-level key and cap
+description: Find project settings, file precedence, and serving rules.
 ---
 
 `spacefast.config.ts` is the primary configuration file for Spacefast projects and what `sf init` creates. `sf.jsonc` and its JSON/JSONC aliases remain permanently supported and accept the same keys. The CLI evaluates TypeScript at build or publish time and freezes the resolved JSON into the version; the server never runs TypeScript on visitor requests.
@@ -46,10 +46,9 @@ Keep one serving config file in a project:
 
 ### Coexistence with `spacepress.config.ts`
 
-You can declare app definitions (collections, tables, actions, pages, routes, auth, plugins, admin, and locales) either inline under the `app` key in `spacefast.config.ts` or in a standalone `spacepress.config.ts` beside `spacefast.config.ts`.
+Use `spacefast.config.ts` for serving settings and `spacepress.config.ts` for [SpacePress](/spacepress). Export content types and tables in `sp/schema.ts` and put pages under `sp/app/`.
 
-- Putting serving settings in `spacefast.config.ts` and app definitions in `spacepress.config.ts` keeps both files working side by side.
-- Define your app in either `spacepress.config.ts` or the inline `app` block of `spacefast.config.ts`, not both; [`sf publish`](/cli/reference/publish#sf-publish-dir) and [`sf check`](/cli/reference/check#sf-check-dir) refuse a project that declares both at once.
+Define your app in either `spacepress.config.ts` or the inline `app` block of `spacefast.config.ts`, not both; [`sf publish`](/cli/reference/publish#sf-publish-dir) and [`sf check`](/cli/reference/check#sf-check-dir) refuse a project that declares both at once.
 
 ### JSONC fallback (`sf.jsonc`)
 
@@ -66,6 +65,12 @@ You can declare app definitions (collections, tables, actions, pages, routes, au
 ## TypeScript configuration
 
 `spacefast.config.ts` is an ES module whose default export is an object, a promise of an object, or a synchronous or async function returning an object.
+
+For example, keep your site title in `config/meta.ts` and import it from an async configuration function.
+
+```ts config/meta.ts
+export const siteTitle = "Example";
+```
 
 ```ts spacefast.config.ts
 import { defineConfig } from "spacefast/config";
@@ -140,11 +145,11 @@ Every top-level key accepted by `spacefast.config.ts` and `sf.jsonc`:
 | `firewall` | array | Edge firewall rules to block or challenge requests (up to 50) | [Redirects and rewrites](/redirects) |
 | `cache` | `{ bypass?: array }` | Cache behavior, including up to 50 cache-bypass rules | [Caching](/caching) |
 | `crons` | array | Scheduled `GET` requests to your Space's own paths (up to 8) | [Crons](/crons) |
-| `runtime` | `{ kind: "functions" \| "zero", ... }` | Server runtime declaration for Workers or legacy Zero capsules | [Functions](/functions) |
+| `runtime` | `{ kind: "functions" \| "zero", ... }` | Worker or legacy runtime settings | [Functions](/functions) |
 | `templates` | string[] | Files that receive `{{ vars.NAME }}` substitution at finalize (up to 100) | [Environment variables](/environment-variables) |
 | `security` | `{ secrets?: { allowlist } }` | Scoped allowlist for confirmed secret-scan false positives | [Security](/security) |
 | `connectors` | record | Named connector roles pages call at `/__spacefast/connectors/<role>/<tool>` (up to 32) | [Connectors](/connectors) |
-| `app` | object | Inline app schema: `collections`, `tables`, `actions`, `pages`, `routes`, `auth`, `plugins`, `admin`, `locales` | [Collections](/collections), [Actions](/actions) |
+| `app` | object | Inline SpacePress configuration when there is no standalone app config | [Project structure](/local-development) |
 | `access` | `"public"` or `{ public: string[] }` | Live paths that stay public regardless of Space access settings | [Share and access](/share) |
 | `public` | object | Public identity for link previews, sign-in pages, and password gates | [Customization](/customization) |
 | `meta` | object | Listing, sharing, and browser icon metadata (`title`, `description`, `image`, `favicon`) | [Customization](/customization) |
@@ -185,7 +190,7 @@ Rules declared in Space settings (through the dashboard, CLI, or API) match ahea
 One `runtime` block per version, discriminated on `kind`:
 
 - `kind: "functions"`: optional `entry` (auto-detected from `.open-next/worker.js`, `handler.ts`/`js`/`mjs`, or `functions/` when omitted; naming a missing file fails publish) and optional `compatibilityDate` (`YYYY-MM-DD`). See [Functions](/functions).
-- `kind: "zero"`: `server` (required) and `client` (defaults to the scaffold entry). See [Migrating from Zero 0.8](/guides/zero-migration).
+- If you see `kind: "zero"` in existing code, [check the migration steps](/guides/zero-migration) before you publish.
 
 `crons` accepts up to 8 entries, each with `path` (literal `/...` path up to 512 chars, no wildcards, placeholders, or query string) and `schedule` (`hourly`, `daily`, `twicedaily`, `weekly`, `Nh`/`Nd`/`Nw`, or a numeric five-field crontab). Your plan determines how many declared crons run; see [Crons](/crons).
 
@@ -194,7 +199,7 @@ Environment variables and secrets do not live in `spacefast.config.ts` — set t
 ### Connectors and app
 
 - `connectors` maps up to 32 camelCase role names to `{ connector, as?, tools, args?, cache? }`, where `as` is `"team"` (default), `"personal"`, or `"visitor"`, `tools` is `"*"` or up to 200 tool names, and `cache` defaults to `"30s"` (up to `"1440m"`, `"0"` disables reuse).
-- `app` accepts `name`, `collections`, `tables`, `actions`, `pages`, `routes`, `auth`, `plugins`, `admin`, and `locales`. See [Collections](/collections) and [Actions](/actions).
+- Keep [collections](/collections), [tables](/tables), and [actions](/actions) in TypeScript exports. The compiler rejects inline `app.collections`, `app.tables`, and `app.actions` maps.
 
 ### Access, public identity, theme, and snippets
 

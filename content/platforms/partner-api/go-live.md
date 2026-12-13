@@ -1,6 +1,6 @@
 ---
 title: Promote a partner integration to live
-description: Test failure handling, promote configuration, and verify live publishing and event delivery.
+description: Test a partner integration before promoting it.
 sidebar:
   label: Go live
 ---

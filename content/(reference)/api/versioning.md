@@ -1,6 +1,6 @@
 ---
 title: Versioning and deprecations
-description: How Spacefast versions the REST API under /v1, tracks OpenAPI contract snapshots, and signals deprecated operations with standard HTTP headers
+description: Track compatible changes and retired API behavior.
 ---
 
 The Spacefast API versions routes in the URL path under `/v1`, and the OpenAPI specification stamps each published contract snapshot in `info.version`. Spacefast marks deprecated operations in the specification and sends standard `Deprecation`, `Sunset`, and `Link` headers on live responses.
@@ -49,4 +49,4 @@ sf api GET /v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/usage --include
 
 ## Changelog and migration notices
 
-The [Changelog](/changelog) records API additions, deprecations, and removals. Monitor `Deprecation` and `Sunset` headers in client logs or check the changelog when upgrading [`@spacefast/sdk`](/api/sdk) so you can migrate to replacement endpoints before a sunset date arrives.
+Check the [package changelogs](/changelog) for changes to the SDK and CLI. Monitor `Deprecation` and `Sunset` headers in client logs or check the changelog when upgrading [`@spacefast/sdk`](/api/sdk) so you can migrate to replacement endpoints before a sunset date arrives.

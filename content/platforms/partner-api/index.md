@@ -41,6 +41,18 @@ Save `data.space.id`. Spacefast creates the customer principal when it first own
 
 Publish content to that Space with the [publish flow](/publish) or [`sf publish --space`](/cli/reference/publish#sf-publish-dir). Test tenants simulate provisioning. A test result does not prove that a live hostname or certificate works.
 
+## Check a customer integration in test mode
+
+Use the linked test tenant for every step. Test webhooks can send real requests. Use an HTTPS receiver you control.
+
+1. In the [system Space](/platforms/partner-api/configuration), declare a [customer plan](/platforms/partner-api/configuration#plans) and a subscription for `version.ready`. [Connect the receiver](/platforms/partner-api/configuration#connect-an-event-receiver) before publishing a customer version.
+2. [Register the test signing issuer](/platforms/partner-api/tokens) and complete the ownership proof. Check the issuer status and audience on the test tenant.
+3. [Assign the plan](/platforms/partner-api/customers#assign-plans) to `customer_123`. Publish a new version of that customer's Space with a distinctive heading. Save the version ID.
+4. Check the receiver for the matching event. [Verify the signature](/api/webhooks) against the original request body before accepting it. Record the event ID once and acknowledge a valid delivery with `2xx`. Check the subscription and delivery history if no event arrives.
+5. [Sign a customer JWT](/platforms/partner-api/tokens#sign-a-customer-jwt) and read the Space as `customer_123`. A token for a separate test customer must not return the same private Space.
+
+For branded addresses, add `system.hostnames.apex` to the test declaration. Inspect `manifestStatus` and [review the DNS setup](/platforms/partner-api/configuration#configure-custom-customer-hostnames). Test tenants simulate provisioning. Leave live DNS alone during the rehearsal. Save the previous system Space version ID before any later change and [review what a rollback restores](/platforms/partner-api/go-live#recover-configuration).
+
 ## Use the partner SDK
 
 Use the partner client to retain partner-specific request and response fields.

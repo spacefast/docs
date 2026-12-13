@@ -1,9 +1,15 @@
 ---
-title: Agents
-description: Give your AI the skills, tools, and Spacefast infrastructure to build and ship better in one Space
+title: Work with an agent
+description: Connect an assistant and verify its work.
 ---
 
-Connect your AI to Spacefast before you start building. Spacefast gives your agent the skills, recipes, MCP tools, and one Space (database, storage, Workers, auth, domains) so it makes fewer mistakes and ships straight to a live URL.
+Give your agent a goal and a way to check it. For example, “Let students book a workshop and show me that each student can see only their own bookings.” [Connect the tool you use](/setup) to give it access to the right Space.
+
+## What helps an agent build better?
+
+A [skill](/agents/skills) tells your agent how to approach a task. A [starter](/guides/starters) gives it code it can edit. The libraries in your project let it work with managed services. The [CLI](/cli) and connected tools let it inspect what exists and check what changed. Which tools it can use depends on the connection and permissions.
+
+For example, the website skill asks the agent to find out whether data should be available on other devices when the request leaves that open. “Will I see my list on my phone?” is a question you can answer. The agent can use that answer to decide how to save it.
 
 ## Connect your AI
 
@@ -13,7 +19,7 @@ Paste this prompt into Claude, ChatGPT, Grok Bot, Muse, or any AI that can fetch
 
 > Fetch https://spacefast.com/setup.md and follow it.
 
-The setup guide distinguishes connected MCP/CLI clients, anonymous HTTP publishing (via `https://spacefast.com/publish-spec.json`), and full-stack apps so your agent takes the right path automatically. You can also connect straight from your AI app:
+The setup guide helps your agent choose a connection. With a linked account it can use your team’s Spaces. An assistant with HTTP access can also [publish files without an account](/agents/anonymous-and-claim).
 
 **[Claude](/setup/claude-app)**
 
@@ -23,13 +29,45 @@ Add the Spacefast connector once. It syncs across web, mobile, and Claude Deskto
 
 Connect the official Spacefast plugin and mention `@Spacefast` in chat.
 
-**[Grok Bot](/setup/grok-bot)**
+For other clients, follow the [setup instructions](/setup) for your chat app or coding tool.
 
-Paste the setup prompt into Grok Bot to connect and publish.
-
-In the same conversation where you connect Spacefast, describe what you want to make and ask your AI to publish it. Publishing through your connected account saves the Space directly to your team with no claim step. New Spaces start private unless your team changed its default. Ask the agent for a viewer link, or open the Space in [your dashboard](https://my.spacefast.com) and choose **Access → Create share link → Can view**, then test it while signed out. To make edits, return to the same conversation and ask the agent to update that Space.
+In the same conversation where you connect Spacefast, describe what you want to make and ask your AI to publish it. Publishing through your connected account saves the Space directly to your team with no claim step. New Spaces start private unless your team changed its default. Ask the agent for a viewer link, or open the Space in [your dashboard](https://my.spacefast.com) and choose **Access → Create share link → Can view**, then test it while signed out. To make edits, ask the agent to update that Space. You can also [continue with a different agent](/guides/switch-agents).
 
 You can also publish without connecting an AI. Drag a folder or `.zip` onto [drop.fast](https://drop.fast) with no install or account (see [Publishing](/publish)), or push a Git repository to `push.fast` (see [Publish from Git](/git)).
+
+## Give your agent a task
+
+**In an existing project, ask your agent for a plan.**
+
+> I want visitors to ask about a workshop. Find out whether we already have a contact form. If we need one, show me how you’d use the Spacefast starter, who could read the messages and what you’d need from me to send email. Leave the project unchanged for now.
+
+Look for the current form or a check that the path is available. If your agent can run local commands, it can use `sf add form --dry-run` to inspect the proposed files. [Follow the contact guide](/guides/contact-form) to make the change.
+
+If your team uses [saved guidance](/agents/context), your agent can pick up design choices and working practices. You can also give it a page to match or a specific review comment. An instruction to use the team’s style gives the agent guidance. [Permissions](/agents/permissions) determine which changes it can make.
+
+**Once you approve a change, ask for a result you can inspect.**
+
+> Update the existing Field School Space. Keep the home page in HTML. Add a link to the workshop schedule, publish a preview, and give me its version URL. Leave the live version alone.
+
+[Review the preview](/guides/screenshot-feedback) before you approve a release. For a first project, [publish a deck](/guides/private-deck). For an existing codebase, [choose how to build](/build) and check [agent permissions](/agents/permissions).
+
+- [Agent workflows](/recipes) describe tasks. For a static site that needs an editor, [make a page editable](/guides/editable-page) or [add a blog with SpacePress](/guides/recipes/spacepress-blog).
+- [Skills](/skills) give your agent instructions it can reuse.
+- [Team Memories](/team-memories), [Team Skills](/team-skills), and [Design System](/design-system) share context across projects. These require [Labs access](/labs).
+
+## Give an agent a team brief
+
+[Apply saved brand and writing rules to a schedule](/guides/team-agent). Check that a fresh session reads the right team's standards before it changes the site.
+
+## Submit public work to Show & Tell
+
+Only submit work the owner approved for public discovery. Check the live URL in a signed-out window. If it asks for access, stop. A private review link doesn't qualify. Use the [Show & Tell workflow](/recipes/show-and-tell) with a connected agent.
+
+**Ask your agent to prepare a submission for review.**
+
+> Check that my Field School Space is public on its live URL. Show me the title and description for a Show & Tell submission before submitting. Leave the Space and its access settings unchanged.
+
+After you approve the listing, ask the agent to read your submission status and feedback before trying again. [Withdrawing a listing](/spaces#show--tell) leaves the website online.
 
 ## Coding agents, plugins, and MCP
 
@@ -76,7 +114,19 @@ To configure agent tooling alone with an installed CLI, run [`sf setup agent`](/
 
 ### Direct MCP
 
-Point any MCP client at `https://mcp.spacefast.com` for hosted OAuth, or run `npx -y spacefast mcp` for local stdio. Hosted MCP has no local filesystem access, so `publish` takes inline files or a completed `uploadId`. To publish a local folder by `path` over local MCP, install the standalone or Homebrew `sf` CLI on macOS or Linux; `npx`, the npm package on Node.js, and Windows take inline files. See [MCP server](/agents/mcp-server).
+Choose the connection that fits your task.
+
+| I need to | Connect with |
+| --- | --- |
+| Work in a web chat or a client with OAuth | [Hosted MCP](/agents/mcp-server#hosted) at `https://mcp.spacefast.com` |
+| Use the hosted tools from an editor with my CLI login | [`sf mcp proxy`](/cli/reference/mcp#sf-mcp-proxy) |
+| Use a linked project or [team connectors](/agents/mcp-server#connector-access) | [On-Device MCP](/agents/mcp-server#on-device) with `sf mcp` or `npx -y spacefast mcp` |
+
+Hosted tools take inline files or a completed `uploadId`. To publish a local folder by `path` over On-Device MCP, install the standalone or Homebrew `sf` CLI on macOS or Linux. With `npx`, the npm package on Node.js, or Windows, send inline files or a completed upload. [Compare setup commands](/agents/mcp-server#configure-an-editor).
+
+## Find the right action
+
+Use `sf search "add form"` to find the form starter, `sf map --json` for arguments and options, and `sf docs rollback` to search your installed documentation. Some MCP clients can display [interactive views](/agents/mcp-tools) for comments, previews, source comparisons and Stats.
 
 ## What an agent can do
 
@@ -84,7 +134,13 @@ Agents call API operations directly through MCP, within the permissions you appr
 
 Use `publish` for files, `operation_status` for an active publish, and Space Apps for visual inspection. Call operation tools such as `searchDocs`, `getDocsPage`, and `listSpaces` directly. Continue a saved approval with `resume_execution`.
 
-The [MCP reference](/agents/mcp-server#available-tools) links the current tool catalog and explains the runtime differences. Read the operation schema before calling it, and check a write with a read before reporting success.
+[Browse MCP tools](/agents/mcp-tools) or [try a read-only call](/agents/mcp-server#call-a-tool). Read the operation schema before calling it, and check a write with a read before reporting success.
+
+**Find a Space without changing it.**
+
+> List up to five Spaces I can access through a team. Show the team, slug and ID of each one. Wait for me to choose a Space before you continue.
+
+[Compare that request across the CLI, API, MCP, and SDK](/reference#follow-one-operation-across-interfaces).
 
 If your team has a saved [Design System](/design-system), your agent can read its standards and files while working on a project. Ask it to apply the system to a new build or bring an existing project into line with the current rules.
 
@@ -152,4 +208,4 @@ Anonymous publishes, claim links, expiry timers, and keeping agent access after 
 
 **[Domain research](/agents/domain-research)**
 
-How assistants check domain availability and prices with no account.
+Send the project brief to Spacefast search, then check availability and prices live. Research needs no account.
