@@ -5,6 +5,8 @@ description: Install the client and make a typed API call.
 
 `@spacefast/sdk` is a typed client generated from the same OpenAPI document that produces [the reference](/api/reference), so every call in the API gets path params, query params, request body, and response body checked at compile time.
 
+Building a panel inside your Space? Use the [collaboration SDK](/collaboration) for live presence and comments, or the [browser client for Connectors](/connectors) to call a service as a visitor. Keep management API keys on the server.
+
 ## Install
 
 ```bash

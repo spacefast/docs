@@ -125,6 +125,10 @@ Migration is optional; `sf.jsonc` stays permanently supported. There is no `sf m
 4. Run `sf build` (or `sf check`) from the project root to validate your configuration without publishing.
 5. Delete the old `sf.jsonc` once validation passes. Keep `.spacefast/space.json` untouched so your Space link stays intact.
 
+## Custom collaboration controls
+
+Choose the [built-in or custom review interface](/collaboration#set-up-a-test-space) with `config.collab.ui` in the Space’s saved settings. This applies across the Space. The CLI can ignore `collab` in a project file.
+
 ## Top-level keys
 
 Every top-level key accepted by `spacefast.config.ts` and `sf.jsonc`:
@@ -154,7 +158,6 @@ Every top-level key accepted by `spacefast.config.ts` and `sf.jsonc`:
 | `public` | object | Public identity for link previews, sign-in pages, and password gates | [Customization](/customization) |
 | `meta` | object | Listing, sharing, and browser icon metadata (`title`, `description`, `image`, `favicon`) | [Customization](/customization) |
 | `theme` | object | Visual tokens (`accent`, `background`, `logo`, `name`, `font`, `hideSpacefastBranding`) | [Customization](/customization) |
-| `collab` | `{ ui: "default" \| "custom" }` | Comments overlay delivery mode | [Comments](/comments) |
 | `superpowers` | object | Platform-managed tags, Google Analytics, Google Tag Manager, and custom JS tags | [Tag Manager](/tag-manager) |
 | `inject` | object | Static HTML snippets (`head`, `bodyStart`, `bodyEnd`, `noscript`) | [Customization](/customization) |
 | `build` | object | Repository and local build commands, directories, presets, and timeout | [Publish from Git](/git) |

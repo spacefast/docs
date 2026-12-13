@@ -50,7 +50,7 @@ The [Spacefast CLI](/cli) gives you and your agent one workflow for full-stack a
 - **[Git and automated builds](/git)** — Push to Spacefast to [build your project](/build-settings) automatically. With GitHub, choose the production branch and control automatic builds for production and previews separately.
 - **[Versions and rollback](/versions)** — Each ready version has a fixed URL. Restore files from an earlier version without changing [database records](/database).
 - **[Previews](/channels)** — Test changes while visitors keep using the live version. Promote the version you reviewed when it’s ready.
-- **[Sharing and feedback](/share)** — Give a reviewer access to one version and let them [pin comments](/comments) to the page.
+- **[Sharing and feedback](/share)** — [Review a version together](/live-review), [pin comments](/comments) or [build your own review controls](/collaboration).
 
 ### Run your app or site
 

@@ -10,7 +10,7 @@ Spacefast Share controls who can open a Space. Access comes from grants, and any
 
 <a id="access-is-a-list-not-a-switch"></a>
 
-[Share a private presentation](/guides/private-deck) or [limit a proof gallery to one folder](/guides/proof-gallery).
+[Review a preview together](/live-review), [share a private presentation](/guides/private-deck) or [limit a proof gallery to one folder](/guides/proof-gallery).
 
 ## Sharing uses grants
 

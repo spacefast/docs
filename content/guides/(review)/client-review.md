@@ -42,6 +42,8 @@ sf share link create --space my-space --name "Pricing review" \
 
 Test the link in a private window. If the client should see only some pages, [limit the paths](/guides/proof-gallery) before sending it. Anyone with a copy can use the link.
 
+If you’re both online, [point to the price and follow each other down the page](/live-review). Save decisions in a thread so the next reviewer can find them.
+
 **Give the client a concrete task.**
 
 > Check the annual price on the pricing page. Select Comments, select the price, then tell me what it should say. Select Comment to save it.

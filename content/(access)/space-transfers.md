@@ -2,7 +2,7 @@
 title: Transfer a Space
 description: Move a Space and eligible domains to another team.
 sidebar:
-  order: 6
+  order: 9
   label: Transfer ownership
 ---
 
