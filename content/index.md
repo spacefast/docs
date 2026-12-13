@@ -20,15 +20,37 @@ sidebar:
 
 {{product-summary}}
 
-Start with a request like “Let people ask about my photo walks.” Your agent gets [skills](/agents/skills), editable [starters](/guides/starters) and libraries that work with services already in your project.
+Every [Space](/spaces) comes with our managed version of [SpacePress](/spacepress) built in. You and your agent can turn a workshop schedule into a [booking app](/guides/workshop-booking) without setting up a separate CMS or database. Instructors edit the schedule in [SpacePress Admin](/editor). Students [sign in](/users) to see their own reservations.
 
-For a [contact form](/guides/contact-form), that saves you both the work of choosing a database, wiring up email and writing validation from scratch. You decide which questions to ask, who can read the replies and when to go live.
+Every app feature is optional. Pick an [editable starter](/guides/starters), bring a [Next.js or Astro project](/guides/frameworks) or start with one HTML page. Add features as you need them and keep the same address.
 
-Each project lives in a [Space](/spaces). You can build a [managed app](/build), bring a [Next.js or Astro project](/guides/frameworks), or start with one HTML page. Keep the same address as you add features.
+<a id="deploy-route-and-operate"></a>
 
-Spacefast manages [SpacePress](/spacepress) for full-stack apps. Your Space includes these services.
+## What comes with a Space?
+
+### Build your app
 
 {{product-features}}
+
+- **[Pages](/pages) and [actions](/actions)** — Show available workshops, validate a form and save a booking on the server.
+- **[Workers](/functions) and [jobs](/jobs)** — Run JavaScript on a route or queue work to finish after a request.
+- **Integrations** — Call external services with [Connectors](/connectors) (public beta), send [webhooks](/webhooks) and [schedule requests](/crons).
+
+### Publish and review changes
+
+- **[CLI](/cli), [MCP](/agents/mcp-server) and [API](/api)** — Publish from your terminal, ask your agent to make a change or automate a release.
+- **[Git and automated builds](/git)** — Push to Spacefast or connect GitHub. Choose which branches build automatically and set [build commands](/build-settings).
+- **[Versions and rollback](/versions)** — Each ready version has a fixed URL. Restore files from an earlier version without changing [database records](/database).
+- **[Previews](/channels)** — Test changes while visitors keep using the live version. Promote the version you reviewed when it’s ready.
+- **[Sharing and feedback](/share)** — Give a reviewer access to one version and let them [pin comments](/comments) to the page.
+
+### Run your app or site
+
+- **[Domains and delivery](/domains)** — Use your own address. Spacefast manages HTTPS, [edge caching](/caching) and [automatic failover](/infrastructure/automated-failover).
+- **[Traffic Rules](/traffic-rules) and [secrets](/environment-variables)** — Filter unwanted requests and keep private keys out of browser code.
+- **[Stats](/stats) and [logs](/logs)** — See where visitors come from, check [request totals](/requests) and trace errors.
+- **[Backups and exports](/exports)** — Recover earlier records from a database backup. Export your source and [uploaded files](/object-storage) separately.
+- **[Teams](/teams)** — Assign roles, set [agent approvals](/approvals) and track [usage and budgets](/usage) on your [plan](/pricing).
 
 <a id="start-in-seconds"></a>
 
@@ -55,7 +77,7 @@ Say you run photography workshops. You already have a page with the dates. Now y
 
 > Add a contact form to my workshop page. Keep the existing design. Ask which walk the visitor is interested in. Only admins should see messages. Show me how you checked that in a private preview. Leave the live site unchanged.
 
-The [form starter](/guides/contact-form) gives your agent editable fields, validation, a limit on repeat submissions and a table that only admins can read. Your [Space](/spaces) provides storage and email, so your agent can skip choosing providers and wiring them together.
+The [form starter](/guides/contact-form) gives your agent editable fields, validation, a limit on repeat submissions and a table that only admins can read. Spacefast manages [file storage](/object-storage) and [email](/email), so your agent can skip choosing providers and wiring them together.
 
 Your agent can now ask **“Which inbox should receive the questions?”** Give it the school inbox. Check that the question appears for an admin and stays private from other visitors. To test delivery, you’ll also need a [verified sending domain](/email).
 
@@ -64,7 +86,7 @@ Your agent can now ask **“Which inbox should receive the questions?”** Give 
 - **[Skills](/agents/skills)** give the agent steps for common tasks, from building a page to checking that a change works.
 - **[Libraries and generated types](/actions)** tell it which fields a booking needs and how to check who’s signed in.
 - **[The CLI](/cli)** can show which files a starter would add (`sf add form --dry-run`) and check a project (`sf check`). In chat, [connected tools](/agents) can inspect your Space and publish a preview with your permission.
-- **[Managed services](/build)** handle accounts, records, files and delivery. For a new app, start with [SpacePress, managed by Spacefast](/spacepress).
+- **[Starters](/guides/starters)** give your agent working code it can adapt, from a [form](/forms) to a [managed app](/build).
 
 If your team has [saved guidance](/agents/context), the agent can start with your colors, voice and working practices too.
 
@@ -122,18 +144,7 @@ A student who used the form last week wants to book a workshop today. The link o
 
 Keep the page and its address. Give instructors an [editable schedule](/collections). Add [sign-in](/users) and a [booking rule](/guides/workshop-booking) that prevents duplicate reservations. The example accepts bookings until an instructor closes registration. If seats are limited, ask your agent to enforce capacity and test two students trying to book the last place. [Review the result](/comments) or [continue with another agent](/guides/switch-agents).
 
-<a id="deploy-route-and-operate"></a>
-
-| Task | Where to go |
-| --- | --- |
-| Publish and review | [Previews](/channels), [feedback](/comments), [versions and rollback](/versions), [client handoff](/guides/client-handoff) |
-| Write and edit | [Pages](/pages), [collections](/collections), [editor](/editor), [WordPress](/wordpress) |
-| Build an app | [Forms](/forms), [actions](/actions), [accounts](/users), [database](/database), [uploads](/object-storage), [email](/email) |
-| Connect services | [Workers](/functions), [connectors](/connectors), [webhooks](/webhooks), [scheduled tasks](/crons) |
-| Run a Space | [Domains](/domains), [traffic rules](/traffic-rules), [Spacefast Stats](/stats), [request totals](/requests), [logs](/logs), [recovery](/exports) |
-| Manage a team | [Roles](/teams), [agent approvals](/approvals), [plans and Boost](/pricing), [usage and budgets](/usage) |
-
-Spacefast manages HTTPS, edge delivery, and automatic failover. See [what Spacefast manages](/infrastructure) and the [launch checklist](/production-checklist).
+Before going live, review [what Spacefast manages](/infrastructure) and the [launch checklist](/production-checklist). If you’re building for someone else, [hand the project over to your client](/guides/client-handoff).
 
 ## Try a project
 
