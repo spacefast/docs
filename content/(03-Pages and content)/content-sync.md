@@ -29,7 +29,7 @@ export const guides = collection(
 );
 ```
 
-The `**` pattern maps nested directories to the document hierarchy. An `index.md` file represents the folder item. Preserve the stable `uid` when you rename a synced file or change its slug.
+The `**` pattern maps nested directories to the document hierarchy. An `index.md` file represents the folder item. For example, `content/guides/museum.md` gets its slug from the filename. Leave `slug` out of the front matter. Keep the same `uid` when moving or renaming the file.
 
 Run `sf check`. To include the files as initial data, set `seed: true` in `spacepress.config.ts`. CLI 0.17.0 rejects `app.seed` in `spacefast.config.ts`. Check the [editor](/editor) for the records before assuming a local site has imported them. Add a [page](/pages) to give the records a public URL.
 
