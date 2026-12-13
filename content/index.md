@@ -20,7 +20,7 @@ sidebar:
 
 {{product-summary}}
 
-Every [Space](/spaces) comes with our managed version of [SpacePress](/spacepress) built in. Add sign-in, a database or a CMS without setting up separate services.
+Every [Space](/spaces) includes [SpacePress](/spacepress), our managed runtime for full-stack apps. Add sign-in, a database or a CMS without setting up separate services.
 
 Every app feature is optional. Pick an [editable starter](/guides/starters), bring a [Next.js or Astro project](/guides/frameworks) or publish one HTML page. Your address and version history stay with the Space as you add features.
 
@@ -38,13 +38,13 @@ Every app feature is optional. Pick an [editable starter](/guides/starters), bri
 
 ### Develop and check your work
 
-- **[Local development](/local-development)** — Run `sf dev` to try changes on your computer before you publish.
-- **[Code checks](/spacepress#check-your-code)** — SpacePress includes a linter and type checker for app code and a formatter for the PHP it generates.
-- **[Project checks and secret scanning](/cli/reference/check)** — Run `sf check` offline. It validates settings and routes and scans publishable files for possible secrets.
+- **[Spacefast CLI](/cli)** — Start a project with `sf init` and try changes locally with [`sf dev`](/local-development).
+- **[Code checks](/spacepress#check-your-code)** — Run `sf check` alongside your project’s linter and formatter. The CLI checks app types, imports, settings and routes offline.
+- **[Secret scanning](/cli/reference/check)** — The CLI also scans publishable files for possible secrets before you upload them.
 
 ### Publish and review changes
 
-- **[CLI](/cli), [MCP](/agents/mcp-server) and [API](/api)** — Publish from your terminal, ask your agent to make a change or automate a release.
+- **[Publishing](/publish)** — Run `sf publish` from your terminal, ask your agent to publish through [MCP](/agents/mcp-server) or automate releases with the [API](/api).
 - **[Git and automated builds](/git)** — Push to Spacefast to [build your project](/build-settings) automatically. With GitHub, choose the production branch and control automatic builds for production and previews separately.
 - **[Versions and rollback](/versions)** — Each ready version has a fixed URL. Restore files from an earlier version without changing [database records](/database).
 - **[Previews](/channels)** — Test changes while visitors keep using the live version. Promote the version you reviewed when it’s ready.
