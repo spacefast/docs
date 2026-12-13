@@ -49,4 +49,4 @@ sf api GET /v1/spaces/spc_4a7f9c2e8b1d0a6f5c3e9d2b7a1f8e4c/usage --include
 
 ## Changelog and migration notices
 
-The [Changelog](/changelog) records API additions, deprecations, and removals. Monitor `Deprecation` and `Sunset` headers in client logs or check the changelog when upgrading [`@spacefast/sdk`](/api/sdk) so you can migrate to replacement endpoints before a sunset date arrives.
+Check the [package changelogs](/changelog) for changes to the SDK and CLI. Monitor `Deprecation` and `Sunset` headers in client logs or check the changelog when upgrading [`@spacefast/sdk`](/api/sdk) so you can migrate to replacement endpoints before a sunset date arrives.

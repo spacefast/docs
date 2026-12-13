@@ -1,6 +1,6 @@
 ---
 title: Rate limits
-description: The per-credential and per-IP request budgets, hourly publish and build limits, and how to back off from a 429
+description: Check remaining requests and retry timing.
 ---
 
 Two layers of limits sit in front of the API: a general per-minute request budget (600 per minute per credential, 300 per minute per IP), and hourly budgets on expensive actions. Use the rate-limit headers when present; they can be absent when accounting is unavailable.

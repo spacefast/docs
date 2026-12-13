@@ -1,9 +1,11 @@
 ---
 title: API overview
-description: Base URL, response envelopes, content types, and a curl walkthrough from credential to published version
+description: Call the Spacefast REST API.
 ---
 
 Use the Spacefast API to publish files, inspect Spaces, and manage resources within your credential's permissions. Publishing can return an operation handle that requires polling before the final state is known.
+
+[Compare a request across the CLI, API, MCP, and SDK](/reference#follow-one-operation-across-interfaces). For a tool call, look up the operation's `operationId` in the [MCP tool reference](/agents/mcp-tools). Check [`tools/list`](/agents/mcp-server#call-a-tool) on your connection for the exact inputs and availability.
 
 ## Base URL and versioning
 
@@ -19,11 +21,11 @@ Every operation lives under `/v1`. The OpenAPI document that generates [the API 
 
 ## Authentication
 
-Send one `Authorization` header for API keys, Space keys, Space machine credentials, sessions, OAuth access tokens, and partner customer `JWTs`:
+Send one `Authorization` header for API keys, Space keys, Space machine credentials, sessions, OAuth access tokens, and partner customer `JWTs`. For the curl example, set `SPACEFAST_API_KEY` in your shell to a key that can read your account.
 
 ```bash curl
-curl -sS https://api.spacefast.com/v1/me \
-  -H "Authorization: Bearer sfa_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+curl --fail-with-body -sS https://api.spacefast.com/v1/me \
+  -H "Authorization: Bearer $SPACEFAST_API_KEY"
 ```
 
 ```ts SDK
@@ -134,9 +136,18 @@ Use a shell with `curl`, `jq`, and `uuidgen`. Start in a directory containing th
 
 `POST /v1/docs/ask` streams an answer grounded in the published documentation.
 
+Try a search without an API key. Replace `custom domains` with your question.
+
+```bash
+curl --fail-with-body -sS -G https://api.spacefast.com/v1/docs/search \
+  --data-urlencode 'q=custom domains' --data 'limit=3'
+```
+
+An agent can [run the same search with MCP](/agents/mcp-server#call-a-tool). At a terminal, [`sf docs "custom domains"`](/cli/reference/docs#sf-docs-query) searches the copy bundled with your installed CLI. Results can differ from the latest published pages.
+
 ## Connect external tools
 
-Connectors make OpenAPI, GraphQL, and remote MCP tools available to a team while keeping credentials inside Spacefast. Connectors are available on Go, Pro, and Enterprise plans; Personal teams receive `feature_unavailable`. Start with [Connectors](/connectors) for concepts and dashboard workflows, and see the [Connectors API guide](/api/connectors) for operations, scopes, and errors.
+Connectors make OpenAPI, GraphQL, and remote MCP tools available to a team while keeping credentials inside Spacefast. Connectors are available on Go, Pro, and Enterprise plans. Personal teams receive `feature_unavailable`. Start with [Connectors](/connectors), [compare a tool call across interfaces](/connectors#inspect-a-connected-tool), or use the [Connectors API guide](/api/connectors) for operations, scopes, and errors.
 
 ## Guides and reference
 

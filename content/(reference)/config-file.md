@@ -66,6 +66,12 @@ Define your app in either `spacepress.config.ts` or the inline `app` block of `s
 
 `spacefast.config.ts` is an ES module whose default export is an object, a promise of an object, or a synchronous or async function returning an object.
 
+For example, keep your site title in `config/meta.ts` and import it from an async configuration function.
+
+```ts config/meta.ts
+export const siteTitle = "Example";
+```
+
 ```ts spacefast.config.ts
 import { defineConfig } from "spacefast/config";
 import { siteTitle } from "./config/meta";
@@ -139,7 +145,7 @@ Every top-level key accepted by `spacefast.config.ts` and `sf.jsonc`:
 | `firewall` | array | Edge firewall rules to block or challenge requests (up to 50) | [Redirects and rewrites](/redirects) |
 | `cache` | `{ bypass?: array }` | Cache behavior, including up to 50 cache-bypass rules | [Caching](/caching) |
 | `crons` | array | Scheduled `GET` requests to your Space's own paths (up to 8) | [Crons](/crons) |
-| `runtime` | `{ kind: "functions" \| "zero", ... }` | Server runtime declaration for Workers or legacy Zero capsules | [Functions](/functions) |
+| `runtime` | `{ kind: "functions" \| "zero", ... }` | Worker or legacy runtime settings | [Functions](/functions) |
 | `templates` | string[] | Files that receive `{{ vars.NAME }}` substitution at finalize (up to 100) | [Environment variables](/environment-variables) |
 | `security` | `{ secrets?: { allowlist } }` | Scoped allowlist for confirmed secret-scan false positives | [Security](/security) |
 | `connectors` | record | Named connector roles pages call at `/__spacefast/connectors/<role>/<tool>` (up to 32) | [Connectors](/connectors) |
@@ -184,7 +190,7 @@ Rules declared in Space settings (through the dashboard, CLI, or API) match ahea
 One `runtime` block per version, discriminated on `kind`:
 
 - `kind: "functions"`: optional `entry` (auto-detected from `.open-next/worker.js`, `handler.ts`/`js`/`mjs`, or `functions/` when omitted; naming a missing file fails publish) and optional `compatibilityDate` (`YYYY-MM-DD`). See [Functions](/functions).
-- `kind: "zero"`: `server` (required) and `client` (defaults to the scaffold entry). See [Migrating from Zero 0.8](/guides/zero-migration).
+- If you see `kind: "zero"` in existing code, [check the migration steps](/guides/zero-migration) before you publish.
 
 `crons` accepts up to 8 entries, each with `path` (literal `/...` path up to 512 chars, no wildcards, placeholders, or query string) and `schedule` (`hourly`, `daily`, `twicedaily`, `weekly`, `Nh`/`Nd`/`Nw`, or a numeric five-field crontab). Your plan determines how many declared crons run; see [Crons](/crons).
 

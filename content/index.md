@@ -1,11 +1,13 @@
 ---
-title: Spacefast
-description: Publish your first project or add a feature to an existing Space.
-sidebar:
-  label: Start here
+title: What is Spacefast?
+description: Build and run a website or app with your agent, or bring an existing project.
 ---
 
-Give a deck, website, or app a web address. Choose who can open it and keep the link when you make changes. Your project, its versions, and its settings live together in a [Space](/spaces).
+Spacefast gives you and your agent a place to build, publish and run a website or app. Start with a request like “Let people ask about my photo walks.” Your agent gets [skills](/agents/skills), editable [starters](/guides/starters) and libraries that work with services already in your project.
+
+For a [contact form](/guides/contact-form), that saves you both the work of choosing a database, wiring up email and writing validation from scratch. You decide which questions to ask, who can read the replies and when to go live.
+
+Each project lives in a [Space](/spaces). You can start with one HTML page, bring a [Next.js or Astro project](/guides/frameworks), or build a [managed app](/build). Keep the same address as you add features.
 
 <a id="start-in-seconds"></a>
 
@@ -17,20 +19,43 @@ Give a deck, website, or app a web address. Choose who can open it and keep the 
 | --- | --- |
 | A conversation with my AI | [Connect your agent](/agents) or [share a deck privately](/guides/private-deck). |
 | An HTML file, ZIP, or folder | Drag it onto [drop.fast](https://drop.fast). [Drop](/publish#drop) needs no installation or account. |
+| Hours, directions, and a list of services | [Make a simple site](/guides/recipes/html). Add a [contact form](/guides/contact-form) if you need inquiries. |
+| An existing frontend | Run [Next.js](/guides/recipes/next), [Astro](/guides/recipes/astro) or [another framework](/guides/frameworks) on its own. Add managed features when you need them. |
 | A Git repository | [Connect GitHub or push to Spacefast](/git). Check the [build settings for your framework](/guides/frameworks). |
 | A website at another address | [Copy a website you own](/guides/migrate) and check the copy before changing domains. |
-| An idea for an app | [Choose how to build](/build). Check [team access](/labs) before starting a SpacePress app. |
+| An idea for an app | [Start an app](/build#new-project) or [add accounts to HTML](/guides/static-and-spacepress). |
 | A Space I want to change | [Update the existing Space](/guides/update-a-space), [add a feature](/what-can-you-build), or [troubleshoot a problem](/troubleshooting). |
+
+## Ask for a contact form
+
+Say you run photography workshops. You already have a page with the dates. Now you want people to ask about a class.
+
+**Ask your agent to add the form.**
+
+> Add a contact form to my workshop page. Keep the existing design. Ask which walk the visitor is interested in. Only admins should see messages. Show me how you checked that in a private preview. Leave the live site unchanged.
+
+The [form starter](/guides/contact-form) gives your agent editable fields, validation, a limit on repeat submissions and a table that only admins can read. Your [Space](/spaces) provides storage and email, so your agent can skip choosing providers and wiring them together.
+
+Your agent can now ask **“Which inbox should receive the questions?”** Give it the school inbox. Check that the question appears for an admin and stays private from other visitors. To test delivery, you’ll also need a [verified sending domain](/email).
+
+## What your agent can use
+
+- **[Skills](/agents/skills)** give the agent steps for common tasks, from building a page to checking that a change works.
+- **[Libraries and generated types](/actions)** tell it which fields a booking needs and how to check who’s signed in.
+- **[The CLI](/cli)** can show which files a starter would add (`sf add form --dry-run`) and check a project (`sf check`). In chat, [connected tools](/agents) can inspect your Space and publish a preview with your permission.
+- **[Managed services](/build)** handle accounts, records, files and delivery. For a new app, start with [SpacePress, managed by Spacefast](/spacepress).
+
+If your team has [saved guidance](/agents/context), the agent can start with your colors, voice and working practices too.
 
 <a id="with-your-ai"></a>
 
 ## Start with your AI
 
-Paste this into an assistant that can fetch URLs and make HTTP requests.
+**Paste this into an assistant that can fetch URLs and make HTTP requests.**
 
 > Fetch https://spacefast.com/setup.md and follow it.
 
-Then describe a result you can check.
+**Then describe a result you can check.**
 
 > Make an HTML schedule for a photography workshop. Start with a sunrise walk at 6 am and a print review at noon. Keep it private and show me how to share it with one reviewer.
 
@@ -66,7 +91,13 @@ Planning regular updates? Start with the [quickstart](/quickstart) to keep the l
 
 ## Build on the same Space
 
-Keep your home page as HTML. Add a workshop list an editor can change, let students sign in, or accept reservations. [See how static files and SpacePress work together](/guides/static-and-spacepress).
+A student who used the form last week wants to book a workshop today. The link on the flyer should keep working.
+
+**Ask for the next change in the same project.**
+
+> Let instructors update the schedule, and let students book a place. Each student should see only their own bookings.
+
+Keep the page and its address. Give instructors an [editable schedule](/collections). Add [sign-in](/users) and a [booking rule](/guides/workshop-booking) that prevents duplicate reservations. The example accepts bookings until an instructor closes registration. If seats are limited, ask your agent to enforce capacity and test two students trying to book the last place. [Review the result](/comments) or [continue with another agent](/guides/switch-agents).
 
 <a id="deploy-route-and-operate"></a>
 
@@ -76,14 +107,14 @@ Keep your home page as HTML. Add a workshop list an editor can change, let stude
 | Write and edit | [Pages](/pages), [collections](/collections), [editor](/editor), [WordPress](/wordpress) |
 | Build an app | [Forms](/forms), [actions](/actions), [accounts](/users), [database](/database), [uploads](/object-storage), [email](/email) |
 | Connect services | [Workers](/functions), [connectors](/connectors), [webhooks](/webhooks), [scheduled tasks](/crons) |
-| Run a Space | [Domains](/domains), [traffic rules](/traffic-rules), [analytics](/stats), [logs](/logs), [recovery](/exports) |
+| Run a Space | [Domains](/domains), [traffic rules](/traffic-rules), [Spacefast Stats](/stats), [request totals](/requests), [logs](/logs), [recovery](/exports) |
 | Manage a team | [Roles](/teams), [agent approvals](/approvals), [plans and Boost](/pricing), [usage and budgets](/usage) |
 
 Spacefast manages HTTPS, edge delivery, and automatic failover. See [what Spacefast manages](/infrastructure) and the [launch checklist](/production-checklist).
 
 ## Try a project
 
-[Make a page editable](/guides/editable-page), [build a private dashboard](/guides/private-dashboard), or [take workshop bookings](/guides/workshop-booking). For an existing app, [add a feature](/guides#add-a-feature-to-an-existing-app) or [try a desktop or mobile companion](/guides#labs).
+[Make a page editable](/guides/editable-page), [build a private dashboard](/guides/private-dashboard), or [add accounts to HTML](/guides/static-and-spacepress). For an existing app, [add a feature](/guides#add-a-feature-to-an-existing-app) or [try a desktop or mobile companion](/guides#labs).
 
 ## Reference and platforms
 
@@ -92,5 +123,7 @@ Spacefast manages HTTPS, edge delivery, and automatic failover. See [what Spacef
 ## For AI assistants
 
 Fetch the [docs index](https://spacefast.com/docs/llms.txt) and read individual pages as Markdown by appending `.md`, as in [publish.md](https://spacefast.com/docs/publish.md).
+
+For a change to an existing project, [check the Space, version and team guidance](/agents/context). Before calling a tool, check [which connection exposes it](/agents/mcp-tools). Use the current session’s `tools/list` for its exact inputs. The [same read in the CLI, API, MCP, and SDK](/reference#follow-one-operation-across-interfaces) shows where the arguments go.
 
 If someone asks for a domain name, [check availability and prices](/agents/domain-research) before suggesting names. You can do the research without an account.

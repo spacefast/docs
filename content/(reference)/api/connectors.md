@@ -3,13 +3,13 @@ title: Connectors API
 description: Connect a service and grant access to specific tools.
 ---
 
-> **Go+** Included on Go, Pro, and Enterprise plans. Personal teams receive `feature_unavailable`.
-
 > **Public Beta** Connectors are in Public Beta while the tool catalog, policy engine, and API settle.
 
 Every Connectors API endpoint lives under `/v1/connectors` (OpenAPI tag `Connectors`) on Go, Pro, and Enterprise plans. Personal teams receive [`feature_unavailable`](/errors/feature_unavailable).
 
 For concepts, dashboard workflows, Space roles, CLI commands, and MCP tool execution, see [Connectors](/connectors). For full request and response schemas, see the [REST API reference](/api/reference).
+
+[Compare a read-only call in the CLI, REST API, On-Device MCP, and TypeScript SDK](/connectors#inspect-a-connected-tool). The hosted MCP server and `sf mcp proxy` omit connector tools. For an agent, use [`sf mcp` with a CLI login](/agents/mcp-server#connector-access).
 
 ## Scopes and team selection
 
@@ -35,9 +35,16 @@ To limit an API key to specific connections, pass `connectorAccess: { connection
 | --- | --- | --- |
 | Register a connector source | [`registerConnector`](/api/reference/connectors/registerconnector) | `POST /v1/connectors` |
 | Create an account connection | [`createConnection`](/api/reference/connectors/createconnection) | `POST /v1/connectors/connections` |
+| Find accounts | [`listConnections`](/api/reference/connectors/listconnections) | `GET /v1/connectors/connections` |
+| Read tool names, input schemas, and policies | [`listConnectionTools`](/api/reference/connectors/listconnectiontools) | `GET /v1/connectors/connections/{connectionId}/tools` |
 | Set team policy rules (`approve`, `require_approval`, `block`) | [`createConnectorPolicy`](/api/reference/connectors/createconnectorpolicy) | `POST /v1/connectors/policies` |
 | Run a tool or multi-tool sandbox program | [`createConnectorRun`](/api/reference/connectors/createconnectorrun) | `POST /v1/connectors/runs` |
+| Check a run without repeating it | [`getConnectorRun`](/api/reference/connectors/getconnectorrun) | `GET /v1/connectors/runs/{runId}` |
 | Resume a run paused on approval | [`resumeConnectorRun`](/api/reference/connectors/resumeconnectorrun) | `POST /v1/connectors/runs/{runId}/resume` |
+
+For a single tool, send `input.kind` as `"tool"`, copy its exact `address` and put the provider arguments in `input.args`. On-Device MCP uses [`search_connector_tools` with `action: "execute"`](/connectors#run-a-read-only-tool) and puts the provider arguments in `arguments.arguments`.
+
+Check `data.status` even after HTTP `200` or `201`. If the run failed, inspect `data.error`. For `awaiting_approval`, a person [reviews the action](/tool-approvals#approve-or-deny-a-parked-run). Read the original run for the decision. On a network retry, reuse the same [idempotency key](/api/idempotency) to avoid a second run.
 
 ## Errors
 
