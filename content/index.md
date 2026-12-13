@@ -36,15 +36,17 @@ Every app feature is optional. Pick an [editable starter](/guides/starters), bri
 - **[Workers](/functions) and [jobs](/jobs)** — Run JavaScript on a route or queue work to finish after a request.
 - **Integrations** — Call external services with [Connectors](/connectors) (public beta), send [webhooks](/webhooks) and [schedule requests](/crons).
 
-### Develop and check your work
+### Develop with the Spacefast CLI
 
-- **[Spacefast CLI](/cli)** — Start a project with `sf init` and try changes locally with [`sf dev`](/local-development).
-- **[Code checks](/spacepress#check-your-code)** — Run `sf check` alongside your project’s linter and formatter. The CLI checks app types, imports, settings and routes offline.
-- **[Secret scanning](/cli/reference/check)** — The CLI also scans publishable files for possible secrets before you upload them.
+The [Spacefast CLI](/cli) gives you and your agent one workflow for full-stack apps and sites.
+
+- **[Local development](/local-development)** — Start a project with `sf init` and try changes on your computer with `sf dev`.
+- **[Code checks and secret scanning](/cli/reference/check)** — Run `sf check` offline. It checks app types, imports, settings and routes, then scans publishable files for possible secrets.
+- **[Build and preview](/channels)** — Build locally with `sf build`. Run `sf publish --target preview` to test a version without changing what’s live.
 
 ### Publish and review changes
 
-- **[Publishing](/publish)** — Run `sf publish` from your terminal, ask your agent to publish through [MCP](/agents/mcp-server) or automate releases with the [API](/api).
+- **[Publishing](/publish)** — Publish with `sf publish`, ask your agent through [MCP](/agents/mcp-server) or automate releases with the [API](/api).
 - **[Git and automated builds](/git)** — Push to Spacefast to [build your project](/build-settings) automatically. With GitHub, choose the production branch and control automatic builds for production and previews separately.
 - **[Versions and rollback](/versions)** — Each ready version has a fixed URL. Restore files from an earlier version without changing [database records](/database).
 - **[Previews](/channels)** — Test changes while visitors keep using the live version. Promote the version you reviewed when it’s ready.

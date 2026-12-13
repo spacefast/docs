@@ -41,6 +41,6 @@ Each provisioned Space has a MySQL database. Each SpacePress preview version use
 
 Run [`sf check`](/cli/reference/check) from the project root. The [Spacefast CLI](/cli) checks app types, imports, settings and routes offline. It also scans publishable files for possible secrets. Review any warnings about files the scan couldn’t cover.
 
-Use your project’s linter and formatter to check code style. Run `sf check` again after fixing any errors.
+Fix any errors and run `sf check` again. If your project generates a separate output directory, run `sf build` too. Review the files and routes with `sf publish --target preview --dry-run` before uploading anything.
 
 If a server package needs JavaScript APIs the compiler doesn’t support, move that code into a [Worker](/functions) and [call an app action](/guides/worker-actions). [Check the local services and publish plan](/local-development#check-what-will-run) before publishing.
