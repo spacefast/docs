@@ -458,9 +458,11 @@ Reference: [Search and describe provider tools](/agents/mcp-server#connector-acc
 ```ts
 import { createSpacefastClient } from "@spacefast/sdk";
 
+const { SPACEFAST_API_KEY: apiKey } = process.env;
+if (!apiKey) throw new Error("Set SPACEFAST_API_KEY before running this example.");
 const client = createSpacefastClient({
   baseUrl: "https://api.spacefast.com",
-  apiKey: process.env.SPACEFAST_API_KEY,
+  apiKey,
 });
 const page = await client.get("/v1/connectors/connections/{connectionId}/tools", {
   path: { connectionId: "cxn_example" },
@@ -529,9 +531,11 @@ Reference: [Run a connected service through On-Device MCP](/agents/mcp-server#co
 ```ts
 import { createSpacefastClient } from "@spacefast/sdk";
 
+const { SPACEFAST_API_KEY: apiKey } = process.env;
+if (!apiKey) throw new Error("Set SPACEFAST_API_KEY before running this example.");
 const client = createSpacefastClient({
   baseUrl: "https://api.spacefast.com",
-  apiKey: process.env.SPACEFAST_API_KEY,
+  apiKey,
 });
 const run = await client.post("/v1/connectors/runs", {
   query: { team: "team_example" },
@@ -581,9 +585,11 @@ Reference: [On-Device connector access](/agents/mcp-server#connector-access) · 
 ```ts
 import { createSpacefastClient } from "@spacefast/sdk";
 
+const { SPACEFAST_API_KEY: apiKey } = process.env;
+if (!apiKey) throw new Error("Set SPACEFAST_API_KEY before running this example.");
 const client = createSpacefastClient({
   baseUrl: "https://api.spacefast.com",
-  apiKey: process.env.SPACEFAST_API_KEY,
+  apiKey,
 });
 const run = await client.get("/v1/connectors/runs/{runId}", {
   path: { runId: "cxr_example" },

@@ -60,9 +60,11 @@ Reference: [How to call a tool](/agents/mcp-server#call-a-tool) · [listSpaces](
 ```ts
 import { createSpacefastClient } from "@spacefast/sdk";
 
+const { SPACEFAST_API_KEY: apiKey } = process.env;
+if (!apiKey) throw new Error("Set SPACEFAST_API_KEY before running this example.");
 const client = createSpacefastClient({
   baseUrl: "https://api.spacefast.com",
-  apiKey: process.env.SPACEFAST_API_KEY,
+  apiKey,
 });
 const page = await client.get("/v1/spaces", {
   query: { via: "team", limit: 5 },
