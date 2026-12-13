@@ -8,7 +8,7 @@ sidebar:
 
 Field School needs to publish new photography workshops without a code change. Keep the homepage in HTML. Use [Collections](/collections) for the schedule and [app users](/users) for sign-in. Store bookings in a [table](/tables). Spacefast manages SpacePress for all three. An editor can open or close registration for each workshop.
 
-This example accepts everyone who books while registration is open. It doesn't count down a fixed number of seats or collect payments.
+This example accepts everyone who books while registration is open. It doesn't count down a fixed number of seats or collect payments. To have staff invite students instead, see [Confirm a booking](/guides/worker-actions#confirm-a-booking).
 
 Check the project locally with the [CLI](/cli). Sign in before publishing and use a test Space with test accounts.
 
@@ -208,16 +208,23 @@ This view lists up to 50 bookings. For a larger class, add pagination before rel
 
 ## Check a preview with separate accounts
 
-Use a separate test account for each student. Give all testers [access to the Space](/share) before they try to sign in to the app.
+Use a separate test account for each student. Sign in with `sf login` and check your team with `sf whoami`.
 
 ```bash
 sf check
 sf publish --target preview --dry-run --json
 ```
 
-Look for both `data.build.static` and `data.build.spacepress` in the plan. Choose an existing test Space. Replace `YOUR_TEST_SPACE` with its ID or slug and run `sf publish --space YOUR_TEST_SPACE --target preview`. Give each tester [viewer access to that version](/share). On the version URL, use the built-in [Sign in with Spacefast](/users) link.
+For this site, look for both `data.build.static` and `data.build.spacepress` in the plan. Choose one destination before uploading.
 
-Use the same preview for all the checks. Each preview has a separate SQLite database. The live site uses MySQL, so preview bookings stay in the preview.
+- **New private Space.** In an unlinked project, replace `TEAM_ID` with the team ID and run `sf publish --team TEAM_ID --target preview --access private`.
+- **Existing test Space.** Replace `YOUR_TEST_SPACE` with its ID and run `sf publish --space YOUR_TEST_SPACE --target preview`. Check its [existing grants](/share#sharing-uses-grants), including any for all versions. A preview keeps the Space’s access settings.
+
+Check the version URL signed out before sharing it. Give each tester [viewer access](/share#create-a-share-link) to `version:<id>` using the version ID from the receipt. Cover the paths they’ll test, including any API routes. A live grant alone won’t open the preview.
+
+For the booking test, include `/staff` in the viewer grant. That way you can check that the app itself denies students access. On the version URL, use [Sign in with Spacefast](/users) to sign in to the app.
+
+Keep the version separate from live for all the checks. [Preview data](/guides/preview-data) stays in that version’s SQLite database.
 
 1. As an editor, open [SpacePress Admin](/editor) for that version. In **Workshops**, create **Night photography**, set a date, and turn on **Open**. Save a draft. The workshop should stay off the schedule.
 2. Publish the workshop in the editor. Open the homepage and follow **Find a workshop**. Search for **night**. You should see the title and date. Search for **portrait** and check for **No workshops found**. Clear the search.

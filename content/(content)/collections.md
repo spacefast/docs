@@ -162,7 +162,7 @@ See [preview and live databases](/database#how-a-space-gets-a-database) for whic
 
 When a [Worker](/functions#bindings-on-env) needs the published schedule, [call the workshop query](/guides/worker-actions). The query decides which rows and fields to return. You can reuse the same checks from a page, a Worker or an [Ability](/abilities).
 
-For a single collection operation, `env.SPACE.collection(name)` takes the collection's REST path in the same version. For example, `await env.SPACE.collection("workshops").list()` reads the workshops collection above. Check the generated `sp/_generated/worker.d.ts` for available names. Keep private fields out of public responses.
+For a single collection operation, `env.SPACE.collection(name)` takes the collection's REST path in the same version. For example, `await env.SPACE.collection("workshops").list()` reads the workshops collection above. In a `"use worker"` route, [generate the Worker types](/local-development#check-a-worker-build) to see the available names. Keep private fields out of public responses.
 
 `env.SPACE.collection(name)` exposes five methods:
 

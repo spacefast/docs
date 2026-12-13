@@ -76,10 +76,10 @@ For interactive terminal setup, run [`npx -y spacefast setup`](/cli/reference/se
     sf publish ./dist --prebuilt --target preview --access private --dry-run --json
     ```
 
-    Check the folder and the selected team. When you're ready to upload, run the command without `--dry-run`.
+    Check the folder and the preview target. A dry run can leave the destination blank for a new Space. Use `sf whoami` to find your team and replace `TEAM_ID` below with its ID. When you’re ready to upload, run the command without `--dry-run`.
 
     ```bash
-    sf publish ./dist --prebuilt --target preview --access private
+    sf publish ./dist --prebuilt --target preview --access private --team TEAM_ID
     ```
 
     `--prebuilt` uploads the files you already built and keeps the Space link in the project root. `--access private` sets the initial audience for the new team Space. For an existing Space, omit this flag and check [sharing](/share) separately.

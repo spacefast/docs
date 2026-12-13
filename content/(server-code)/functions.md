@@ -104,7 +104,7 @@ A student searches for workshops. The Worker reads the search term from the requ
 
 Use `env.SPACE.action` for both named queries and mutations. Keep input validation, access checks and database writes in the app operation. A `"use worker"` route runs in JavaScript and cannot rely on the app's page-level `access` export. [Check who the caller is](/actions#check-which-visitor-the-worker-sees) before returning private data or accepting a write.
 
-An [Ability](/abilities) lets a permitted caller discover the operation. For a Worker, check `sp/_generated/worker.d.ts` for available action names, inputs and results.
+An [Ability](/abilities) lets a permitted caller discover the operation. For a `"use worker"` route, [build the app to generate the Worker types](/local-development#check-a-worker-build).
 
 ## Configure in `spacefast.config.ts`
 
@@ -182,11 +182,11 @@ The 24 MiB bundle limit includes compiled JavaScript, embedded modules, and the 
 
 ## Local development and logs
 
-Run `sf dev` to try the handler locally. Stop the dev server before running the following checks, or open a second terminal at the project root.
+Run `sf dev` to try a `functions/` handler locally. For a `"use worker"` route, [check the build and use a preview](/local-development#check-a-worker-build). Run these checks from the project root.
 
 ```bash
 sf check
-sf publish --dry-run --json
+sf publish --target preview --dry-run --json
 ```
 
 For a direct publish, the dry run prepares the bundle and reports unsupported imports or syntax errors. If the project has a build command, the dry run shows the plan. Run `sf build` to validate the output and check that it includes the Worker entry or `functions/` routes.

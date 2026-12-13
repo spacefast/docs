@@ -14,7 +14,7 @@ Run the Spacefast CLI in the project root. For a plain HTML folder, that's the d
 | --- | --- |
 | `index.html`, CSS, images | A plain website can start here without a config file. |
 | `spacefast.config.ts` | [Project settings](/config-file) such as redirects, headers, and scheduled requests. Existing `sf.jsonc` projects can keep the JSON format. |
-| `spacepress.config.ts` | Some starters put the app schema and seed settings here. Use either this file or the inline `app` block in `spacefast.config.ts`. Check [which settings your CLI supports](/config-file) before moving them. |
+| `spacepress.config.ts` | Some starters put app and seed settings here. Declare collections and tables in `sp/schema.ts`. Use either this file or the inline `app` block in `spacefast.config.ts`. Check [which settings your CLI supports](/config-file) before moving them. |
 | `sp/app/` | Pages, layouts, and HTTP routes. For example, `sp/app/account/page.tsx` handles the account page. |
 | `sp/` | Application code, including collections, tables, queries, and actions. |
 | `functions/` | Worker endpoints. For example, `functions/api/time.mjs` handles `/api/time`. |
@@ -23,6 +23,8 @@ Run the Spacefast CLI in the project root. For a plain HTML folder, that's the d
 Start with [a template](/guides/starters) or [add an account page to existing HTML](/guides/static-and-spacepress).
 
 ## Check what will run
+
+If a route starts with `"use worker";`, [check the Worker build](#check-a-worker-build) before trying the development server.
 
 ```bash
 sf check
@@ -34,9 +36,15 @@ sf dev
 
 - Static sites use the local Pages preview. A supported framework runs its own development server.
 - SpacePress uses local WordPress with SQLite. The local environment needs Node.js and `npx`. The CLI keeps the site outside your project.
-- A SpacePress route marked `"use worker"` needs a hosted preview. In a mixed project with those routes, `sf dev` starts the frontend or Functions without local WordPress.
+- With a separate `functions/` handler and no `"use worker"` routes, `sf dev` can start both the Worker and local WordPress. Check the services listed by `sf dev --dry-run`.
 
 Keep local server values in [`.env.server`](/environment-variables). A browser script can expose any value included in its build.
+
+## Check a Worker build
+
+For an app route marked `"use worker";`, run `sf check` and then `sf build`. The build writes `sp/_generated/worker.d.ts` with the action names, inputs and results for `env.SPACE`. Run the build again after changing the schema or actions. Neither `sf check` nor a publish dry run writes that file. A project with only `functions/` handlers gets no such file.
+
+In CLI 0.17.0, local WordPress can’t serve these app routes. For a standalone app, even `sf dev --dry-run` stops with `spacepress_dev_worker_unsupported`. In a mixed project the CLI can start the frontend or `functions/` without WordPress. [Test the route on a preview](/guides/worker-actions#verify-the-results).
 
 ## Inspect the publish plan
 

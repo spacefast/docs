@@ -12,11 +12,11 @@ If your frontend can already call the query, use it directly. Add this Worker wh
 
 **Reuse the workshop search in a JavaScript endpoint.**
 
-> Check whether this Spacefast project can run a Worker route at `/api/workshop-search`. If it can, add the route. Call the existing `findWorkshops` query through `env.SPACE.action`. Keep database access in the query. Test locally that a missing term returns HTTP 400 and a matching term returns only published titles and slugs, even for an editor. Stop before publishing.
+> Check whether this Spacefast project can run a Worker route at `/api/workshop-search`. If it can, add the route. Call the existing `findWorkshops` query through `env.SPACE.action`. Keep database access in the query. Run `sf check` and `sf build`. Show me the preview plan and explain how to test the missing term and a draft workshop. Stop before publishing.
 
 ## Add a search endpoint
 
-Create `sp/app/api/workshop-search/route.ts`. Keep the directive first. The type import uses the generated Worker declarations for the default `sp` directory.
+Create `sp/app/api/workshop-search/route.ts`. Keep the directive first. After saving the route, run `sf build` to generate the [Worker types](/local-development#check-a-worker-build) it imports.
 
 ```ts sp/app/api/workshop-search/route.ts
 "use worker";
@@ -37,14 +37,18 @@ export async function GET(request: Request, { env }: RouteContext) {
 
 ## Verify the results
 
-1. Run `sf check` and inspect `sf publish --target preview --dry-run --json`. Check the project root and route. With permission, run `sf publish --target preview`.
+1. Run `sf check` and inspect `sf publish --target preview --dry-run --json`. Check the project root and Worker route. With permission, [publish to a new private Space or an existing test Space](/guides/workshop-booking#check-a-preview-with-separate-accounts).
 2. On that preview, publish **Night photography** in the editor and save **Night portraits** as a draft. If you already created these entries for the search example, reuse them.
-3. Open `/api/workshop-search?term=night` on the same preview hostname. Use a [viewer link](/share) that covers the route if needed. Expect the title and slug for **Night photography**. Check that the draft and private fields are absent.
+3. Open `/api/workshop-search?term=night` on the same preview hostname. For a reviewer, scope the [viewer link](/share#create-a-share-link) to this version and the path `/api/workshop-search`. Access to the schedule alone won’t open the endpoint. Expect the title and slug for **Night photography**. Check that the draft and private fields are absent.
 4. Repeat as an editor who can see the draft. The public search should still omit it. Request the endpoint without a term and check for HTTP 400.
 
 ## Confirm a booking
 
 In the [runnable Field School project](https://github.com/spacefast/examples/tree/2350cd4768115c62cae24ad8720357856321ed75/spacepress-workshop), an editor invites a student to a workshop. Only that student can confirm the booking. The table lets each student read their own invitations and blocks direct edits. The mutation checks the student and the registration window before it updates one field.
+
+If you started with the [self-service booking site](/guides/workshop-booking), add `confirmed: f.boolean().default(false)` beside `studentId` in the `bookings` table in `sp/schema.ts`. Append the mutation to `sp/actions.ts` and reuse its imports. This adds confirmation to existing bookings.
+
+For invitation-only registration, use the runnable project’s [editor-only creation rule](https://github.com/spacefast/examples/blob/2350cd4768115c62cae24ad8720357856321ed75/spacepress-workshop/sp/schema.ts) and omit the self-service `reserve` action and form.
 
 ```ts sp/actions.ts
 import { mutation } from "spacepress";
@@ -81,7 +85,7 @@ Send the booking ID in the body of a POST request to `/api/confirm-booking`. Nev
 
 ## Test the write locally
 
-Follow the [local permission test](https://github.com/spacefast/examples/tree/2350cd4768115c62cae24ad8720357856321ed75/spacepress-workshop#run-the-permission-test-locally). CLI 0.17.0 builds Worker routes but can't serve them with `sf dev`. The test runs the compiled Worker against a disposable WordPress site. It supplies the user locally, so check the real sign-in flow separately on an authorized preview.
+Follow the [local permission test](https://github.com/spacefast/examples/tree/2350cd4768115c62cae24ad8720357856321ed75/spacepress-workshop#run-the-permission-test-locally). The test runs the compiled Worker against a disposable WordPress site. It supplies the user locally, so check the real sign-in flow separately on an authorized preview.
 
 | Attempt | Expected result |
 | --- | --- |

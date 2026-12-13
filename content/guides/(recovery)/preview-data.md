@@ -23,6 +23,12 @@ Use a test Space and test accounts. Choose a harmless record you can recognize. 
 | A visitor Connector role | The connected visitor’s account may make a real change, subject to permissions. Use a test account. |
 | External HTTP endpoints | Check the actual target and credentials. Use the service’s test environment. |
 
+## Check a Worker alongside SpacePress
+
+Keep your existing frontend. If [Astro server rendering](/guides/recipes/astro) already uses the version’s Worker, put JavaScript endpoints in Astro. A statically built Astro site can use a separate `functions/` handler.
+
+Run `sf check` and review `sf publish --target preview --dry-run --json` before uploading. In a non-live preview, call [`env.SPACE.action`](/guides/worker-actions) to read or change test records through a SpacePress action. Direct SQL through `env.DB` rejects even reads in previews. The `sf db` commands query live data.
+
 ## Prove the boundary
 
 1. Use the [workshop app](/guides/workshop-booking) on a test Space. Read the current live workshop list without changing it. Save the version ID.

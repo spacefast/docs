@@ -160,7 +160,11 @@ An unclaimed Space may keep up to 50 active links; further creates fail with [`a
 
 ## Passwords
 
-A password is its own grant with its own scope, not a lock on the whole Space. You can create several named passwords covering different paths.
+A password adds a way in. Anyone who already has access through a public grant can still open the page without it.
+
+To protect just one page, such as `/reports/annual`, check **Share → General access** and **Advanced → Path rules** first. Exclude that path from every matching public grant. Keep the rest of the site public by [scoping the grants](#make-a-space-public) with the CLI or API.
+
+Open **Password → Set password → Password options → Paths** and enter only that page’s path. Open its direct URL in a signed-out window. Check that the page asks for the password and a neighboring public page still opens. You can create several named passwords covering different paths.
 
 Create a password grant with [`sf share password create`](/cli/reference/share#sf-share-password-create):
 
