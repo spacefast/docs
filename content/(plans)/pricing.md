@@ -316,7 +316,7 @@ On a Go or Pro Space, Boost raises:
 - **Automated failover**: If a Space's server fails, it moves to healthy hardware on its own, with no data lost.
 - **Database backups**: Automatic MySQL backups with self-service restore windows; older backups stay recoverable through support.
 - **Export everything**: Download published files, source archives, database dumps, comments, and CSV audit exports anytime.
-- **Commercial use**: Run production commercial websites, apps, client projects, and stores on every plan.
+- **Commercial use**: Run commercial apps, sites, client projects, and stores in production on every plan.
 - **Usage budgets and spend caps**: Cap monthly spending per team, subteam, or Space with alerts at 50%/80%/100% and hard spend protection.
 - **Team roles**: Assign Owner, Admin, and Member roles with server-enforced permission ceilings.
 - **API keys, deploy tokens, and webhooks**: Scoped sfa_ API keys, single-Space sfm_ deploy tokens, M2M OAuth clients, and signed webhooks.
@@ -393,7 +393,7 @@ Yes. Contact sales.
 | Term | Meaning |
 | --- | --- |
 | Generally available | Out of beta. Billing starts at the listed price after a month's notice |
-| Fair use | Normal use for a website or app. If a Space puts an unreasonable or disproportionately large load on our infrastructure, usually file sharing or storage, we ask you to adjust before restricting it. Deployed Spaces keep serving cached traffic |
+| Fair use | Normal use for an app or site. If a Space puts an unreasonable or disproportionately large load on our infrastructure, usually file sharing or storage, we ask you to adjust before restricting it. Deployed Spaces keep serving cached traffic |
 | Storage | Free for a limited time while we finish measuring it. Once billed: measured daily, averaged over the month, and the first 1 GB per Space isn't counted; it covers platform files on each Space. See [Server specs](/infrastructure/server-specs-settings) |
 | Business minimum | $500 a month, which includes $500 of usage. Members and usage past the $500 are added on top |
 | Example bills | Illustrations. Your bill depends on your actual usage |

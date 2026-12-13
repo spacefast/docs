@@ -89,7 +89,7 @@ Run `sf check`. If you only need the projector page, publish a [preview](/channe
 
 ## Build a separate React controller
 
-For an existing React frontend, [generate the typed client](https://spacepress.dev/docs/integrations/astro-and-clients/) from the same app source. Use the client with the same React installation as the rest of the frontend.
+For an existing React frontend, run `npx spacepress build` in the app directory containing `spacepress.config.ts`. Import the [generated client](/wordpress#generated-typescript-client-react-hooks-and-astro-loaders) from `sp/_generated/client/` or copy that entire directory into the frontend. Pass the React instance your frontend already uses to `createHooks(React)`. Running `sf check` alone doesn’t generate the client.
 
 For a small standalone controller, run the following commands on macOS or Linux. Start in `photo-review`. Build in a new sibling directory so only the finished browser bundle goes back into the Space.
 

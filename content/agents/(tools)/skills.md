@@ -46,11 +46,7 @@ The trigger line is the frontmatter `description`. Your client matches it agains
 
 **Claude Code**
 
-The plugin's base skill triggers on publishing an existing artifact and on team Memories and Skills. Content and design changes go to the `edit-space` task skill.
-
-```text
-Publish an existing website, app, report, or other artifact to Spacefast and verify its live link. Also use to read or manage team Memories and inspect team Skills. For changes to an existing Space's content or design, use edit-space.
-```
+The base skill handles requests to publish an existing app, site, report, or other artifact and verify the live link. It also handles team Memories and Skills. For changes to a Space’s content or design, the plugin uses `edit-space`. Check the `description` in your installed `skills/spacefast/SKILL.md` for the exact trigger.
 
 **Codex**
 

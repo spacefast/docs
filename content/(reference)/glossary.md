@@ -9,7 +9,7 @@ A [Space](#space) holds your project. A [version](#version) captures the files y
 
 | Name | What it does | Learn more |
 | --- | --- | --- |
-| **Spacefast** | Gives you and your agent skills, editable starters, libraries and managed services to build and run websites and apps. | [Start here](/) |
+| **Spacefast** | {{product-summary}} | [Start here](/) |
 | **Space** | Keeps your project’s versions, domains, data, and access settings together. | [Spaces](/spaces) |
 | **SpacePress** | The app framework Spacefast manages for pages, collections, accounts, data and files. | [How SpacePress works](/spacepress) |
 | **SpacePress Admin** | Lets editors manage content with the block editor at `/wp-admin/new/`. | [Editor](/editor) and [WordPress and Content API](/wordpress) |

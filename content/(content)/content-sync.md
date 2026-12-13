@@ -57,7 +57,11 @@ Exit code 2 means there are pending changes or conflicts. Review them before rep
 
 Suppose the last shared version said **Meet at the museum at 9 am**. A Git commit moves the meeting to the library. An editor changes the time to 8 am. Keep both changes by comparing the common version with the file and the editor's text. The new sentence should read **Meet at the library at 8 am**.
 
-Preserve the document's `uid` and frontmatter. Check the [framework's sync workflow](https://spacepress.dev/docs/integrations/markdown-sync/) if you run a separate sync process. Seeding an empty database does not keep two copies in sync after someone edits a record.
+Open `.sp/conflicts/<uid>.md`. Keep the header comments and one complete document with its original `uid` and frontmatter. Combine the edits and remove the conflict markers. Review the result before applying it to both the file and WordPress.
+
+Replace `<uid>` with the draft’s filename without `.md`. If you used `sf sync`, run `sf sync resolve <uid> --no-commit`. If you used the standalone compiler, run `npx --yes --package spacepress@1.0.1 -- spacepress sync resolve <uid> --site "$STUDIO_URL" --no-commit`.
+
+Check the meeting place and time in both copies. Repeat the [read-only check](#check-local-changes) before committing. Seeding an empty database only imports the initial records.
 
 ## Resolve a conflict in an existing managed document
 

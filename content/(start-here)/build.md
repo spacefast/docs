@@ -6,7 +6,7 @@ sidebar:
   label: Choose how to build
 ---
 
-Start with what the project needs to do. A [Next.js, Astro or Nuxt project](/guides/frameworks) can run on its own. If you already have one, keep it. For a new app with accounts, editable records or private uploads, start with a managed app.
+Start with what the project needs to do. A [Next.js, Astro or Nuxt project](/guides/frameworks) can run on its own. If you already have one, keep it. For a new full-stack app with accounts, editable records or private uploads, start with [SpacePress](/spacepress).
 
 For a workshop site, keep the poster in HTML, let instructors edit the schedule and give each student a private list of reservations. All three can share a domain and a [Space](/spaces).
 

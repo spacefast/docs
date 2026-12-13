@@ -66,7 +66,9 @@ To let editors publish inside a Space, [build a blog](/guides/recipes/spacepress
 | Sort speakers by topic and make the lineup searchable | [Build a directory](/guides/speaker-directory) |
 | Decide when an external site picks up an edit | [Read a collection in Astro](/guides/astro-content) |
 
-## Build your first full-stack Space
+<a id="build-your-first-full-stack-space"></a>
+
+## Build your first full-stack app
 
 Spacefast manages [SpacePress](/spacepress) for the pages, accounts, data and files in these projects. Run `sf check` locally, then publish a [preview](/channels) to try it with test accounts.
 

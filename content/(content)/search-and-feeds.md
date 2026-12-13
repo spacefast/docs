@@ -64,16 +64,19 @@ Export `metadata` on a page or layout to set a title, description, canonical URL
 
 ## Markdown for agents
 
-Append `.md` to a public [app page](/pages) URL, such as `/blog/hello.md`. You can also send `Accept: text/markdown`. For a WordPress REST item, add `?format=md`.
+For a public [app page](/pages), replace the trailing slash with `.md`. The homepage uses `/index.md`. You can also request the HTML address with `Accept: text/markdown`. For a WordPress REST item, add `?format=md`.
 
-To find the Markdown URL from an HTML response, look for a `Link` header with `rel="alternate"` and `type="text/markdown"`. The HTML head also includes an alternate link. Try the [SpacePress documentation](https://spacepress.dev/docs/) or substitute a public app page.
+Use the [published article from the blog guide](/guides/recipes/spacepress-blog#check-a-draft-and-a-published-article) on an app that already allows public reads. Set `APP_URL` to the app’s origin, including `https://` and no trailing slash. If you use another article, replace `/blog/night-sky/` with its path.
 
 ```bash
-curl -sS -D - -o /dev/null https://spacepress.dev/docs/
-curl -sS https://spacepress.dev/robots.txt
+curl -fsSL -D - -o /dev/null "$APP_URL/blog/night-sky/"
+curl -fsSL "$APP_URL/blog/night-sky.md"
+curl -fsSL "$APP_URL/robots.txt"
 ```
 
-The example page advertises `https://spacepress.dev/docs.md`. The default `Content-Signal: search=yes, ai-input=yes, ai-train=no` appears in the response headers and in `robots.txt`. It tells crawlers how you want the content used. To restrict who can read a page, [set access rules](/protect-pages).
+Look for a `Link` header with `rel="alternate"` and `type="text/markdown"` pointing to `/blog/night-sky.md`. The HTML head also includes an alternate link. Check that the Markdown contains the published article.
+
+The default `Content-Signal: search=yes, ai-input=yes, ai-train=no` appears in the response headers and in `robots.txt`. It tells crawlers how you want the content used. To restrict who can read a page, [set access rules](/protect-pages).
 
 Check `/llms.txt` for links to public content. Read rules and password protection still apply. Open a Markdown link after updating a post to confirm that it reflects the published text.
 

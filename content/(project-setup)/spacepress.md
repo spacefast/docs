@@ -37,4 +37,4 @@ Publish code through Git or the [Spacefast CLI](/cli). Edit records in [SpacePre
 
 Each provisioned Space has a MySQL database. Each SpacePress preview version uses its own SQLite database. Promoting a version does not copy preview reservations into live MySQL. A [Worker](/guides/worker-actions) can call a query or mutation on the same version. See [Database](/database) before testing a migration.
 
-Read the [SpacePress framework reference](https://spacepress.dev/docs/) for the language and compiler. For publishing on Spacefast, use [the Spacefast project workflow](/local-development).
+Run `sf check` from the project root to check your TypeScript and imports. If a server package needs JavaScript APIs the compiler doesn’t support, move that code into a [Worker](/functions) and [call an app action](/guides/worker-actions). [Check the local services and publish plan](/local-development#check-what-will-run) before publishing.

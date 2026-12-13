@@ -87,7 +87,7 @@ To [connect a React frontend](/guides/react-frontend), run the SpacePress compil
 
 - **`sp/_generated/client/index.ts`:** Exports `createClient({ url })` for typed CRUD queries, pagination, live subscriptions, and server actions against `/wp-json`. On SpacePress-rendered pages, `createClient()` reads the site's REST root and nonce automatically; external callers authenticate with an application password, a SpacePress Identity bearer token, or a cookie nonce.
 - **`sp/_generated/client/react.ts`:** Exports `createHooks(React)` returning `useQuery()` and `useMutation()` (with optimistic updates and rollback) for React 18+ or Preact.
-- **Astro loaders.** The [framework reference](https://spacepress.dev/docs/integrations/astro-and-clients/) describes `spLoader` for builds and `spLiveLoader` for requests. The [Astro example](/guides/astro-content) uses `fetch` and the Spacefast adapter, so it works without a separate content loader.
+- **Astro loaders.** If your project already uses `@spacepress/astro`, choose `spLoader` to read a collection at build time or `spLiveLoader` to read it on request. You can also [call a public query with `fetch`](/guides/astro-content#build-a-static-program) and [use the Spacefast adapter for live reads](/guides/astro-content#read-the-same-query-on-each-request) without installing a content loader.
 
 ## Content sync and source conversions
 

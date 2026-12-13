@@ -1,9 +1,9 @@
 ---
-title: Migrate a website or app
-description: Choose a path for a live URL, repository, or app.
+title: Migrate an app or site
+description: Move an app from source or copy the public pages of a site you own.
 sidebar:
   order: 1
-  label: Move an existing website
+  label: Move an app or site
 ---
 
 Keep your current site available while you test the new one. Use a new Space for the copy. If your project is already linked to a live Space, [publish a preview](/channels#preview-before-going-live) to test changes there.

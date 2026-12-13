@@ -1,6 +1,6 @@
 ---
 title: What is Spacefast?
-description: Build and run a website or app with your agent, or bring an existing project.
+description: Build a full-stack app or site with your agent, or bring an existing project.
 sidebar:
   groups:
     start-here: Start here
@@ -24,7 +24,11 @@ Start with a request like “Let people ask about my photo walks.” Your agent 
 
 For a [contact form](/guides/contact-form), that saves you both the work of choosing a database, wiring up email and writing validation from scratch. You decide which questions to ask, who can read the replies and when to go live.
 
-Each project lives in a [Space](/spaces). You can start with one HTML page, bring a [Next.js or Astro project](/guides/frameworks), or build a [managed app](/build). Keep the same address as you add features.
+Each project lives in a [Space](/spaces). You can build a [managed app](/build), bring a [Next.js or Astro project](/guides/frameworks), or start with one HTML page. Keep the same address as you add features.
+
+Spacefast manages [SpacePress](/spacepress) for full-stack apps. Your Space includes these services.
+
+{{product-features}}
 
 <a id="start-in-seconds"></a>
 
@@ -34,13 +38,13 @@ Each project lives in a [Space](/spaces). You can start with one HTML page, brin
 
 | I have | First step |
 | --- | --- |
+| An idea for an app | [Start an app](/build#new-project) or [add accounts to HTML](/guides/static-and-spacepress). |
 | A conversation with my AI | [Connect your agent](/agents) or [share a deck privately](/guides/private-deck). |
 | An HTML file, ZIP, or folder | Drag it onto [drop.fast](https://drop.fast). [Drop](/publish#drop) needs no installation or account. |
 | Hours, directions, and a list of services | [Make a simple site](/guides/recipes/html). Add a [contact form](/guides/contact-form) if you need inquiries. |
 | An existing frontend | Run [Next.js](/guides/recipes/next), [Astro](/guides/recipes/astro) or [another framework](/guides/frameworks) on its own. Add managed features when you need them. |
 | A Git repository | [Connect GitHub or push to Spacefast](/git). Check the [build settings for your framework](/guides/frameworks). |
 | A website at another address | [Copy a website you own](/guides/migrate) and check the copy before changing domains. |
-| An idea for an app | [Start an app](/build#new-project) or [add accounts to HTML](/guides/static-and-spacepress). |
 | A Space I want to change | [Update the existing Space](/guides/update-a-space), [add a feature](/what-can-you-build), or [troubleshoot a problem](/troubleshooting). |
 
 ## Ask for a contact form

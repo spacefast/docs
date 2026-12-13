@@ -13,7 +13,7 @@ Use [the glossary](../../../content/(reference)/glossary.md) for definitions. If
 
 | When writing about | Use |
 | --- | --- |
-| The product and the project | **Spacefast** and **Space**. A local project can contain a website or an app. Publish a version to a Space. A preview lets someone check it. The live channel selects the version at the main address. |
+| The product and the project | **Spacefast** and **Space**. Lead with apps when naming both. Write “an app or site” or “full-stack apps and sites”. Publish a version to a Space. A preview lets someone check it. The live channel selects the version at the main address. |
 | A new app | **Spacefast manages SpacePress**. Introduce **SpacePress** for framework code and **SpacePress Admin** for the editor. Distinguish managed WordPress from an existing WordPress site. A static page and an existing framework project are also valid starting points. |
 | Editable content | **Pages** for layouts and routes, **Collections** for records editors publish, **Editor** for editing. A workshop description belongs in a collection. |
 | App data | **Database** and **Tables** for bookings and relationships. **Files** for uploads in buckets. Distinguish private uploads from editor media and built assets. |
