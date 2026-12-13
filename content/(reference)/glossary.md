@@ -22,8 +22,9 @@ A [Space](#space) holds your project. A [version](#version) captures the files y
 | **Edge Logs** | Shows individual requests, response status, cache outcome and timing. | [Edge Logs](/logs#edge-request-logs) |
 | **App users** | People who sign in to the app you built. They can have accounts without joining your team. | [App users](/users) |
 | **Collections** | Records that editors can draft, review and publish. | [Collections](/collections) |
-| **Database** | Stores the app's records and relationships across releases. | [Database](/database) |
+| **Database** | Stores app records in related tables and keeps them across releases. | [Database](/database) and [Tables](/tables) |
 | **Files** | Holds uploads in buckets with access rules. | [Files and uploads](/object-storage) |
+| **Email** | Sends receipts, booking confirmations and other transactional messages from your Space’s verified primary custom domain. | [Transactional email](/email) |
 | **Spacefast Tag Manager** | Governed tag revisions, preview sessions, consent policy, and releases (short form: **Tag Manager**). | [Tag Manager](/tag-manager) |
 | **Spacefast for Platforms** | Multi-tenant offering and Partner API for external platforms publishing customer Spaces. | [Spacefast for Platforms](/platforms) |
 | **Sign in with Spacefast** | Lets visitors use their Spacefast account on private Spaces, in SpacePress apps at `/__spacefast/sign-in`, and in OAuth apps (`sf oauth-apps`). | [Spacefast Share](/share#sign-in-with-spacefast) |
