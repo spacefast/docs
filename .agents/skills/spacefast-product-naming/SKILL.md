@@ -34,6 +34,14 @@ Use [the glossary](../../../content/(reference)/glossary.md) for definitions. If
 - Describe what readers can publish, serve or run. Avoid infrastructure details unless the task needs them. Managed WordPress does not give readers arbitrary PHP execution, plugin or theme uploads, or SSH access.
 - Link to the [product changelog](https://spacefast.com/changelog/) for product changes and [package histories](https://spacefast.com/docs/changelog/packages/) for released package versions.
 
+## Share product wording
+
+Call the project an **app**, a **full-stack app** or a **Spacefast app** when the product name helps. Use **SpacePress** for its framework, compiler, imports and admin. Keep an older interface label in backticks when a reader needs the exact words to search for it.
+
+Use the [public product definition](https://api.spacefast.com/v1/context?consumer=markdown&scopes=productDefinition) for shared wording. When the docs service supports them, use `{{product-summary}}`, `{{product-features}}` and `{{agent-setup-prompt}}` instead of pasting the introduction, feature list or setup prompt into a guide. Verify that the preview expands each variable. Keep the existing copy if the service cannot expand it yet.
+
+A client that needs offline access can generate a snapshot from the supported public fields in `data.product`. Never save the full context response, which can include details about the caller. Check snapshots against the API before publishing.
+
 ## Before submitting
 
 Read the rendered page, its neighboring guides and any linked examples together. Check the public URL and affected headings. Run the [repository checks](../../../AGENTS.md#checks).
