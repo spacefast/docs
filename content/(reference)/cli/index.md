@@ -136,7 +136,7 @@ Run `sf help exit-codes` to print this table offline:
 The CLI prompts only when stdin and stderr are terminals, `--json` and `--non-interactive` are absent, and neither CI nor agent mode is active.
 
 - **Destructive actions**: pass `--yes` (or `SPACEFAST_YES=1`) to confirm without a prompt. Without it, a non-interactive run fails with `confirmation_required` (exit 2). Declining a prompt exits `130`.
-- **Agent mode**: setting `SPACEFAST_AGENT=1` (or running inside a detected agent harness such as Claude Code, Codex, Cursor, or Gemini CLI) defaults to `--json` and suppresses prompts. Pass `--no-json` or `SPACEFAST_AGENT=0` to opt out. Agent mode never implies `--yes` for remote destructive actions. Set `SPACEFAST_AGENT_ALLOW_DESTRUCTIVE=1` to auto-confirm local protection-removing actions only, such as `sf unlink`.
+- **Agent mode**: setting `SPACEFAST_AGENT=1` (or running inside a detected agent harness) defaults to `--json` and suppresses prompts. Pass `--no-json` or `SPACEFAST_AGENT=0` to opt out. Agent mode never implies `--yes` for remote destructive actions. Set `SPACEFAST_AGENT_ALLOW_DESTRUCTIVE=1` to auto-confirm local protection-removing actions only, such as `sf unlink`.
 - **CI environments**: when `CI` (or a recognized CI runner variable) is set, the CLI runs non-interactively and masks secrets in logs, while keeping human output unless you pass `--json`.
 
 ## Environment variables
