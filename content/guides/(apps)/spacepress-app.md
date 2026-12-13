@@ -31,10 +31,12 @@ Keep the generated login and account pages. Replace the starter's notes collecti
 
 ## Limit each account to its own rows
 
-Replace `spacepress.config.ts`. The `read` filter runs when a signed-in visitor lists tasks or asks for a single task. Only the actions below can write through the app.
+Keep the starter’s app settings. Replace the sample Notes collection in `sp/schema.ts` with the table below. If the starter put `notes` in `spacepress.config.ts` instead, keep the `defineConfig` import and default export there, remove the sample collection and create `sp/schema.ts`.
 
-```ts spacepress.config.ts
-import { defineConfig, f, table } from "spacepress";
+The `read` filter runs when a signed-in visitor lists tasks or asks for a single task. Only the actions below can write through the app.
+
+```ts sp/schema.ts
+import { f, table } from "spacepress";
 
 export const tasks = table(
   {
@@ -51,8 +53,6 @@ export const tasks = table(
     },
   },
 );
-
-export default defineConfig({ name: "my-tasks" });
 ```
 
 <a id="3-add-typed-server-actions-in-sptasksts"></a>

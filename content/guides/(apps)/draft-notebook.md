@@ -21,7 +21,7 @@ sf init notebook --template app
 cd notebook
 ```
 
-Open `spacepress.config.ts`. Check that the `notes` collection has a title field and allows editors to create notes. Leave that file as it is.
+Find the `notes` collection in `sp/schema.ts` or, in older starters, `spacepress.config.ts`. Check that it has a title field and allows editors to create notes. Leave that file as it is.
 
 ## Save a draft on the server
 

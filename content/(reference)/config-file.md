@@ -46,9 +46,9 @@ Keep one serving config file in a project:
 
 ### Coexistence with `spacepress.config.ts`
 
-Use `spacefast.config.ts` for serving settings and `spacepress.config.ts` for [SpacePress](/spacepress). Export content types and tables in `sp/schema.ts` and put pages under `sp/app/`.
+Use `spacefast.config.ts` for serving settings. Its `app` block can also configure [SpacePress](/spacepress). Export collections and tables in `sp/schema.ts` and put pages under `sp/app/`.
 
-Define your app in either `spacepress.config.ts` or the inline `app` block of `spacefast.config.ts`, not both; [`sf publish`](/cli/reference/publish#sf-publish-dir) and [`sf check`](/cli/reference/check#sf-check-dir) refuse a project that declares both at once.
+If your starter already has a separate `spacepress.config.ts`, keep its app settings there. [`sf check`](/cli/reference/check#sf-check-dir) and [`sf publish`](/cli/reference/publish#sf-publish-dir) reject a project that declares the app in both places.
 
 ### JSONC fallback (`sf.jsonc`)
 

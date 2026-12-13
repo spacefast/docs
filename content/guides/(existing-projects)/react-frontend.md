@@ -89,13 +89,21 @@ Run `sf check`. If you only need the projector page, publish a [preview](/channe
 
 ## Build a separate React controller
 
-For an existing React frontend, run `npx spacepress build` in the app directory containing `spacepress.config.ts`. Import the [generated client](/wordpress#generated-typescript-client-react-hooks-and-astro-loaders) from `sp/_generated/client/` or copy that entire directory into the frontend. Pass the React instance your frontend already uses to `createHooks(React)`. Running `sf check` alone doesn’t generate the client.
+To use the [generated client](/wordpress#generated-typescript-client-react-hooks-and-astro-loaders) in an existing React frontend, copy the entire `sp/_generated/client/` directory from the build below into your frontend. Pass the React instance your frontend already uses to `createHooks(React)`. Running `sf check` alone doesn’t generate the client.
 
-For a small standalone controller, run the following commands on macOS or Linux. Start in `photo-review`. Build in a new sibling directory so only the finished browser bundle goes back into the Space.
+Start in `photo-review` on macOS or Linux. The standalone client generator reads `spacepress.config.ts`. Give it a copy of the app in a sibling folder. If your project uses inline app settings, create the generator’s config only in that folder. Only the finished browser bundle goes back into the Space.
 
 ```bash
 mkdir ../controller-build
-cp -R sp spacepress.config.ts ../controller-build/
+cp -R sp ../controller-build/
+if [ -f spacepress.config.ts ]; then
+  cp spacepress.config.ts ../controller-build/
+else
+  cat > ../controller-build/spacepress.config.ts <<'EOF'
+import { defineConfig } from "spacepress";
+export default defineConfig({ name: "photo-review" });
+EOF
+fi
 cd ../controller-build
 npm init -y
 npm install react react-dom

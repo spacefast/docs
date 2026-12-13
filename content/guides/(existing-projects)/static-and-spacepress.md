@@ -58,7 +58,7 @@ The [sign-in starter](/guides/starters) keeps your HTML. In a plain folder it ad
 
 | File | What to check |
 | --- | --- |
-| `spacepress.config.ts` | Identifies the SpacePress app. |
+| `spacefast.config.ts` or `spacepress.config.ts` | Look for the app name under `app` in the project config or in the separate app config. |
 | `sp/app/login.tsx` | Renders the sign-in screen. |
 | `sp/app/account/page.tsx` | Redirects signed-out visitors to sign in and shows the current user's display name on return. |
 

@@ -100,7 +100,7 @@ If the starter already pins Next.js to the 16.4 line and includes those developm
 
 Look for `next` and `spacepress` under `data.services`. Run `sf dev` to start both. Open the Next URL and edit `app/page.tsx` to change the homepage.
 
-Spacefast manages SpacePress for the app. The starter defines a Notes [collection](/collections) in `spacepress.config.ts`. Add [tables](/tables) and [queries and mutations](/actions) under `sp/`. During local development, Next server code can use `process.env.WORDPRESS_REST_URL` to reach the local REST API. Keep that local URL out of the browser bundle.
+Spacefast manages SpacePress for the app. Find the starter’s Notes [collection](/collections) in `sp/schema.ts` or, in older starters, `spacepress.config.ts`. Add [tables](/tables) and [queries and mutations](/actions) under `sp/`. During local development, Next server code can use `process.env.WORDPRESS_REST_URL` to reach the local REST API. Keep that local URL out of the browser bundle.
 
 Give each path one owner. If the Next server build already produces a [Worker](/functions), put JavaScript endpoints in [Next Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers), such as `app/api/status/route.ts`. A version can run one Worker. Adding a separate `"use worker"` route under `sp/` in this case fails validation.
 

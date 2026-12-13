@@ -26,7 +26,7 @@ cd field-school
 sf add auth
 ```
 
-The [sign-in starter](/guides/starters) adds a login screen and an account page at `/account`. It also creates `spacepress.config.ts` in a new project.
+The [sign-in starter](/guides/starters) adds a login screen and an account page at `/account`. Keep the app settings it generates. You’ll add the workshop data in `sp/schema.ts`.
 
 Create `index.html`, or add the workshop link to your existing homepage.
 

@@ -120,7 +120,7 @@ Use [revision history](/drafts#native-revisions-and-optimistic-concurrency) to c
 
 ## Inline `app` config in `spacefast.config.ts`
 
-Choose one location for app settings. Keep the starter's `spacepress.config.ts` or put `app` inside [`spacefast.config.ts`](/config-file). Keep model and action exports under `sp/` in either case.
+Choose one location for app settings. Keep the starter’s `app` block in [`spacefast.config.ts`](/config-file) or its separate `spacepress.config.ts`. Keep model and action exports under `sp/` in either case.
 
 ```ts spacefast.config.ts
 import { defineConfig } from "spacefast/config";

@@ -22,14 +22,14 @@ cd field-school
 sf check
 ```
 
-The app starter includes an editable Notes collection and a form that greets you. To save a note, [add a write action](/guides/draft-notebook).
+The app starter includes an editable Notes collection and a form that greets you. Look for `notes` in `sp/schema.ts`. Older starters, including CLI 0.17.0, define it in `spacepress.config.ts`. Keep the [app settings](/config-file#coexistence-with-spacepressconfigts) where the starter put them. To save a note, [add a write action](/guides/draft-notebook).
 
 ### Templates
 
 | Template | Files you get | Next step |
 | --- | --- | --- |
 | `static` | Only `spacefast.config.ts` | Add `index.html` or use the files you have. |
-| `app` | Both config files, a collection, `sp/actions.ts`, and `sp/app/page.tsx` | [Build a task list](/guides/recipes/spacepress-app). |
+| `app` | `spacefast.config.ts`, a Notes collection, `sp/actions.ts`, and `sp/app/page.tsx` | [Build a task list](/guides/recipes/spacepress-app). |
 | `next` | Next.js with a managed backend | Run `npm install` and `sf dev`. |
 | `astro` | Astro with a managed backend | Run `npm install` and `sf dev`. |
 
@@ -75,7 +75,7 @@ Pass a second argument to target another directory, or omit it to write into the
 | `auth` | `sp/app/login.tsx`, `sp/app/account/page.tsx` | A sign-in page using [Sign in with Spacefast](/users) alongside WordPress `<LoginForm />`, plus a protected `/account` page that redirects signed-out visitors |
 | `ai-route` | `functions/api/chat.ts` | A streaming `POST /api/chat` [Worker](/functions) route using the AI SDK (`ai` and `@ai-sdk/openai`) |
 
-`form`, `shop`, and `auth` also create a minimal `spacepress.config.ts` when your project does not declare an app yet. Preview a recipe or add an AI route with its JSON receipt:
+`form`, `shop` and `auth` set up the app if your project doesn’t have one. Check the dry run for an `app` block in `spacefast.config.ts` or a separate `spacepress.config.ts`. Use one place for app settings. Run the recipe without `--dry-run` when you’re ready to write the files.
 
 ```bash
 sf add form --dry-run

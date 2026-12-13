@@ -32,7 +32,7 @@ sf add form
 
 Open `sp/app/contact/page.tsx` to see the fields. In `sp/contact.ts`, find `sendContactMessage`. It validates the fields and writes to `contactMessages`. Visitors can submit the form, but only admins can read the stored messages through the app.
 
-The starter also limits repeated submissions. Review the proposed configuration. A project with an inline `app` in `spacefast.config.ts` can use it. On plain HTML projects the CLI can add `spacepress.config.ts`. Keep the existing site files in the configured static folder.
+The starter also limits repeated submissions. Keep the [app settings](/config-file#coexistence-with-spacepressconfigts) the CLI created or reused. Keep the existing site files in the configured static folder.
 
 Add a link from the schedule and give the form the same heading and styles as the rest of the site.
 
