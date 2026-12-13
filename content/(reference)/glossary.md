@@ -11,7 +11,7 @@ A [Space](#space) holds your project. A [version](#version) captures the files y
 | --- | --- | --- |
 | **Spacefast** | {{product-summary}} | [Start here](/) |
 | **Space** | Keeps your project’s versions, domains, data, and access settings together. | [Spaces](/spaces) |
-| **SpacePress** | The app framework Spacefast manages for pages, collections, accounts, data and files. | [How SpacePress works](/spacepress) |
+| **SpacePress** | The managed runtime for your app’s pages, queries, actions and jobs. | [How SpacePress works](/spacepress) |
 | **SpacePress Admin** | Lets editors manage content with the block editor at `/wp-admin/new/`. | [Editor](/editor) and [WordPress and Content API](/wordpress) |
 | **Spacefast CLI** (`sf`) | Helps you and your agent find starters, check code, publish previews and manage Spaces. | [sf CLI](/cli) |
 | **Spacefast Builds** | Detects your framework and builds your project from source. | [Frameworks and builds](/guides/frameworks) |
@@ -99,7 +99,7 @@ The `sfc_` credential returned when publishing an unclaimed anonymous Space. It 
 
 ## SpacePress
 
-The TypeScript framework Spacefast manages for your app. It compiles server code for WordPress. You can use it for the entire project or just the parts that need its features. See [how the pieces fit together](/wordpress-and-spacefast).
+The managed runtime included with every Space. Write pages and server logic in TypeScript under `sp/`. Use SpacePress for your whole app or only the features you need. See [how the pieces fit together](/wordpress-and-spacefast).
 
 ## Team
 

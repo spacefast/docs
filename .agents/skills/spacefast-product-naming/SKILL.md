@@ -14,7 +14,7 @@ Use [the glossary](../../../content/(reference)/glossary.md) for definitions. If
 | When writing about | Use |
 | --- | --- |
 | The product and the project | **Spacefast** and **Space**. Lead with apps when naming both. Write “an app or site” or “full-stack apps and sites”. Publish a version to a Space. A preview lets someone check it. The live channel selects the version at the main address. |
-| A new app | **Spacefast manages SpacePress**. Introduce **SpacePress** for framework code and **SpacePress Admin** for the editor. Distinguish managed WordPress from an existing WordPress site. A static page and an existing framework project are also valid starting points. |
+| A new app | **Spacefast manages SpacePress**. Introduce **SpacePress** as the managed runtime and **SpacePress Admin** for the editor. Distinguish managed WordPress from an existing WordPress site. A static page and an existing framework project are also valid starting points. |
 | Editable content | **Pages** for layouts and routes, **Collections** for records editors publish, **Editor** for editing. A workshop description belongs in a collection. |
 | App data | **Database** names the service. Use **Tables** for the section on the Database page and **table** for a set of records. A bookings table links students to workshops. |
 | Uploads and messages | Use **Files** for uploads in buckets. Distinguish private uploads from editor media and built assets. **Email** sends transactional messages, such as booking confirmations, from a verified primary custom domain. |
@@ -37,7 +37,7 @@ Use [the glossary](../../../content/(reference)/glossary.md) for definitions. If
 
 ## Share product wording
 
-Call the project an **app**, a **full-stack app** or a **Spacefast app** when the product name helps. Use **SpacePress** for its framework, compiler, imports and admin. Keep an older interface label in backticks when a reader needs the exact words to search for it.
+Call the project an **app**, a **full-stack app** or a **Spacefast app** when the product name helps. Describe **SpacePress** as the managed runtime. Attribute project checks and publishing to the **Spacefast CLI**. Keep an older interface label in backticks when a reader needs the exact words to search for it.
 
 Use the [public product definition](https://api.spacefast.com/v1/context?consumer=markdown&scopes=productDefinition) for shared wording. When the docs service supports them, use `{{product-summary}}`, `{{product-features}}` and `{{agent-setup-prompt}}` instead of pasting the introduction, feature list or setup prompt into a guide. Verify that the preview expands each variable. Keep the existing copy if the service cannot expand it yet.
 
