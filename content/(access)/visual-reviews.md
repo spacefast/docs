@@ -11,7 +11,7 @@ Review a ready version before promoting it to `live`. Use the version ID to keep
 
 ## How a visual review works
 
-1. **Open the version** with [`getSpaceVisualPreview`](/api/reference/spaces/getspacevisualpreview) (`GET /v1/spaces/{spaceId}/visual-preview?versionId={versionId}`). For a claimed Space, follow `openUrl` to sign in and open the page with the Space bar and [Comments](/comments).
+1. **Open the version** with [`getSpaceVisualPreview`](/api/reference/spaces/getspacevisualpreview) (`GET /v1/spaces/{spaceId}/visual-preview?versionId={versionId}`). For a claimed Space, follow `openUrl` to sign in and open the page with the Space Bar and [Comments](/comments).
 2. **Capture a screenshot** with [`getSpaceVersionVisualScreenshot`](/api/reference/versions/getspaceversionvisualscreenshot) (`GET /v1/spaces/{spaceId}/versions/{versionId}/visual-screenshot`). Pass `overlays` to draw pins and boxes. The screenshot comes from a separate page load, so it won't capture unsaved form entries or other browser state.
 3. **Collect feedback** in [version comments](/comments#comment-on-a-version-or-the-live-space). An agent can [list the version's threads](/api/reference/versions/listspaceversioncomments) and [add a comment](/api/reference/versions/createspaceversioncomment).
 

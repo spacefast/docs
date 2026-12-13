@@ -1,6 +1,21 @@
 ---
 title: What is Spacefast?
 description: Build and run a website or app with your agent, or bring an existing project.
+sidebar:
+  groups:
+    start-here: Start here
+    project-setup: Project setup
+    content: Pages and content
+    app-data: App users and data
+    server-code: Server code
+    services: Connect services
+    publishing: Source and publishing
+    access: Access and collaboration
+    domains: Domains and traffic
+    delivery: Delivery and reliability
+    diagnostics: Stats and diagnostics
+    teams: Teams and security
+    plans: Plans and availability
 ---
 
 Spacefast gives you and your agent a place to build, publish and run a website or app. Start with a request like “Let people ask about my photo walks.” Your agent gets [skills](/agents/skills), editable [starters](/guides/starters) and libraries that work with services already in your project.

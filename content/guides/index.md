@@ -1,6 +1,19 @@
 ---
 title: Find a guide
 description: Choose a project and check the result.
+sidebar:
+  groups:
+    getting-started: Start with what you have
+    frameworks: Run your framework
+    existing-projects: Add to an existing project
+    content: Publish editable content
+    apps: Build an app
+    integrations: Use agents and services
+    review: Review and hand over
+    launch: Launch and verify
+    recovery: Reliability and recovery
+    migration: Move to Spacefast
+    labs: Labs
 ---
 
 Choose a task below. Each walkthrough includes a prompt you can copy and a way to check the result. Give your agent the project or Space you want it to work on. Review the proposed changes before publishing.

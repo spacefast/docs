@@ -31,7 +31,7 @@ A [Space](#space) holds your project. A [version](#version) captures the files y
 | **Workers** | Run server-side JavaScript for selected routes, streaming or framework rendering. Configuration calls this runtime `functions`. | [Workers](/functions) |
 | **Connectors** | Team-scoped connections to external REST, GraphQL, and MCP services with server-sealed credentials. | [Connectors](/connectors) |
 | **Traffic Rules** | Edge firewall and cache-bypass rules declared in `spacefast.config.ts` or Space settings. | [Traffic Rules and firewall](/traffic-rules) |
-| **Page Enhancements** | Platform-injected UI and tooling on rendered HTML pages (Tag Manager, browser stats, Remix pill, Space bar, and Comments). | [Customization](/customization) |
+| **Page Enhancements** | Platform-injected UI and tooling on rendered HTML pages (Tag Manager, browser stats, Remix pill, Space Bar, and Comments). | [Customization](/customization) |
 | **Per-Space Boost** | Optional `$9/month` add-on for one Go or Pro Space raising compute, crons, email, and custom certificates (short form: **Boost**). | [Pricing and limits](/pricing#per-space-boost) |
 | **Labs** | Team opt-in program under **Team settings → Labs** for early Private Beta features. | [Labs](/labs) |
 | **Team Memories** | Labs feature storing lasting team facts and preferences loaded automatically by connected agents. | [Team Memories](/team-memories) |

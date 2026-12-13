@@ -1,6 +1,11 @@
 ---
 title: Work with an agent
 description: Connect an assistant and verify its work.
+sidebar:
+  groups:
+    connect: Connect an agent
+    context: Give agents context
+    tools: Find tools and examples
 ---
 
 Give your agent a goal and a way to check it. For example, “Let students book a workshop and show me that each student can see only their own bookings.” [Connect the tool you use](/setup) to give it access to the right Space.
