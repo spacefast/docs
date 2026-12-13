@@ -52,11 +52,11 @@ If your starter already has a separate `spacepress.config.ts`, keep its app sett
 
 ### JSONC fallback (`sf.jsonc`)
 
-`sf.jsonc` and the other JSON filenames accept JSON with comments and are capped at 256 KiB. Set `$schema` to `https://spacefast.com/schemas/sf.json`. Spacefast reads it as the format marker. For editor completion, use the [JSON Schema](https://spacefast.com/schemas/sf.schema.json) or `defineConfig` in `spacefast.config.ts`.
+`sf.jsonc` and the other JSON filenames accept JSON with comments and are capped at 256 KiB. For editor completion, point the optional `$schema` field at the [JSON Schema](https://spacefast.com/schemas/sf.schema.json). In TypeScript, use `defineConfig` in `spacefast.config.ts`.
 
 ```jsonc sf.jsonc
 {
-  "$schema": "https://spacefast.com/schemas/sf.json",
+  "$schema": "https://spacefast.com/schemas/sf.schema.json",
   "name": "My Space",
   "cleanUrls": true
 }
@@ -135,7 +135,7 @@ Every top-level key accepted by `spacefast.config.ts` and `sf.jsonc`:
 
 | Key | Type | What it does | Guide |
 | --- | --- | --- | --- |
-| `$schema` | string | JSON config format marker (`https://spacefast.com/schemas/sf.json`) | [JSONC fallback](#jsonc-fallback-sfjsonc) |
+| `$schema` | string | Optional schema for JSONC editors (`https://spacefast.com/schemas/sf.schema.json`) | [JSONC fallback](#jsonc-fallback-sfjsonc) |
 | `space` | string | Target Space slug or `spc_` ID (legacy; prefer `.spacefast/space.json`) | [Spaces](/spaces) |
 | `name` | string | Display name for the Space (1 to 255 chars; blocks API renames while set) | [Spaces](/spaces) |
 | `compatibilityDate` | `YYYY-MM-DD` | Behavior date this version freezes under; defaults to publish date | [Versions](/versions) |

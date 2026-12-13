@@ -145,7 +145,7 @@ export default defineConfig({
 
 ```jsonc sf.jsonc
 {
-  "$schema": "https://spacefast.com/schemas/sf.json",
+  "$schema": "https://spacefast.com/schemas/sf.schema.json",
   "connectors": {
     "crm": {
       "connector": "hubspot",
