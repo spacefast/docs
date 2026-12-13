@@ -6,7 +6,7 @@ sidebar:
   label: Reference overview
 ---
 
-Choose the interface you're using. For a project you can follow step by step, start with [Guides](/guides).
+Check your installed version and use `sf map --json` for its exact arguments. For a project you can follow step by step, start with [Guides](/guides).
 
 | I need | Reference |
 | --- | --- |
@@ -19,7 +19,12 @@ Choose the interface you're using. For a project you can follow step by step, st
 | A size or usage limit | [Technical limits](/limits), [plan allowances](/pricing), [usage budgets](/usage) |
 | A tool for my assistant | [MCP tools](/agents/mcp-tools), [hosted and On-Device setup](/agents/mcp-server), [skills](/skills), [agent workflows](/recipes) |
 | A tool from a connected service | [Inspect a connected tool](/connectors#inspect-a-connected-tool), [Connectors API](/api/connectors), [On-Device MCP](/agents/mcp-server#connector-access) |
+| Changes in a package release | [Package changelogs](/changelog) and [upgrade guidance](/upgrading) |
 | A customer operation in my product | [Partner API](/platforms/api/reference) |
+
+For a traffic report, start with [Requests and bandwidth](/requests). Follow its link to `getSpaceAnalytics` for the HTTP schema. Use the same operation in an authorized MCP client when available. Choose the [authentication method](/api/authentication) that matches the caller.
+
+Before automating writes, check [idempotency](/api/idempotency), [pending operations](/api/long-running-operations) and [error handling](/api/errors). A pending result needs a status check or continuation before you try another write.
 
 ## Follow one operation across interfaces
 
@@ -60,9 +65,11 @@ Reference: [How to call a tool](/agents/mcp-server#call-a-tool) · [listSpaces](
 ```ts
 import { createSpacefastClient } from "@spacefast/sdk";
 
+const { SPACEFAST_API_KEY: apiKey } = process.env;
+if (!apiKey) throw new Error("Set SPACEFAST_API_KEY before running this example.");
 const client = createSpacefastClient({
   baseUrl: "https://api.spacefast.com",
-  apiKey: process.env.SPACEFAST_API_KEY,
+  apiKey,
 });
 const page = await client.get("/v1/spaces", {
   query: { via: "team", limit: 5 },

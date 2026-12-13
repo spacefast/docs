@@ -1,6 +1,6 @@
 ---
 title: API overview
-description: Base URL, response envelopes, content types, and a curl walkthrough from credential to published version
+description: Call the Spacefast REST API.
 ---
 
 Use the Spacefast API to publish files, inspect Spaces, and manage resources within your credential's permissions. Publishing can return an operation handle that requires polling before the final state is known.

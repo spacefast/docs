@@ -17,7 +17,13 @@ A [Space](#space) holds your project. A [version](#version) captures the files y
 | **Spacefast Builds** | Detects your framework and builds your project from source. | [Frameworks and builds](/guides/frameworks) |
 | **Spacefast DNS** | Managed DNS zones, record management, and Domain Connect. | [DNS management](/domains/dns) |
 | **Spacefast Share** | Grants, share links, passwords, invitations, and visitor sign-in on Spaces. | [Spacefast Share](/share) |
-| **Spacefast Stats** | Shows browser visits in **Now**, **Trends**, and the Stats drawer (private beta). Edge traffic counts requests separately. | [Stats](/stats) |
+| **Spacefast Stats** | Measures browser visits, referrers and engagement in **Stats → Visitors** (private beta). | [Spacefast Stats](/stats) |
+| **Requests and bandwidth** | Counts edge traffic including assets, bots and errors. `sf analytics` reads this report. | [Requests and bandwidth](/requests) |
+| **Edge Logs** | Shows individual requests, response status, cache outcome and timing. | [Edge Logs](/logs#edge-request-logs) |
+| **App users** | People who sign in to the app you built. They can have accounts without joining your team. | [App users](/users) |
+| **Collections** | Records that editors can draft, review and publish. | [Collections](/collections) |
+| **Database** | Stores the app's records and relationships across releases. | [Database](/database) |
+| **Files** | Holds uploads in buckets with access rules. | [Files and uploads](/object-storage) |
 | **Spacefast Tag Manager** | Governed tag revisions, preview sessions, consent policy, and releases (short form: **Tag Manager**). | [Tag Manager](/tag-manager) |
 | **Spacefast for Platforms** | Multi-tenant offering and Partner API for external platforms publishing customer Spaces. | [Spacefast for Platforms](/platforms) |
 | **Sign in with Spacefast** | Lets visitors use their Spacefast account on private Spaces, in SpacePress apps at `/__spacefast/sign-in`, and in OAuth apps (`sf oauth-apps`). | [Spacefast Share](/share#sign-in-with-spacefast) |
@@ -33,11 +39,10 @@ A [Space](#space) holds your project. A [version](#version) captures the files y
 | **Design System** | Labs feature storing team colors, typography, layout, voice, and brand assets for agents. | [Design System](/design-system) |
 | **Poppy** | Personal Agent Protocol (`Poppy 1.0`) for agent OAuth, discovery (`/.well-known/poppy.json`), and scoped browser sessions. | [Poppy](/agents/poppy) |
 | **Partner API** | The `partner` OpenAPI surface used by platform integrators to provision and manage customer Spaces. | [Partner API](/platforms/partner-api) |
-| **Zero** | Earlier transactional app runtime replaced by SpacePress for new apps. Deployed Zero 0.8 Spaces keep serving. | [Migrate a Zero app](/guides/zero-migration) |
 
 ## Ability
 
-A named, schema-backed WordPress operation that a Space's runtime publishes for clients, agents, and scripts to discover and call at `/wp-json/wp-abilities/v1/abilities/<name>/run`. Platform Abilities ship with every Space, and SpacePress exports your app's queries, mutations, and collections as Abilities. See [WordPress and Content API](/wordpress).
+A named, schema-backed WordPress operation that a Space's runtime publishes for clients, agents, and scripts to discover and call at `/wp-json/wp-abilities/v1/abilities/<name>/run`. Platform Abilities ship with every Space, and SpacePress exports your app's queries, mutations, and collections as Abilities. See [Abilities](/abilities) and the [WordPress and Content API](/wordpress).
 
 ## Action
 
@@ -113,7 +118,7 @@ An immutable snapshot created when a publish changes files or configuration. Eve
 
 ## Worker
 
-The compiled JavaScript server code run by [Functions](#functions) in an isolated runtime beside a Space's static files. Static assets serve directly from the Space, while a Worker handles the dynamic routes it claims, with access to storage, connectors, and outbound `fetch()`. A Worker can query `env.DB` only on the live version. See [Workers](/functions) and [Database](/database).
+The compiled JavaScript server code run by [Functions](#functions) in an isolated runtime beside a Space's static files. Static assets serve directly from the Space, while a Worker handles the dynamic routes it claims, with access to storage, connectors, and outbound `fetch()`. A Worker can [call a query or mutation](/guides/worker-actions) in the managed app. See [Workers](/functions) and [Database](/database).
 
 ## WordPress
 

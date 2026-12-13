@@ -1,6 +1,6 @@
 ---
 title: Upgrade guide
-description: Update Spacefast API clients, CLI scripts, projects, and MCP connections against the current public contracts.
+description: Update clients and migrate existing projects.
 ---
 
 Upgrade `sf`, then check scripts that parse its receipts or rely on default Space access. Regenerate API clients from the current OpenAPI documents and refresh the tool list in each MCP client.
@@ -149,7 +149,7 @@ export default defineConfig({
 });
 ```
 
-Remove `runtime.database` and `runtime.fetch` if present. Worker code can query `env.DB` on live versions only. Outbound access depends on whether the Space has been claimed.
+Remove `runtime.database` and `runtime.fetch` if present. Use [queries and mutations from Workers](/guides/worker-actions). Existing direct `env.DB` calls work on live versions only. Outbound access depends on whether the Space has been claimed.
 
 Keep the rest of your settings and the existing `.spacefast/space.json` link. Run `sf check` before removing the old config. TypeScript config takes precedence if both files exist. For raw uploads, send JSON-compatible config. To ship evaluated TypeScript config with a prebuilt archive, run:
 

@@ -1,13 +1,11 @@
 ---
-title: Guides
-description: Follow a project through publishing, review, launch, or recovery.
-sidebar:
-  label: Browse guides
+title: Find a guide
+description: Choose a project and check the result.
 ---
 
-[Publish a deck from a chat](/guides/private-deck), [update a Space without changing its address](/guides/update-a-space), or [keep a static home page and add sign-in](/guides/static-and-spacepress). To see how content, accounts, and data fit together, [build a workshop booking site](/guides/workshop-booking).
+Already have a page? [Add a contact form](/guides/contact-form). The guide shows what the starter gives you, what changes in the project and how to check the result. If you work in chat, use the prompt at the top. If you work in a terminal, start with the dry run.
 
-Already have a project? Go to [frameworks](#frameworks), [migrations](#migrate), or [launch and recovery](#launch-and-recovery).
+For an existing project, go to [frameworks](#frameworks), [migrations](#migrate), or [launch and recovery](#launch-and-recovery).
 
 ## Publish and share
 
@@ -17,6 +15,8 @@ Already have a project? Go to [frameworks](#frameworks), [migrations](#migrate),
 | Files on your computer | [Publish a folder of plain HTML](/guides/recipes/html) |
 | A link you published without an account | [Claim the Space](/agents/anonymous-and-claim) |
 | A schedule behind a QR code | [Update the page and check the same link](/guides/update-a-space) |
+
+[Start from a repository or example](/guides/start-from-code) for an independent copy. [Switch agents](/guides/switch-agents) to keep working on the same Space.
 
 If a transfer stopped partway through, [resume the upload from your API client](/guides/resume-upload).
 
@@ -55,6 +55,9 @@ Check each [SpacePress](/spacepress) project locally with `sf check`, then publi
 
 ## Add a feature to an existing app
 
+- [Add a managed booking page to Next.js](/guides/next-managed) and keep the existing homepage.
+- [Call a workshop search from a Worker](/guides/worker-actions) and verify drafts stay private.
+
 - [Upload a private PDF](/guides/private-attachments) and check who can download it.
 - [Connect a React frontend](/guides/react-frontend) and keep two screens in sync.
 - [Send a booking confirmation](/guides/booking-email) and [close registration each day](/guides/registration-cutoff).
@@ -71,6 +74,10 @@ Choose whose account to use. [Build a private CRM dashboard](/guides/private-das
 Building a product for other teams? [Create a customer Space in a test tenant](/platforms/partner-api).
 
 ## Launch and recovery
+
+- [Check what preview data can change](/guides/preview-data) and [rehearse a migration](/guides/recovery-drill).
+- [Trace one request](/guides/trace-request) or [find the source of a duplicate consent banner](/guides/consent-check).
+- [Identify the caller of an IP-restricted API](/guides/network-access).
 
 - [Move a domain without interrupting email](/guides/domain-move).
 - [Plan for a busy month](/guides/launch-budget) and check what a budget would pause.
@@ -92,7 +99,7 @@ Check [your team's access](/labs) for each private beta before you start.
 
 ## Frameworks
 
-[Check framework detection and build settings](/guides/frameworks) before connecting a repository.
+Run [Next.js](/guides/recipes/next), [Astro](/guides/recipes/astro) or [Nuxt](/guides/recipes/nuxt) independently. [Check framework detection and build settings](/guides/frameworks) before connecting a repository.
 
 ## Recipes
 
@@ -100,6 +107,6 @@ Check [your team's access](/labs) for each private beta before you start.
 
 ## Migrate
 
-[Copy a public website](/guides/migrate), [move from another platform](/guides/migrate-from), or [migrate a Zero app](/guides/zero-migration).
+[Copy a public website](/guides/migrate) or [move from another platform](/guides/migrate-from).
 
 [Cloudflare Pages](/guides/migrate-from/cloudflare-pages) · [GitHub Pages](/guides/migrate-from/github-pages) · [Glitch](/guides/migrate-from/glitch) · [here.now](/guides/migrate-from/here-now) · [Netlify](/guides/migrate-from/netlify) · [Val Town](/guides/migrate-from/val-town) · [Vercel](/guides/migrate-from/vercel)
