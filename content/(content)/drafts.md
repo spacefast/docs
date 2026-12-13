@@ -59,7 +59,22 @@ By default, removing a collection item moves it to WordPress Trash. Tables mark 
 
 Call `restore(id)` on the model to recover a soft-deleted item and its dependent records in the same deletion group. Check for reused slugs or email addresses if a unique value conflicts. The default retention policy is `"forever"` unless you configure a shorter one. A purged item has no restore operation.
 
-Set `retention` in `defineConfig()` in `spacepress.config.ts` for the whole app, or set it on an individual collection or table. Check the policy before shortening it. A shorter window can permanently remove existing records or revisions.
+To set a policy for the whole app, add `retention` to the existing `app` block in `spacefast.config.ts`. Keep your app name and other settings. This example keeps deleted items and revisions indefinitely.
+
+```ts spacefast.config.ts
+import { defineConfig } from "spacefast/config";
+
+export default defineConfig({
+  app: {
+    name: "field-school",
+    retention: { deleted: "forever", revisions: "forever" },
+  },
+});
+```
+
+If your project already uses `spacepress.config.ts`, put `retention` directly in that file’s `defineConfig()`. CLI 0.17.0 requires this separate config for app-wide retention. [Declare the app in one place](/config-file#coexistence-with-spacepressconfigts).
+
+You can also set `retention` on an individual collection or table. Check the policy before shortening it. A shorter window can permanently remove existing records or revisions.
 
 | Option | What it controls |
 | --- | --- |

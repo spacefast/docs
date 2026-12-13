@@ -21,17 +21,21 @@ For eligible documents, editors can work in the same draft and see each other's 
 
 ## Prepare a card image
 
-The workshop's `cover` field uses `f.media({ accept: "image" })`. Select an image from the WordPress Media Library and add alt text. For a portrait that appears on a listing and an article, add two named sizes to your existing app config.
+The workshop's `cover` field uses `f.media({ accept: "image" })`. Select an image from the WordPress Media Library and add alt text. For a portrait that appears on a listing and an article, add `media.sizes` to the existing `app` block in `spacefast.config.ts`. Keep your app name and other settings.
 
-```ts spacepress.config.ts
-import { defineConfig } from "spacepress";
+If your project already uses `spacepress.config.ts`, put `media` directly in that file’s `defineConfig()`. CLI 0.17.0 requires this separate config for image sizes. [Declare the app in one place](/config-file#coexistence-with-spacepressconfigts).
+
+```ts spacefast.config.ts
+import { defineConfig } from "spacefast/config";
 
 export default defineConfig({
-  name: "field-school",
-  media: {
-    sizes: {
-      card: { width: 480, height: 480, fit: "cover" },
-      banner: { width: 1200, height: 480, fit: "cover" },
+  app: {
+    name: "field-school",
+    media: {
+      sizes: {
+        card: { width: 480, height: 480, fit: "cover" },
+        banner: { width: 1200, height: 480, fit: "cover" },
+      },
     },
   },
 });
