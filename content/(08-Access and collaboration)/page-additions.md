@@ -15,7 +15,15 @@ From a linked project, run this read-only command.
 sf additions --json
 ```
 
-Read the result for the active version. A team policy, project setting, feature requirement or higher-level lock can explain why a control is unavailable. The [Page Additions API](/api/reference/spaces/getspaceadditions) lets an agent inspect the same decision.
+The command reads Space settings without selecting a version. Check `injection` for the general switch, then look at `code`, `comments`, `stats`, `bar`, `remix` and `referral`. Each entry shows its value, where the decision came from and whether a policy locks it.
+
+To include the file settings for a particular preview, use [getSpaceAdditions](/api/reference/spaces/getspaceadditions). Replace the IDs with the Space and version IDs from your publish receipt.
+
+```http
+GET /v1/spaces/{spaceId}/additions?versionId={versionId}
+```
+
+The result has no separate consent setting. Check **Privacy Banner**, Tag Manager and the scripts on the page to identify a consent prompt.
 
 | Symptom | Check first |
 | --- | --- |

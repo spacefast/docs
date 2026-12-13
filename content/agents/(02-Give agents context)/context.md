@@ -16,6 +16,10 @@ Start from the Space URL and the task. An authorized agent can resolve the proje
 
 ## Find the right team guidance
 
+**Ask your agent to check its starting point.**
+
+> Identify this Space and the version behind the review link. Summarize the team’s design guidance and open comments about the workshop schedule. List any pending edits and tell me which file you would change. Stop before editing or publishing.
+
 | Question | Where to look |
 | --- | --- |
 | What did the team decide about workshop dates? | [Team memories](/team-memories) hold facts and preferences. |

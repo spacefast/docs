@@ -9,8 +9,8 @@ Start on a preview. Record the exact page and region, the initial prompts and wh
 
 ## Find both sources
 
-1. In the linked project run `sf additions --json`. Check whether Spacefast supplies a consent notice and which settings apply.
-2. Inspect [Tag Manager](/tag-manager), the team’s inherited settings, custom scripts and the app’s own layout. A consent manager can also arrive from a third-party tag.
+1. In the linked project run `sf additions --json` to check the Space’s general switch. Use the [version-specific request](/page-additions#check-the-effective-settings) for the preview’s file settings. Neither result identifies the owner of a banner.
+2. Check **Privacy Banner** in the [Stats settings](/stats#requirements-and-controls), then inspect [Tag Manager](/tag-manager), inherited team settings, custom scripts and the app’s own layout. A third-party tag can also load a consent manager.
 3. Compare the initial HTML with the page after scripts load. In the browser’s network panel, use the request initiator to trace each script back to its source.
 4. Check whether both prompts ask for the same purpose. A sign-in notice and an analytics choice may need separate handling.
 

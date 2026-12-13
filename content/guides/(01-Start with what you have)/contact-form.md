@@ -39,7 +39,7 @@ Add a link from the schedule and give the form the same heading and styles as th
 <a href="/contact">Ask about a workshop</a>
 ```
 
-Run `sf check` and `sf publish --target preview --dry-run --json` from the project root. With permission, publish a [preview](/channels) and follow the link. Try an invalid email address and check the error. Check that a visitor cannot read stored messages. Test a valid submission after preparing the storage test below.
+Run `sf check` and `sf publish --target preview --dry-run --json` from the project root. With permission, publish a [preview](/channels) and follow the link. Try an invalid email address and check the error. Check that a visitor cannot read stored messages. [Preview email is held by default](/guides/preview-data). Check for an override before submitting test data.
 
 ## Test storage before email
 

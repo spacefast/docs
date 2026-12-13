@@ -11,6 +11,18 @@ For the example Space, the main address is [example.space.fast](https://example.
 
 ## What changes together?
 
+Suppose the school changes the booking form while students keep making reservations. Here is what happens when you promote a preview.
+
+| Part of the Space | During review | After promotion |
+| --- | --- | --- |
+| Source | The edited form is in the reviewed commit. | The same commit supplies the release. |
+| Version | The main address serves `v1`. A reviewer tests `v2`. | The main address serves `v2`. |
+| Records | Live bookings stay in MySQL. Test bookings go to the preview database. | The new form uses live bookings. Test bookings stay separate. |
+
+[Check the version and audience](/guides/preview-data) before testing a write. A fixed version URL can serve live data after promotion.
+
+## Check the effect of a change
+
 | Change | What to check |
 | --- | --- |
 | Edit a source file | Check the diff. A commit can trigger an automatic build if Git publishing is enabled. |

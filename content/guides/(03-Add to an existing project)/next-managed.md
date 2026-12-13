@@ -20,18 +20,40 @@ Make sure no static file, Next.js route, catch-all, middleware or rewrite alread
 
 ## Build the managed part
 
-1. Keep the existing Next.js source. Follow [Take workshop bookings](/guides/workshop-booking) starting with `sf add auth`, the schema and the server operations. Skip the static project initialization and HTML homepage.
-2. Add a normal link from a Next.js page so navigation to the managed route makes a full document request.
+Keep your Next.js source. Run `sf add auth --dry-run` and check the proposed files for conflicts. Follow [Take workshop bookings](/guides/workshop-booking) from `sf add auth` through the schema, server operations and pages. Skip the static project initialization and HTML homepage.
+
+Add a normal link from a Next.js page so navigation to the managed route makes a full document request.
 
 ```tsx
 <a href="/workshops">Find a workshop</a>
 ```
 
-3. Run `sf check` and `sf publish --target preview --dry-run --json` at the combined project root. Check `data.plan.workingDirectory`, `frameworkPreset` and `buildCommand`. When `data.runtimeDetection` is `after_build`, you can verify server packaging only after the actual build.
-4. Publish with `sf publish --target preview`. Use the same preview hostname for the complete check.
+## Check both parts of the project
+
+If your Next.js `tsconfig.json` includes `**/*.ts` or `**/*.tsx`, Next can pick up files that the managed app compiles separately. Add `sp` and `spacepress.config.ts` to the top-level `exclude` list. Keep any existing entries. For example, a project that already excludes `node_modules` would use this list.
+
+```json
+{
+  "exclude": ["node_modules", "sp", "spacepress.config.ts"]
+}
+```
+
+Keep the rest of your TypeScript settings. If your project already includes only the frontend directories, keep that configuration. Avoid importing managed server files directly into Next.js.
+
+Run the frontend build, then check the managed code and the publish plan from the project root.
+
+```bash
+npm run build
+sf check
+sf publish --target preview --dry-run --json
+```
+
+Use your project's build command if it differs from `npm run build`. If Next.js reports that it cannot find `spacepress` in a managed file, check which files the frontend compiler includes. Fix any errors from `sf check` in the managed app.
+
+Check `workingDirectory`, `frameworkPreset` and `buildCommand` under `data.plan`. If `data.runtimeDetection` is `after_build`, verify server packaging after Spacefast builds the preview. When you’re ready to upload, run `sf publish --target preview`.
 
 ## Verify the boundary
 
-Reload the homepage, follow the link, then open the workshop URL directly. Create a test registration. In another browser profile, check that a different student cannot see the first reservation. Repeat the homepage check after returning from the app.
+On the same preview hostname, reload the homepage, follow the link, then open the workshop URL directly. Create a test registration. In another browser profile, check that a different student cannot see the first reservation. Repeat the homepage check after returning from the app.
 
 If Next.js renders on a Worker, use a Next.js endpoint for additional server-side JavaScript. Keep the booking mutation in the managed app. [Check route ownership](/guides/route-checks) if the workshop URL opens the wrong page.

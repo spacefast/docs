@@ -14,6 +14,12 @@ A visitor opens Field School’s workshop schedule and reserves a place. Both re
 3. **The selected route handles any remaining work.** A [Worker](/functions) can run JavaScript for selected routes. The active origin serves uncached files and runs the managed app, including the booking operation.
 4. **You can trace the response.** Check [Edge Logs](/logs#edge-request-logs) for the cache result, **Access** for requests that reached the origin and **App** for messages from your code.
 
+| Request | Path through Spacefast | Evidence |
+| --- | --- | --- |
+| A cached schedule | Browser → edge cache → browser | A cache hit in Edge Logs. The origin may have no entry. |
+| A reservation | Browser → edge → app at the active origin → database | An uncached response and a saved booking. |
+| A schedule after an origin failure | Browser → edge → secondary origin after failover | The address stays the same. Check the response and the incident status. |
+
 [Follow a request in detail](/request-lifecycle) or [trace a visit on your own Space](/guides/trace-request).
 
 ## What to check yourself

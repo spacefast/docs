@@ -24,7 +24,7 @@ Spacefast Stats is in Private Beta. If you only see requests, check your team’
 
 - **Team access.** Once your team has [Labs](/labs) access, open the Space as an editor. The Space’s settings and team policies determine whether it can collect visits.
 - **Per-Space switch.** On **Stats → Visitors**, choose **Turn Off Stats** to stop collection and keep your history. **Turn On Stats** resumes measurement on subsequent visits.
-- **Page settings.** Check [Page Additions](/page-additions) on the published version. From the linked project, run `sf additions --json` to see which rules apply. You can read dashboard reports with [Comments](/comments) turned off.
+- **Page settings.** Check `injection` and `stats` with `sf additions --json` for Space settings. Include the version ID in the [Page Additions API](/page-additions) to check a particular preview. You can read dashboard reports with [Comments](/comments) turned off.
 - **Consent.** Review **Privacy Banner** and any consent tools in your app. While a visitor decides, Spacefast can count a visit without a visitor ID. Spacefast respects refusal and Global Privacy Control. A browser that blocks the tracker can still load your pages.
 
 [Check for duplicate consent banners](/guides/consent-check) if you already run your own consent manager. [Measure a campaign with consent](/guides/campaign) to see how visitor choices affect coverage.

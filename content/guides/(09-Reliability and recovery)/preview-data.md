@@ -13,6 +13,7 @@ Use a test Space and test accounts. Choose a harmless record you can recognize. 
 | --- | --- |
 | Managed app records | A non-live version uses its own seeded SQLite database. Once promoted, even its fixed URL uses live data. |
 | Private app uploads | The preview writes to a separate private file area. |
+| [App email](/email#send-email-from-actions) | Previews hold mail by default. Check for a `SPACEPRESS_PREVIEW_ALLOW_MAIL` override. Calls to external email providers can still deliver mail. |
 | A team or personal Connector role | Read-only calls can reach the real service. Shared-account writes are blocked in previews. |
 | A visitor Connector role | The connected visitor’s account may make a real change, subject to permissions. Use a test account. |
 | External HTTP endpoints | Check the actual target and credentials. Use the service’s test environment. |

@@ -77,7 +77,7 @@ Open the **Version URL** from the receipt, for example `https://example--v3.spac
 
 ## Add managed content and data
 
-Already have a Next.js project? [Add a workshop booking page](/guides/next-managed) and keep Next.js in charge of the homepage. For a new project with an editable collection, start with the combined template.
+Already have a Next.js project? [Add a workshop booking page](/guides/next-managed) and keep Next.js in charge of the homepage. [Check both compilers](/guides/next-managed#check-both-parts-of-the-project) if your TypeScript settings include every source file. For a new project with an editable collection, start with the combined template.
 
 ```bash
 sf init field-school --template next
