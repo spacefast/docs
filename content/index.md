@@ -1,6 +1,6 @@
 ---
 title: What is Spacefast?
-description: Build a full-stack app or site with your agent, or bring an existing project.
+description: Try changes in a private preview, then publish the version you reviewed.
 sidebar:
   groups:
     start-here: Start here
@@ -20,9 +20,9 @@ sidebar:
 
 {{product-summary}}
 
-A [Space](/spaces) keeps your code, data, settings and version history together. Every Space comes with our managed version of [SpacePress](/spacepress) built in. You can add sign-in, a database or a CMS without setting up separate services.
+Every [Space](/spaces) comes with our managed version of [SpacePress](/spacepress) built in. Add sign-in, a database or a CMS without setting up separate services.
 
-Every app feature is optional. Pick an [editable starter](/guides/starters), bring a [Next.js or Astro project](/guides/frameworks) or publish one HTML page. Add features as you need them and keep the same address.
+Every app feature is optional. Pick an [editable starter](/guides/starters), bring a [Next.js or Astro project](/guides/frameworks) or publish one HTML page. Your address and version history stay with the Space as you add features.
 
 <a id="deploy-route-and-operate"></a>
 
