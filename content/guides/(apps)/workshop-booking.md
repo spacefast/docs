@@ -217,7 +217,7 @@ sf publish --target preview --dry-run --json
 
 For this site, look for both `data.build.static` and `data.build.spacepress` in the plan. Choose one destination before uploading.
 
-- **New private Space.** In an unlinked project, replace `TEAM_ID` with the team ID and run `sf publish --team TEAM_ID --target preview --access private`.
+- **New private Space.** In an unlinked project, replace `TEAM` with the team slug or ID and run `sf publish --team TEAM --target preview --access private`.
 - **Existing test Space.** Replace `YOUR_TEST_SPACE` with its ID and run `sf publish --space YOUR_TEST_SPACE --target preview`. Check its [existing grants](/share#sharing-uses-grants), including any for all versions. A preview keeps the Space’s access settings.
 
 Check the version URL signed out before sharing it. Give each tester [viewer access](/share#create-a-share-link) to `version:<id>` using the version ID from the receipt. Cover the paths they’ll test, including any API routes. A live grant alone won’t open the preview.
