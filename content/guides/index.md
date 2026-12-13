@@ -13,7 +13,7 @@ Choose a task below. Each walkthrough includes a prompt you can copy and a way t
 
 1. [Publish a schedule](/guides/recipes/html) or bring your [existing frontend](/guides/frameworks). Check the link on a phone.
 2. [Add a contact form](/guides/contact-form). Check that only admins can read messages.
-3. [Give instructors an editor](/guides/editable-page). Check that a draft stays private.
+3. [Give instructors an editor](/guides/editable-page). Reorder the directions and check that the address stays the same.
 4. [Take bookings](/guides/workshop-booking). Try a duplicate booking and sign in as a second student.
 
 Already have a project? Jump to [frameworks](#frameworks), [migrations](#migrate), or [launch and recovery](#launch-and-recovery).

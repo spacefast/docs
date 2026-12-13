@@ -97,7 +97,7 @@ A student who used the form last week wants to book a workshop today. The link o
 
 > Let instructors update the schedule, and let students book a place. Each student should see only their own bookings.
 
-Keep the page and its address. Give instructors an [editable schedule](/collections). Add [sign-in](/users) and a [booking rule](/guides/workshop-booking) that prevents duplicate reservations. You decide how many seats to offer and whether to start a waitlist. Ask your agent to test the last available seat before opening registration. [Review the result](/comments) or [continue with another agent](/guides/switch-agents).
+Keep the page and its address. Give instructors an [editable schedule](/collections). Add [sign-in](/users) and a [booking rule](/guides/workshop-booking) that prevents duplicate reservations. The example accepts bookings until an instructor closes registration. If seats are limited, ask your agent to enforce capacity and test two students trying to book the last place. [Review the result](/comments) or [continue with another agent](/guides/switch-agents).
 
 <a id="deploy-route-and-operate"></a>
 

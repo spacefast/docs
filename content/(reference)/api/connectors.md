@@ -3,8 +3,6 @@ title: Connectors API
 description: Connect a service and grant access to specific tools.
 ---
 
-> **Go+** Included on Go, Pro, and Enterprise plans. Personal teams receive `feature_unavailable`.
-
 > **Public Beta** Connectors are in Public Beta while the tool catalog, policy engine, and API settle.
 
 Every Connectors API endpoint lives under `/v1/connectors` (OpenAPI tag `Connectors`) on Go, Pro, and Enterprise plans. Personal teams receive [`feature_unavailable`](/errors/feature_unavailable).

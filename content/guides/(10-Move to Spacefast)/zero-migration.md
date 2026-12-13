@@ -46,7 +46,7 @@ These are invalidation notices. They tell you what to refresh. Use the database 
 | `sf db` | Inspect the live version's declared tables, schema hash and pending migration plan. Use `--port` or `--local-url` to target a local `sf dev` server. |
 | `sf db dump --table notes --limit 100` | Read rows through the live runtime. |
 | `sf db migrate` | Check local configuration, reapply the live capsule's stored migration plan and preview additive source changes. |
-| `sf db export --output ./backup.json` | Write all declared tables to one JSON file with mode `0600`. A failed export leaves any existing file at that path untouched. |
+| `sf db export --space SOURCE_SPACE --output ../zero-backup.json` | Run from the project root and save the backup outside the published folder. The JSON file contains all declared tables and has mode `0600`. A failed export leaves any existing file at that path untouched. |
 
 For `sf db dump`, `--limit` accepts 1 to 100 rows and defaults to 25. An export reads 500 rows per page.
 
