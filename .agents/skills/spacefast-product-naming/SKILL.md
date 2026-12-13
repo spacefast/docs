@@ -16,7 +16,8 @@ Use [the glossary](../../../content/(reference)/glossary.md) for definitions. If
 | The product and the project | **Spacefast** and **Space**. Lead with apps when naming both. Write “an app or site” or “full-stack apps and sites”. Publish a version to a Space. A preview lets someone check it. The live channel selects the version at the main address. |
 | A new app | **Spacefast manages SpacePress**. Introduce **SpacePress** for framework code and **SpacePress Admin** for the editor. Distinguish managed WordPress from an existing WordPress site. A static page and an existing framework project are also valid starting points. |
 | Editable content | **Pages** for layouts and routes, **Collections** for records editors publish, **Editor** for editing. A workshop description belongs in a collection. |
-| App data | **Database** and **Tables** for bookings and relationships. **Files** for uploads in buckets. Distinguish private uploads from editor media and built assets. |
+| App data | **Database** names the service. Use **Tables** for the section on the Database page and **table** for a set of records. A bookings table links students to workshops. |
+| Uploads and messages | Use **Files** for uploads in buckets. Distinguish private uploads from editor media and built assets. **Email** sends transactional messages, such as booking confirmations, from a verified primary custom domain. |
 | People and access | **App users** sign in to the app. A visitor can be anonymous. A reviewer can have a share grant. A team member manages the Space. One person can have several roles. Quote **Sign in with Spacefast** when naming the sign-in flow. |
 | Server code | A **query** reads, a **mutation** changes data, and an **Ability** exposes an operation a client can discover. **Workers** run server-side JavaScript. Keep the literal identifiers `functions`, `functions/` and `env.SPACE.action` in code. |
 | Automation | A **job** runs in the app. A **scheduled request** calls a URL on a schedule. A **webhook** delivers an event. Explain retries and duplicate delivery where they matter. |
@@ -27,12 +28,20 @@ Use [the glossary](../../../content/(reference)/glossary.md) for definitions. If
 
 ## Keep the wording readers will see
 
-- Use **Collections**, **Database**, **Files**, **App users** and **Workers** as guide labels. Keep terms such as “Space DB”, “Space Users” or “Functions” only when quoting an interface or explaining older projects.
+- Check service names against the public product definition. Keep terms such as “Space DB”, “Space Users” or “Functions” only when quoting an interface or explaining older projects.
 - Use **Spacefast CLI** or `sf`, **Spacefast Builds**, **Spacefast DNS**, **Drop** (`drop.fast`), **Traffic Rules**, **Page Enhancements**, **Spacefast Tag Manager** (then **Tag Manager**), **Per-Space Boost** (then **Boost**), **Labs**, **Spacefast for Platforms** and **Partner API**.
 - Say **publish**, **version**, **preview** and **live**. Preserve exact labels, including **GitHub Deployments**. Use **API key**, **deploy token**, **Space key** or **OAuth access token** according to the credential.
 - Put commands, filenames, headers, config keys and API values in backticks. Check the actual command or schema before changing an identifier. Keep **Zero** and **capsule** for compatibility and migration instructions.
 - Describe what readers can publish, serve or run. Avoid infrastructure details unless the task needs them. Managed WordPress does not give readers arbitrary PHP execution, plugin or theme uploads, or SSH access.
 - Link to the [product changelog](https://spacefast.com/changelog/) for product changes and [package histories](https://spacefast.com/docs/changelog/packages/) for released package versions.
+
+## Share product wording
+
+Call the project an **app**, a **full-stack app** or a **Spacefast app** when the product name helps. Use **SpacePress** for its framework, compiler, imports and admin. Keep an older interface label in backticks when a reader needs the exact words to search for it.
+
+Use the [public product definition](https://api.spacefast.com/v1/context?consumer=markdown&scopes=productDefinition) for shared wording. When the docs service supports them, use `{{product-summary}}`, `{{product-features}}` and `{{agent-setup-prompt}}` instead of pasting the introduction, feature list or setup prompt into a guide. Verify that the preview expands each variable. Keep the existing copy if the service cannot expand it yet.
+
+A client that needs offline access can generate a snapshot from the supported public fields in `data.product`. Never save the full context response, which can include details about the caller. Check snapshots against the API before publishing.
 
 ## Before submitting
 
