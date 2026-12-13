@@ -3,12 +3,16 @@ title: Close registration each day
 description: Close past workshops on a UTC schedule.
 sidebar:
   order: 6
-  label: Close registration on schedule
+  label: Close registration
 ---
 
 Start with [the booking site](/guides/workshop-booking) on a test Space. Staff can close registration for one workshop at `/staff`. Add a daily check for workshops they leave open.
 
 The school uses UTC dates. A workshop stays open through its scheduled day. The next run closes it. A scheduled job can run late. If you need a strict deadline, also check the date in `reserve` before accepting a booking.
+
+**Test the daily cutoff with sample dates.**
+
+> Add a daily job to my Spacefast booking app for 03:00 UTC. Close only open, published workshops dated before today. Share the logic with an editor-only action. Test locally with yesterday, today and tomorrow. Run the action twice and check that only yesterday closes and the second run changes nothing. Leave the hosted schedule untouched.
 
 ## Close only past workshops
 

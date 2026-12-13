@@ -11,6 +11,10 @@ Vite is detected by its `vite` dependency, or by a `vite.config` file in `.js`, 
 
 A framework built on Vite matches its own row first. Astro, VitePress, Nuxt, SvelteKit, SolidStart, and TanStack Start all sit above Vite in the table, so this recipe is for a plain Vite app.
 
+**Make a direct link work after a reload.**
+
+> Check how this Vite site handles a nested URL. If the browser handles routing, configure the Spacefast fallback to `/index.html`. Keep ordinary static pages on their own paths. Build locally, check the generated HTML and assets, and show me a nested URL to reload in a preview. Stop before uploading.
+
 ## Build command
 
 The default `vite build`.

@@ -55,6 +55,10 @@ On a [page](/pages), import `db` from `"spacepress/server"` or use the page's `d
 
 Call `env.SPACE.action("findWorkshops", { term: "night" })` from a [Worker](/functions) to run the [workshop search](/search-and-feeds#search-workshops) in the same version. The query selects published titles and slugs and limits the number of matches. [Check the caller](/actions#check-which-visitor-the-worker-sees) before returning private data or accepting changes.
 
+<a id="direct-sql-from-workers-envdb"></a>
+
+If you maintain an older integration, direct SQL through `env.DB` bypasses app row and field rules. A preview rejects even reads with `relay_forbidden`. Test that integration on a separate Space with sample data before moving it to [named operations](/actions#call-actions-from-workers).
+
 ## Declarative access control, search, and migrations
 
 ### Role ladder and row-level filters
@@ -101,28 +105,17 @@ sf db console --show-secret
 
 `sf db console` opens a browser by default because the URL grants full SQL authority over the Space's database. `--show-secret` prints the URL instead, and the URL is masked in `--json` receipts unless you pass it.
 
-## Direct SQL from Workers (`env.DB`)
-
-Existing Workers can use `env.DB.prepare(sql).bind(...).all()` with MySQL syntax. This low-level interface skips the app's row and field rules. A preview rejects every call with `relay_forbidden`, including reads. Use [named queries and mutations](/actions#call-actions-from-workers) for app data. If you maintain a direct SQL integration, test it on a separate Space's live version with sample data.
-
 ## Backups and database exports
 
 Spacefast takes automatic MySQL backups for every Space. Check the [backup schedule and recovery window](/exports#database-backups-and-exports) for your plan. Enterprise terms are custom. If records disappear, [identify a recovery point](/guides/recover-data) before changing any data.
 
-The `sf db export` command applies only to older projects with a declared capsule schema. For a managed app, [rehearse recovery](/guides/recovery-drill) using the options available on your plan.
+For a managed app, [rehearse recovery](/guides/recovery-drill) using the options available on your plan.
 
 <a id="legacy-zero-08-schema-commands"></a>
 
-## Older schema commands
+<a id="older-schema-commands"></a>
 
-Existing [capsule projects](/guides/zero-migration) have a separate set of [schema commands](/cli/reference/db#sf-db-target). Running them against a Worker can return [`runtime_kind_mismatch`](/errors/runtime_kind_mismatch). A static Space can return [`db_not_available`](/errors/db_not_available). Use `sf db tables`, `sf db rows` and `sf db console` to inspect live app data.
-
-| Capsule command | Purpose |
-| --- | --- |
-| `sf db` | Inspect the live version's declared tables, schema hash and pending migration plan. Use `--port` or `--local-url` to target a local `sf dev` server. |
-| `sf db dump --table notes --limit 100` | Read rows through the live runtime. |
-| `sf db migrate` | Check local configuration, reapply the live capsule's stored migration plan and preview additive source changes. |
-| `sf db export --output ./backup.json` | Write all declared tables to one JSON file with mode `0600`. A failed export leaves any existing file at that path untouched. |
+Use `sf db tables`, `sf db rows` and `sf db console` to inspect live app data. The [older schema commands](/guides/zero-migration#check-a-live-zero-integration) require a declared capsule schema. Running them on a Worker may return [`runtime_kind_mismatch`](/errors/runtime_kind_mismatch). A static Space may return [`db_not_available`](/errors/db_not_available).
 
 ## Limits
 
@@ -131,8 +124,6 @@ Existing [capsule projects](/guides/zero-migration) have a separate set of [sche
 | Databases per Space | 1 |
 | `sf db rows list --limit` | 1 to 100, default 50 |
 | `sf db rows` batch write (`add`, `update`, `delete`) | 50 rows per transaction |
-| `sf db dump --limit` (capsules) | 1 to 100, default 25 |
-| `sf db export` page size (capsules) | 500 rows, fixed |
 
 ## API
 

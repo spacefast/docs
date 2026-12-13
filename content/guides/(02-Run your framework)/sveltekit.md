@@ -9,6 +9,10 @@ sidebar:
 
 Spacefast detects SvelteKit from the `@sveltejs/kit` dependency, runs your `package.json` `build` script, and publishes `build`.
 
+**Check which SvelteKit routes can run as static pages.**
+
+> Review this SvelteKit project for a static build on Spacefast. Identify the installed major version and compatible static adapter. Flag any routes that need a server at request time before changing the adapter. If the project already builds static pages, check that the homepage and a nested route have distinct HTML files. Report the results without publishing.
+
 ## Move or configure a SvelteKit project
 
 1. **Remove any platform adapter and install `@sveltejs/adapter-static`** matching your `@sveltejs/kit` major version:

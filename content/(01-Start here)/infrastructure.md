@@ -2,6 +2,7 @@
 title: How Spacefast serves your project
 description: Follow traffic from the edge to the active origin.
 sidebar:
+  label: How requests are served
   order: 6
 ---
 

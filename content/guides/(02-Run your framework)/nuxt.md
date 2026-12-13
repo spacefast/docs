@@ -8,6 +8,10 @@ sidebar:
 
 Run Nuxt on its own with a server build for request-time rendering, server middleware, or endpoints in `server/api/`. Choose [static generation](#generate-a-static-site) when every visitor can see the same HTML until the next build.
 
+**Check whether the build keeps your Nuxt API routes.**
+
+> Inspect this Nuxt project for middleware and routes under `server/api`. Compare the build script with the Spacefast preview dry run. If visitors need the server, check that the local build includes Nitro. Show me how to verify the response body and content type of an API route. Leave hosted settings unchanged.
+
 <a id="move-or-configure-a-nuxt-project"></a>
 
 ## Publish a server-rendered app

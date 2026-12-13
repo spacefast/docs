@@ -3,12 +3,16 @@ title: Build a searchable speaker directory
 description: Use topics, search, pagination, and a detail page for each speaker.
 sidebar:
   order: 4
-  label: Build a searchable directory
+  label: Build a directory
 ---
 
 Give conference visitors a short list they can search by name or biography. An editor can reuse a topic across the whole directory and rename it in one place.
 
 Start in a [SpacePress app](/build#new-project) with `/speakers` available.
+
+**Keep the search term when readers turn the page.**
+
+> Build a speaker directory in my Spacefast app. Let editors reuse topics and visitors search names and biographies. Show two speakers per page and link to each profile. Test locally with three published speakers and one draft matching “studio”. Check that the second page keeps the search, shows the last published name and hides the draft. Stop before publishing.
 
 ## Attach topics to speakers
 

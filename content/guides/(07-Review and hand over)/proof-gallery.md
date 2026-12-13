@@ -8,6 +8,10 @@ sidebar:
 
 A gallery can look perfect to you while a client sees empty frames. Your team account can open every image. A client's link can open only the paths you give it.
 
+**Check the gallery before creating a viewer link.**
+
+> Review the local spring proofs as if you could open only /proofs/spring/ and the files inside it. Check both photos, the captions and the stylesheet. Flag missing files, requests outside that folder and any originals or private notes that would be uploaded. Show me a proposed seven-day viewer link command without running it.
+
 ## Put the gallery and its images together
 
 Start with a private Space you manage. In **Share**, check **General access** and **Advanced → Path rules** first. A narrow link can't override an existing public grant.

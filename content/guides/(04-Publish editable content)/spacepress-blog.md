@@ -11,6 +11,10 @@ An editor can publish a field report without touching Git. Your code decides how
 
 Sign in to the [Spacefast CLI](/cli) and use a test Space.
 
+**Give an editor a blog with private drafts.**
+
+> Add a Field notes blog to my Spacefast app using the built-in WordPress posts. Give each post an optional subtitle and render its blocks on a detail page. Use local test posts to check that a draft stays off the list and its direct URL returns a missing page. Show me the changes before publishing.
+
 <a id="1-scaffold-the-project"></a>
 
 ## Add a subtitle to WordPress posts

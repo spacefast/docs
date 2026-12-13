@@ -3,7 +3,7 @@ title: Versions and the live channel
 description: Inspect versions and roll back a release.
 sidebar:
   order: 8
-  label: Compare and roll back versions
+  label: Versions and rollback
 ---
 
 A rollback puts the files from a retained, ready version back on `live`. Spacefast uses those files without rerunning your project's build command. Deleted or expired versions cannot be rollback targets.

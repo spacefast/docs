@@ -2,17 +2,22 @@
 title: Trace a visit from the browser to the origin
 description: Compare browser, edge and origin activity.
 sidebar:
+  label: Trace a request
   order: 5
 ---
 
 Use a Space you can inspect. Pick one public page and one harmless, signed-in read. Record the hostname, path, time including time zone, and version. Keep credentials and complete private URLs out of shared notes.
 
+**Explain what happened to one workshop page load.**
+
+> Use the hostname, path and visit time I provide. Match the page, stylesheet and photo to Edge Logs for this Space. Show which requests reached the origin and where the evidence is missing. Explain how one browser page view in Spacefast Stats can produce several edge requests. Omit private URLs and visitor details.
+
 ## Follow the public page
 
 1. Open a fresh browser profile. In the network panel, reload the page and record the HTML response, one stylesheet and one image. Note which came from the browser cache.
-2. Open **Stats → Requests** to see aggregate traffic. Open **Logs → Edge Logs** for the same hostname and a short window around the visit. Match the paths and inspect status, cache outcome and timing.
+2. Open [Stats → Requests](/requests) to see aggregate traffic. Open [Logs → Edge Logs](/logs#edge-request-logs) for the same hostname and a short window around the visit. Match the paths and inspect status, cache outcome and timing.
 3. For a request sent to the origin, check **Logs → Access**. If your handler logged a message, inspect **Logs → App**. Allow time for logs to arrive.
-4. Open **Stats → Visitors** if Spacefast Stats is enabled and measurement was allowed. Look at trends for the page. These reports may combine several visits.
+4. Open **Stats → Visitors** if [Spacefast Stats](/stats) is enabled and measurement was allowed. Look at trends for the page. These reports may combine several visits.
 
 If the HTML, stylesheet and photo each reached the edge once, those files account for three requests. If all three were cache hits, the origin handled none of them. The browser could record one page view. This example excludes other files and measurement requests.
 

@@ -8,6 +8,10 @@ sidebar:
 
 Run Next.js on its own or add managed features to the same Space. Keep the project root for request handlers, server rendering, and Server Actions. For a static export, you can publish just the generated files.
 
+**Check that Next.js keeps every route working.**
+
+> Check my Next.js and Spacefast CLI versions. Identify routes that read cookies, run Server Actions or need a request handler. If any route needs a server, keep automatic server packaging. For a static export, check that each dynamic path has an output file. Run the local build and show me one route to test. Leave the site unpublished.
+
 ## Choose what runs on the server
 
 | What does the page do? | What to publish |

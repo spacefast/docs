@@ -4,12 +4,16 @@ description: Save each person's tasks in a private list.
 slug: guides/recipes/spacepress-app
 sidebar:
   order: 1
-  label: Build a personal task list
+  label: Build a task list
 ---
 
 Give two people the same URL and each gets a separate to-do list. The server picks the owner of every task. Changing the ID in a form must never let someone finish another person's task.
 
 Sign in to the [Spacefast CLI](/cli). To test who can see each task, use two accounts and separate browser profiles.
+
+**Give each app user a private task list.**
+
+> Build a local task app with the Spacefast app template and sign-in starter. Derive task ownership from the signed-in user on the server. Use mutations to add and finish tasks. Test with two sample users. Verify that changing a task ID in the form cannot reveal or complete the other person’s task. Show me the results before publishing.
 
 <a id="1-scaffold-the-app-and-auth-routes"></a>
 

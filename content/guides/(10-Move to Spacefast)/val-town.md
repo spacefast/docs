@@ -7,7 +7,11 @@ sidebar:
   label: Val Town
 ---
 
-Val Town closes on January 10, 2027, and code on Val Town becomes read-only on December 10, 2026 ([Val Town's announcement](https://blog.val.town/winding-down), checked 2026-11-14). Export your code first, then have your AI move it to Spacefast.
+Val Town [announced](https://blog.val.town/winding-down) read-only access from December 10, 2026 and closure on January 10, 2027. Open a copy of your exported code with [your agent](/agents).
+
+**Move an HTTP val and its schedule.**
+
+> In a local copy of this Val Town export, map HTTP vals to Spacefast Worker routes and scheduled vals to crons. Use managed queries and mutations for stored records. Port one endpoint and compare its response with a sample from the original. Flag schedules that would run at different times. Stop before importing data or publishing.
 
 ## Move your vals
 
@@ -15,13 +19,9 @@ Val Town closes on January 10, 2027, and code on Val Town becomes read-only on D
 
     Copy your vals and the vals they import into a folder. Val Town's [migration guides](https://docs.val.town/migration) cover exporting to GitHub.
 
-2. **Ask your AI**
+2. **Review the port**
 
-    Connect Spacefast to your agent ([Agents](/agents) lists the setup paths), open the folder, and send:
-
-    **Publish Val Town vals on Spacefast.**
-
-    > Publish the project in this folder on Spacefast. It used to run on Val Town. Keep it working the same way and send me the link.
+    Check the proposed Worker routes and schedules. Use sample records to compare responses locally. Confirm that each scheduled task can run safely before you enable it.
 
 3. **Set the secrets**
 
@@ -29,14 +29,14 @@ Val Town closes on January 10, 2027, and code on Val Town becomes read-only on D
 
 4. **Choose who can open it**
 
-    A team's new Spaces start private unless the team changed its default. Make the Space public or create a share link in [Spacefast Share](/share) once it works.
+    Check [who can open the Space](/share) and [publish a preview](/channels). Compare an HTTP response with the original. After you publish live, check that each [cron](/crons) is active and only one service runs each task.
 
 ## Where each kind of val goes
 
 | On Val Town | On Spacefast |
 | --- | --- |
-| HTTP val | A [Workers](/functions) route. A module in `functions/` exports a handler per HTTP method, or a root `handler.ts` default-exports `{ fetch }` and answers the whole Space |
-| Scheduled val | A [cron](/crons) in `spacefast.config.ts` or `sf.jsonc`: a scheduled `GET` against a Worker route on your own Space |
+| HTTP val | A [Worker](/functions) route. A module in `functions/` exports a handler per HTTP method, or a root `handler.ts` default-exports `{ fetch }` and answers the whole Space |
+| Scheduled val | A [cron](/crons) in `spacefast.config.ts` or `sf.jsonc` sends a scheduled `GET` to a Worker route on your Space. |
 | SQLite tables | [Tables](/tables) with [queries and mutations](/actions) |
 | Environment variables | [Environment variables](/environment-variables) on the Space, read from the handler's `env` argument |
 | Static pages | Published files. See the [plain HTML recipe](/guides/recipes/html) |

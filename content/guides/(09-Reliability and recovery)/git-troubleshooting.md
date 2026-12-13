@@ -8,6 +8,10 @@ sidebar:
 
 Start with the commit you expected to see. In GitHub, copy its commit ID and check the repository and branch. Keep these details open while you inspect the Space.
 
+**Trace the commit without triggering another build.**
+
+> Find the commit I expected on this Space. Follow it from the repository event through the build, output directory, ready version and live channel history. Identify the first step that differs from what I expected. If the right version is live, compare the affected path on both addresses. Report what you found without rebuilding or promoting.
+
 ## Did the push reach Spacefast?
 
 For a connected GitHub repository, open [**Builds**](https://my.spacefast.com/?to=/:team/:space/builds) and expand **Repository events**. Find the delivery for your push.

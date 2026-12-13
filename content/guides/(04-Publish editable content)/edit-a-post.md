@@ -3,12 +3,16 @@ title: Schedule a change to a published article
 description: Review and schedule a story.
 sidebar:
   order: 3
-  label: Review and publish an edit
+  label: Review and publish
 ---
 
 The field trip now starts at 8 am. Announce the change on Friday while readers can still check the current time. Stage an edit to the post that already has the right link.
 
 Use the [blog example](/guides/recipes/spacepress-blog) in a test Space. Start with a published post whose subtitle says **Meet at 9 am**. Work on one version throughout. [Staging an edit](/drafts) changes a record in that version's database.
+
+**Prepare a change for review without scheduling it.**
+
+> Help me change a field trip subtitle from “Meet at 9 am” to “Meet at 8 am” on my Spacefast test site. Read the current post and check for a staged edit. If another edit exists, stop. Otherwise show me the proposed change and explain which revision token to use for staging and scheduling. Make no writes and keep review links private.
 
 ## Check the current version
 

@@ -5,6 +5,10 @@ sidebar:
   hidden: true
 ---
 
+**Ask an agent to plan the migration.**
+
+> Inspect the configuration and entry points without modifying the project. Identify the runtime, which source can be converted and which data needs a separate transfer. Give me a test plan for accounts, records, files and rollback. Stop before exporting data, running a conversion or publishing.
+
 Deployed Zero apps keep serving. Before your next code change, check the project files. A Zero 0.8 capsule needs a manual port. A `zero.config.ts` project has a source converter. Neither path moves your records for you.
 
 | In your source | Start here |
@@ -37,6 +41,21 @@ If an existing integration depends on realtime updates, [read the retained event
 
 These are invalidation notices. They tell you what to refresh. Use the database export for the actual rows, then [test updates in the new app](/guides/react-frontend).
 
+| Capsule command | Purpose |
+| --- | --- |
+| `sf db` | Inspect the live version's declared tables, schema hash and pending migration plan. Use `--port` or `--local-url` to target a local `sf dev` server. |
+| `sf db dump --table notes --limit 100` | Read rows through the live runtime. |
+| `sf db migrate` | Check local configuration, reapply the live capsule's stored migration plan and preview additive source changes. |
+| `sf db export --output ./backup.json` | Write all declared tables to one JSON file with mode `0600`. A failed export leaves any existing file at that path untouched. |
+
+For `sf db dump`, `--limit` accepts 1 to 100 rows and defaults to 25. An export reads 500 rows per page.
+
+The CLI reads rows in paginated batches and replaces the destination file only after the export completes. Without `--output`, the CLI writes `spacefast-backup-<space>-<timestamp>.json`.
+
+Over HTTP, list exportable tables and read the schema fence with [`getSpaceDatabaseExport`](/api/reference/database/getspacedatabaseexport) (`GET /v1/spaces/{spaceId}/db/export`), then page through each table with [`getSpaceDatabaseExportPage`](/api/reference/database/getspacedatabaseexportpage) (`GET /v1/spaces/{spaceId}/db/export/{table}?schemaHash=...`). The `schemaHash` and opaque cursor prevent pages from being mixed across exports.
+
+Existing capsules read [environment variables](/environment-variables) from `ctx.env` and send mail with `ctx.email.send()`. A call to `ctx.email` without a configured local email service in `sf dev` returns [`zero_email_unavailable`](/errors/zero_email_unavailable).
+
 ## Capability mapping
 
 Map each Zero 0.8 feature to its replacement on a Space:
@@ -48,7 +67,7 @@ Map each Zero 0.8 feature to its replacement on a Space:
 | `endpoints` | `functions/` file router, root `handler.ts`, or a [SpacePress HTTP route](/http-routes) | [Workers](/functions) |
 | `ctx.db` | `db` in app code, [named queries and mutations](/guides/worker-actions) in Workers | [Database](/database) |
 | `ctx.env` | `env` in Workers, managed with `sf env` and `.env.server` | [Environment variables](/environment-variables) |
-| `ctx.email` | `mail.send()` in app actions | [Transactional email](/email) |
+| `ctx.email` | `ctx.mail.send()` in app actions | [Transactional email](/email) |
 | `@spacefast/zero/client` `storage` | `env.STORAGE` in Workers, `sf storage`, and the Storage API | [Object storage](/object-storage) |
 | `capsule({ connectors })` | Top-level `connectors` in `spacefast.config.ts` | [Connectors](/connectors) |
 
@@ -72,7 +91,7 @@ Map each Zero 0.8 feature to its replacement on a Space:
 
 3. **Port data models and handlers**
 
-    Define [collections](/collections) and [tables](/tables) in `sp/schema.ts`. Port reads and writes to [queries and mutations](/actions). Move custom HTTP endpoints to app routes or Workers.
+    Define [collections](/collections) and [tables](/tables) in `sp/schema.ts`. Port reads and writes to [queries and mutations](/actions). Move custom HTTP endpoints to app routes or Workers. Call [named operations](/guides/worker-actions) through `env.SPACE.action` and let authorized clients discover [Abilities](/abilities).
 
 4. **Validate and publish**
 
@@ -83,7 +102,7 @@ Map each Zero 0.8 feature to its replacement on a Space:
     sf publish --space YOUR_TEST_SPACE --target preview
     ```
 
-    Replace `YOUR_TEST_SPACE` with the test Space ID or slug. Test SpacePress pages and access rules with sample data in the [isolated preview database](/database). Preview writes never populate live MySQL. A Worker preview cannot query `env.DB`, so leave those endpoints for the next step.
+    Replace `YOUR_TEST_SPACE` with the test Space ID or slug. Test SpacePress pages and access rules with sample data in the [isolated preview database](/database). Preview writes never populate live MySQL. Test each Worker’s named operations too. If you still have a direct `env.DB` integration, that binding is unavailable in previews.
 
 5. **Rehearse the import**
 
@@ -99,7 +118,7 @@ Map each Zero 0.8 feature to its replacement on a Space:
     sf db rows add TABLE --space YOUR_TEST_SPACE --data @../mapped-rows.json
     ```
 
-    On the **live URL of the test Space**, call each Worker endpoint that uses `env.DB`. Check the returned sample rows and verify that each test role can see only its own permitted records.
+    On the **live URL of the test Space**, check the Worker endpoints against the imported data. Check the returned sample rows and verify that each test role can see only its own permitted records.
 
     Check row counts, ownership, and permissions across the app. Follow [the final transfer steps](#transfer-the-final-data-and-switch-traffic) before you move traffic. The original app may have accepted new writes since the first export.
 
@@ -128,7 +147,7 @@ The converter changes source files. Before you move any data, [save a recovery c
 1. Choose a separate test Space for the converted app. Replace `YOUR_TEST_SPACE` with its ID or slug and run `sf publish --space YOUR_TEST_SPACE --target preview` from your converted copy.
 2. On the preview URL, create sample records through SpacePress pages and actions. Check access as a signed-out visitor, an ordinary user, and an editor. If a flow uses a Worker that reads or writes `env.DB`, save the whole flow for the live test in step 4. Worker previews can't use that binding.
 3. Before you import data, confirm the **test Space** ID and promote the reviewed version there. Run `sf db tables --space YOUR_TEST_SPACE` to check the live MySQL schema. The preview uses a separate SQLite database, so its records stay behind.
-4. On the **live URL of the test Space**, rehearse your import with sample records. Create and read a record through each Worker flow that uses `env.DB`. Repeat the role checks there. Confirm that each user sees only the records they should.
+4. On the **live URL of the test Space**, rehearse your import with sample records. Exercise the Worker flows, including any remaining direct SQL calls. Repeat the role checks there. Confirm that each user sees only the records they should.
 
 Keep these limits in mind:
 

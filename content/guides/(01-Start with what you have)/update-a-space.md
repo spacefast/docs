@@ -8,6 +8,10 @@ sidebar:
 
 Your event posters already have a QR code. The afternoon workshop moved to Room B. Scan the printed code before you edit anything.
 
+**Check that the printed QR code will still work.**
+
+> Ask for the destination of the QR code on my event poster. Check which Space and version it opens. If the link points to a fixed version, stop and explain my options. Otherwise change the afternoon workshop to Room B locally. Verify the same path in the full build and show me the preview plan before uploading.
+
 ## Check the address on the poster
 
 Compare the destination with the [Space URLs](/urls) in the dashboard.

@@ -8,6 +8,10 @@ sidebar:
 
 A folder of HTML, CSS, images, and fonts publishes as it sits on disk. No toolchain, no config file.
 
+**Prepare a folder you can upload as it is.**
+
+> Check this HTML site for a Spacefast upload. Start at `index.html`, follow the local links and check that every image, font and stylesheet is inside the folder. Flag missing files and anything private or unrelated. Show me the file list and a prebuilt preview command. Leave the files in place and stop before uploading.
+
 ## Source files
 
 Write `index.html` and put the assets next to it. A menu or calculator can run in browser JavaScript. For an account page, [add SpacePress alongside your HTML](/guides/static-and-spacepress).

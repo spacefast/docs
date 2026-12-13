@@ -107,8 +107,6 @@ Workers do not expose a direct `env.EMAIL` binding. To send transactional email 
 - [Call an app action](/actions#call-actions-from-workers) that uses `ctx.mail.send()`. For the editor-only example above, call `await env.SPACE.action("notify", payload)`.
 - On a claimed Space, [call a third-party email API](/functions#outbound-http) with `fetch()`. The app mail hold does not cover these requests. Use the provider's test mode or a test inbox in previews.
 
-Existing [Zero 0.8](/guides/zero-migration) apps continue calling `ctx.email.send()`; in local `sf dev`, calling `ctx.email` without a configured local email service returns [`zero_email_unavailable`](/errors/zero_email_unavailable).
-
 ## Limits
 
 Every address in `to`, `cc`, and `bcc` counts as one recipient. Daily limits reset on the UTC day boundary.

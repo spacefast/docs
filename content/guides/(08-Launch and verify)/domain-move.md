@@ -8,6 +8,10 @@ sidebar:
 
 Keep your current nameservers and mail provider. To serve a new website at `example.com`, you can change the web records where you already manage DNS. You don't need to transfer the registration.
 
+**Check whether changing the website could affect email.**
+
+> Compare the existing DNS records with the web records requested by the selected Space. Trace each mail destination and flag any that depend on the root domain or the www hostname. List the records to preserve and the tests for HTTPS, incoming mail and replies. Make no DNS or domain changes.
+
 ## Check what uses the domain
 
 Open the new site at its Spacefast address. Check the home page and [the paths visitors already use](/guides/migrate#map-the-links-and-services-you-need), including forms and booking links. Confirm that visitors have the [access](/share) you intend.

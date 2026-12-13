@@ -9,6 +9,10 @@ sidebar:
 
 Spacefast reads `netlify.toml` and any optional `_redirects` and `_headers` files you already have, so a static or prerendered Netlify website usually moves with one publish.
 
+**Check which Netlify settings carry over.**
+
+> Read netlify.toml and the build output in this project. Compare what Spacefast would import from the source with what it would find in the output folder. Trace one redirect and one response header. Identify any functions that need a Worker or framework route. Give me the test plan before changing files or publishing.
+
 ## Move the website
 
 1. **Create the Space**
@@ -77,6 +81,6 @@ The full rules for build detection are on [Frameworks and builds](/guides/framew
 
 ## What does not carry over
 
-- **Netlify Functions and edge functions.** Move request handling to a [Functions](/functions) route or a supported framework's server. Edge functions are flagged at publish.
-- **`netlify-cdn-cache-control`** is rejected with `header_cdn_cache_unsupported`. Spacefast manages shared caching; `Cache-Control` still applies to browsers. See [Caching](/caching).
+- **Netlify Functions and edge functions.** Move request handling to a [Worker](/functions) route or a supported framework's server. Edge functions are flagged at publish.
+- **`netlify-cdn-cache-control`** is rejected with `header_cdn_cache_unsupported`. Spacefast manages shared caching. `Cache-Control` still applies to browsers. See [Caching](/caching).
 - **The `.netlify` folder** is dropped at publish, along with `node_modules` and `.env` files. See [what gets uploaded](/publish#what-gets-uploaded).

@@ -3,7 +3,7 @@ title: Frameworks and builds
 description: Choose a static or server build.
 sidebar:
   order: 1
-  label: Compare build and runtime options
+  label: Compare frameworks
 ---
 
 Bring an existing [Next.js](/guides/recipes/next), [Astro](/guides/recipes/astro), or [Nuxt](/guides/recipes/nuxt) project to Spacefast. You can run the framework on its own. Choose a build based on what happens when someone opens a page.
@@ -15,6 +15,10 @@ Bring an existing [Next.js](/guides/recipes/next), [Astro](/guides/recipes/astro
 | [Sign in](/guides/static-and-spacepress) or [book a workshop](/guides/next-managed) using managed features | Keep your frontend. Add the features you need and publish the combined project from its root. Spacefast manages SpacePress for the app. |
 
 In a [workspace](/guides/recipes/workspaces), choose the app directory before checking the build. A version can run one [Worker](/functions). If the framework server uses it, add JavaScript endpoints in the framework.
+
+**Find out what your site needs when a visitor opens it.**
+
+> Inspect my project for server routes, cookies and forms that need a server. Run `sf publish --target preview --dry-run --json` in the project root. Compare the detected build with what the routes need. Recommend a static upload or a framework build and name a route that would reveal a wrong choice. Leave the project unchanged.
 
 ## Check the plan and preview
 

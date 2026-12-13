@@ -2,12 +2,17 @@
 title: Send a booking confirmation
 description: Queue a branded message after a booking succeeds.
 sidebar:
+  label: Confirm by email
   order: 5
 ---
 
 Start with [the workshop booking site](/guides/workshop-booking). Send a test confirmation to an inbox you control. The visitor can finish the booking while a [background job](/jobs) prepares the message.
 
 For delivery, use a test Space on a plan with [transactional email](/email). Verify its primary custom domain first. Previews hold outgoing messages.
+
+**Check that one booking queues one confirmation.**
+
+> Add a confirmation job to my Spacefast booking app. Enqueue it in the booking transaction, pass only the booking ID and guard the send with `once`. Use a local test inbox. Check the HTML and plain text, then simulate a retry and a duplicate booking. Verify there is still one message. Leave external delivery off and stop before publishing.
 
 ## Design the message
 

@@ -2,10 +2,15 @@
 title: Find a duplicate consent banner
 description: Trace two notices to their sources.
 sidebar:
+  label: Find duplicate banners
   order: 6
 ---
 
 Start on a preview. Record the exact page and region, the initial prompts and what happens after a visitor makes a choice. Use a fresh browser profile to avoid reusing a previous consent decision.
+
+**Trace both notices on the same preview.**
+
+> Compare the initial HTML and loaded scripts on this preview. Identify what starts each banner and which tags it controls. Check the Spacefast Stats privacy settings, Tag Manager and our app. Show me how to verify acceptance and refusal in fresh sessions. Stop before changing consent settings, code or tags.
 
 ## Find both sources
 

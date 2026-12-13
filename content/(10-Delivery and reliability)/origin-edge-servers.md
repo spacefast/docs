@@ -4,7 +4,7 @@ description: Find where a request runs.
 slug: infrastructure/origin-edge-servers
 sidebar:
   order: 2
-  label: Global network and origins
+  label: Network and origins
 ---
 
 Edge servers receive visitor requests close to the requester and serve eligible cached responses. Origin servers hold your Space's current files, settings, and database, and produce uncached responses. A Space's origin location does not determine the DNS address or the edge location a visitor reaches.

@@ -3,7 +3,7 @@ title: Work with an agent
 description: Connect an assistant and verify its work.
 ---
 
-Connect your AI to publish a project, review a preview, or update an existing Space. Choose [setup instructions for your client](/setup) or use the prompt below.
+Give your agent a goal and a way to check it. For example, “Let students book a workshop and show me that each student can see only their own bookings.” [Connect the tool you use](/setup) to give it access to the right Space.
 
 ## What helps an agent build better?
 
@@ -19,7 +19,7 @@ Paste this prompt into Claude, ChatGPT, Grok Bot, Muse, or any AI that can fetch
 
 > Fetch https://spacefast.com/setup.md and follow it.
 
-The setup guide distinguishes connected MCP/CLI clients, anonymous HTTP publishing (via `https://spacefast.com/publish-spec.json`), and full-stack apps so your agent takes the right path automatically. You can also connect straight from your AI app:
+The setup guide helps your agent choose a connection. With a linked account it can use your team’s Spaces. An assistant with HTTP access can also [publish files without an account](/agents/anonymous-and-claim).
 
 **[Claude](/setup/claude-app)**
 
@@ -29,9 +29,7 @@ Add the Spacefast connector once. It syncs across web, mobile, and Claude Deskto
 
 Connect the official Spacefast plugin and mention `@Spacefast` in chat.
 
-**[Grok Bot](/setup/grok-bot)**
-
-Paste the setup prompt into Grok Bot to connect and publish.
+For other clients, follow the [setup instructions](/setup) for your chat app or coding tool.
 
 In the same conversation where you connect Spacefast, describe what you want to make and ask your AI to publish it. Publishing through your connected account saves the Space directly to your team with no claim step. New Spaces start private unless your team changed its default. Ask the agent for a viewer link, or open the Space in [your dashboard](https://my.spacefast.com) and choose **Access → Create share link → Can view**, then test it while signed out. To make edits, ask the agent to update that Space. You can also [continue with a different agent](/guides/switch-agents).
 
@@ -64,6 +62,8 @@ If your team uses [saved guidance](/agents/context), your agent can pick up desi
 ## Submit public work to Show & Tell
 
 Only submit work the owner approved for public discovery. Check the live URL in a signed-out window. If it asks for access, stop. A private review link doesn't qualify. Use the [Show & Tell workflow](/recipes/show-and-tell) with a connected agent.
+
+**Ask your agent to prepare a submission for review.**
 
 > Check that my Field School Space is public on its live URL. Show me the title and description for a Show & Tell submission before submitting. Leave the Space and its access settings unchanged.
 

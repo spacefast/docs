@@ -8,6 +8,10 @@ sidebar:
 
 Yesterday's workshop disappeared from the schedule. Before restoring anything, check whether you lost a page, a record, or access to it. A release rollback changes the code serving visitors. It leaves the live database in place.
 
+**Find out why a workshop disappeared.**
+
+> Check the missing workshop against one that still appears. Compare the live version, publication status, read rules and recent changes. Distinguish a hidden record from missing data. Give me the smallest recovery option and a way to verify newer bookings remain intact. Keep customer records private. Leave data and releases unchanged.
+
 ## Find the smallest change that helps
 
 1. Open the live Space and note its ID, version, and the last time you saw the correct result, including the time zone. [Check which database the version uses](/database#how-a-space-gets-a-database). Promotion leaves test bookings out of the live database.
@@ -34,7 +38,7 @@ sf comments export --space YOUR_SPACE --format json > ../review.json
 ```
 
 - **Code.** Use the actual source branch. Check that the archive contains a known page and its config. For a project without a repository, keep your original source files.
-- **Database.** The table list is an inventory. For MySQL, open the [SQL console](/database#open-the-sql-console) and use phpMyAdmin's **Export** for the relevant tables. Check the selected database and include structure and data. For an older Zero capsule with declared tables, use [the JSON export](/exports#export-a-space-database).
+- **Database.** The table list is an inventory. For MySQL, open the [SQL console](/database#open-the-sql-console) and use phpMyAdmin's **Export** for the relevant tables. Check the selected database and include structure and data. For an older capsule with declared tables, use [the JSON export](/exports#export-a-space-database).
 - **Objects.** [Save each required file](#back-up-stored-files) alongside its metadata. A list of object IDs alone can't restore a lost upload.
 - **Feedback.** Open the comments export and look for a known thread and version. Keep [team activity](/activity#export-activity-as-csv) separately.
 

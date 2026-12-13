@@ -8,6 +8,10 @@ sidebar:
 
 A designer needs the latest pricing draft each morning. The client needs to approve a specific price. Give the designer a branch link and send the client a [link pinned to the reviewed build](#pin-the-reviewed-build).
 
+**Match each reviewer to the right draft.**
+
+> Check the proposal branch and the approved pricing commit on this Space. Match the commit to its ready version. If several builds match, ask which one I reviewed. Draft the commands for the designer to follow the branch and the client to see only the approved version. Don’t run them. Flag any existing grants that open more. Leave sharing unchanged.
+
 ## Follow a preview branch
 
 Use a private test Space with [Git previews](/git) enabled. Create a non-production branch named `proposal` and push a draft with a `/pricing` page. Wait for the branch build to succeed. Pick a visible phrase you can change, such as **Autumn rates**.

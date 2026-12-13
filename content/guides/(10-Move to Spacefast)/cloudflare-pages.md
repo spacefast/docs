@@ -7,7 +7,11 @@ sidebar:
   label: Cloudflare Pages
 ---
 
-Your `_redirects` and `_headers` files publish with your pages as optional migration files, and Spacefast reads the build settings in `wrangler.toml`. A Pages Functions folder needs rewriting, because Spacefast Functions uses different file and handler conventions.
+Keep your pages, `_redirects` and `_headers`. Spacefast can read the build settings in `wrangler.toml`. Port Pages Functions to a [Worker](/functions) on the same Space.
+
+**Plan the move from Pages Functions.**
+
+> Read our Cloudflare Pages project and map each function to a Spacefast Worker route. Check middleware, catch-all paths and bindings. Identify which data operations need a managed query or mutation. Choose one route to test locally and compare its response with the original. Show me the plan before changing files or publishing.
 
 ## Move the website
 
@@ -42,7 +46,7 @@ Your `_redirects` and `_headers` files publish with your pages as optional migra
 
 4. **Rewrite your functions**
 
-    Move each Pages function to the [Functions file router](/functions#the-functions-file-router). See the next section.
+    Move each Pages function to the [Worker file router](/functions#the-functions-file-router). See the next section.
 
 5. **Check visitor access**
 
@@ -74,12 +78,12 @@ export default defineConfig({
 
 ## Workers
 
-Spacefast [Workers](/functions) detects two layouts, and neither takes Pages Functions files as they are:
+For a site with static pages, choose one of these [Worker](/functions) layouts.
 
 - **A `functions/` folder** is a file router. A module's file name is its route. It exports one function per HTTP method, such as `GET` or `POST`, or a default export that answers every method. Each one takes `(request, context)`, with route parameters on `context.params`.
 - **A root `handler.ts`**, `handler.js`, or `handler.mjs` default-exports an object with a `fetch` method and answers the whole Space.
 
-When you rewrite, check these differences:
+If your framework already runs in a Worker, use its own routing system. Each version has room for one Worker. Check these differences when porting a route.
 
 | Rule | On Spacefast |
 | --- | --- |
@@ -91,6 +95,6 @@ Requests and responses are the standard `Request` and `Response`, so code inside
 
 ## What does not carry over
 
-- **`cloudflare-cdn-cache-control`** and the other CDN-specific cache headers are rejected with `header_cdn_cache_unsupported`. Spacefast manages shared caching; `Cache-Control` still applies to browsers. See [Caching](/caching).
+- **`cloudflare-cdn-cache-control`** and the other CDN-specific cache headers are rejected with `header_cdn_cache_unsupported`. Spacefast manages shared caching. `Cache-Control` still applies to browsers. See [Caching](/caching).
 - **`_routes.json`** and the `.wrangler` folder are dropped at publish. See [what gets uploaded](/publish#what-gets-uploaded).
 - **Features Spacefast cannot convert** are flagged at publish. Move them to a supported equivalent, or pass `--allow-unsupported-platform-features` to publish without them.

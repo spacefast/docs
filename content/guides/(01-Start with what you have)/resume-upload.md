@@ -2,12 +2,17 @@
 title: Resume an interrupted upload
 description: Continue a file transfer and prepare a version without promoting it.
 sidebar:
+  label: Resume an upload
   order: 7
 ---
 
 Use this workflow for an API client or agent sending a file across multiple calls. If `sf publish` is already handling the transfer, keep using the CLI. If you already have a version ID, see [Refresh an existing upload](#refresh-an-existing-upload).
 
 Use an [authenticated client](/api/authentication) with permission to write and publish to a test Space. Send requests to `https://api.spacefast.com`. Use a fresh [Idempotency-Key](/api/idempotency) for each distinct POST and reuse it only to retry that same request.
+
+**Test what happens when the connection drops.**
+
+> Add a local test for our Spacefast upload client. Simulate a lost response after the server accepts the first chunk. Read the upload status, resume at `nextChunkIndex` and verify the completed file’s SHA-256. Check that the publish request sets `channel` to `null`. Keep all requests inside the test.
 
 ## Create and interrupt a transfer
 

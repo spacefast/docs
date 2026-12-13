@@ -2,10 +2,15 @@
 title: Start from an example or repository
 description: Import a snapshot or connect Git.
 sidebar:
+  label: Start from code
   order: 6
 ---
 
 Choose an independent copy when you want to change an example without touching its owner’s project. Choose a [Git connection](/git) if future commits should keep updating this Space.
+
+**Find the smallest part of the repository you can copy.**
+
+> Help me try one example from this repository in a new Space. Ask which example to use, then identify the revision, folder and shared packages it needs. Explain whether I can copy that folder alone. Show me the Spacefast CLI command for a one-time import. Leave my current project link untouched and wait before creating the Space.
 
 ## Copy one example
 

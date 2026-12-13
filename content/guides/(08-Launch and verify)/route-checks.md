@@ -3,10 +3,14 @@ title: Check a redesign before changing domains
 description: Test redirects, missing pages, caching, and slow requests.
 sidebar:
   order: 4
-  label: Verify redirects and headers
+  label: Check routing
 ---
 
 The workshop catalog moved from `/classes` to `/workshops`. Keep links in old newsletters working, including campaign parameters. Test in a copy of the project before [moving the domain](/guides/domain-move).
+
+**Keep an old newsletter link working.**
+
+> In a local copy, redirect /classes/night?utm_source=newsletter to /workshops/night/ and keep the query string. Check the matching rule with sf routing inspect and run sf check. Show me how to verify the redirect, the new heading and a real 404 for a missing workshop on a preview. Stop before publishing.
 
 ## Keep an old link working
 

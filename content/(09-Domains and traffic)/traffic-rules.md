@@ -3,7 +3,7 @@ title: Traffic Rules and firewall
 description: Block, challenge, or limit traffic at the edge.
 sidebar:
   order: 9
-  label: Traffic rules and rate limits
+  label: Traffic rules
 ---
 
 Traffic Rules run at the edge to block or challenge requests (`firewall`) or skip the edge cache (`cache.bypass`) based on request attributes such as path, country, IP, or headers. Every Space also includes automatic edge DDoS protection, browser challenges (Defensive Mode), and traffic rate limiting with no setup required.

@@ -10,6 +10,10 @@ A client asks who can see their proposal and who published changes last week. An
 
 Start as an Enterprise parent team owner or admin. Confirm that you can read the relevant subteams and Spaces. Use a private location outside the project for reports.
 
+**Separate current access from last week’s activity.**
+
+> Review the selected proposal Space without changing it. Summarize who can open the proposal by grant type and path. Separately, report publishing events for the last complete Monday through Sunday in UTC. Flag gaps in access or history. Keep names, email addresses, passwords and private links out of the report.
+
 ## Review current access
 
 1. Open **Security Review** on the parent team. Check the client subteam and the owner of each Space. The [summary](/api/reference/teams/getteamexternalaccesssummary) tells you if permissions hide any entries.

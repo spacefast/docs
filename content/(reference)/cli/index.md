@@ -295,7 +295,7 @@ Singular topic names work as aliases for plural ones (for example, `sf space lis
 | [`sf source list`](/cli/reference/source#sf-source-list-space) | Browse, search, diff, branch, merge, commit, and tag managed source |
 | [`sf source availability`](/cli/reference/source#sf-source-availability) | Control public main-branch remixing for a Space's source |
 | [`sf functions`](/cli/reference/functions#sf-functions) | Inspect Workers routes and runtime configuration |
-| [`sf runtime status`](/cli/reference/runtime#sf-runtime-status-space) | Show live version runtime metadata (Worker or capsule) |
+| [`sf runtime status`](/cli/reference/runtime#sf-runtime-status-space) | Show runtime metadata for the live version |
 | [`sf crons list`](/cli/reference/crons#sf-crons-list-space) | List scheduled jobs declared by the live version |
 | [`sf crons run`](/cli/reference/crons#sf-crons-run-target) | Trigger a declared cron path on demand |
 | [`sf env print`](/cli/reference/env#sf-env-print) and [`sf wp`](/cli/reference/wp#sf-wp) | Inspect the Space environment and run remote WP-CLI |
@@ -312,7 +312,7 @@ Singular topic names work as aliases for plural ones (for example, `sf space lis
 | Command | What it does |
 | --- | --- |
 | [`sf db tables`](/cli/reference/db#sf-db-tables-space) | List tables on a provisioned Space |
-| [`sf db`](/cli/reference/db#sf-db-target) | Inspect the declared schema and migration state of a legacy Zero Space |
+| [`sf db`](/cli/reference/db#sf-db-target) | Inspect the declared schema and migration state of a legacy app |
 | [`sf db rows`](/cli/reference/db#sf-db-rows) | Read rows and edit them in writable tables |
 | [`sf db dump`](/cli/reference/db#sf-db-dump-target) | Dump table rows |
 | [`sf db export`](/cli/reference/db#sf-db-export-target) | Export declared tables to a versioned JSON backup |

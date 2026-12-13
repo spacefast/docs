@@ -10,6 +10,10 @@ Give students a desktop version of [My bookings](/protect-pages). The app bundle
 
 **Private beta.** Use a test Space on a team with **Desktop Apps** active in [Labs](/labs). Start in the linked project with the backend already published. Confirm that [record permissions](/tables) keep each student's data separate.
 
+**Put the student’s bookings on the desktop.**
+
+> Use the Field School test project and check that Desktop Apps is enabled. Run the Spacefast desktop starter in dry-run mode. Show me where to load bookings after sign-in and how to verify that the signed-out screen contains no student data. Keep the existing ownership rules. Stop before writing files, publishing or changing access.
+
 ## Generate the screens
 
 ```bash

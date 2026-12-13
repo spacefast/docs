@@ -6,7 +6,9 @@ sidebar:
   label: Share a deck privately
 ---
 
-Share the finished deck and keep the original chat private. Ask your AI tool for a file you can open on its own.
+Share the finished deck and keep the original chat private. A single HTML file lets reviewers see your slides without access to the conversation.
+
+**Turn your notes into a deck you can inspect offline.**
 
 > Make a slide deck about our spring workshops. Save it as one index.html file with the styles and images included. Leave out speaker notes and private planning details. Give me the file so I can check it before publishing.
 

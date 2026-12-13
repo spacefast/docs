@@ -9,6 +9,10 @@ sidebar:
 
 Keep shared dependencies at the repository root and build one app at a time. For example, a workspace can publish `apps/web` and `apps/docs` to different Spaces while sharing one lockfile.
 
+**Build one app with the shared lockfile.**
+
+> Prepare a Spacefast build plan for `apps/web` in this workspace. Keep dependency installation at the repository root and leave `apps/docs` alone. Run `sf build --dry-run --json`. Show me the install directory, app directory and output location. Flag any missing shared packages. Leave saved Space links unchanged and stop before publishing.
+
 ## Configure in `spacefast.config.ts`
 
 Place this config at the repository root. The example builds a static app named `web` with pnpm. The install runs at the repository root, the build runs in `apps/web`, and the output resolves to `apps/web/dist`.

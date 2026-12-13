@@ -12,6 +12,10 @@ This example accepts everyone who books while registration is open. It doesn't c
 
 Check the project locally with the [CLI](/cli). Sign in before publishing and use a test Space with test accounts.
 
+**Let students book a workshop from the existing site.**
+
+> Keep my HTML homepage and add a searchable workshop schedule to the same Spacefast project. Use a collection for editors, app users for sign-in and a table with one booking per student and workshop. Restrict the roster to editors. Test duplicate submissions and a booking attempted after an editor closes registration. Use local sample data and show me the results before publishing.
+
 ## Keep the homepage static
 
 Start a new project. If you have an HTML site, work in a copy of the complete folder and skip the first two commands.

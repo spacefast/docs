@@ -3,12 +3,16 @@ title: Connect each visitor’s own account
 description: Show a different calendar to each visitor with OAuth.
 sidebar:
   order: 4
-  label: Connect a visitor’s calendar
+  label: Connect a calendar
 ---
 
 Two instructors open the same schedule. Each should see events from their own calendar. Use a `visitor` role so each person authorizes their own connection. A [shared dashboard](/guides/private-dashboard) uses one account for everyone instead.
 
 **Public beta.** Use a test Space on Go, Pro, or Enterprise. Give both testers access to the Space. Use separate Spacefast sign-ins and separate provider accounts.
+
+**Let each instructor connect a calendar.**
+
+> Add a read-only calendar to the schedule using a Spacefast visitor connector role. Let each instructor choose an account and handle a declined connection. Keep the role unbound. Run sf check, then show me how to verify in two browser profiles that each instructor sees only their own events. Stop before publishing.
 
 ## Choose a read-only tool
 

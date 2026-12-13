@@ -9,6 +9,10 @@ Add a writing exercise to a private workshop site. The browser sends a prompt to
 
 Start with a new, private test Space linked to this project. A successful model request can incur provider charges. Check who can open the endpoint before setting a key. Keep it private until you have a plan for authorization and spending limits.
 
+**Try the writing exercise without spending API credits.**
+
+> Use the Spacefast AI route starter to add a writing exercise to this private HTML site. Check for an existing `/api/chat` route first. Keep the key on the server. Test the page locally with a simulated stream that splits a word across chunks, then with an interrupted response. Leave keys unset and skip paid requests and publishing.
+
 ## Add the route
 
 Run the dry run in your project folder. If `functions/api/chat.ts` exists, compare the starter in a separate folder before changing your route.

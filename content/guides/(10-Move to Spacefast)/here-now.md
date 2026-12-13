@@ -7,21 +7,21 @@ sidebar:
   label: here.now
 ---
 
-If an agent published your project to here.now, the same agent can publish the same folder to Spacefast. Connect Spacefast to it once, then ask.
+Keep your existing folder and the agent that built it. [Connect that agent to Spacefast](/agents) and open the folder you published to here.now.
+
+**Check the folder you published to here.now.**
+
+> Prepare this folder for Spacefast without changing its design. Check that the home page and images load locally. Show me which files would be published, which Space the folder points to and who could open it. Flag private material by filename only. Wait for my approval before publishing.
 
 ## Move the project
 
-1. **Connect your agent**
+1. **Review the folder**
 
-    Add Spacefast to the agent you publish from. [Agents](/agents) covers the ways to connect and links the setup page for each client.
+    Keep the entry page, styles, scripts and images together. Check the proposed upload for private notes or credentials. If the folder already points to a Space, verify the destination before you continue.
 
 2. **Publish the folder**
 
-    Ask your agent to publish the folder. It sends back the live link.
-
-    **Publish this folder to Spacefast.**
-
-    > Publish this folder to Spacefast and give me the live URL and claim link if it needs claiming.
+    After checking the team and its default access, ask your agent to publish the folder on Spacefast. Open the returned address and check a nested page and an image. If you receive a claim link, keep it private.
 
 3. **Choose who can open it**
 
@@ -38,7 +38,7 @@ Without an agent, drag the folder onto [drop.fast](https://drop.fast), or run `s
 | From here.now | On Spacefast |
 | --- | --- |
 | A folder of HTML, CSS, images, and scripts | Published as it sits on disk. See the [plain HTML recipe](/guides/recipes/html) |
-| Your agent workflow | The same prompt, sent to Spacefast instead |
+| Your agent workflow | The same agent can publish future updates to the linked Space |
 
 An agent that publishes without a Spacefast account gets a live URL and a claim link. Claim the Space before it expires to keep it. See [Publish without an account](/agents/anonymous-and-claim).
 

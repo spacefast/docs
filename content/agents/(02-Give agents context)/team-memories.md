@@ -1,14 +1,15 @@
 ---
 title: Team Memories
 description: Save lasting team and Space facts that connected agents read before they work
+slug: team-memories
 sidebar:
-  order: 13
+  order: 3
   label: Team memories
 ---
 
 > **Labs** Team Memories is available in Labs. Join the waitlist in Team settings → Labs to enable it for your team.
 
-Team Memories stores durable facts, decisions, conventions, and preferences so every connected agent on your team reads them before creating or editing a Space. Memories is a [Labs](/labs) feature you join from team settings.
+Save a decision once so the next agent can use it. If Field School lists every workshop in local time, save that preference as a team memory. Keep a rule that applies only to one schedule with its Space. [Check the selected context](/agents/context) before relying on it.
 
 ## Set up team context
 

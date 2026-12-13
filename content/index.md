@@ -1,9 +1,13 @@
 ---
 title: What is Spacefast?
-description: Build with an agent or bring your own project.
+description: Build and run a website or app with your agent, or bring an existing project.
 ---
 
-Spacefast helps you and your AI build websites and apps faster. Your agent gets skills, libraries and tools that work together, with everyday setup decisions already made. You can change any of the starter code.
+Spacefast gives you and your agent a place to build, publish and run a website or app. Start with a request like “Let people ask about my photo walks.” Your agent gets [skills](/agents/skills), editable [starters](/guides/starters) and libraries that work with services already in your project.
+
+For a [contact form](/guides/contact-form), that saves you both the work of choosing a database, wiring up email and writing validation from scratch. You decide which questions to ask, who can read the replies and when to go live.
+
+Each project lives in a [Space](/spaces). You can start with one HTML page, bring a [Next.js or Astro project](/guides/frameworks), or build a [managed app](/build). Keep the same address as you add features.
 
 <a id="start-in-seconds"></a>
 
@@ -26,20 +30,20 @@ Spacefast helps you and your AI build websites and apps faster. Your agent gets 
 
 Say you run photography workshops. You already have a page with the dates. Now you want people to ask about a class.
 
-**Try this with [your agent](/setup).**
+**Ask your agent to add the form.**
 
-> Add a contact form to my workshop page. Keep the existing design. Only admins should see the messages. Show me a private preview before we go live.
+> Add a contact form to my workshop page. Keep the existing design. Ask which walk the visitor is interested in. Only admins should see messages. Show me how you checked that in a private preview. Leave the live site unchanged.
 
 The [form starter](/guides/contact-form) gives your agent editable fields, validation, a limit on repeat submissions and a table that only admins can read. Your [Space](/spaces) provides storage and email, so your agent can skip choosing providers and wiring them together.
 
-**“Which inbox should receive the questions?”** That’s a decision for you. Your agent can set the recipient, match your site’s design and test who can read each message. Live delivery requires a [verified sending domain](/email).
+Your agent can now ask **“Which inbox should receive the questions?”** Give it the school inbox. Check that the question appears for an admin and stays private from other visitors. To test delivery, you’ll also need a [verified sending domain](/email).
 
 ## What your agent can use
 
 - **[Skills](/agents/skills)** give the agent steps for common tasks, from building a page to checking that a change works.
-- **[Libraries](/actions)** let it use familiar operations to read records, save a booking or check who’s signed in.
-- **[The command line](/cli)** gives an agent with terminal access editable starters, local checks and a way to preview a change. In a supported chat, [connected tools](/agents) let it work with your Space directly.
-- **[Managed services](/build)** give that code a place to run, store data and serve visitors. Spacefast manages SpacePress for apps that need these features.
+- **[Libraries and generated types](/actions)** tell it which fields a booking needs and how to check who’s signed in.
+- **[The CLI](/cli)** can show which files a starter would add (`sf add form --dry-run`) and check a project (`sf check`). In chat, [connected tools](/agents) can inspect your Space and publish a preview with your permission.
+- **[Managed services](/build)** handle accounts, records, files and delivery. For a new app, start with [SpacePress, managed by Spacefast](/spacepress).
 
 If your team has [saved guidance](/agents/context), the agent can start with your colors, voice and working practices too.
 
@@ -51,7 +55,7 @@ If your team has [saved guidance](/agents/context), the agent can start with you
 
 > Fetch https://spacefast.com/setup.md and follow it.
 
-Then describe a result you can check.
+**Then describe a result you can check.**
 
 > Make an HTML schedule for a photography workshop. Start with a sunrise walk at 6 am and a print review at noon. Keep it private and show me how to share it with one reviewer.
 
@@ -87,11 +91,13 @@ Planning regular updates? Start with the [quickstart](/quickstart) to keep the l
 
 ## Build on the same Space
 
-A [Space](/spaces) keeps your project, its versions and its settings together. When the school grows, keep working in that Space.
+A student who used the form last week wants to book a workshop today. The link on the flyer should keep working.
+
+**Ask for the next change in the same project.**
 
 > Let instructors update the schedule, and let students book a place. Each student should see only their own bookings.
 
-Keep the page and its address. Give instructors an [editable schedule](/collections). Add [sign-in](/users) and a [booking rule](/guides/workshop-booking) that prevents duplicate reservations. Invite someone to [review the result](/comments), or [continue with another agent](/guides/switch-agents).
+Keep the page and its address. Give instructors an [editable schedule](/collections). Add [sign-in](/users) and a [booking rule](/guides/workshop-booking) that prevents duplicate reservations. You decide how many seats to offer and whether to start a waitlist. Ask your agent to test the last available seat before opening registration. [Review the result](/comments) or [continue with another agent](/guides/switch-agents).
 
 <a id="deploy-route-and-operate"></a>
 

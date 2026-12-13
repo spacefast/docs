@@ -3,9 +3,20 @@ title: Find a guide
 description: Choose a project and check the result.
 ---
 
-Already have a page? [Add a contact form](/guides/contact-form). The guide shows what the starter gives you, what changes in the project and how to check the result. If you work in chat, use the prompt at the top. If you work in a terminal, start with the dry run.
+Choose a task below. Each walkthrough includes a prompt you can copy and a way to check the result. Give your agent the project or Space you want it to work on. Review the proposed changes before publishing.
 
-For an existing project, go to [frameworks](#frameworks), [migrations](#migrate), or [launch and recovery](#launch-and-recovery).
+**Ask your agent to pick a guide.**
+
+> I want to add bookings to my workshop site. Look at the current project, find the relevant Spacefast guides and tell me what I can keep. Link to the first step, list the decisions you need from me and explain how we’ll test privacy. Leave the project unchanged.
+
+**Try building a workshop site in one Space.**
+
+1. [Publish a schedule](/guides/recipes/html) or bring your [existing frontend](/guides/frameworks). Check the link on a phone.
+2. [Add a contact form](/guides/contact-form). Check that only admins can read messages.
+3. [Give instructors an editor](/guides/editable-page). Check that a draft stays private.
+4. [Take bookings](/guides/workshop-booking). Try a duplicate booking and sign in as a second student.
+
+Already have a project? Jump to [frameworks](#frameworks), [migrations](#migrate), or [launch and recovery](#launch-and-recovery).
 
 ## Publish and share
 
@@ -44,7 +55,7 @@ To let editors publish inside a Space, [build a blog](/guides/recipes/spacepress
 
 ## Build your first full-stack Space
 
-Check each [SpacePress](/spacepress) project locally with `sf check`, then publish a [preview](/channels) to try it with test accounts.
+Spacefast manages [SpacePress](/spacepress) for the pages, accounts, data and files in these projects. Run `sf check` locally, then publish a [preview](/channels) to try it with test accounts.
 
 | Project | What you'll test |
 | --- | --- |
@@ -57,7 +68,6 @@ Check each [SpacePress](/spacepress) project locally with `sf check`, then publi
 
 - [Add a managed booking page to Next.js](/guides/next-managed) and keep the existing homepage.
 - [Call a workshop search from a Worker](/guides/worker-actions) and verify drafts stay private.
-
 - [Upload a private PDF](/guides/private-attachments) and check who can download it.
 - [Connect a React frontend](/guides/react-frontend) and keep two screens in sync.
 - [Send a booking confirmation](/guides/booking-email) and [close registration each day](/guides/registration-cutoff).
@@ -78,7 +88,6 @@ Building a product for other teams? [Create a customer Space in a test tenant](/
 - [Check what preview data can change](/guides/preview-data) and [rehearse a migration](/guides/recovery-drill).
 - [Trace one request](/guides/trace-request) or [find the source of a duplicate consent banner](/guides/consent-check).
 - [Identify the caller of an IP-restricted API](/guides/network-access).
-
 - [Move a domain without interrupting email](/guides/domain-move).
 - [Plan for a busy month](/guides/launch-budget) and check what a budget would pause.
 - [Find out why a push never went live](/guides/git-troubleshooting).

@@ -1,8 +1,9 @@
 ---
 title: Design System
 description: Save a team's design rules once, then reuse and check them across projects
+slug: design-system
 sidebar:
-  order: 15
+  order: 5
   label: Design systems
 ---
 

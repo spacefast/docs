@@ -10,6 +10,10 @@ Field School needs a sign-in page for students. Its home and About pages already
 
 Use the [Spacefast CLI](/cli) to check the project offline. For the hosted preview, choose a test Space where you can publish.
 
+**Give students a private account page beside your HTML.**
+
+> Keep my HTML homepage and About page. Run `sf add auth --dry-run` and check for files or redirects that could hide the account page. If the routes are free, add the Spacefast sign-in starter and a My account link. Run `sf check` and show me both HTML files and the managed app in the preview dry run. Stop before uploading.
+
 ## Start with HTML
 
 For an existing HTML project, work in a copy of the complete source folder. Keep your existing files and add the **My account** link to your navigation. If you already have an account page, review [app sign-in](/users) before changing it.

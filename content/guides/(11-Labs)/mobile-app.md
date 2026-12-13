@@ -6,9 +6,13 @@ sidebar:
   label: Build a mobile companion
 ---
 
-Put a [personal task list](/guides/recipes/spacepress-app) on a phone. Spacefast serves the React Native screens and the SpacePress backend. The QR code opens the app in **Expo Go**. This workflow doesn't produce an App Store or Google Play release.
+Put a [personal task list](/guides/recipes/spacepress-app) on a phone. The React Native screens use the same [app users](/users) and tasks as the website. Spacefast manages the SpacePress backend for both. The QR code opens the app in **Expo Go**. This workflow doesn't produce an App Store or Google Play release.
 
 **Private beta.** Use a team with **Mobile Apps** enabled in [Labs](/labs). Start in the linked project for a published test Space. Check your [access rules](/protect-pages) before connecting the app.
+
+**Prepare a task list for Expo Go.**
+
+> In a local copy of the Field School test project, use the Spacefast mobile starter for iOS and Android. Reuse the generated sign-in flow and show the signed-in student’s open tasks. Keep the owner filter. Build locally and show me how to check isolation with two test accounts. Stop before publishing or changing access.
 
 ## Prepare a first build
 

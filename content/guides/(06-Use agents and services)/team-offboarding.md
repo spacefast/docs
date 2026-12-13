@@ -10,6 +10,10 @@ A team's Spaces stay online when a member leaves. A dashboard that reads their p
 
 Use an owner or admin account in the dashboard. Removing a member requires a [signed-in person](/api-keys#what-an-agent-grant-cannot-do). If the person is the last owner, have them [transfer ownership](/teams#change-a-role-or-remove-someone) first.
 
+**Find what depends on the departing teammate.**
+
+> Make a handoff checklist from the dependencies I share from the team’s removal review. For each affected Space, distinguish personal connections from team connections. Identify the calendar roles that need a replacement and how to confirm the new calendar is serving fresh events. Flag anything you can’t inspect. Leave accounts, bindings and membership unchanged.
+
 ## Review dependencies before removal
 
 1. Open the team's [**Members**](https://my.spacefast.com/?to=/:team/members) page. Start the removal review for the departing teammate. Leave the final action unconfirmed.

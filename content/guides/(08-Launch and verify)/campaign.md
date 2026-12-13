@@ -8,6 +8,10 @@ sidebar:
 
 Field School wants to measure visits to `/workshops/?utm_source=newsletter` before sending a campaign. Use a test Space with [Tag Manager](/tag-manager) and a separate test analytics property. A debug session can send real events to that property. Keep customer data out of your test URL.
 
+**Check for duplicate page views before the newsletter goes out.**
+
+> Review the workshop page and the preview tags on our test Space. Look for duplicate installations of the test measurement ID. Explain how to check that the newsletter link sends one page view after consent and none when blocked. Keep debug URLs private. Leave tags and releases unchanged.
+
 ## Create a draft
 
 Replace `my-space` and `G-XXXXXXXXXX` with your test Space slug and measurement ID. Check for an existing tag with the same ID under [Customization](/customization) and in the effective tags. A second installation can count a visit twice.
@@ -65,6 +69,8 @@ The effective tags should match your starting point. The website version and the
 
 ## Compare page views and visitors
 
+In [Spacefast Stats](/stats), open **Stats → Visitors** to see how readers found the workshop and how long they stayed. For a single response, use [Edge Logs](/logs#edge-request-logs) to check its status and cache result.
+
 After a campaign, choose the same Space and time range in each report. Run `sf analytics --space my-space --window 7d` for [edge traffic](/requests). Compare complete UTC days. The Space total includes other pages, so check the path and hostname before comparing it with a filtered campaign report.
 
-A visitor who loads one HTML page, one stylesheet, and one image makes three requests. Three successful non-crawler responses count as three edge views. A browser tag can report one page view for that same visit, or none if the visitor declines. Daily unique visitors use a separate measure. Adding daily counts can count a returning visitor more than once.
+A visitor who loads one HTML page, one stylesheet, and one image makes three requests. If all three reach the edge, return a status below 400 and pass the crawler filter, they count as three visitor requests. A browser tag can report one page view for that same visit, or none if the visitor declines. Daily unique visitors use a separate measure. Adding daily counts can count a returning visitor more than once.

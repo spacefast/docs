@@ -85,4 +85,4 @@ Check the team and slug, then copy the `spc_` ID of the Space you want. Use it t
 
 To publish a folder from your terminal, look up [`sf publish`](/cli/reference/publish). To implement publishing in your own client, start with [the HTTP publish contract](https://spacefast.com/publish-spec.json). Check [long-running operations](/api/long-running-operations) before treating an accepted request as complete.
 
-For changes since your last release, see the [changelog](/changelog) and [upgrade guide](/upgrading).
+For changes since your last release, see the [package changelogs](/changelog) and [upgrade guide](/upgrading).

@@ -3,7 +3,7 @@ title: Publishing
 description: Upload changed files and read the publish receipt.
 sidebar:
   order: 6
-  label: Publish files or a project
+  label: Publish a project
 ---
 
 A folder can be published from the CLI, dashboard, or API, and the receipt it returns tells you whether the Space is live.

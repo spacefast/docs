@@ -3,12 +3,16 @@ title: Build a private CRM dashboard
 description: Show a deal count through a read-only CRM connection.
 sidebar:
   order: 3
-  label: Build an internal dashboard
+  label: Build a dashboard
 ---
 
-Show your sales team how many deals a CRM query returned. A static page calls a [connector](/connectors) through Spacefast. The CRM credential stays on the server. You can build this page without SpacePress.
+Show your sales team how many deals a CRM query returned. Add a [Connector](/connectors) to a static page. Spacefast keeps the CRM credential on the server and limits which tools the page can call. You can keep the rest of the site as plain HTML.
 
 > **Public beta.** Connectors require Go, Pro, or Enterprise. Use a team owner or admin account and a test CRM connection. Everyone who can open the Space can read the tool's full response, even if the page displays only a count.
+
+**Build a deal counter with a test connection.**
+
+> Inspect the read-only tools on our test CRM connection. Find one that lists deals in the sales pipeline. Stop if the team shouldn’t see every field it returns. Pin the pipeline in the Spacefast connector role and show the count for one page. Test empty and failed reads with sample data. Run sf check and show me the local changes. Wait for approval to publish.
 
 ## Choose a read-only tool
 

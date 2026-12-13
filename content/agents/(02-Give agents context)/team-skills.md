@@ -1,14 +1,15 @@
 ---
 title: Team Skills
 description: Enable shared practices for your team’s agents.
+slug: team-skills
 sidebar:
-  order: 14
+  order: 4
   label: Team skills
 ---
 
 > **Labs** Team Skills is available in Labs. Apply in Team settings → Labs to enable it for your team.
 
-Team Skills are preset, read-only practice briefs that team owners and admins turn on so every connected agent follows the same engineering and publishing standards. Team Skills is a [Labs](/labs) feature and is distinct from the Spacefast CLI and plugin skills documented in [Agent skills](/agents/skills).
+Choose the practices you want an agent to follow on your team’s projects. For example, have it check accessibility before sharing a workshop schedule. Owners and admins can enable these read-only instructions. For instructions installed with a plugin or the CLI, see [Agent skills](/agents/skills).
 
 ## Set up Team Skills
 

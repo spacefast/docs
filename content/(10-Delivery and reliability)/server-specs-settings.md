@@ -4,7 +4,7 @@ description: Check origin resources and settings.
 slug: infrastructure/server-specs-settings
 sidebar:
   order: 6
-  label: Server settings and limits
+  label: Server settings
 ---
 
 Spacefast manages the origin servers and edge network behind every Space. You publish files and declare application behavior; the infra handles hardware, real-time replication, caching, and upgrades over time.

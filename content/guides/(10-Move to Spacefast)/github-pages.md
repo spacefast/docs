@@ -9,6 +9,10 @@ sidebar:
 
 Connect the repository and Spacefast builds it on every push to the production branch. Jekyll is detected from its config file, and other generators are detected the same way.
 
+**Check what will change at the new address.**
+
+> Inspect this GitHub Pages repository. Identify the generator, build root and output folder Spacefast should use. Find links or images that assume a repository prefix. In a local copy, test the home page and one nested page at the site root. Show me broken paths before connecting Git or changing DNS.
+
 ## Move the website
 
 1. **Create the Space and connect the repository**

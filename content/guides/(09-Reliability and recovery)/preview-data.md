@@ -2,10 +2,15 @@
 title: Check what a preview can change
 description: Separate preview records from real side effects.
 sidebar:
+  label: Test preview data
   order: 1
 ---
 
 Use a test Space and test accounts. Choose a harmless record you can recognize. Avoid real customer data.
+
+**Check where a test reservation would go.**
+
+> Trace a booking on the selected Spacefast preview before submitting anything. Confirm the version is separate from live. List where it stores the reservation and uploads, which email settings apply and which Connectors or external calls could reach real accounts. Flag anything you can’t verify. Stop before making a booking.
 
 ## Before running a test
 

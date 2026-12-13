@@ -3,7 +3,7 @@ title: Backups, archives, and exports
 description: Back up data, download source, and restore an archived Space.
 sidebar:
   order: 9
-  label: Backups, exports and recovery
+  label: Backups and exports
 ---
 
 Choose what you need to recover. A [source archive](#source-archives) contains the code for a booking form. The reservations live in the [database](/database). Save [uploaded files](/object-storage) and [review comments](#comment-exports) separately.
@@ -27,15 +27,7 @@ Contact support to restore an older backup beyond the self-service window. See [
 
 For SpacePress and Worker projects, use the [SQL console](/database#open-the-sql-console) for an export or inspect individual records with `sf db rows list`. The table list alone contains no row data.
 
-For a [Zero 0.8 capsule](/guides/zero-migration) with a declared schema, export every table to one versioned JSON backup with [`sf db export`](/cli/reference/db#sf-db-export-target):
-
-```bash
-sf db export my-space --output ../my-space-backup.json
-```
-
-The CLI reads rows in paginated batches and replaces the destination file only after the export completes. Without `--output`, the CLI writes `spacefast-backup-<space>-<timestamp>.json`.
-
-Over HTTP, list exportable tables and read the schema fence with [`getSpaceDatabaseExport`](/api/reference/database/getspacedatabaseexport) (`GET /v1/spaces/{spaceId}/db/export`), then page through each table with [`getSpaceDatabaseExportPage`](/api/reference/database/getspacedatabaseexportpage) (`GET /v1/spaces/{spaceId}/db/export/{table}?schemaHash=...`). The `schemaHash` and opaque cursor prevent pages from being mixed across exports.
+For an older app with a declared capsule schema, [export the original tables](/guides/zero-migration#move-a-zero-08-app-to-spacefastconfigts) before converting the project.
 
 ## Source archives
 

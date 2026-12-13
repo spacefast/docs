@@ -3,7 +3,7 @@ title: MCP tools
 description: Check which tools your connection exposes.
 sidebar:
   order: 1
-  label: MCP tools and interactive views
+  label: MCP tools and views
 ---
 
 Use this directory to choose a tool. Before sending a request, call `tools/list` on your connection and check its `inputSchema` and required scopes. Follow `nextCursor` when the server returns another page. Your client, account, tool filters and permissions can change which tools appear.
@@ -159,13 +159,13 @@ This directory covers the default client in `@spacefast/mcp 0.17.0`. Links open 
 | --- | --- | --- | --- |
 | `createSpaceDatabaseRows` | [Add rows to a Space's database table](/api/reference/database/createspacedatabaserows) | Both | `spaceId`, `table`, `body` |
 | `deleteSpaceDatabaseRows` | [Delete rows from a Space's database table](/api/reference/database/deletespacedatabaserows) | Both | `spaceId`, `table`, `body` |
-| `getSpaceDatabase` | [Inspect a Zero capsule's database](/api/reference/database/getspacedatabase) | Both | `spaceId` |
-| `getSpaceDatabaseDump` | [Dump a Zero capsule's database rows](/api/reference/database/getspacedatabasedump) | Both | `spaceId` |
+| `getSpaceDatabase` | [Inspect a legacy app’s declared schema](/api/reference/database/getspacedatabase) | Both | `spaceId` |
+| `getSpaceDatabaseDump` | [Export rows from a legacy app](/api/reference/database/getspacedatabasedump) | Both | `spaceId` |
 | `getSpaceDatabaseExport` | [List exportable tables and the export schema fence](/api/reference/database/getspacedatabaseexport) | Both | `spaceId` |
 | `getSpaceDatabaseExportPage` | [Read a complete database export page](/api/reference/database/getspacedatabaseexportpage) | Both | `spaceId`, `table`, `schemaHash` |
 | `listSpaceDatabaseRows` | [Read rows from a Space's database table](/api/reference/database/listspacedatabaserows) | Both | `spaceId`, `table` |
 | `listSpaceDatabaseTables` | [List a Space's database tables](/api/reference/database/listspacedatabasetables) | Both | `spaceId` |
-| `migrateSpaceDatabase` | [Apply the live capsule's schema migrations](/api/reference/database/migratespacedatabase) | Both | `spaceId` |
+| `migrateSpaceDatabase` | [Apply a legacy app’s schema migrations](/api/reference/database/migratespacedatabase) | Both | `spaceId` |
 | `updateSpaceDatabaseRows` | [Change rows in a Space's database table](/api/reference/database/updatespacedatabaserows) | Both | `spaceId`, `table`, `body` |
 
 ### Docs

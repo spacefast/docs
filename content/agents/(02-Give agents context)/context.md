@@ -2,6 +2,7 @@
 title: How an agent picks up a Space
 description: Resume work from a Space and its review history.
 sidebar:
+  label: Resume work on a Space
   order: 2
 ---
 

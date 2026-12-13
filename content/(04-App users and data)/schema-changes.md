@@ -2,6 +2,7 @@
 title: Schema changes and migrations
 description: Rehearse a database change and keep rollback possible.
 sidebar:
+  label: Schema migrations
   order: 6
 ---
 

@@ -9,6 +9,10 @@ sidebar:
 
 Spacefast reads `vercel.json`, converts its routing rules and crons, and runs supported Next.js versions with their server. Vercel functions are the part that needs moving by hand.
 
+**Keep the framework and check the server routes.**
+
+> Inspect this Vercel project for a move to Spacefast. Check the framework version and whether it needs a server. Distinguish built-in framework routes from Vercel functions we need to port. Compare redirects, headers and cron timing. Show me how to test a server-rendered page and a deep link before publishing.
+
 ## Move the project
 
 1. **Create the Space**
@@ -95,5 +99,5 @@ Older releases have known security vulnerabilities, so they are refused before a
 
 ## What does not carry over
 
-- **Vercel functions** are flagged at publish. Move request handling to a [Functions](/functions) route or a supported framework's server.
+- **Vercel functions** are flagged at publish. Move request handling to a [Worker](/functions) route. If the framework already runs in the Space’s Worker, add the handler to the framework’s routes.
 - **The `.vercel` folder** is dropped at publish, along with `node_modules` and `.env` files. See [what gets uploaded](/publish#what-gets-uploaded).

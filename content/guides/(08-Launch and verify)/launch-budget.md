@@ -8,6 +8,10 @@ sidebar:
 
 A workshop site expects 120 registrations on launch day. Each registration sends a confirmation to the attendee and a copy to the organizer. Will they all arrive?
 
+**Estimate the busiest hour before choosing a plan.**
+
+> Plan for 120 workshop registrations in one UTC day, including 110 in the busiest hour. Compare sending two messages per booking with sending one attendee confirmation and one daily organizer summary. Show the recipient counts, the hourly and daily limits for our Space and what our budget could pause. Leave the plan and budget unchanged.
+
 ## Count recipients during the busiest hour
 
 Count every address in `to`, `cc`, and `bcc`. Include other mail the Space sends in the same period.

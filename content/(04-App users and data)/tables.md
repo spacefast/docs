@@ -3,7 +3,7 @@ title: Tables, queries, and access rules
 description: Link records and control who can read each row.
 sidebar:
   order: 4
-  label: Tables, relationships and queries
+  label: Tables and relationships
 ---
 
 Use a table for records the app manages. At Field School, editors publish workshop descriptions in a [collection](/collections). When a student reserves a place, the app adds a row to the bookings table. A read rule limits students to their own bookings, and a unique index prevents duplicate bookings even when two requests arrive together.

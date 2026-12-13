@@ -2,6 +2,7 @@
 title: What Spacefast adds to a page
 description: Identify a banner, review tool or tracker.
 sidebar:
+  label: Page additions
   order: 5
 ---
 

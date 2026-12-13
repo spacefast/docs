@@ -8,6 +8,10 @@ sidebar:
 
 You can publish an existing Astro site on its own. For a portfolio or field guide, a static build is usually enough. If the server needs a visitor's cookie or a query parameter to render a page, use the [server adapter](#server-and-hybrid-rendering).
 
+**Separate static pages from pages that read the request.**
+
+> Prepare this Astro project for Spacefast. Keep articles static. Check whether any page reads a visitor’s cookie or query string on the server. If so, check Astro compatibility and propose the Spacefast adapter for those routes. Build locally and check a nested article and its images. Ask before changing dependencies or uploading.
+
 ## Build command
 
 Spacefast detects the `astro` dependency or an `astro.config` file with a `.mjs`, `.js`, `.ts`, `.cjs`, `.mts`, or `.cts` extension. It runs your `build` script or falls back to `astro build`.

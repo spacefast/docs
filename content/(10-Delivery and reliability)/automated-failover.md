@@ -3,6 +3,7 @@ title: Replication and automatic failover
 description: Understand replication and failover.
 slug: infrastructure/automated-failover
 sidebar:
+  label: Replication and failover
   order: 4
 ---
 

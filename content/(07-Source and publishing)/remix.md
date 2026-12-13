@@ -2,6 +2,7 @@
 title: Remix, duplicate or transfer
 description: Copy files, reuse source or change owners.
 sidebar:
+  label: Remix or transfer
   order: 2
 ---
 

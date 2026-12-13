@@ -3,7 +3,7 @@ title: Tool policies and approvals
 description: Limit tools and review writes.
 sidebar:
   order: 3
-  label: Tool permissions and approvals
+  label: Tool approvals
 ---
 
 > **Public beta** Connectors require a Go, Pro, or Enterprise plan.

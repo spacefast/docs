@@ -2,6 +2,7 @@
 title: Edge, access, app and build logs
 description: Trace a request, a build, or an application error.
 sidebar:
+  label: Logs
   order: 3
 ---
 

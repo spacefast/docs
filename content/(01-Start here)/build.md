@@ -6,9 +6,9 @@ sidebar:
   label: Choose how to build
 ---
 
-Start with what the project needs to do. If you have a working frontend, keep it. For a new app with accounts, editable records or server logic, start with a managed app.
+Start with what the project needs to do. A [Next.js, Astro or Nuxt project](/guides/frameworks) can run on its own. If you already have one, keep it. For a new app with accounts, editable records or private uploads, start with a managed app.
 
-For a workshop site, a poster can be an HTML file. Editors need to update the schedule. A reservation belongs to one student. All three can share a domain and a [Space](/spaces).
+For a workshop site, keep the poster in HTML, let instructors edit the schedule and give each student a private list of reservations. All three can share a domain and a [Space](/spaces).
 
 Spacefast manages [SpacePress](/spacepress) for app features such as editable content, accounts, records and files. You’ll see its name in imports, generated types and runtime diagnostics.
 

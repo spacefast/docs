@@ -10,6 +10,10 @@ The pricing page is ready for review, but the designer is still editing the next
 
 To keep the same link as the draft changes, [share a preview branch](/guides/review-access). That guide also covers broken images and unexpected sign-in screens.
 
+**Prepare a review of one pricing draft.**
+
+> Find the ready version for the pricing draft I selected. Check whether Comments is available and who can already open that version. Draft a seven-day commenter link command pinned to that version with /pricing as the landing page. Explain what else the link would open. Stop before creating or sending a link.
+
 ## Prepare a private review
 
 Use the [CLI](/cli) with a claimed Space where you can publish and manage access. [Comments](/comments#before-you-start) requires Go or higher. Personal teams that already had Comments keep access.
@@ -38,7 +42,7 @@ sf share link create --space my-space --name "Pricing review" \
 
 Test the link in a private window. If the client should see only some pages, [limit the paths](/guides/proof-gallery) before sending it. Anyone with a copy can use the link.
 
-Give the client a concrete task.
+**Give the client a concrete task.**
 
 > Check the annual price on the pricing page. Select Comments, select the price, then tell me what it should say. Select Comment to save it.
 

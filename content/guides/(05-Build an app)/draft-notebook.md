@@ -10,6 +10,10 @@ The app starter includes a Notes collection. Its form greets you without saving 
 
 Use the [CLI](/cli) to check the code locally. To save a draft on Spacefast, sign in to the app as an editor.
 
+**Save the first idea in the starter’s Notes collection.**
+
+> Turn the greeting form in my Spacefast app starter into a notebook. Restrict the page and save mutation to editors. Reject a blank title and save a valid title as a draft. Show the saved ID after submission. Run `sf check` and show me how to verify the draft and test a direct request from a non-editor. Leave the app unpublished.
+
 ## Create the notebook
 
 ```bash

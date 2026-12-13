@@ -8,6 +8,10 @@ sidebar:
 
 Use a dedicated test Space with a working live site. This exercise changes which version the test Space serves. You need permission to promote versions. Replace `my-space` and the sample version numbers throughout.
 
+**Check whether the previous release can run safely.**
+
+> Compare the live and candidate versions on this test Space. Find the changed workshop time in the served files and check routing changes. Flag schema changes that could break the previous code. Show me how to verify the schedule before and after a rollback. Leave publishing settings and channels untouched.
+
 ## Hold a candidate release
 
 1. Open **Versions**. Record the current live version ID, its number, and the **Publishing** setting. For this exercise, the current version is `v12`.

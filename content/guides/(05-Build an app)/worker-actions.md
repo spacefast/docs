@@ -2,12 +2,17 @@
 title: Call a query from a Worker
 description: Search published workshops from JavaScript.
 sidebar:
+  label: Queries in a Worker
   order: 7
 ---
 
 Use the [workshop collection](/collections) and the [findWorkshops query](/search-and-feeds#search-workshops). The query selects published workshops and returns only their titles and slugs. Keep those rules in the query so a page and a Worker can use the same search.
 
 If your frontend can already call the query, use it directly. Add this Worker when a JavaScript client needs a specific URL or response format. Choose a project with an available [Worker](/functions).
+
+**Reuse the workshop search in a JavaScript endpoint.**
+
+> Check whether this Spacefast project can run a Worker route at `/api/workshop-search`. If it can, add the route. Call the existing `findWorkshops` query through `env.SPACE.action`. Keep database access in the query. Test locally that a missing term returns HTTP 400 and a matching term returns only published titles and slugs, even for an editor. Stop before publishing.
 
 ## Add a search endpoint
 

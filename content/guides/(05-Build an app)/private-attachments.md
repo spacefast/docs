@@ -3,10 +3,14 @@ title: Upload a private attachment
 description: Save a PDF and let its owner download it.
 sidebar:
   order: 4
-  label: Accept private attachments
+  label: Accept private files
 ---
 
 Give students a place to keep their field notes. Each student can upload PDF files and see only their own list. Use a SpacePress file bucket when a file belongs to an app record. For a file you manage by object ID, [test object storage](#keep-a-file-across-releases).
+
+**Keep field notes private to the student who uploaded them.**
+
+> Add PDF uploads to my Spacefast app with a managed SpacePress file bucket. Limit each file to 2 MiB. Verify ownership in the mutation before saving a file ID. Use local test accounts to check that another student cannot list, attach or download the file by ID. Keep signed links out of logs. Stop before uploading to a hosted Space.
 
 Start in a new test project with the [Spacefast CLI](/cli).
 
@@ -134,7 +138,9 @@ export default async function Notes() {
 
 ## Keep a file across releases
 
-[Object storage](/object-storage) uses separate object IDs. You can try this part without SpacePress. Use a disposable Space you control. Replace `TEST_SPACE` with its ID. Keep the sample PDF and your downloads outside the project folder.
+Use [object storage](/object-storage) for a file you want to keep across releases, such as a workshop handout. The Spacefast CLI returns an object ID that stays the same when you publish a new version. For a student’s private attachment, keep using the file ID from the SpacePress bucket and the owner checks above.
+
+Sign in to the CLI and replace `TEST_SPACE` with the ID of a test Space you control. Keep the sample PDF and your downloads outside the project folder.
 
 ```bash
 sf storage put ../sample.pdf --content-type application/pdf --space TEST_SPACE

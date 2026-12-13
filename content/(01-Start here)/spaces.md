@@ -5,7 +5,9 @@ sidebar:
   order: 3
 ---
 
-A **Space** is the project you share and update. A **version** is one published result. The main address points to the version currently marked **Live**.
+A **Space** is the project you share and update. It keeps your addresses, access rules, versions and services together. You can publish a workshop schedule, add an editor and start taking bookings without moving the site.
+
+A **version** is one published result. The main address points to the version currently marked **Live**. If you [switch agents](/guides/switch-agents), give the next one the Space and version to work on. [Check which source is available](/source) before editing a published folder.
 
 For the example Space, the main address is [example.space.fast](https://example.space.fast/). A reviewer can open a fixed version URL while the main address continues serving the previous release. A branch URL follows updates on that branch. [See how addresses work](/urls).
 

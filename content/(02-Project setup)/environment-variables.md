@@ -119,7 +119,7 @@ export async function POST(
 }
 ```
 
-For Spaces running an app, run `sf env print` ([`sf env print`](/cli/reference/env#sf-env-print)) to inspect scoped app environment variables (secrets masked by default; pass `--reveal` for plaintext). Existing [Zero 0.8](/guides/zero-migration) apps read the same values from `ctx.env`.
+For Spaces running an app, run `sf env print` ([`sf env print`](/cli/reference/env#sf-env-print)) to inspect scoped app environment variables (secrets masked by default; pass `--reveal` for plaintext).
 
 An anonymous first publish, before you have an account, syncs nothing and reports `skipped: "anonymous"`.
 

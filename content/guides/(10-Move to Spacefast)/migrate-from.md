@@ -6,7 +6,11 @@ sidebar:
   label: Choose a migration path
 ---
 
-Most projects move with one publish. Spacefast builds the same source, reads the config files other platforms leave in a repository, and flags what it cannot convert. Pick the platform you are leaving.
+Start with the project you already have. Spacefast can build your existing framework, read supported settings from another platform’s config and flag features that need changes. If you have only a public address, you can copy the pages of a site you own.
+
+**Choose a migration path for your project.**
+
+> Inspect the project I shared and identify the current platform, framework and build settings. Tell me what Spacefast can reuse and what needs changes, especially server routes, scheduled tasks and stored data. Recommend the smallest test that would prove the move works. Leave the project and domain unchanged.
 
 **[Netlify](/guides/migrate-from/netlify)**
 
@@ -26,11 +30,11 @@ Connect the repository. Jekyll and other generators are detected.
 
 **[Glitch](/guides/migrate-from/glitch)**
 
-Publish a downloaded Glitch folder; rewrite Node routes as Workers.
+Publish a downloaded Glitch folder and move Node routes to a Worker.
 
 **[Val Town](/guides/migrate-from/val-town)**
 
-Move HTTP and scheduled vals before Val Town shuts down.
+Move HTTP and scheduled vals to a Worker and crons.
 
 **[here.now](/guides/migrate-from/here-now)**
 
@@ -38,7 +42,7 @@ Publish the same folder from the same agent.
 
 **[Any live website](/guides/migrate#copy-a-public-website-from-your-browser)**
 
-No source to bring, as on Wix or Squarespace? Paste the address at spacefast.com/migrate, or run `sf migrate site <url>`.
+Copy the public pages you own and check where forms and sign-in still send visitors.
 
 ## What every move has in common
 

@@ -8,6 +8,10 @@ sidebar:
 
 Use `sf init` for a new project and `sf add` for a feature in an existing one. Both write files you can edit. A plain [HTML folder](/guides/recipes/html) needs neither command.
 
+**Compare starter files with the project you have.**
+
+> I want a sign-in page and a private account page on Spacefast. Inspect this folder. For an existing site, run `sf add auth --dry-run` and flag any conflicts with current routes or files. For a new project, show me the app template plan with `sf init field-school --template app --dry-run`. Stop before writing files.
+
 ## Create a project with `sf init`
 
 For a new app, start with the managed app template. Passing `--template app` also works with CLI versions that otherwise choose a static starter when you’re signed out. When linking an existing Space with `--space`, the CLI selects `static` and leaves your app code in place.
@@ -95,7 +99,7 @@ printf %s "$OPENAI_API_KEY" | sf env set OPENAI_API_KEY --value-from-stdin
 | `--force` | Overwrite files that already exist instead of keeping them |
 | `--json` | Return a structured receipt with `recipe`, `directory`, `status` (`done`, `no-op`, or `planned`), `files`, `setup`, and `next` |
 
-If every file in a recipe already exists and you omit `--force`, `sf add` reports `no-op` and changes nothing. It checks the whole target tree before writing and refuses symbolic links, missing directories, and Zero projects you have not migrated yet. Check [which Zero migration applies](/guides/zero-migration) before adding a recipe.
+If every file in a recipe already exists and you omit `--force`, `sf add` reports `no-op` and changes nothing. The CLI checks the target folder before writing. It refuses symbolic links and missing directories.
 
 See [`sf add`](/cli/reference/add#sf-add-recipe-directory) for the full command specification.
 

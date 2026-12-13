@@ -2,10 +2,15 @@
 title: Continue with a different agent
 description: Carry feedback into a new agent session.
 sidebar:
+  label: Switch agents
   order: 1
 ---
 
-A client wants the booking button to say “Reserve a place.” The agent that built the original page is unavailable. You have the Space URL and permission to edit.
+A client wants the booking button to say “Reserve a place.” You can switch agents without starting a new Space. Give the new agent access to the project guidance, the reviewed version and the client’s comment. Start with the Space URL and permission to edit.
+
+**Give the new agent the selected Space and review thread.**
+
+> Read the current source, project guidance and the selected comment. Check whether the comment points to an older version. Change only the workshop button label to “Reserve a place.” Show me the diff and run local checks. Leave publishing, committing and resolving the comment to me.
 
 ## Find the right project
 
@@ -24,8 +29,6 @@ If your agent uses the API, start with [resolveResource](/api/reference/spaces/r
 
 ## Give the agent a precise task
 
-**Copy this after selecting the Space and review thread.**
-
-> Read the current source, project guidance and the selected comment. Check whether the comment points to an older version. Change only the workshop button label to “Reserve a place.” Show me the diff and run local checks. Leave publishing, committing and resolving the comment to me.
+Select the Space and the review thread before sending the prompt above. If you have only built files, wait for the owner to supply the editable source.
 
 Review the diff. If you authorize a preview, open it as a reviewer and follow the booking link. Confirm that only the label changed and the destination still works. Return the preview link to the reviewer. The next agent needs the project and decision history, so include the outstanding question in your handoff.

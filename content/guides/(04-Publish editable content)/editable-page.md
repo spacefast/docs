@@ -10,6 +10,10 @@ Field School needs to update directions before each workshop. Keep the layout in
 
 Already have a component document with **Convert to blocks** in the editor? [Convert that document](#convert-an-existing-component-document) instead.
 
+**Let editors rearrange directions without touching the layout.**
+
+> Add an editable Visit page to my Spacefast app if `/visit` is free. Keep the layout in TypeScript. Give editors a photo with alt text and a list of sections they can reorder. Use local sample content to move Parking above By train and change the heading. Check that the URL stays the same. Leave existing pages and records untouched.
+
 ## Choose what editors can change
 
 Start in a [SpacePress app](/build#new-project). If you already serve `/visit`, use a test project so a static file or another route doesn't hide your work.

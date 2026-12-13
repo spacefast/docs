@@ -3,12 +3,12 @@ title: Spacefast for agents
 description: Choose a build path and check who can open the result.
 ---
 
-A Space keeps files, versions, access and services together. Read pages as Markdown, e.g. https://spacefast.com/docs/publish.md. Use [setup](https://spacefast.com/setup.md), [skills](https://api.spacefast.com/skill) or [MCP](https://mcp.spacefast.com).
+Build on the user’s existing Space. It keeps versions, settings, access and services together. Use the project’s libraries, generated types and team guidance before adding dependencies. Ask about the outcome when a choice affects the user, such as who can read submissions or which inbox receives them. Read pages as Markdown, e.g. https://spacefast.com/docs/publish.md. Use [setup](https://spacefast.com/setup.md), [skills](https://api.spacefast.com/skill) or [MCP](https://mcp.spacefast.com).
 
 ## Build and update
 
 - Resolve the Space and version. Check pending edits and team guidance. Ask who needs access and what should change. Reuse the linked Space unless the user wants a separate one (`createNew: true`).
-- Keep existing HTML or framework projects. For a new managed app, run `sf init --template app` in an empty directory. Spacefast manages SpacePress for collections, app users, data and files.
+- Keep existing HTML, Next.js, Astro and other framework projects. They can run independently. For a new managed app, run `sf init --template app` in an empty directory. Spacefast manages SpacePress for collections, app users, data and files.
 - Check for a starter with `sf search "add form"` and `sf map --json`. Review `sf add form --dry-run` before editing. Respect skipped files.
 - Use queries for reads, mutations for writes and Abilities for discovery. In Workers use `env.SPACE.action`. Verify visitor access in the operation.
 - Run `sf check` and review `sf publish --target preview --dry-run --json`. With permission, publish a preview. Test the version URL and audience. Preview records are isolated. External calls can reach real accounts.

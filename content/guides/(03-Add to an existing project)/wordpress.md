@@ -3,12 +3,16 @@ title: Keep WordPress as the editor for a static site
 description: Build from an existing WordPress site.
 sidebar:
   order: 6
-  label: Keep WordPress as the editor
+  label: Keep WordPress
 ---
 
 Spacefast includes managed [SpacePress](/wordpress-and-spacefast) for editing content inside a Space. Use this guide when editors already publish on a separate WordPress site and you want to keep that workflow. A repository build reads the public posts and turns them into HTML, leaving the original site in place.
 
 For a one-time copy of public pages, use the [website importer](/guides/migrate).
+
+**Build a journal from public WordPress posts.**
+
+> Keep my existing WordPress site as the editor. Add a local build step for Spacefast that reads the five newest public posts from `WORDPRESS_URL` and links to the originals. Check a title containing an ampersand and verify each link uses HTTPS. Show me the generated HTML. Leave WordPress, GitHub and the live Space unchanged.
 
 ## Check the source
 

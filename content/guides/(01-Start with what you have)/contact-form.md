@@ -2,6 +2,7 @@
 title: Add a contact form to your site
 description: Save a message and verify delivery.
 sidebar:
+  label: Add a contact form
   order: 3
 ---
 

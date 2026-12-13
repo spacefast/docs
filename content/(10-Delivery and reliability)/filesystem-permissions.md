@@ -4,7 +4,7 @@ description: Find where code can write files.
 slug: infrastructure/filesystem-permissions
 sidebar:
   order: 7
-  label: Published files and runtime storage
+  label: Files and runtime storage
 ---
 
 A published Space version is an immutable snapshot. Changing published files means publishing a new version. Runtime filesystem write controls are a separate platform-managed layer used for incident containment, not a config setting for everyday apps.

@@ -3,10 +3,14 @@ title: Turn a screenshot into an agent edit
 description: Give an agent a visual change and verify the preview.
 sidebar:
   order: 3
-  label: Collect feedback on a screenshot
+  label: Review a screenshot
 ---
 
 A reviewer says the booking button covers the price on a phone. Give your coding agent the exact version, the page path, and a way to tell when the fix works.
+
+**Fix the overlap shown in a review comment.**
+
+> Read the selected Spacefast comment and screenshot for /workshops. Reproduce the overlap on a phone after selecting the weekend workshop. Change only what’s needed to show the full price and Book button without horizontal scrolling. Check the desktop layout and button action too. Show me the diff before publishing. Leave the comment open.
 
 ## Record the problem on the preview
 
@@ -28,9 +32,7 @@ Check which notes the agent should use. Substitute your Space, version, and path
 sf comments list --space my-space --version v7 --path /workshops --status open
 ```
 
-Give the agent the same details. Include the cropped image directly if your tool can't read attachments.
-
-> Read the open comments on /workshops in version v7 of my-space. Find the note about the Book button. Fix only that overlap in the source. Keep the desktop layout and button action. Show the change and publish a new preview for review. Leave the live site and the comment thread unchanged.
+Select that version and comment when you send the prompt above. Include the cropped image directly if your tool can’t read attachments. Review the diff before you authorize [a new preview](/channels).
 
 ## Compare both versions
 

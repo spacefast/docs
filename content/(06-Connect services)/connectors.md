@@ -6,8 +6,6 @@ sidebar:
   label: Connectors
 ---
 
-> **Go+** Included on Go, Pro, and Enterprise plans. Personal teams receive `feature_unavailable`.
-
 > **Public Beta** Connectors are in Public Beta while the tool catalog, policy engine, and API settle.
 
 Field School wants staff to see a shared calendar and students to add workshops to their own calendars. Both use a calendar service. The account performing each action determines who can read the result or change it.

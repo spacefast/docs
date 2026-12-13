@@ -3,7 +3,7 @@ title: Space URLs
 description: Compare live, branch, version, and custom addresses.
 sidebar:
   order: 1
-  label: Live, version and branch URLs
+  label: Space addresses
 ---
 
 Adding a custom domain leaves the Space's managed hostname in place. A later slug rename moves that address and redirects the old one.

@@ -10,6 +10,10 @@ Run a photo review with a laptop and a projector. A SpacePress page shows the cu
 
 Use a private test Space. **Anyone who can reach the app can advance the slide.** This example assumes a single presenter. Simultaneous clicks can land on the same number.
 
+**Keep the laptop and projector on the same slide.**
+
+> Build a local photo review demo for one presenter on Spacefast. Use the generated SpacePress client in React to call an advance mutation. Let the projector follow the saved slide with `useLive`. Check that advancing from slide 12 returns to 1 and that reloading keeps the number. Keep credentials out of the browser and leave the demo unpublished.
+
 ## Store the current slide
 
 Start with the [app template](/guides/starters). Keep its homepage.

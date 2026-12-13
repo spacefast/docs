@@ -3,12 +3,16 @@ title: Read a SpacePress collection in Astro
 description: Show editable records in Astro.
 sidebar:
   order: 3
-  label: Add editable content to Astro
+  label: Edit content in Astro
 ---
 
 A printed program should keep the lineup as it stood on press day. A lobby display should pick up later changes. Use the same public speakers for both pages and choose when Astro reads them.
 
 You need the [speaker directory](/guides/speaker-directory) on a test Space and a separate [Astro project](/guides/recipes/astro). Use sample data on a site that already allows public reads. Keep private sites private.
+
+**Show how one edit affects two Astro pages.**
+
+> Build a local Astro demo with a Spacefast query that returns published speaker names and slugs. Use sample speakers. Generate `/program/` at build time and read the same query on each request to `/now/` with caching disabled. Change a sample name and show that only the second page updates before a rebuild. Leave both projects unpublished and keep their access settings unchanged.
 
 ## Expose just the program fields
 

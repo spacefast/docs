@@ -2,10 +2,15 @@
 title: Connect to an IP-restricted API
 description: Identify the caller before allowing IPs.
 sidebar:
+  label: Reach a restricted API
   order: 3
 ---
 
 Your workshop page reaches Spacefast through an edge address. An outbound request from the managed app, a Worker or the Spacefast API can come from different networks. The IP you see in public DNS only describes the inbound path.
+
+**Find which service calls the restricted API.**
+
+> Trace the workshop page’s API request in the project source. Identify whether the browser, a Worker, the managed app or a platform service makes the call. Explain which IP ranges apply and how to confirm the caller in the provider’s test logs. Keep credentials private and leave the allowlist unchanged.
 
 ## Identify the caller
 

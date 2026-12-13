@@ -4,7 +4,7 @@ description: Choose the right network for DNS records and IP allowlists.
 slug: infrastructure/ip-ranges
 sidebar:
   order: 5
-  label: Data location and networking
+  label: IP ranges and regions
 ---
 
 A workshop page and the booking service it calls use different networks. Public DNS tells you where visitors enter Spacefast. To configure an IP allowlist for a booking service, first identify which part of your project makes the outbound request.

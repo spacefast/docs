@@ -8,13 +8,15 @@ sidebar:
 
 Field School has a new logo and calls its events *workshops*. Ask a coding agent to update one schedule without changing the live page or other client sites.
 
+**Find the schedule before giving your agent edit access.**
+
+> Find Field School’s schedule in the selected team. Show me the team slug, Space ID, live address, and current version. Stop if more than one Space matches. Make no changes.
+
 ## Limit the first session
 
 [Connect your assistant](/setup) and review [what it can do](/agents/permissions). For the first pass, choose **Read-only access** where available. Under **Choose teams**, select the team that owns the schedule. Team access can cover more than one Space.
 
-> Find Field School's schedule in the selected team. Show me the team slug, Space ID, live address, and current version. Stop if more than one Space matches. Make no changes.
-
-Compare the result with **Overview** in the dashboard. Stop if the team or address differs.
+Run the prompt above and compare the result with **Overview** in the dashboard. Stop if the team or address differs.
 
 ## Save a fact, a practice, and a design choice
 
@@ -33,6 +35,8 @@ Check the scope before saving. A team-wide change can affect what agents do for 
 Start a new conversation with the connected agent. Ask it to read the [team context](/api/reference/teams/getteamagentcontext) for the schedule and identify the preferred term, active skills, and logo instructions. Compare the answers with the dashboard before allowing edits.
 
 In **Design System**, choose **Apply with your agent → Copy prompt**. Give the agent the copied prompt, the complete project source, and the verified Space ID. Allow only the permissions needed to prepare a preview. Review the team and action on each [approval request](/approvals).
+
+**Ask for a preview after checking the Space and team guidance.**
 
 > Update the schedule heading and logo. Keep the existing navigation and reservation form. Check keyboard focus on the reservation link. Show the diff, then publish only a preview to the specified Space. Leave live, access, and domains unchanged.
 

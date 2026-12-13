@@ -2,10 +2,15 @@
 title: Add a booking page to Next.js
 description: Keep Next.js and add a managed booking page.
 sidebar:
+  label: Bookings in Next.js
   order: 4
 ---
 
 Start from a working [Next.js preview](/guides/recipes/next). Use a test Space. Keep the existing homepage and navigation. The managed app will own the workshop schedule, account and staff pages.
+
+**Keep the Next.js homepage and add workshop bookings.**
+
+> Check my Next.js routes, middleware and rewrites for conflicts with `/workshops`, `/account` and `/staff`. If those paths are free, add workshop bookings with managed SpacePress in the same Space. Link from Next.js with a regular anchor. Keep student bookings private and limit the roster to editors. Run the Next.js build and `sf check` locally. Show me the changes before publishing.
 
 ## Decide who handles each URL
 

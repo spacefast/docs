@@ -8,6 +8,10 @@ sidebar:
 
 Keep your current site available while you test the new one. Use a new Space for the copy. If your project is already linked to a live Space, [publish a preview](/channels#preview-before-going-live) to test changes there.
 
+**Map the parts of your site that need to keep working.**
+
+> Plan a move to Spacefast using the source or public site I provide. Keep the existing framework if the source is available. List the pages we can move and the services behind sign-in, bookings and forms. Include a test for an old newsletter link with a campaign parameter. Stop before copying the site, publishing or changing DNS.
+
 ## Choose your migration path
 
 | What you have | First step |
@@ -18,8 +22,7 @@ Keep your current site available while you test the new one. Use a new Space for
 | Another platform (Vercel, Netlify, Cloudflare Pages, GitHub Pages, Glitch, Val Town, here.now) | Follow [Move from another platform](/guides/migrate-from) |
 | WordPress with an editor you want to keep | [Build a static frontend from public posts](/guides/wordpress) |
 | Plain HTML that needs app sign-in | [Add sign-in beside your static files](/guides/static-and-spacepress) |
-| Zero 0.8 capsule or `zero.config.ts` | [Choose the right Zero migration](/guides/zero-migration) |
-| `content.managed` project | Preview the conversion with `sf migrate app --from content.managed --dry-run` |
+| `content.managed` project | [Preview the source conversion](#move-a-legacy-spacefast-app-to-spacepress-sf-migrate-app) in a local copy. |
 | No CLI (HTTP request only) | Upload directly via [`POST /v1/publish`](#publish-with-a-single-http-request) |
 
 ## Map the links and services you need
@@ -104,16 +107,22 @@ Follow `links.status` in the build receipt until the copy finishes. Check [the r
 
 ## Move a legacy Spacefast app to SpacePress (`sf migrate app`)
 
-Convert a `zero.config.ts` or `content.managed` project into SpacePress source files offline without running user code:
+Start in a copy of the project with `content.managed` in `sf.jsonc`. The converter runs locally and checks that the generated app compiles before writing files. Use a lowercase slug such as `field-school` for the project name.
+
+The converter creates a starter [collection](/collections) called `posts` with a title and body. Save a separate copy of the old settings and entries. You’ll need to recreate custom fields and move the records yourself.
 
 ```bash
-sf migrate app --from zero --dry-run
-sf migrate app --from zero
-sf check
-sf publish
+sf migrate app --from content.managed --dry-run
 ```
 
-Pass `--from content.managed` for a legacy managed-content project, `--dir <path>` to target a subdirectory, and `--force` to overwrite existing files. The command validates that the generated SpacePress project compiles before writing anything.
+Review the proposed files. Pass `--dir <path>` to choose the output directory. Review conflicts before using `--force` to overwrite existing files.
+
+```bash
+sf migrate app --from content.managed
+sf check
+```
+
+If `sf check` reports that it ignored `content`, compare the old settings with the new collection. Once you’ve accounted for the settings, remove the obsolete block from the working copy and run `sf check` again. Check the linked Space and [publish a preview](/channels). Use a sample post to test editing and display before moving any real records.
 
 ## Publish with a single HTTP request
 

@@ -8,6 +8,10 @@ sidebar:
 
 Spacefast detects Hugo from `hugo.toml` or `config.toml`, runs `hugo`, and publishes `public`.
 
+**Check your theme and links against the new address.**
+
+> Inspect my Hugo site for a move to Spacefast. Check that the theme is available locally and ask for the intended public address if it’s missing. Use it as the base URL for a local build. Check a nested post, its images and its canonical link. Flag any remaining links to the old host. Leave the live site unchanged.
+
 ## Move or configure a Hugo project
 
 1. **Set `baseURL`** in `hugo.toml` (or pass `--baseURL` when building):

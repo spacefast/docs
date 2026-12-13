@@ -8,6 +8,10 @@ sidebar:
 
 Spacefast detects Docusaurus from the `@docusaurus/core` dependency, runs your `package.json` `build` script, and publishes `build`.
 
+**Catch broken links before moving the docs.**
+
+> Build this Docusaurus site locally for Spacefast. Ask for the intended address if needed and check `url` and `baseUrl` against it. Follow a sidebar link to a nested article and verify its styles and images. List redirects and headers to carry over from the old host. Show me the results before changing any settings or publishing.
+
 ## Move or configure a Docusaurus project
 
 1. **Check `url` and `baseUrl`** in `docusaurus.config.ts` (or `.js`) so links resolve at the root of your Space:

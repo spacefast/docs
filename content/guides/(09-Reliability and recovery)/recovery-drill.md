@@ -2,10 +2,15 @@
 title: Rehearse recovery before a migration
 description: Rehearse a migration on a test project.
 sidebar:
+  label: Rehearse recovery
   order: 2
 ---
 
 Use an isolated test project with representative, non-sensitive data. Pick a record, a file attachment and a public page that depends on both. Write down their expected values and which version serves the page.
+
+**Design a recovery test for a workshop and its attachment.**
+
+> Plan a rehearsal in a separate test Space with a sample workshop, its PDF and the public schedule. Identify which backup covers each part, how to check the file and record still match and how to test the previous code against the changed schema. Explain which failures replication can handle. Stop before importing or restoring anything.
 
 ## Build a recovery checklist
 
@@ -24,4 +29,4 @@ Use an isolated test project with representative, non-sensitive data. Pick a rec
 4. Check whether the previous code can read the changed schema. A code rollback may require a compatible schema change first.
 5. Record what you could restore, how long it took and any data you would need to re-enter. Assign a person to authorize the live recovery.
 
-A replica can carry the same bad update as the primary. Keep a recoverable historical copy. A successful SQLite preview also leaves MySQL-specific migration behavior untested.
+[Replication](/infrastructure/automated-failover#real-time-replication) helps keep a Space available if an origin fails. A replica can carry the same bad update as the primary. Keep a recoverable historical copy. A successful SQLite preview also leaves MySQL-specific migration behavior untested.

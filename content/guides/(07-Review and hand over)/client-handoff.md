@@ -8,6 +8,10 @@ sidebar:
 
 A site can keep serving after a transfer while its next build fails. Plan the handoff around the client's first update.
 
+**Plan the client’s first update.**
+
+> Read the selected Space’s settings and prepare a handoff checklist for the receiving team. Flag anything that could interrupt access, domain service or the next build. List integrations to reconnect and variable names only. End with a footer edit the client can verify in a preview. Leave ownership and settings unchanged.
+
 ## Prepare the client team
 
 Ask an owner or admin of the current team to handle the transfer. Confirm the receiving team with the client. A [Space transfer](/space-transfers) can complete immediately.

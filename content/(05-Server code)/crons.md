@@ -80,17 +80,18 @@ Each entry gets a **key** derived by slugging its path. `/api/cron/digest` becom
 
 ## Allowance by plan
 
-Each Space runs a set number of crons, by plan. Advanced (crontab) crons come with Boost and count toward the total:
+A project can declare **up to 8 schedules** even when its plan includes more. The limits below apply to one Space. Advanced schedules count toward the total.
 
-| Item | Personal — $0, no card | Go — $5 a month | Pro — $15 a month | Business (Soon) — From $500, $25 per member | Boost — +$9 per Space | Enterprise — Talk to us |
-| --- | --- | --- | --- | --- | --- | --- |
-| Crons | 3 | 10 | 20 | Custom | 40 | Custom |
-| Advanced crons | — | — | — | Custom | Up to 10 | Custom |
+| Plan | Crons | Advanced crons |
+| --- | --- | --- |
+| Personal | 3 | None |
+| Go | 10 | None |
+| Pro | 20 | None |
+| Business (coming soon) | Custom | Custom |
+| Go or Pro with Boost | 40 | Up to 10 |
+| Enterprise | Custom | Custom |
 
-- **Crons**: Scheduled jobs that run hourly, daily or weekly. A project config declares at most 8 today, whatever the plan allows.
-- **Advanced crons**: Any five-field crontab schedule, down to every minute. Counts toward the crons above.
-
-Boost is a per-Space add-on on Go and up. See [Pricing](/pricing) for every plan's limits.
+Use a simple schedule for an hourly, daily or weekly request. An advanced schedule accepts a five-field crontab expression. Check the effective schedule before relying on an exact time. [Compare plans and Boost](/pricing).
 
 Each cron takes a slot of its own kind, in the order you declare them. A later crontab can still take an advanced slot after an earlier simple cron runs out of simple slots:
 
@@ -104,7 +105,7 @@ A raised limit applies right away. After an upgrade or Boost, crons that were wa
 
 A lowered limit applies at your next publish, promote, or rollback. Until then, a downgrade or Boost ending changes nothing, and crons that are running keep running.
 
-For now, whatever the plan, a Space can declare at most **8** crons, and past that the publish fails validation. `allowance` in the API reports the capped numbers.
+Publishing more than 8 schedules fails validation. The API reports the capped numbers in `allowance`.
 
 ## List and trigger
 

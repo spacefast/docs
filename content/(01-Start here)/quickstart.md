@@ -2,6 +2,7 @@
 title: Publish your first preview
 description: Publish and check a private version URL.
 sidebar:
+  label: Publish a preview
   order: 2
 ---
 
