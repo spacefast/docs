@@ -1,11 +1,11 @@
 ---
 title: Files and uploads
-description: Choose where to keep assets and private uploads.
+description: Publish static assets, manage private uploads in SpacePress, and use the shared client from a Worker.
 sidebar:
   order: 5
 ---
 
-A school's logo ships with the website. An instructor can replace a cover photo in the editor. Students need a private place to upload assignments. Choose where to keep each file based on who changes it and who needs to read it.
+A school's logo ships with the website. An instructor can replace a cover photo in the editor. Students need a private place to upload assignments. You can publish the logo with any site. For uploads, include [SpacePress](/spacepress) in your project. Your existing frontend and Workers can run alongside the app.
 
 | File | Where to put it | Who can read it |
 | --- | --- | --- |
@@ -34,13 +34,17 @@ Use `f.file(assignments)` on the submission record. Before attaching the file, c
 
 ### Keep the right copy
 
-Managed app previews have their own private file area. New uploads stay in that preview. Rolling back a published version does not restore user uploads. Include private files in your [recovery plan](/guides/recovery-drill).
+SpacePress previews have their own private file area for bucket uploads. New uploads stay in that preview. Rolling back a published version does not restore user uploads. Include private files in your [recovery plan](/guides/recovery-drill).
 
 <a id="what-it-is"></a>
 
 ## Object storage
 
-Use this separate interface when you want to manage a file by object ID from a Worker, the dashboard, the CLI or the API. The ID stays the same across releases. A managed bucket's `f.file()` field expects that bucket's file ID.
+Use SpacePress object storage for files your code manages by ID, such as a workshop handout. A [Worker](#use-storage-from-a-worker) can use the shared Space client when the same version includes a SpacePress app. Uploads from the dashboard, CLI and API require SpacePress on the live version. A preview alone does not enable them.
+
+Objects belong to the Space. Previews and live versions share the same objects, so use a separate Space for upload tests. Object IDs stay the same across releases. A managed bucket's `f.file()` field expects that bucket's file ID. Use a bucket when each visitor should have access only to their own uploads.
+
+A private object has no public read link. Signed-in visitors who know its ID can read it. Use a [bucket with owner rules](#define-an-upload-bucket) for personal files.
 
 Store the object's ID when you upload it. Two files can share a filename and still have different IDs. Set `public` at upload time only for files visitors should be able to read.
 
@@ -54,60 +58,75 @@ Store the object's ID when you upload it. Two files can share a filename and sti
 | `uploaderId` | Who uploaded it |
 | `createdAt` | Timestamp |
 | `public` | Whether visitors can read it |
-| `url` | Path-relative URL returned by Spacefast for reading the object (public objects include a read key; private objects resolve at `/storage/<id>`) |
+| `url` | The returned URL for reading the object. Public URLs include a read key. |
 
-Use the `url` field Spacefast returns. Resolve it against whichever of the Space's hostnames you are serving from.
+Keep the `url` field Spacefast returns, including its query string. If the URL is relative, resolve it against the Space’s hostname.
 
 `filename` is presentation only. Path separators, control characters, `.`, and `..` are refused rather than stripped, so the value you send is the value that comes back.
 
 ## Use storage from a Worker
 
-A [Worker](/functions) reaches runtime object storage through `env.STORAGE`.
+Install the shared client in your [Worker](/functions) project and publish it with the SpacePress app. Create the client inside the handler so it uses the current request and the version's permissions.
 
-Try this route on a private test Space that only you can open. It stores a PDF as a private object. The handler accepts uploads from anyone who can reach it. For a visitor-facing form, use the [managed bucket and owner check](/guides/private-attachments).
+```bash
+npm install @spacefast/space
+```
+
+Try this route on a private SpacePress test app that only you can open. It stores a PDF as a private object. The handler accepts uploads from anyone who can reach it. For a visitor-facing form, use the [managed bucket and owner check](/guides/private-attachments).
 
 ```ts functions/api/upload.ts
-export async function POST(request: Request, { env }: { env: any }) {
+import { createSpaceServer, type SpaceEnvBindings } from "@spacefast/space/server";
+
+export async function POST(request: Request, { env }: { env: SpaceEnvBindings }) {
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return Response.json({ error: "Missing file" }, { status: 400 });
   if (file.type !== "application/pdf" || !file.size || file.size > 5 * 1024 * 1024) {
     return Response.json({ error: "Choose a PDF up to 5 MiB." }, { status: 400 });
   }
-  const object = await env.STORAGE.upload(file);
+  const { storage } = createSpaceServer(request, env);
+  const object = await storage.objects.upload(file);
   return Response.json({ id: object.id, url: object.url }, { status: 201 });
 }
 ```
 
-`env.STORAGE` exposes three methods:
+If your framework adapter provides a request context, import `getSpace` from the same package entry point and use `getSpace().storage.objects`. Check the visitor's access before returning private bytes from a Worker.
+
+Use these methods on `storage.objects`.
 
 | Method | Returns |
 | --- | --- |
-| `upload(file: Blob, options?: { public?: boolean })` | `{ id, public, contentType, size, url }`; private unless `public: true` |
+| `upload(file, options?)` | Metadata including the object ID. Accepts a Blob, ArrayBuffer, Uint8Array or string. Set `contentType` for raw bytes. Objects are private unless you set `public: true`. |
 | `get(id: string)` | A `Response`, or `null` when not found |
 | `delete(id: string)` | Nothing (idempotent if already absent) |
+
+### Move an existing Worker to the shared client
+
+Direct access through `env.STORAGE` is deprecated. Existing deployments keep working. Before publishing a new version, [add SpacePress to your project](/guides/static-and-spacepress) and replace `env.STORAGE` with `createSpaceServer(request, env).storage.objects`. Keep your object IDs and existing URLs. You do not need to upload the files again.
+
+New standalone Workers and static sites can serve [published assets](/publish). If you switch away from SpacePress, you can still list, download and delete existing objects using the [CLI](#upload-list-download-and-delete-from-the-cli) or [API](#api). To resume uploads, publish a version that includes SpacePress.
 
 ## Upload from the API
 
 Send the raw file as the request body. The `Content-Type` header becomes the object's content type, `?filename=` sets the display name, and `?public=true` makes the object public. Without `?public=true`, the object is private.
 
 ```bash
-curl -X POST "https://api.spacefast.com/v1/spaces/$SPACE_ID/storage?filename=receipt.pdf" \
+curl -X POST "https://api.spacefast.com/v1/spaces/$SPACE_ID/storage?filename=handout.pdf" \
   -H "Authorization: Bearer $SPACEFAST_API_KEY" \
   -H "Content-Type: application/pdf" \
-  --data-binary @receipt.pdf
+  --data-binary @handout.pdf
 ```
 
-A successful upload returns `201`.
+A successful upload returns `201`. If you receive `409 runtime_kind_mismatch`, check that the live version includes SpacePress.
 
 ## Upload, list, download, and delete from the CLI
 
 Run these commands in a private folder outside your project so neither file ships with the next release. Replace `YOUR_TEST_SPACE` with the slug of your test Space and `OBJECT_ID` with the ID from the upload receipt.
 
 ```bash
-sf storage put receipt.pdf --content-type application/pdf --space YOUR_TEST_SPACE
+sf storage put handout.pdf --content-type application/pdf --space YOUR_TEST_SPACE
 sf storage list --limit 100 --space YOUR_TEST_SPACE
-sf storage download OBJECT_ID --output receipt-copy.pdf --space YOUR_TEST_SPACE
+sf storage download OBJECT_ID --output handout-copy.pdf --space YOUR_TEST_SPACE
 ```
 
 `sf storage` and `sf storage list` (alias `ls`) do the same thing. When there is another page, the output ends with a `Next cursor:` line to pass back through `--cursor`.
@@ -118,13 +137,14 @@ sf storage download OBJECT_ID --output receipt-copy.pdf --space YOUR_TEST_SPACE
 
 ## Dashboard
 
-To upload directly:
+To upload to a Space with a live SpacePress app, follow these steps.
 
 1. Open the Space's [**Storage**](https://my.spacefast.com/?to=/:team/:space/storage) page.
-2. Select **Choose Files**.
-3. Select **Upload Files**.
+2. Select **Upload Files** and choose the files to upload.
 
 The per-file limit appears inline. Deleting prompts first because it removes the object for every visitor.
+
+[Comment attachments](/comments) follow the Space’s collaboration settings. Turning on attachments lets commenters share files in a review. It does not give a standalone Worker an object storage binding.
 
 ## VideoPress
 
@@ -140,7 +160,7 @@ The object storage endpoint enforces 5 MiB per object (5 × 1,024 × 1,024 bytes
 | --- | --- |
 | Single stored object | 5 MiB (separate from plan disk and version-file caps) |
 | Empty uploads | Refused with [`storage_empty_file`](/errors/storage_empty_file) |
-| Anonymous daily upload budget, per Space | 200 MiB rolling (identified principals have no separate anonymous budget) |
+| Anonymous daily upload budget, per Space | 200 MiB per UTC day (200 × 1,024 × 1,024 bytes) |
 | `limit` on a list | 1 to 100, default 50 |
 | `cursor` | 2,048 characters |
 | `filename` | 1 to 255 characters, no separators |
@@ -161,7 +181,7 @@ A Space whose runtime is not reachable answers `503` with [`runtime_management_u
 | [`readSpaceStorageObject`](/api/reference/spaces/readspacestorageobject) | `GET /v1/spaces/{spaceId}/storage/{objectId}` |
 | [`deleteSpaceStorageObject`](/api/reference/spaces/deletespacestorageobject) | `DELETE /v1/spaces/{spaceId}/storage/{objectId}` |
 
-Listing requires the `versions:read` scope. As the Space owner, you can download or delete any object, including private ones a visitor uploaded. See [`sf storage`](/cli/reference/storage#sf-storage-target) in the CLI reference for every flag.
+Listing requires the `versions:read` scope. As the Space owner, you can download and delete ordinary uploads, including private files a visitor uploaded. Protected files have separate access rules. See [`sf storage`](/cli/reference/storage#sf-storage-target) in the CLI reference for every flag.
 
 ## CLI, API, MCP, and SDK
 

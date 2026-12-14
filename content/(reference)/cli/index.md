@@ -318,8 +318,8 @@ Singular topic names work as aliases for plural ones (for example, `sf space lis
 | [`sf db export`](/cli/reference/db#sf-db-export-target) | Export declared tables to a versioned JSON backup |
 | [`sf db migrate`](/cli/reference/db#sf-db-migrate-source) | Apply schema migrations |
 | [`sf db console`](/cli/reference/db#sf-db-console-target) | Open a single-use browser SQL console (write access required) |
-| [`sf storage`](/cli/reference/storage#sf-storage-target) | List runtime storage objects |
-| [`sf storage put`](/cli/reference/storage#sf-storage-put-file) | Upload a file to runtime object storage |
+| [`sf storage`](/cli/reference/storage#sf-storage-target) | List stored objects, including files from earlier versions |
+| [`sf storage put`](/cli/reference/storage#sf-storage-put-file) | Upload an object to a live SpacePress app |
 | [`sf storage download`](/cli/reference/storage#sf-storage-download-object) | Download a stored object |
 | [`sf storage delete`](/cli/reference/storage#sf-storage-delete-object) | Delete a stored object as the Space owner |
 | [`sf env`](/cli/reference/env#sf-env) | List, set, import, pull, and remove Space environment variables |

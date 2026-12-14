@@ -191,7 +191,7 @@ On a Go or Pro Space, Boost raises:
 | **Build apps** |  |  |  |  |  |
 | [SpacePress full-stack TypeScript runtime](/build) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [MySQL database](/database) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [Object storage and uploads API](/object-storage) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [SpacePress object storage and uploads API](/object-storage) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Collections, CMS, and server actions](/collections) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [Drafts, revisions, staged versions, RSS, and sitemaps](/collections#built-in-content-features) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [WooCommerce stores](/collections#native-woocommerce-stores-sf-add-shop) | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -276,7 +276,7 @@ On a Go or Pro Space, Boost raises:
 - **Custom certificates**: Bring your own TLS certificate for a Space's domain instead of the managed one.
 - **SpacePress full-stack TypeScript runtime**: Managed full-stack runtime compiling sp/ collections, tables, actions, jobs, and TSX pages.
 - **MySQL database**: Dedicated MySQL database per Space with typed queries and mutations, table inspection and a SQL console.
-- **Object storage and uploads API**: Runtime file storage separate from published versions, with public/private access and signed URLs.
+- **SpacePress object storage and uploads API** keep uploaded files across releases. Uploads require a SpacePress app on any plan.
 - **Collections, CMS, and server actions**: Typed collections, SQL tables, globals, zero-JS forms, transactional hooks, and Action Scheduler jobs.
 - **Drafts, revisions, staged versions, RSS, and sitemaps**: Built-in publishing lifecycle, revision checks, previews of staged edits, RSS/Atom feeds, sitemaps, and \*.md twins.
 - **WooCommerce stores**: Native WooCommerce storefront via sf add shop with store(), products, shipping zones, checkout, and cart hooks.

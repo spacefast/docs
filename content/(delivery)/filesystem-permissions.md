@@ -15,7 +15,7 @@ Keep published files and mutable application data separate:
 
 - **Published version files:** Immutable per version; update them with [Publishing](/publish) and roll back instantly with [Versions](/versions).
 - **Structured records:** Store in [Database](/database).
-- **User uploads and generated assets:** Store in [Object storage](/object-storage).
+- **User uploads and generated assets:** Use [SpacePress file buckets or object storage](/object-storage). Publish assets that ship with a static site alongside its code.
 
 ## Platform read-only containment
 

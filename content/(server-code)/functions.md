@@ -137,9 +137,10 @@ Spacefast injects your Space's variables and platform bindings onto `env`:
 | --- | --- |
 | `env.<VAR>` | Space and team [Environment variables](/environment-variables) |
 | `env.SPACE` | Calls [queries and mutations](/actions#call-actions-from-workers) and [collection operations](/collections#read-collections-from-workers-and-use-worker-routes) in the same version. `env.SPACEPRESS` and `env.APP` remain aliases. |
-| `env.STORAGE` | Reads and writes runtime [object storage](/object-storage#use-storage-from-a-worker) (`.upload(file, { public })`, `.get(id)`, `.delete(id)`) |
 | `env.CONNECTORS` | Calls declared [Connector roles](/connectors#call-from-workers) (`env.CONNECTORS.<role>.<tool>(args)` or `env.CONNECTORS.call(role, tool, args)`) |
 | `env.DB` | Low-level [SQL interface](/database#direct-sql-from-workers-envdb) on the live version. It skips app access rules. Previews return `relay_forbidden` even for a read. |
+
+For [object storage](/object-storage#use-storage-from-a-worker), publish your Worker with SpacePress and use `createSpaceServer(request, env).storage.objects` from `@spacefast/space/server`. Direct use of `env.STORAGE` is deprecated. A standalone Worker can still serve files published with the site.
 
 Use `env.SPACE` to exercise the app's [isolated preview data](/database#how-a-space-gets-a-database).
 

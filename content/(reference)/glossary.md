@@ -25,7 +25,7 @@ A [Space](#space) holds your project. A [version](#version) captures the files y
 | **App users** | People who sign in to the app you built. They can have accounts without joining your team. | [App users](/users) |
 | **Collections** | Records that editors can draft, review and publish. | [Collections](/collections) |
 | **Database** | Stores app records in related tables and keeps them across releases. | [Database](/database) and [Tables](/tables) |
-| **Files** | Holds uploads in buckets with access rules. | [Files and uploads](/object-storage) |
+| **Files** | SpacePress stores uploads in buckets with access rules or as objects managed by ID. | [Files and uploads](/object-storage) |
 | **Email** | Sends receipts, booking confirmations and other transactional messages from your Space’s verified primary custom domain. | [Transactional email](/email) |
 | **Spacefast Tag Manager** | Governed tag revisions, preview sessions, consent policy, and releases (short form: **Tag Manager**). | [Tag Manager](/tag-manager) |
 | **Spacefast for Platforms** | Multi-tenant offering and Partner API for external platforms publishing customer Spaces. | [Spacefast for Platforms](/platforms) |
@@ -117,7 +117,7 @@ An immutable snapshot created when a publish changes files or configuration. Eve
 
 ## Worker
 
-The compiled JavaScript server code run by [Functions](#functions) in an isolated runtime beside a Space's static files. Static assets serve directly from the Space, while a Worker handles the dynamic routes it claims, with access to storage, connectors, and outbound `fetch()`. A Worker can [call a query or mutation](/guides/worker-actions) in the managed app. See [Workers](/functions) and [Database](/database).
+The compiled JavaScript server code run by [Functions](#functions) in an isolated runtime beside a Space's static files. Static assets serve directly from the Space, while a Worker handles the dynamic routes it claims, with access to connectors and outbound `fetch()`. A Worker published with SpacePress can use the [shared client for object storage](/object-storage#use-storage-from-a-worker). A Worker can [call a query or mutation](/guides/worker-actions) in the managed app. See [Workers](/functions) and [Database](/database).
 
 ## WordPress
 
